@@ -261,6 +261,30 @@ class ArabicNLPManager:
             logger.error(f"Error generating response: {e}")
             return self._generate_template_response(action, context)
     
+    def resolve_image_conflict(self, buyer_message: str, text_values: Dict[str, str],
+                               image_values: Dict[str, str]) -> str:
+        """Decide from the buyer's message whether the photo or the earlier text wins.
+
+        Returns "image", "text" or "unclear" (the message does not settle it).
+        """
+        prompt = f"""أرسل العميل صورة هاتف تختلف مواصفاتها عما كتبه سابقاً.
+ما كتبه العميل: {json.dumps(text_values, ensure_ascii=False)}
+ما تظهره الصورة: {json.dumps(image_values, ensure_ascii=False)}
+رسالة العميل الأخيرة: "{buyer_message}"
+هل تطلب هذه الرسالة اعتماد ما في الصورة، أم اعتماد ما كتبه سابقاً، أم أنها لا تحسم ذلك؟
+أجب بكلمة واحدة فقط: image أو text أو unclear"""
+        if not self.openai_client:
+            return "unclear"
+        try:
+            r = self.openai_client.chat.completions.create(
+                model=MODEL_CONFIG["openai_model"], temperature=0, max_tokens=5,
+                messages=[{"role": "user", "content": prompt}])
+            answer = r.choices[0].message.content.strip().lower()
+            return answer if answer in ("image", "text") else "unclear"
+        except Exception as e:  # noqa: BLE001
+            logger.error(f"Error resolving image conflict: {e}")
+            return "unclear"
+
     def _parse_json_response(self, content: str) -> Dict[str, Any]:
         """Parse JSON from LLM response"""
         try:

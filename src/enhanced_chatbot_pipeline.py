@@ -76,7 +76,35 @@ class PersonaTracker:
         
         return persona
     
-    def merge_turn(self, user_id: str, intent: Dict, slots: Dict) -> Dict:
+    @staticmethod
+    def _canon(key: str, value: str) -> str:
+        """Compare text and image values in one vocabulary (English catalogue names)."""
+        from config.settings import FILTER_CONFIG
+        v = str(value or "").strip()
+        table = FILTER_CONFIG["brand_mapping"] if key == "Brand" else FILTER_CONFIG["color_mapping"] if key == "Colour" else {}
+        return table.get(v, v).lower()
+
+    def add_image_attributes(self, user_id: str, image_attributes: Dict) -> Dict:
+        """Take the image agent's output, e.g. {"Brand": "samsung", "Colour": "black"}.
+
+        Attributes the buyer has not stated are filled in at once. Attributes that
+        contradict what the buyer wrote are kept as pending conflicts, to be settled by
+        the buyer's next message(s) in merge_turn.
+        """
+        persona = self.buyer_personas.setdefault(user_id, {"established_requirements": {}})
+        established = persona.setdefault("established_requirements", {})
+        pending = persona.setdefault("pending_image_conflicts", {})
+        for k, v in (image_attributes or {}).items():
+            if not v:
+                continue
+            if not established.get(k):
+                established[k] = v
+            elif self._canon(k, established[k]) != self._canon(k, v):
+                pending[k] = v
+        persona["image_attributes"] = dict(image_attributes or {})
+        return dict(established)
+
+    def merge_turn(self, user_id: str, intent: Dict, slots: Dict, resolver=None, user_message: str = "") -> Dict:
         """Merge this turn's LLM intent and rule-based slots into the buyer's requirements.
 
         Empty values never overwrite earlier ones (before, {**established, **intent, **slots}
@@ -84,9 +112,18 @@ class PersonaTracker:
         wins over the rule-based slots; rule-based values only fill slots the LLM left empty.
         """
         def nonempty(d):
-            return {k: v for k, v in (d or {}).items() if isinstance(v, str) and v.strip()}
+            # A value that only points at the photo ("خذ اللون من الصورة") is not a value
+            return {k: v for k, v in (d or {}).items()
+                    if isinstance(v, str) and v.strip() and "صورة" not in v and "الصوره" not in v}
         persona = self.buyer_personas.setdefault(user_id, {"established_requirements": {}})
         established = persona.setdefault("established_requirements", {})
+        pending = persona.get("pending_image_conflicts") or {}
+        if pending and resolver is not None:
+            decision = resolver(user_message, {k: established.get(k) for k in pending}, pending)
+            if decision == "image":
+                established.update(pending)
+            if decision in ("image", "text"):
+                persona["pending_image_conflicts"] = {}
         llm = nonempty(intent)
         established.update({k: v for k, v in nonempty(slots).items() if k not in llm})
         established.update(llm)
@@ -204,7 +241,8 @@ class EnhancedArabicEcommerceChatbot:
         self.conversation_state = {}
         logger.info(f"Enhanced Arabic E-commerce Chatbot initialized with 9-agent pipeline (Florence-2: {use_florence})")
     
-    def process_message(self, user_message: str, user_id: str = "default") -> Dict[str, Any]:
+    def process_message(self, user_message: str, user_id: str = "default",
+                        image_attributes: Optional[Dict[str, str]] = None) -> Dict[str, Any]:
         """
         Process user message through the complete 9-agent pipeline
         
@@ -318,7 +356,10 @@ class EnhancedArabicEcommerceChatbot:
             
             slots = self.nlp_manager.extract_slots(user_message)
             # Merge with established requirements from persona and image understanding
-            current_slots = self.persona_tracker.merge_turn(user_id, intent, slots)
+            if image_attributes:  # output of the image agent: {"Brand": ..., "Colour": ...}
+                self.persona_tracker.add_image_attributes(user_id, image_attributes)
+            current_slots = self.persona_tracker.merge_turn(
+                user_id, intent, slots, resolver=self.nlp_manager.resolve_image_conflict, user_message=user_message)
             self.demo_logger.update_last_step_output(current_slots)
             
             # Step 6: Product Matching Agent

@@ -4,8 +4,9 @@ Each case is a fresh conversation. Every buyer turn goes through the same steps 
 EnhancedArabicEcommerceChatbot.process_message: extract_intent, update_buyer_persona,
 extract_slots, then PersonaTracker.merge_turn (before 2026-12-07 run3: {established, intent, slots}). The final
 current_slots are compared with the ground truth on Brand, Colour, Price, RAM.
-The pipeline has no input for image attributes (image_understanding is hard-coded to
-no image), so image steps reach it as their text only. This is reported per case type.
+Image steps pass the step's image_attributes ({"Brand", "Colour"}) as the image agent's
+output, so the Persona Tracker is tested in isolation from the image agent (run4 onward;
+before run4 the pipeline had no image input and image steps reached it as text only).
 python -m eval.rebuild.run_merging
 """
 import json
@@ -29,7 +30,10 @@ def run_case(nlp, case):
         intent = nlp.extract_intent(text)
         tracker.update_buyer_persona(case["id"], {k: v for k, v in intent.items() if isinstance(v, str)}, text)
         slots = nlp.extract_slots(text)
-        current = tracker.merge_turn(case["id"], intent, slots)  # same call as process_message
+        if s["type"] == "image":  # the image agent's output, given directly (agent tested in isolation)
+            tracker.add_image_attributes(case["id"], s["image_attributes"])
+        current = tracker.merge_turn(case["id"], intent, slots, resolver=nlp.resolve_image_conflict,
+                                     user_message=text)  # same calls as process_message
     return current
 
 
