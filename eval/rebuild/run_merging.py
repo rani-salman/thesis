@@ -33,7 +33,7 @@ def run_case(nlp, case):
     return current
 
 
-def main(out_name="merging_run1.json"):
+def main(out_name="merging_run1.json", subset=None):
     data = json.load(open(OUT_DIR / "merging_200.json", encoding="utf-8"))
     nlp = ArabicNLPManager()
     require_openai(nlp.openai_client)
@@ -42,7 +42,14 @@ def main(out_name="merging_run1.json"):
     _rb = nlp._rule_based_intent_extraction
     nlp._rule_based_intent_extraction = lambda m: (fallbacks.append(m), _rb(m))[1]
     rows = []
+    keep = None
+    if subset:  # "dev10" = the fixed 10% sample; "heldout90" = everything else
+        dev = set(json.load(open(OUT_DIR / "dev10_ids.json", encoding="utf-8"))["merging"])
+        keep = dev if subset == "dev10" else None
+        drop = dev if subset == "heldout90" else set()
     for c in data["cases"]:
+        if (keep is not None and c["id"] not in keep) or (subset == "heldout90" and c["id"] in drop):
+            continue
         final = run_case(nlp, c)
         ok = {k: bool(slot_correct(k, v, final.get(k))) for k, v in c["ground_truth"].items()}
         rows.append({"id": c["id"], "type": c["type"], "final": final, "correct": ok, "exact": all(ok.values())})
@@ -52,7 +59,7 @@ def main(out_name="merging_run1.json"):
     summary["overall_exact"] = f"{sum(r['exact'] for r in rows)}/{len(rows)}"
     summary["per_slot"] = {k: f"{sum(r['correct'].get(k, False) for r in rows)}/{len(rows)}" for k in SLOTS}
     commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
-    json.dump({"run_at": datetime.now(timezone.utc).isoformat(), "code_commit": commit,
+    json.dump({"subset": subset, "run_at": datetime.now(timezone.utc).isoformat(), "code_commit": commit,
                "model": MODEL_CONFIG["openai_model"], "summary": summary, "rows": rows},
               open(ROOT / "eval/rebuild/results" / out_name, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     print(json.dumps(summary, ensure_ascii=False, indent=2))
@@ -60,4 +67,5 @@ def main(out_name="merging_run1.json"):
 
 if __name__ == "__main__":
     import sys
-    main(*sys.argv[1:2])
+    # usage: python -m eval.rebuild.run_X [out_file] [dev10|heldout90]
+    main(*sys.argv[1:3])

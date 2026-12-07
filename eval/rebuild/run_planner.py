@@ -19,12 +19,19 @@ from src.enhanced_chatbot_pipeline import EnhancedArabicEcommerceChatbot
 ACTIONS = ["ASK_CLARIFY", "SHOW_PRODUCT", "COUNTER_OFFER", "CLOSE_DEAL"]
 
 
-def main(out_name="planner_run1.json"):
+def main(out_name="planner_run1.json", subset=None):
     data = json.load(open(OUT_DIR / "planner_100.json", encoding="utf-8"))
     bot = EnhancedArabicEcommerceChatbot(use_florence=False)
     require_openai(bot.nlp_manager.openai_client)
     rows = []
+    keep = None
+    if subset:  # "dev10" = the fixed 10% sample; "heldout90" = everything else
+        dev = set(json.load(open(OUT_DIR / "dev10_ids.json", encoding="utf-8"))["planner"])
+        keep = dev if subset == "dev10" else None
+        drop = dev if subset == "heldout90" else set()
     for c in data["contexts"]:
+        if (keep is not None and c["id"] not in keep) or (subset == "heldout90" and c["id"] in drop):
+            continue
         st = c["state"]
         slots = {k: str(v) for k, v in st["buyer_slots"].items()}
         filt = dict(st["buyer_slots"])
@@ -45,7 +52,7 @@ def main(out_name="planner_run1.json"):
     summary["overall"] = f"{sum(r['correct'] for r in rows)}/{len(rows)}"
     summary["confusion"] = {a: dict(Counter(r["pred"] for r in rows if r["target"] == a)) for a in ACTIONS}
     commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
-    json.dump({"run_at": datetime.now(timezone.utc).isoformat(), "code_commit": commit,
+    json.dump({"subset": subset, "run_at": datetime.now(timezone.utc).isoformat(), "code_commit": commit,
                "label_check": "not done (rani asked to run without it)", "summary": summary, "rows": rows},
               open(ROOT / "eval/rebuild/results" / out_name, "w", encoding="utf-8"), ensure_ascii=False, indent=2, default=str)
     print(json.dumps(summary, ensure_ascii=False, indent=2))
@@ -53,4 +60,5 @@ def main(out_name="planner_run1.json"):
 
 if __name__ == "__main__":
     import sys
-    main(*sys.argv[1:2])
+    # usage: python -m eval.rebuild.run_X [out_file] [dev10|heldout90]
+    main(*sys.argv[1:3])

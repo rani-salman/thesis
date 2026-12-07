@@ -13,7 +13,7 @@ from config.settings import MODEL_CONFIG
 SLOTS = ["Brand", "Colour", "Price", "RAM", "Camera"]
 
 
-def main(out_name="intent_run1.json"):
+def main(out_name="intent_run1.json", subset=None):
     data = json.load(open(OUT_DIR / "intent_500.json", encoding="utf-8"))
     nlp = ArabicNLPManager()
     require_openai(nlp.openai_client)
@@ -22,7 +22,14 @@ def main(out_name="intent_run1.json"):
     _rb = nlp._rule_based_intent_extraction
     nlp._rule_based_intent_extraction = lambda m: (fallbacks.append(m), _rb(m))[1]
     rows = []
+    keep = None
+    if subset:  # "dev10" = the fixed 10% sample; "heldout90" = everything else
+        dev = set(json.load(open(OUT_DIR / "dev10_ids.json", encoding="utf-8"))["intent"])
+        keep = dev if subset == "dev10" else None
+        drop = dev if subset == "heldout90" else set()
     for o in data["objects"]:
+        if (keep is not None and o["id"] not in keep) or (subset == "heldout90" and o["id"] in drop):
+            continue
         pred = nlp.extract_intent(o["utterance"])
         ok = {s: bool(slot_correct(s, o["ground_truth"][s], pred.get(s))) for s in SLOTS}
         rows.append({"id": o["id"], "price_format": o["ground_truth"]["Price"]["op"],
@@ -36,7 +43,7 @@ def main(out_name="intent_run1.json"):
                                      f"{sum(r['price_format'] == f for r in rows)}" for f in ["lt", "gt", "approx", "exact", "max"]}
     commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     out = ROOT / "eval/rebuild/results" / out_name
-    json.dump({"run_at": datetime.now(timezone.utc).isoformat(), "code_commit": commit,
+    json.dump({"subset": subset, "run_at": datetime.now(timezone.utc).isoformat(), "code_commit": commit,
                "model": MODEL_CONFIG["openai_model"], "temperature": MODEL_CONFIG["temperature"],
                "summary": summary, "rows": rows}, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     print(json.dumps(summary, ensure_ascii=False, indent=2))
@@ -44,4 +51,5 @@ def main(out_name="intent_run1.json"):
 
 if __name__ == "__main__":
     import sys
-    main(*sys.argv[1:2])
+    # usage: python -m eval.rebuild.run_X [out_file] [dev10|heldout90]
+    main(*sys.argv[1:3])
