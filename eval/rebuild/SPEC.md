@@ -68,3 +68,9 @@ has no colour, RAM or camera fields.
   during the audit. Buyer wording was written as natural Arabic, not drawn from those lists; say this in the paper.
 - Human label check *[new]*: each context is read and `label_ok` set before any planner run; contexts marked false
   are dropped and the count is reported.
+
+## Development samples and held-out reporting (intent, merging, planner)
+- `sets/dev10_ids.json` fixes a stratified 10% sample of each set (50 intent, 20 merging, 10 planner), chosen
+  before any run. Bugs are found and fixed using these samples only (they are development data).
+- Final numbers are reported on the other 90% (`heldout90`), with the full set given for reference only.
+- First 10% runs are kept in `results/*_dev10_run1.json` as the reference for the unfixed agents.

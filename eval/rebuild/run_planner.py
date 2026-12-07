@@ -15,6 +15,7 @@ from datetime import datetime, timezone
 
 from eval.rebuild.common import ROOT, OUT_DIR, require_openai
 from src.enhanced_chatbot_pipeline import EnhancedArabicEcommerceChatbot
+from src.action_space import ActionType
 
 ACTIONS = ["ASK_CLARIFY", "SHOW_PRODUCT", "COUNTER_OFFER", "CLOSE_DEAL"]
 
@@ -44,7 +45,8 @@ def main(out_name="planner_run1.json", subset=None):
         buyer_persona = {"communication_style": "neutral", "urgency_level": "medium", "price_sensitivity": "medium"}
         res = bot._enhanced_dialogue_planning(slots, products_count, buyer_persona, seller_state,
                                               c["turns"][-1]["text"], products_shown=st["products_shown"])
-        at = str(res.get("action_type") or res.get("action"))
+        # Corrections returned by the validator carry only the Arabic label, so map it the same way the pipeline does
+        at = str(res.get("action_type") or ActionType.from_arabic(res.get("action", "")).value)
         pred = "SHOW_PRODUCT" if "SHOW_PRODUCTS" in at else next((a for a in ACTIONS + ["MAKE_OFFER", "TERMINATE"] if a in at), at)
         rows.append({"id": c["id"], "target": c["target_action"], "pred": pred, "raw": res,
                      "products_count": products_count, "correct": pred == c["target_action"]})

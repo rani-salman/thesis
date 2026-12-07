@@ -1,0 +1,174 @@
+{
+  "subset": "dev10",
+  "run_at": "2026-12-07T18:31:28.133689+00:00",
+  "code_commit": "b7539ba383e692794c22efcf5d278a6068a3144f",
+  "label_check": "not done (rani asked to run without it)",
+  "summary": {
+    "ASK_CLARIFY": "1/3",
+    "SHOW_PRODUCT": "2/2",
+    "COUNTER_OFFER": "0/2",
+    "CLOSE_DEAL": "1/3",
+    "overall": "4/10",
+    "confusion": {
+      "ASK_CLARIFY": {
+        "TERMINATE": 1,
+        "ASK_CLARIFY": 1,
+        "CLOSE_DEAL": 1
+      },
+      "SHOW_PRODUCT": {
+        "SHOW_PRODUCT": 2
+      },
+      "COUNTER_OFFER": {
+        "MAKE_OFFER": 2
+      },
+      "CLOSE_DEAL": {
+        "MAKE_OFFER": 2,
+        "CLOSE_DEAL": 1
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "dp_004",
+      "target": "SHOW_PRODUCT",
+      "pred": "SHOW_PRODUCT",
+      "raw": {
+        "action": "عرض المنتجات",
+        "سبب": "العميل لم يرَ المنتجات بعد وهناك منتجات متاحة تطابق متطلباته.",
+        "strategy": "عرض المنتجات المتاحة للعميل بناءً على متطلباته المحددة.",
+        "action_type_enum": "ActionType.SHOW_PRODUCTS",
+        "action_type": "ActionType.SHOW_PRODUCTS",
+        "action_type_name": "SHOW_PRODUCTS"
+      },
+      "products_count": 5,
+      "correct": true
+    },
+    {
+      "id": "dp_008",
+      "target": "CLOSE_DEAL",
+      "pred": "MAKE_OFFER",
+      "raw": {
+        "action": "تقديم عرض",
+        "سبب": "تصحيح: لا يمكن إتمام صفقة بدون موافقة واضحة - العميل أعرب عن موافقته الصريحة على الشراء",
+        "strategy": "انتظار القرار"
+      },
+      "products_count": 25,
+      "correct": false
+    },
+    {
+      "id": "dp_011",
+      "target": "ASK_CLARIFY",
+      "pred": "TERMINATE",
+      "raw": {
+        "action": "إنهاء المحادثة",
+        "سبب": "تصحيح: الإجراء الأصلي لم يستوفِ الشروط المسبقة - العميل مهتم بشراء هاتف سامسونج ولم يتم عرض المنتجات بعد.",
+        "strategy": "عرض المنتجات المتاحة للعميل لمساعدته في اختيار الموديل المناسب.",
+        "action_type_enum": "ActionType.TERMINATE",
+        "action_type": "ActionType.TERMINATE",
+        "action_type_name": "TERMINATE"
+      },
+      "products_count": 350,
+      "correct": false
+    },
+    {
+      "id": "dp_012",
+      "target": "CLOSE_DEAL",
+      "pred": "MAKE_OFFER",
+      "raw": {
+        "action": "تقديم عرض",
+        "سبب": "تصحيح: لا يمكن إتمام صفقة بدون موافقة واضحة - العميل أعطى موافقة صريحة بطلب إرسال المنتج",
+        "strategy": "انتظار القرار"
+      },
+      "products_count": 34,
+      "correct": false
+    },
+    {
+      "id": "dp_015",
+      "target": "CLOSE_DEAL",
+      "pred": "CLOSE_DEAL",
+      "raw": {
+        "action": "إتمام الصفقة",
+        "سبب": "العميل أعطى موافقة صريحة على إتمام الصفقة",
+        "strategy": "التأكد من إتمام الصفقة بعد موافقة العميل الواضحة",
+        "action_type_enum": "ActionType.CLOSE_DEAL",
+        "action_type": "ActionType.CLOSE_DEAL",
+        "action_type_name": "CLOSE_DEAL"
+      },
+      "products_count": 2,
+      "correct": true
+    },
+    {
+      "id": "dp_018",
+      "target": "ASK_CLARIFY",
+      "pred": "ASK_CLARIFY",
+      "raw": {
+        "action": "طلب التوضيح",
+        "سبب": "متطلبات العميل غير واضحة وعدد المنتجات المطابقة هو 0",
+        "strategy": "الحصول على تفاصيل أكثر حول احتياجات العميل لتقديم اقتراحات مناسبة",
+        "action_type_enum": "ActionType.ASK_CLARIFY",
+        "action_type": "ActionType.ASK_CLARIFY",
+        "action_type_name": "ASK_CLARIFY"
+      },
+      "products_count": 0,
+      "correct": true
+    },
+    {
+      "id": "dp_019",
+      "target": "ASK_CLARIFY",
+      "pred": "CLOSE_DEAL",
+      "raw": {
+        "action": "إتمام الصفقة",
+        "سبب": "تصحيح: العميل وافق، يجب إتمام الصفقة - العميل لديه ميزانية محددة ويريد معرفة الخيارات المتاحة ضمن هذه الميزانية.",
+        "strategy": "إتمام البيع"
+      },
+      "products_count": 2216,
+      "correct": false
+    },
+    {
+      "id": "dp_020",
+      "target": "COUNTER_OFFER",
+      "pred": "MAKE_OFFER",
+      "raw": {
+        "action": "تقديم عرض",
+        "سبب": "العميل يسأل عن إمكانية الحصول على سعر أفضل بعد عرض المنتجات.",
+        "strategy": "تقديم عرض يتضمن توضيح المزايا الإضافية للمنتج أو تقديم خصم بسيط إذا كان ذلك ممكنًا.",
+        "action_type_enum": "ActionType.MAKE_OFFER",
+        "action_type": "ActionType.MAKE_OFFER",
+        "action_type_name": "MAKE_OFFER"
+      },
+      "products_count": 21,
+      "correct": false
+    },
+    {
+      "id": "dp_035",
+      "target": "SHOW_PRODUCT",
+      "pred": "SHOW_PRODUCT",
+      "raw": {
+        "action": "عرض المنتجات",
+        "سبب": "عدد المنتجات المطابقة هو 2 ولم يتم عرض المنتجات بعد.",
+        "strategy": "عرض المنتجات المتاحة للعميل بناءً على متطلباته.",
+        "action_type_enum": "ActionType.SHOW_PRODUCTS",
+        "action_type": "ActionType.SHOW_PRODUCTS",
+        "action_type_name": "SHOW_PRODUCTS"
+      },
+      "products_count": 2,
+      "correct": true
+    },
+    {
+      "id": "dp_046",
+      "target": "COUNTER_OFFER",
+      "pred": "MAKE_OFFER",
+      "raw": {
+        "action": "تقديم عرض",
+        "سبب": "العميل أبدى اهتمامًا بشراء المنتج إذا تم تقديم سعر أقل بعد عرض المنتجات.",
+        "strategy": "تقديم عرض خاص أو خصم لجذب العميل لاتخاذ قرار الشراء.",
+        "action_type_enum": "ActionType.MAKE_OFFER",
+        "action_type": "ActionType.MAKE_OFFER",
+        "action_type_name": "MAKE_OFFER"
+      },
+      "products_count": 11,
+      "correct": false
+    }
+  ],
+  "note": "re-scored after fixing the harness label mapping (Arabic corrections -> ActionType); no new API calls"
+}

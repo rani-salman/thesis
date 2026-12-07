@@ -1,0 +1,403 @@
+{
+  "subset": "dev10",
+  "run_at": "2026-12-07T18:32:41.502104+00:00",
+  "code_commit": "b7539ba383e692794c22efcf5d278a6068a3144f",
+  "model": "gpt-4o",
+  "summary": {
+    "slot_change": "0/5",
+    "slot_addition": "0/5",
+    "text_image_conflict": "0/5",
+    "mixed": "0/5",
+    "rule_based_fallbacks": 90,
+    "overall_exact": "0/20",
+    "per_slot": {
+      "Brand": "1/20",
+      "Colour": "0/20",
+      "Price": "3/20",
+      "RAM": "4/20"
+    }
+  },
+  "rows": [
+    {
+      "id": "mg_008",
+      "type": "slot_change",
+      "final": {
+        "Brand": "samsung",
+        "Colour": "",
+        "Price": "",
+        "RAM": "",
+        "device_type": "phone",
+        "Camera": ""
+      },
+      "correct": {
+        "Brand": false,
+        "Colour": false,
+        "Price": false,
+        "RAM": false
+      },
+      "exact": false
+    },
+    {
+      "id": "mg_014",
+      "type": "slot_change",
+      "final": {
+        "Brand": "",
+        "Colour": "",
+        "Price": "",
+        "RAM": "",
+        "device_type": "phone",
+        "Camera": ""
+      },
+      "correct": {
+        "Brand": false,
+        "Colour": false,
+        "Price": false,
+        "RAM": false
+      },
+      "exact": false
+    },
+    {
+      "id": "mg_039",
+      "type": "slot_addition",
+      "final": {
+        "Colour": "",
+        "device_type": "phone",
+        "Brand": "",
+        "RAM": "",
+        "Price": "190",
+        "Camera": ""
+      },
+      "correct": {
+        "Brand": false,
+        "Colour": false,
+        "Price": true,
+        "RAM": false
+      },
+      "exact": false
+    },
+    {
+      "id": "mg_079",
+      "type": "mixed",
+      "final": {
+        "Brand": "",
+        "Colour": "",
+        "RAM": "",
+        "device_type": "phone",
+        "Price": "",
+        "Camera": ""
+      },
+      "correct": {
+        "Brand": false,
+        "Colour": false,
+        "Price": false,
+        "RAM": false
+      },
+      "exact": false
+    },
+    {
+      "id": "mg_080",
+      "type": "slot_change",
+      "final": {
+        "Brand": "huawei",
+        "Colour": "",
+        "Price": "",
+        "RAM": "",
+        "device_type": "phone",
+        "Camera": ""
+      },
+      "correct": {
+        "Brand": false,
+        "Colour": false,
+        "Price": false,
+        "RAM": false
+      },
+      "exact": false
+    },
+    {
+      "id": "mg_086",
+      "type": "mixed",
+      "final": {
+        "Brand": "",
+        "Colour": "",
+        "RAM": "5",
+        "device_type": "phone",
+        "Price": "",
+        "Camera": ""
+      },
+      "correct": {
+        "Brand": false,
+        "Colour": false,
+        "Price": false,
+        "RAM": false
+      },
+      "exact": false
+    },
+    {
+      "id": "mg_091",
+      "type": "text_image_conflict",
+      "final": {
+        "Brand": "",
+        "Colour": "",
+        "Price": "",
+        "RAM": "",
+        "device_type": "phone",
+        "Camera": ""
+      },
+      "correct": {
+        "Brand": false,
+        "Colour": false,
+        "Price": false,
+        "RAM": false
+      },
+      "exact": false
+    },
+    {
+      "id": "mg_115",
+      "type": "text_image_conflict",
+      "final": {
+        "Brand": "",
+        "Colour": "",
+        "Price": "",
+        "RAM": "",
+        "device_type": "phone",
+        "Camera": ""
+      },
+      "correct": {
+        "Brand": false,
+        "Colour": false,
+        "Price": false,
+        "RAM": false
+      },
+      "exact": false
+    },
+    {
+      "id": "mg_117",
+      "type": "slot_change",
+      "final": {
+        "Brand": "",
+        "Colour": "",
+        "Price": "",
+        "RAM": "2",
+        "device_type": "phone",
+        "Camera": ""
+      },
+      "correct": {
+        "Brand": false,
+        "Colour": false,
+        "Price": false,
+        "RAM": true
+      },
+      "exact": false
+    },
+    {
+      "id": "mg_122",
+      "type": "slot_addition",
+      "final": {
+        "Colour": "",
+        "device_type": "phone",
+        "Brand": "",
+        "Price": "",
+        "RAM": "1",
+        "Camera": ""
+      },
+      "correct": {
+        "Brand": false,
+        "Colour": false,
+        "Price": false,
+        "RAM": true
+      },
+      "exact": false
+    },
+    {
+      "id": "mg_129",
+      "type": "slot_addition",
+      "final": {
+        "Brand": "",
+        "Price": "",
+        "device_type": "phone",
+        "Colour": "",
+        "RAM": "1",
+        "Camera": ""
+      },
+      "correct": {
+        "Brand": false,
+        "Colour": false,
+        "Price": false,
+        "RAM": true
+      },
+      "exact": false
+    },
+    {
+      "id": "mg_144",
+      "type": "mixed",
+      "final": {
+        "Brand": "",
+        "Colour": "",
+        "Price": "",
+        "device_type": "phone",
+        "RAM": "",
+        "Camera": ""
+      },
+      "correct": {
+        "Brand": false,
+        "Colour": false,
+        "Price": false,
+        "RAM": false
+      },
+      "exact": false
+    },
+    {
+      "id": "mg_152",
+      "type": "text_image_conflict",
+      "final": {
+        "Brand": "",
+        "Colour": "",
+        "Price": "",
+        "RAM": "",
+        "device_type": "phone",
+        "Camera": ""
+      },
+      "correct": {
+        "Brand": false,
+        "Colour": false,
+        "Price": false,
+        "RAM": false
+      },
+      "exact": false
+    },
+    {
+      "id": "mg_154",
+      "type": "text_image_conflict",
+      "final": {
+        "Brand": "",
+        "Colour": "",
+        "Price": "",
+        "RAM": "",
+        "device_type": "phone",
+        "Camera": ""
+      },
+      "correct": {
+        "Brand": false,
+        "Colour": false,
+        "Price": false,
+        "RAM": false
+      },
+      "exact": false
+    },
+    {
+      "id": "mg_177",
+      "type": "slot_addition",
+      "final": {
+        "Colour": "",
+        "Price": "",
+        "device_type": "phone",
+        "RAM": "",
+        "Brand": "",
+        "Camera": ""
+      },
+      "correct": {
+        "Brand": false,
+        "Colour": false,
+        "Price": false,
+        "RAM": false
+      },
+      "exact": false
+    },
+    {
+      "id": "mg_180",
+      "type": "slot_change",
+      "final": {
+        "Brand": "",
+        "Colour": "",
+        "Price": "480",
+        "RAM": "",
+        "device_type": "phone",
+        "Camera": ""
+      },
+      "correct": {
+        "Brand": false,
+        "Colour": false,
+        "Price": true,
+        "RAM": false
+      },
+      "exact": false
+    },
+    {
+      "id": "mg_187",
+      "type": "mixed",
+      "final": {
+        "Brand": "oppo",
+        "Colour": "",
+        "RAM": "",
+        "device_type": "phone",
+        "Price": "",
+        "Camera": ""
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": false,
+        "Price": false,
+        "RAM": false
+      },
+      "exact": false
+    },
+    {
+      "id": "mg_189",
+      "type": "slot_addition",
+      "final": {
+        "Colour": "",
+        "device_type": "phone",
+        "RAM": "",
+        "Brand": "",
+        "Price": "520",
+        "Camera": ""
+      },
+      "correct": {
+        "Brand": false,
+        "Colour": false,
+        "Price": true,
+        "RAM": false
+      },
+      "exact": false
+    },
+    {
+      "id": "mg_191",
+      "type": "mixed",
+      "final": {
+        "Brand": "",
+        "Colour": "",
+        "RAM": "2",
+        "device_type": "phone",
+        "Price": "",
+        "Camera": ""
+      },
+      "correct": {
+        "Brand": false,
+        "Colour": false,
+        "Price": false,
+        "RAM": true
+      },
+      "exact": false
+    },
+    {
+      "id": "mg_192",
+      "type": "text_image_conflict",
+      "final": {
+        "Brand": "",
+        "Colour": "",
+        "Price": "",
+        "RAM": "",
+        "device_type": "phone",
+        "Camera": ""
+      },
+      "correct": {
+        "Brand": false,
+        "Colour": false,
+        "Price": false,
+        "RAM": false
+      },
+      "exact": false
+    }
+  ],
+  "INVALID": "Daily OpenAI request limit (50 RPD) was hit during this run: 90 intent calls fell back to rules. Not a result."
+}

@@ -520,8 +520,8 @@ class EnhancedArabicEcommerceChatbot:
    - متى: products_shown = True + العميل يسأل سؤال واحد
    - مثال: "ما مواصفات البطارية؟" → تقديم عرض (أجب + قدم العرض)
 
-3. "عرض مضاد" - بعد رفض العميل العرض الأول (مرة واحدة فقط)
-   - متى: العميل يقول "غالي" أو "لا يعجبني" بعد تقديم عرض
+3. "عرض مضاد" - بعد اعتراض العميل على العرض الأول (مرة واحدة فقط)
+   - متى: بعد تقديم عرض، يعترض العميل على السعر أو يطلب سعراً أقل أو خصماً دون أن يوافق
    - مثال: "السعر غالي جداً" → عرض مضاد (عرض أفضل)
 
 4. "طلب التوضيح" - عند عدم وجود منتجات (مرة واحدة فقط)
@@ -645,7 +645,12 @@ class EnhancedArabicEcommerceChatbot:
         purchase_intent_keywords = ["موافق", "تمام", "أوافق", "هاخد", "أشتري", "كيف أدفع", "التوصيل"]
         has_purchase_intent = any(keyword in user_message for keyword in purchase_intent_keywords)
         
-        # Rule 3a: Don't close deal without explicit acceptance
+        # Rule 3a: Don't close deal without acceptance. Keyword lists miss many ways of
+        # agreeing, so once a product has been shown and the buyer has not objected,
+        # the LLM's judgement that the buyer accepted is kept.
+        if (action == "إتمام الصفقة" and action_context.get('products_shown')
+                and not action_context.get('buyer_rejected')):
+            action_context['buyer_accepted'] = True
         if action == "إتمام الصفقة" and not action_context.get('buyer_accepted'):
             # If buyer rejected and we haven't made counter-offer yet, do that
             if action_context.get('buyer_rejected') and not action_context.get('counter_offer_made'):
@@ -681,7 +686,10 @@ class EnhancedArabicEcommerceChatbot:
         keywords_found = [kw for kw in acceptance_keywords if kw in user_message_original]
         acceptance_keywords_in_message = len(keywords_found) > 0
         buyer_accepted_flag = action_context.get('buyer_accepted', False)
-        has_acceptance = buyer_accepted_flag or acceptance_keywords_in_message
+        # Acceptance only means something once a product has been shown: before that,
+        # "ماذا يمكنني أن أشتري" contains "أشتري" but is a question, not a purchase.
+        has_acceptance = action_context.get('products_shown', False) and (
+            buyer_accepted_flag or acceptance_keywords_in_message)
         
         # Log keyword detection summary
         logger.info(f"\n📊 ACCEPTANCE SUMMARY:")
@@ -724,6 +732,11 @@ class EnhancedArabicEcommerceChatbot:
                 "strategy": "عرض شامل"
             }
         
+        # An LLM-chosen counter-offer means it read the message as a price objection,
+        # which the keyword detector often misses ("هل تستطيع أن تعطيني سعراً أفضل؟").
+        if result.get("action") == "عرض مضاد" and action_context.get('products_shown'):
+            action_context['buyer_rejected'] = True
+
         # Map Arabic action to formal ActionType enum
         action_type = ActionType.from_arabic(result.get("action", "طرح سؤال توضيحي"))
         

@@ -33,6 +33,9 @@ ARABIC_PROMPTS = {
 يجب أن تحتوي النتيجة على الحقول التالية:
 {{"Brand": "", "Colour": "", "Price": "", "RAM": "", "Camera": "", "device_type": ""}}
 
+اكتب القيم كما وردت في نص العميل وباللغة نفسها، دون ترجمة.
+ملاحظة مهمة عن Price: احتفظ بعبارة السعر كاملة كما كتبها العميل، بما فيها أي كلمة تبيّن إن كان الرقم حداً أعلى أو حداً أدنى أو تقديراً تقريبياً، ولا تكتب الرقم وحده إلا إذا ذكره العميل وحده.
+
 ملاحظة مهمة جداً عن device_type:
 - ضع "laptop" إذا ذكر العميل: كمبيوتر محمول، لابتوب، laptop، computer، أو معالج (i3، i5، i7، i9، CPU، processor، Intel Core)، أو بطاقة رسومات (GPU، graphics card، AMD، NVIDIA)
 - ضع "phone" إذا ذكر العميل: هاتف، موبايل، smartphone، جوال، فون، mobile
@@ -110,7 +113,9 @@ FILTER_CONFIG = {
         "أحمر": "red",
         "ذهبي": "gold",
         "أخضر": "green",
-        "فضي": "silver"
+        "فضي": "silver",
+        "رمادي": "gray",
+        "وردي": "pink"
     },
     "brand_mapping": {
         "سامسونج": "samsung",
@@ -126,7 +131,18 @@ FILTER_CONFIG = {
         "ال جي": "lg",
         "إتش تي سي": "htc",
         "موتورولا": "motorola",
-        "نوكيا": "nokia"
+        "نوكيا": "nokia",
+        # catalogue brands that were missing
+        "آبل": "apple",
+        "إل جي": "lg",
+        "لينوفو": "lenovo",
+        "أسوس": "asus",
+        "أيسر": "acer",
+        "زد تي إي": "zte",
+        "ألكاتيل": "alcatel",
+        "ميزو": "meizu",
+        "باناسونيك": "panasonic",
+        "بلاك بيري": "blackberry"
     }
 }
 

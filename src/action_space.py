@@ -94,10 +94,12 @@ def can_execute(action: ActionType, context: ConversationContext) -> bool:
         )
     
     elif action == ActionType.ASK_CLARIFY:
-        # Only ONCE when no products match or requirements too vague
+        # Only ONCE when no products match, requirements are too vague, or too many
+        # products match to show (ask to narrow down instead of ending the conversation)
         return (
             context.clarification_count == 0 and
-            (context.products_count == 0 or context.slots_count == 0)
+            (context.products_count == 0 or context.slots_count == 0 or
+             (context.products_count > 20 and not context.products_shown))
         )
     
     elif action == ActionType.CLOSE_DEAL:
@@ -177,7 +179,9 @@ def detect_buyer_intent(message: str) -> tuple[bool, bool]:
     
     # Rejection keywords
     reject_keywords = ["غالي", "غالية", "مكلف", "لا يعجبني", "لا أريد", "رفض", "لا", "expensive", "too much"]
-    rejected = any(kw in message_lower for kw in reject_keywords) and not accepted
+    # "لا" must be a word on its own: as a substring it matches ألا، إلا، سلام ...
+    words = set(message_lower.replace("،", " ").replace(",", " ").replace("؟", " ").replace(".", " ").split())
+    rejected = any((kw in words) if kw == "لا" else (kw in message_lower) for kw in reject_keywords) and not accepted
     
     return accepted, rejected
 
