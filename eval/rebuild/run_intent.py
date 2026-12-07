@@ -17,6 +17,10 @@ def main(out_name="intent_run1.json"):
     data = json.load(open(OUT_DIR / "intent_500.json", encoding="utf-8"))
     nlp = ArabicNLPManager()
     require_openai(nlp.openai_client)
+    # Count calls that fell back to rules (API error or empty reply), so they are visible in the results
+    fallbacks = []
+    _rb = nlp._rule_based_intent_extraction
+    nlp._rule_based_intent_extraction = lambda m: (fallbacks.append(m), _rb(m))[1]
     rows = []
     for o in data["objects"]:
         pred = nlp.extract_intent(o["utterance"])
@@ -25,6 +29,7 @@ def main(out_name="intent_run1.json"):
                      "camera_kind": o["ground_truth"]["Camera"]["kind"], "pred": pred, "correct": ok})
     n = len(rows)
     summary = {s: f"{sum(r['correct'][s] for r in rows)}/{n}" for s in SLOTS}
+    summary["rule_based_fallbacks"] = len(fallbacks)
     summary["mean_slot_accuracy"] = round(sum(sum(r["correct"].values()) for r in rows) / (n * len(SLOTS)), 4)
     summary["exact_match"] = f"{sum(all(r['correct'].values()) for r in rows)}/{n}"
     summary["price_by_format"] = {f: f"{sum(r['correct']['Price'] for r in rows if r['price_format'] == f)}/"
