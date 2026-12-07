@@ -1,0 +1,149 @@
+\documentclass[a4paper, 13pt]{article}
+\usepackage[top=2cm, bottom=3cm, left = 2.5cm, right = 2.5cm]{geometry} 
+\geometry{a4paper} 
+\usepackage[utf8]{inputenc}
+\usepackage{textcomp}
+\usepackage{graphicx} 
+\usepackage{amsmath,amssymb,amsfonts,enumitem}  
+\usepackage{bm}  
+\usepackage[pdftex,bookmarks,colorlinks,breaklinks]{hyperref}  
+\hypersetup{linkcolor=blue,citecolor=black,filecolor=black,urlcolor=black} 
+\usepackage{memhfixc} 
+\usepackage{pdfsync}  
+\usepackage{subcaption}
+\bibliographystyle{ieeetr}
+\title{Thesis Proposal: Agentic Multi-Modal Arabic Negotiation Bot}
+\author{Rani Salman}
+\date{December 1, 2025}
+
+\begin{document}
+\maketitle
+
+\section{Abstract} 
+Deep learning and multi-agent systems, characterized by specialized neural networks and modular architectures, have shown remarkable success in various language-related tasks, including dialogue generation and conversational AI. When combined with vision-language models and natural language processing techniques, these systems provide powerful tools for addressing challenges in Arabic conversational AI and negotiation systems.
+This thesis focuses on developing an agentic multi-modal Arabic negotiation bot due to its importance in various commercial and technological aspects. Our study utilizes a system with multiple specialized components: Arabic language models for text understanding, vision models for product image analysis, and a multi-agent pipeline for dialogue management and persuasion. The goal is to develop a system that can analyze user requests in Arabic (text and images) and engage in natural, context-aware negotiation dialogues. This research aims to advance Arabic conversational AI capabilities, promoting better automated dialogue systems and more informed decision-making.
+
+
+\section{Background and Objective}
+With the growth of automated dialogue systems and the increasing demand for personalized conversational experiences, intelligent negotiation agents have become increasingly important, yet they remain extremely challenging to implement effectively for Arabic-speaking users. In this context, developing intelligent Arabic negotiation systems is essential for effective user engagement, goal achievement, and overall interaction satisfaction. For applications aiming to serve Arabic-speaking regions, having automated agents that can understand user needs and negotiate outcomes helps achieve their objectives. It also aids in managing user expectations and information matching, by providing personalized responses based on user preferences. Additionally, intelligent negotiation systems aid in user satisfaction, preventing interaction failures and promoting better understanding by processing both textual queries and visual references. Moreover, in the context of conversational AI, studies emphasize the importance of multimodal understanding in improving user experience and building trust, particularly when dealing with complex attributes and negotiations. These studies often reveal how effective dialogue management and persuasion strategies can positively impact goal achievement and user satisfaction, underlining the need for sophisticated AI systems that can handle Arabic language nuances.
+
+Building effective Arabic negotiation systems is not that simple because it requires understanding dialectal variations, extracting intent from multimodal inputs (text and images), maintaining conversation context, and generating persuasive yet natural responses. It's also challenging for traditional rule-based systems to handle the complexity and variety of real user interactions. Users often express their needs implicitly, share images, and expect personalized responses based on their preferences. To address this challenge, we will investigate a multi-agent architecture that decomposes the negotiation task into specialized components working in concert. To the best of our knowledge, while dialogue systems and negotiation bots have been explored by many researchers, comprehensive multimodal agentic frameworks specifically designed for Arabic negotiation dialogues have not been adequately addressed.
+
+Our approach will consist of breaking the problem into multiple specialized agents, each handling a specific aspect of the negotiation pipeline as follows: 
+\begin{enumerate}
+    \item A User Intent Generator that extracts slots and intent from Arabic user utterances (brand, model, color, price range, specifications).
+    \item An Image Understanding Agent that analyzes product images shared by users using fine-tuned Florence-2 vision-language models.
+    \item A Text Understanding Agent that merges textual and visual information to create enriched user request representations.
+    \item A Product Matching Agent that retrieves relevant items from the database based on multimodal queries.
+    \item User and Agent Persona Tracking that maintains conversation state, user preferences, and negotiation history.
+    \item A Dialogue Planning Agent that selects optimal actions from a defined action space (ASK\_CLARIFY, MAKE\_OFFER, COUNTER\_OFFER, PERSUADE, ACCEPT\_OFFER, REJECT, TERMINATE).
+    \item A Persuasion Strategy Agent that chooses appropriate persuasion tactics based on user persona and context.
+    \item A Response Generation Agent that produces natural Arabic responses conditioned on the selected action and strategy.
+    \item A History Management Agent that tracks conversation flow and maintains long-term context.
+\end{enumerate}
+
+Given the outputs of these specialized agents, we can orchestrate a coherent negotiation dialogue that understands user needs, recommends appropriate items, and employs effective persuasion strategies to guide users toward successful outcomes.
+
+To achieve the first task, we will experiment with Arabic language models such as AraGPT and AraBERT, which have shown significant potential in understanding and generating Arabic text across various dialects and domains.
+
+For the second task, understanding product images, we will leverage Florence-2 vision-language models fine-tuned with LoRA (Low-Rank Adaptation) on our product image dataset. These models can extract visual attributes such as brand, model, color, and device type by analyzing the image content, considering factors such as logo recognition, color distribution, and product appearance.
+
+For the dialogue planning and persuasion components, we will explore reinforcement learning techniques and rule-based planning methods that can select optimal actions based on conversation context, user persona (preferences, patience level), and dialogue objectives.
+
+By integrating the results of all these agents, we aim to develop a practical tool that can be used for automated conversational systems and applications looking to serve Arabic-speaking users. This tool will assist in providing personalized dialogue experiences, ultimately contributing to increased user satisfaction and goal achievement within Arabic-speaking communities.
+
+\section{Related Work}
+This problem has received significant attention from researchers due to its crucial role in conversational AI systems, particularly in the context of automated dialogue agents and negotiation systems. We organize our discussion into four key areas: task-oriented dialogue systems, negotiation and persuasion agents, vision-language models, and Arabic NLP.
+
+\subsection{Task-Oriented Dialogue Systems}
+Task-oriented dialogue systems assist users in completing specific goals through natural language interaction. Traditional approaches employ modular pipelines with components for natural language understanding (NLU), dialogue state tracking (DST), dialogue policy, and natural language generation (NLG)~\cite{convlab2020}. While this modular architecture offers interpretability and control, end-to-end neural approaches using transformers have gained popularity for their fluency, though they often struggle with consistency and factual accuracy~\cite{ye2024productagent}.
+
+ProductAgent~\cite{ye2024productagent} introduces a conversational shopping assistant that benchmarks LLM performance on product search with clarification questions. The system uses a modular framework with Text2SQL for product retrieval and dynamic result presentation. Their PROCLARE benchmark demonstrates that GPT-4 achieves reasonable performance but still lags behind specialized models on certain metrics. Our work extends this concept to Arabic language with explicit negotiation strategies and persona tracking.
+
+The CIRCLE framework~\cite{circle2023} addresses multi-turn query clarification using reinforcement learning to optimize question selection, demonstrating that diverse, value-maximizing clarification questions improve task success rates. We adapt their multi-turn clarification strategy to negotiation where clarification serves both information gathering and relationship building.
+
+\subsection{Negotiation and Persuasion Agents}
+Keizer et al.~\cite{keizer2017persuasion} provide foundational work on evaluating persuasion strategies in negotiation dialogues, studying strategies such as offer, counteroffer, persuasion, and justification in task-oriented bargaining scenarios. Their taxonomy of negotiation moves—including propose, accept, reject, counter-propose, inquire, and argue—informs our action space design.
+
+SalesAgent~\cite{salesagent2024} demonstrates how sales dialogue strategies can be injected into LLMs using chain-of-thought reasoning. They fine-tune models on sales conversation datasets annotated with strategy labels (rapport building, need identification, objection handling). Their results show that explicit strategy modeling improves both task success and user satisfaction, motivating our use of structured persuasion strategies.
+
+The 2025 AI Negotiation Competition~\cite{ainego2025} benchmarks LLM-based negotiation agents across strategies like empathy, assertiveness, fairness, and deal closure. Our Dialogue Planning Agent incorporates similar strategic reasoning, selecting actions that balance information matching, persuasion, and relationship maintenance.
+
+\subsection{Multi-Agent Architectures}
+CAMEL (Communicative Agents for "Mind" Exploration of Large-Scale Language Model Societies)~\cite{camel2023} introduces a framework for structured multi-agent LLM interactions where agents assume roles and communicate to solve complex tasks. They demonstrate that role-playing improves task completion in scenarios like programming and creative writing. Our system draws from this approach by decomposing negotiation into specialized sub-agents for intent understanding, product matching, and dialogue planning.
+
+LangGraph~\cite{langgraph2024} describes graph-based LLM agents with persistent memory and reasoning modules organized as directed graphs, enabling complex multi-step reasoning with backtracking. Our pipeline architecture represents a specific instantiation where agents form a directed acyclic graph with sequential execution, prioritizing predictability and interpretability.
+
+\subsection{Vision-Language Models}
+Florence-2~\cite{florence2_2024} is Microsoft's unified vision foundation model that handles diverse vision tasks including captioning, object detection, and visual question answering through a prompt-based interface. Unlike specialized models, Florence-2 uses a sequence-to-sequence architecture adaptable to new tasks through lightweight fine-tuning. We fine-tune Florence-2 with LoRA (Low-Rank Adaptation) for extracting structured product attributes (brand, model, color) from images, enabling integration with slot-based dialogue systems.
+
+CLIP (Contrastive Language-Image Pre-training) and similar models enable zero-shot visual classification through joint embedding spaces. While effective for similarity-based retrieval, our work extends beyond this by extracting explicit structured attributes that can be verified and modified through natural language interaction.
+
+\subsection{Arabic Natural Language Processing}
+AraGPT2~\cite{antoun2020aragpt2} adapts GPT-2 architecture to Arabic, pre-training on diverse Arabic text from news, Wikipedia, and social media. Available in base, medium, and large sizes, it demonstrates strong performance on Arabic text generation tasks. We employ AraGPT2 for intent extraction and response generation through prompt engineering.
+
+CAMeL Tools~\cite{obeid2020camel} provides a comprehensive toolkit for Arabic text processing, including morphological analysis, tokenization, and named entity recognition. The library handles Modern Standard Arabic (MSA) and multiple dialects. We utilize CAMeL Tools for text normalization, handling Arabic-specific phenomena like letter variants and diacritics.
+
+Research on Arabic task-oriented dialogue systems remains limited compared to English. Our system contributes to this underexplored area by demonstrating that multi-agent architectures with LLMs can enable sophisticated Arabic dialogue capabilities for negotiation tasks, combining multimodal understanding with explicit strategy modeling.
+
+\section{Timeline}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|l|c|}
+\hline
+\textbf{Task} & \textbf{Estimated Time} \\ \hline
+Literature Review & Month 1 \\ \hline
+Dataset Collection \& Annotation & Months 1-2 \\ \hline
+Agent Architecture Design & Month 2 \\ \hline
+Component Development (Intent, Image, Matching) & Months 2-3 \\ \hline
+Florence-2 Fine-tuning for Product Images & Month 3 \\ \hline
+Dialogue Planning \& Persuasion Agents & Month 4 \\ \hline
+Response Generation \& Integration & Month 4 \\ \hline
+Baseline Reproduction & Month 5 \\ \hline
+Component-Level Evaluation & Month 5 \\ \hline
+System-Level Evaluation \& User Studies & Months 6-7 \\ \hline
+Thesis Writing & Months 7-8 \\ \hline
+Thesis Defense & Month 9 \\ \hline
+\end{tabular}
+\caption{Preliminary plan to be followed in this thesis}
+\end{table}
+
+\begin{thebibliography}{99}
+
+\bibitem{convlab2020}
+Zhu, Q., Zhang, K., Chen, Y., Huang, M., Gao, J. (2020). ConvLab-2: An Open-Source Toolkit for Building, Evaluating, and Diagnosing Dialogue Systems. \textit{Proceedings of ACL System Demonstrations}. \url{https://aclanthology.org/2020.acl-demos.19/}
+
+\bibitem{ye2024productagent}
+Ye, J., Jiang, Y., et al. (2024). ProductAgent: Benchmarking Conversational Product Search Agent with Asking Clarification Questions. \textit{arXiv preprint arXiv:2407.00942}. \url{https://arxiv.org/abs/2407.00942}
+
+\bibitem{circle2023}
+Erbacher, P., Soulier, L. (2023). CIRCLE: Multi-Turn Query Clarifications with Reinforcement Learning. \textit{arXiv preprint arXiv:2311.02737}. \url{https://arxiv.org/abs/2311.02737}
+
+\bibitem{keizer2017persuasion}
+Keizer, S., Cuayáhuitl, H., et al. (2017). Evaluating Persuasion Strategies in Negotiation Dialogues. \textit{Proceedings of EACL}. \url{https://homepages.inf.ed.ac.uk/alex/papers/eacl_2017.pdf}
+
+\bibitem{salesagent2024}
+Chang, W.-Y., Chen, Y.-N. (2024). SalesAgent: Injecting Salesperson's Dialogue Strategies in Large Language Models with Chain-of-Thought Reasoning. \textit{arXiv preprint arXiv:2404.18564}. \url{https://arxiv.org/abs/2404.18564}
+
+\bibitem{ainego2025}
+Abdelnabi, S., et al. (2025). Advancing AI Negotiation Competition 2025. \textit{arXiv preprint arXiv:2503.06416}. \url{https://arxiv.org/abs/2503.06416}
+
+\bibitem{camel2023}
+Li, G., Al Kader, H., et al. (2023). CAMEL: Communicative Agents for "Mind" Exploration of Large-Scale Language Model Societies. \textit{arXiv preprint arXiv:2303.17760}. \url{https://arxiv.org/abs/2303.17760}
+
+\bibitem{langgraph2024}
+Pinecone Research Team (2024). LangGraph: Research Agent Architecture for LLM-based Systems. \url{https://www.pinecone.io/learn/langgraph-research-agent/}
+
+\bibitem{florence2_2024}
+Xiao, B., Wu, H., Xu, W., Dai, X., Hu, H., Lu, Y., Zeng, M., Liu, C., Yuan, L. (2024). Florence-2: Advancing a Unified Representation for a Variety of Vision Tasks. \textit{arXiv preprint arXiv:2311.06242}. \url{https://arxiv.org/abs/2311.06242}
+
+\bibitem{antoun2020aragpt2}
+Antoun, A., Baly, F., et al. (2020). AraGPT2: Pre-trained Transformer for Arabic Text Generation. BERT-ARABIC Project. \url{https://huggingface.co/aubmindlab/aragpt2-medium}
+
+\bibitem{obeid2020camel}
+Obeid, O., et al. (2020). CAMeL Tools: Arabic NLP Toolkit. \textit{Proceedings of ACL System Demonstrations}. \url{https://aclanthology.org/2020.lrec-1.622/}
+
+\end{thebibliography}
+
+\end{document}

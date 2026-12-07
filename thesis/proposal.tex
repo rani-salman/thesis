@@ -1,0 +1,81 @@
+% Thesis proposal for Multi-Agent Arabic E-Commerce Negotiation Bot
+\documentclass[12pt,a4paper]{report}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{english}
+\setotherlanguage{arabic}
+\newfontfamily\arabicfont[Script=Arabic]{Amiri}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{cite}
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{geometry}
+\geometry{left=1.5in, right=1in, top=1in, bottom=1in}
+
+% Title page information
+\title{Agentic Multi-Modal Arabic Negotiation Bot}
+\author{Rani Salman}
+\date{October 2025}
+
+\begin{document}
+
+% Title Page
+\begin{titlepage}
+\centering
+\vspace*{1cm}
+{\LARGE \textbf{AMERICAN UNIVERSITY OF BEIRUT}}\\
+\vspace{2cm}
+{\Large \textbf{AGENTIC MULTI-MODAL ARABIC NEGOTIATION BOT}}\\
+\vspace{2cm}
+by\\
+\vspace{0.5cm}
+{\Large RANI SALMAN}\\
+\vspace{2cm}
+A thesis\\
+submitted in partial fulfillment of the requirements\\
+for the degree of Master of Science\\
+to the Department of Computer Science\\
+of the Faculty of Arts and Sciences\\
+at the American University of Beirut\\
+\vspace{2cm}
+Beirut, Lebanon\\
+October 2025
+\end{titlepage}
+
+% Abstract
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+Conversational commerce has emerged as a critical domain in e-commerce, yet Arabic-language negotiation systems remain underdeveloped. This thesis presents a novel multi-agent framework for Arabic e-commerce negotiation that combines specialized agents with large language models (LLMs) and vision models to enable natural, multimodal, context-aware product sales dialogues. Unlike monolithic approaches that rely on single end-to-end models, our system decomposes the negotiation task into nine specialized agents: User Intent Generator, Image Understanding Agent, Text Understanding Agent, Product Matching Agent, Dialogue Planning Agent, Response Generation Agent, Persuasion Strategy Agent, Buyer Persona Tracking Agent, Seller Persona Tracking Agent, and History Management Agent.
+
+The framework addresses key challenges in Arabic conversational AI, including intent extraction from text and images, slot-filling, product recommendation, and dynamic dialogue planning with persuasion strategies. We leverage AraGPT-like models for Arabic natural language understanding and generation, and fine-tune Florence-2 for visual product attribute extraction from shared images. The pipeline architecture ensures each agent maintains its own state and communicates through structured interfaces. The Persona Tracking Agents maintain buyer preferences and negotiation history across conversation turns, enabling personalized persuasion strategies. The Dialogue Planning Agent selects optimal actions from a defined action space (ASK\_CLARIFY, MAKE\_OFFER, COUNTER\_OFFER, PERSUADE, ACCEPT\_BUYER, REJECT, TERMINATE) based on conversation context and buyer persona.
+
+We evaluate the system through a comprehensive three-level framework encompassing component-level testing (intent extraction F1-score, image understanding accuracy, product matching precision), dialogue-level analysis (coherence, task success rate, persuasion effectiveness), and system-level assessment via user studies with native Arabic speakers. Our evaluation demonstrates strong image attribute extraction using Florence-2 adapters, successful multi-turn slot-filling, coherent dialogue progression, and high user satisfaction in pilot studies. The modular architecture enables easy extension to new domains and integration of additional persuasion techniques. This work contributes to Arabic NLP by providing an open-source multimodal framework for task-oriented dialogue with negotiation capabilities and established benchmarks for Arabic conversational commerce systems.
+
+\textbf{Keywords:} Arabic Natural Language Processing, Multi-Agent Systems, Multimodal AI, Vision-Language Models, Conversational AI, E-commerce Chatbots, Dialogue Planning, Negotiation Strategies, Large Language Models, Florence-2
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+% Main Content (chapter files expected under thesis/chapters)
+% Uncomment these lines once the chapter files are created:
+% \input{chapters/01_introduction}
+% \input{chapters/02_related_work}
+% \input{chapters/03_methodology}
+% \input{chapters/04_system_architecture}
+% \input{chapters/05_implementation}
+% \input{chapters/06_evaluation}
+
+% Bibliography
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

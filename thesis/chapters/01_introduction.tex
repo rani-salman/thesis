@@ -1,0 +1,153 @@
+\chapter{Introduction}
+\label{chap:introduction}
+
+\section{Motivation}
+
+The proliferation of e-commerce platforms has transformed retail globally, with conversational interfaces becoming increasingly central to the online shopping experience. Chatbots and virtual assistants now handle customer inquiries, product recommendations, and purchase assistance across multiple languages and domains. However, while English-language conversational systems have seen significant advancement through large language models (LLMs) and sophisticated dialogue management techniques, Arabic-language systems remain comparatively underdeveloped \cite{antoun2020aragpt2}.
+
+Arabic, spoken by over 400 million people worldwide, presents unique challenges for natural language processing due to its morphological complexity, right-to-left script, dialectal variations, and limited availability of annotated datasets \cite{obeid2020camel}. These challenges are amplified in task-oriented dialogue systems where precise intent understanding, slot-filling, and context tracking are critical for successful interactions. The domain of e-commerce negotiation adds another layer of complexity, requiring not only accurate information retrieval but also persuasive communication strategies, offer management, and dynamic adaptation to user preferences.
+
+Traditional approaches to conversational commerce typically employ either rule-based systems with rigid dialogue flows or monolithic end-to-end neural models trained on large corpora \cite{cambignq2023}. Rule-based systems, while interpretable, lack flexibility and cannot handle the natural variability of human language. End-to-end models, though capable of generating fluent responses, often suffer from hallucinations, inconsistent behavior, and difficulty maintaining long-term conversation coherence \cite{ye2024productagent}. Furthermore, both approaches struggle with the specific requirements of sales negotiation: understanding buyer intent, tracking established preferences, matching products against multiple criteria, and employing persuasion strategies at appropriate moments.
+
+Recent advances in multi-agent systems and large language models suggest an alternative paradigm: decomposing complex dialogue tasks into specialized agents, each responsible for a specific aspect of the conversation \cite{camel2023}. This modular approach offers several advantages: interpretability through explicit agent responsibilities, maintainability through isolated components, extensibility through addition of new agents, and robustness through fallback mechanisms. The challenge lies in designing an effective agent architecture, defining clear communication protocols, and ensuring coherent integration across specialized modules.
+
+This thesis addresses these challenges by presenting a multi-agent framework for Arabic e-commerce negotiation. Our system combines the linguistic capabilities of Arabic LLMs with structured agent-based reasoning to create a conversational bot that can understand buyer intent, recommend products, employ persuasion strategies, and maintain coherent multi-turn dialogues. By explicitly modeling negotiation strategies and buyer personas, the system achieves more natural and effective sales conversations compared to generic chatbot architectures.
+
+\section{Problem Statement}
+
+The central problem addressed in this thesis is: \textit{How can we design and implement an effective Arabic-language conversational agent for e-commerce negotiation that combines natural language understanding, product recommendation, and persuasion strategies in a coherent, extensible framework?}
+
+This overarching question encompasses several sub-problems:
+
+\begin{enumerate}
+    \item \textbf{Arabic Intent Understanding:} How can we accurately extract buyer intent and slot values from Arabic natural language utterances, accounting for morphological variations and dialectal differences?
+    
+    \item \textbf{Product Matching:} How can we implement flexible product matching that handles partial specifications, relaxes constraints when necessary, and prioritizes relevant features?
+    
+    \item \textbf{Dialogue Planning:} How can we select optimal dialogue actions at each turn, balancing information gathering, product presentation, persuasion, and deal closure?
+    
+    \item \textbf{Persona Modeling:} How can we track buyer preferences, communication style, and negotiation history to personalize persuasion strategies?
+    
+    \item \textbf{Multi-Turn Coherence:} How can we maintain contextual consistency across multiple conversation turns while adapting to changing buyer requirements?
+    
+    \item \textbf{Persuasion Integration:} How can we incorporate sales strategies (upselling, feature emphasis, social proof) into dialogue generation without appearing manipulative or inconsistent?
+\end{enumerate}
+
+Existing work in conversational AI has addressed some of these issues independently, but a unified framework that combines Arabic NLP, multi-agent architecture, product-oriented dialogue, and negotiation strategies remains an open challenge. This thesis contributes such a framework, demonstrating its effectiveness through implementation and evaluation in the mobile phone sales domain.
+
+\section{Research Objectives}
+
+The primary objective of this research is to develop a modular, extensible multi-agent framework for Arabic conversational e-commerce that incorporates negotiation and persuasion capabilities. Specific objectives include:
+
+\begin{enumerate}
+    \item \textbf{Agent Architecture Design:} Design a multi-agent system architecture that decomposes the negotiation task into specialized, communicating agents with clear responsibilities and interfaces.
+    
+    \item \textbf{Arabic NLP Integration:} Integrate Arabic language models (specifically AraGPT) for natural language understanding and generation, implementing prompt engineering techniques for slot extraction and response generation.
+    
+    \item \textbf{Dialogue Planning with Actions:} Implement a dialogue planning agent that selects from a defined action space (ASK\_CLARIFY, MAKE_OFFER, COUNTER_OFFER, PERSUADE, ACCEPT_BUYER, REJECT, TERMINATE) based on conversation state and buyer persona.
+    
+    \item \textbf{Persona Tracking:} Develop a persona tracking mechanism that maintains buyer preferences, communication style indicators, and established requirements across conversation turns.
+    
+    \item \textbf{Product Matching Algorithm:} Implement a flexible product matching system that handles multi-attribute queries, applies constraint relaxation strategies, and ranks results by relevance.
+    
+    \item \textbf{Persuasion Strategy Integration:} Design and implement persuasion strategies (feature emphasis, upselling, social proof) that adapt to buyer persona and negotiation context.
+    
+    \item \textbf{Pipeline Implementation:} Build a working system that integrates all agents into a coherent pipeline, handling state management, error recovery, and conversation flow control.
+    
+    \item \textbf{Evaluation Framework:} Develop comprehensive evaluation metrics including component-level assessments (intent extraction F1-score, image understanding accuracy, product matching precision/recall), dialogue-level metrics (coherence, task success rate, average turns), and end-to-end system evaluation through user studies and A/B testing.
+\end{enumerate}
+
+\section{Proposed Approach}
+
+Our approach diverges from traditional monolithic chatbot architectures by adopting a multi-agent paradigm inspired by recent work in modular LLM systems \cite{camel2023, voyager2023}. The core insight is that e-commerce negotiation involves distinct cognitive functions—understanding intent from text and images, retrieving products, planning actions, tracking context, generating responses—that are better handled by specialized agents than by a single end-to-end model.
+
+\subsection{Multi-Agent Architecture}
+
+The system consists of nine specialized agents organized in a pipeline:
+
+\begin{enumerate}
+    \item \textbf{User Intent Generator:} Extracts structured intent and slot-value pairs from buyer utterances using AraGPT with few-shot prompting.
+    
+    \item \textbf{Image Understanding Agent:} Detects URLs in buyer messages, downloads images, and extracts product attributes (brand, model, color, device type) using a fine-tuned Florence-2 vision model.
+    
+    \item \textbf{Text Understanding Agent:} Performs enhanced slot extraction with seller perspective reasoning, identifying ambiguities and missing information, and merges information from image analysis.
+    
+    \item \textbf{Product Matching Agent:} Queries the product database with flexible matching strategies, applying constraint relaxation when exact matches are unavailable.
+    
+    \item \textbf{Persona Tracking Agent (Buyer):} Maintains a dynamic buyer persona including preferences, communication style, urgency level, and conversation history.
+    
+    \item \textbf{Persona Tracking Agent (Seller):} Tracks seller state including products presented, negotiation progress, and optimal next actions.
+    
+    \item \textbf{Dialogue Planning Agent:} Selects the most appropriate dialogue action from the action space based on filled slots, available products, and buyer persona.
+    
+    \item \textbf{Persuasion Strategy Agent:} Determines when and how to apply persuasion techniques (upselling, feature emphasis) based on buyer characteristics.
+    
+    \item \textbf{Response Generation Agent:} Produces natural Arabic responses that implement the planned action with appropriate persuasion strategies.
+\end{enumerate}
+
+\subsection{Action Space for Dialogue Planning}
+
+Unlike open-ended response generation, our dialogue planning agent operates over a discrete action space inspired by negotiation literature \cite{keizer2017persuasion}:
+
+\begin{itemize}
+    \item \texttt{ASK\_CLARIFY}: Request missing information or clarify ambiguous requirements
+    \item \texttt{MAKE\_OFFER}: Propose a concrete product from the database (with price and attributes)
+    \item \texttt{COUNTER\_OFFER}: Suggest alternatives or modified deals (upsell/downsell)
+    \item \texttt{PERSUADE}: Apply persuasive language or justification to influence buyer decision
+    \item \texttt{ACCEPT\_BUYER}: Confirm and accept a buyer's proposal (finalize deal)
+    \item \texttt{REJECT}: Politely refuse or indicate that constraints cannot be satisfied
+    \item \texttt{TERMINATE}: End negotiation with no deal when further progress is unlikely
+\end{itemize}
+
+This explicit action representation enables interpretable decision-making and facilitates integration of planning algorithms or reinforcement learning in future work \cite{dialogxpert2024}.
+
+\subsection{Persona-Driven Persuasion}
+
+The Persona Tracking Agent maintains a rich representation of buyer state including:
+\begin{itemize}
+    \item \textbf{Preferences:} Established product requirements (brand, color, price, features)
+    \item \textbf{Communication Style:} Formal vs. casual, technical vs. simple language
+    \item \textbf{Urgency Level:} High, medium, or low (affects discount timing)
+    \item \textbf{Price Sensitivity:} Willingness to exceed budget for value-added features
+    \item \textbf{History:} Full conversation history with timestamps and intents
+\end{itemize}
+
+This persona information guides the Dialogue Planning Agent in selecting appropriate actions and the Response Generation Agent in tailoring persuasive language \cite{salesagent2024}.
+
+\subsection{Arabic Language Model Integration}
+
+We leverage AraGPT2-medium \cite{antoun2020aragpt2}, a transformer-based model pre-trained on Arabic text, for natural language understanding and generation tasks. Prompt engineering techniques adapted from ProductAgent \cite{ye2024productagent} enable few-shot slot extraction and response generation without fine-tuning. The CAMeL Tools \cite{obeid2020camel} library provides Arabic text preprocessing, normalization, and tokenization.
+
+\section{Contributions}
+
+This thesis makes the following contributions to Arabic conversational AI and e-commerce systems:
+
+\begin{enumerate}
+    \item \textbf{Novel Multi-Agent Architecture:} A modular framework for conversational e-commerce that decomposes negotiation into specialized agents, enabling interpretability, maintainability, and extensibility beyond existing monolithic approaches.
+    
+    \item \textbf{Arabic Negotiation Framework:} The first comprehensive framework (to our knowledge) for Arabic-language e-commerce negotiation combining intent understanding, product matching, dialogue planning, and persuasion strategies.
+    
+    \item \textbf{Persona-Driven Dialogue Planning:} A dialogue planning mechanism that maintains buyer and seller personas across turns, enabling context-aware action selection and personalized persuasion.
+    
+    \item \textbf{Explicit Action Space:} A well-defined action space for sales negotiation (ASK\_CLARIFY, MAKE\_OFFER, COUNTER\_OFFER, PERSUADE, ACCEPT\_BUYER, REJECT, TERMINATE) grounded in negotiation literature and adaptable to reinforcement learning.
+    
+    \item \textbf{Open-Source Implementation:} A complete Python implementation with AraGPT integration, product database, and evaluation framework, released as open-source to support future Arabic conversational AI research.
+    
+    \item \textbf{Comprehensive Evaluation Methodology:} A multi-level evaluation framework encompassing component-level testing (intent extraction, image understanding, product matching), dialogue-level analysis (coherence, success rate, persuasion effectiveness), and system-level assessment through user studies with native Arabic speakers, establishing benchmarks for Arabic conversational commerce systems.
+\end{enumerate}
+
+\section{Thesis Organization}
+
+The remainder of this thesis is organized as follows:
+
+\textbf{Chapter 2: Related Work} surveys existing research in conversational AI, task-oriented dialogue systems, negotiation agents, and Arabic NLP, positioning our work within the broader landscape.
+
+\textbf{Chapter 3: Methodology} details the multi-agent architecture, agent responsibilities, communication protocols, and algorithmic approaches for intent understanding, product matching, dialogue planning, and response generation.
+
+\textbf{Chapter 4: System Architecture} presents the technical implementation, including the pipeline design, state management, AraGPT integration, and database schema.
+
+\textbf{Chapter 5: Implementation Details} describes the software engineering aspects, prompt engineering techniques, error handling, and deployment considerations.
+
+\textbf{Chapter 6: Evaluation and Results} would present experimental setup, test scenarios, quantitative metrics, and qualitative analysis (to be written).
+
+\textbf{Chapter 7: Conclusion and Future Work} would summarize contributions, discuss limitations, and outline directions for future research (to be written).

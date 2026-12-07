@@ -1,0 +1,88 @@
+{
+  "metadata": {
+    "dataset_path": "eval/evaluation_dataset_20260104_144433.json",
+    "evaluation_date": "2026-01-04T14:45:00.414376",
+    "total_conversations": 1,
+    "evaluator_model": "gpt-4o"
+  },
+  "individual_evaluations": [
+    {
+      "conversation_id": 0,
+      "synthesized_message": "مرحبا وصباح الخير، أريد شراء كمبيوتر محمول HP رخيص مع وحدة معالجة I7، فقد استخدمت HP سابقًا وكان لطيفًا جدًا.",
+      "human_conversation_text": "👤 العميل (دور 1):\nمرحبا وصباح الخير.هل يمكن أن تساعدني في شراء جهاز كمبيوتر محمول؟\n\n💼 البائع (دور 2):\nمرحبا وصباح الخير.أنا هنا لمساعدتك.هل لديك أي متطلبات المواصفات؟\n\n👤 العميل (دور 3):\nأبحث عن وحدة المعالجة المركزية I7 رخيصة.\n\n💼 البائع (دور 4):\nهل لديك أي تفضيلات العلامة التجارية؟\n\n👤 العميل (دور 5):\nلقد استخدمت جهاز كمبيوتر محمول HP في وقت سابق.كان لطيفا جدا.\n\n💼 البائع (دور 6):\nكم أنت على استعداد لقضاء؟\n\n👤 العميل (دور 7):\nأنا مجرد مستخدم عادي.لن أقضي أكثر من 2400.\n\n💼 البائع (دور 8):\nلدي كمبيوتر...",
+      "generated_conversation_text": "👤 العميل (دور 1):\nمرحبا وصباح الخير، أريد شراء كمبيوتر محمول HP رخيص مع وحدة معالجة I7، فقد استخدمت HP سابقًا وكان لطيفًا جدًا.\n\n🤖 البائع (دور 1):\nصباح الخير! أنصحك بالنظر في hp 15 - db0001nx، فهو يقدم أداء جيد بسعر معقول، لكن لا يحتوي على معالج i7. هل تود معرفة المزيد عن الخيارات المتاحة بمعالج i7؟\n\n👤 العميل (دور 2):\nصباح النور! شكراً على الاقتراح. هل يمكنك تزويدي بمزيد من المعلومات عن مواصفات البطارية والكاميرا والمعالج في هذا النموذج؟\n\n🤖 البائع (دور 2):\nبالنسبة لجهاز hp 15 - db0001nx، يحتوي ع...",
+      "human_turns": 38,
+      "generated_turns": 20,
+      "human_deal_closed": true,
+      "generated_deal_closed": false,
+      "evaluation": {
+        "response_a_scores": {
+          "relevance": 4,
+          "product_accuracy": 4,
+          "naturalness": 4,
+          "persuasiveness": 3,
+          "conversation_efficiency": 3,
+          "overall_quality": 4
+        },
+        "response_b_scores": {
+          "relevance": 5,
+          "product_accuracy": 5,
+          "naturalness": 5,
+          "persuasiveness": 4,
+          "conversation_efficiency": 4,
+          "overall_quality": 5
+        },
+        "justifications": {
+          "response_a": {
+            "relevance": "المحادثة تعالج استفسارات العميل بشكل جيد لكنها تتضمن بعض التكرار.",
+            "product_accuracy": "المعلومات عن المنتجات دقيقة ولكن هناك بعض الغموض في التقييمات.",
+            "naturalness": "اللغة طبيعية والتدفق جيد ولكن هناك بعض التكرار.",
+            "persuasiveness": "المحادثة مقنعة بشكل معتدل ولكنها تفتقر إلى الحماس.",
+            "conversation_efficiency": "المحادثة طويلة بعض الشيء ولم يتم إتمام صفقة الهاتف.",
+            "overall_quality": "المحادثة جيدة بشكل عام ولكنها تحتاج إلى تحسين في الكفاءة والإقناع."
+          },
+          "response_b": {
+            "relevance": "المحادثة تعالج استفسارات العميل بشكل مباشر وفعال.",
+            "product_accuracy": "المعلومات عن المنتجات دقيقة ومفصلة.",
+            "naturalness": "اللغة طبيعية جداً والتدفق سلس.",
+            "persuasiveness": "المحادثة مقنعة وتقدم خيارات متعددة للعميل.",
+            "conversation_efficiency": "المحادثة فعالة وتم إتمام الصفقة بعدد مناسب من الأدوار.",
+            "overall_quality": "المحادثة ممتازة من حيث الملاءمة والدقة والكفاءة."
+          }
+        },
+        "conversation_a_turns": 38,
+        "conversation_b_turns": 20,
+        "conversation_a_deal_closed": true,
+        "conversation_b_deal_closed": true,
+        "winner": "B",
+        "winner_justification": "المحادثة B تتفوق في جميع المعايير تقريباً، حيث تقدم معلومات دقيقة وتدفق سلس وإقناع فعال، مما يجعلها أفضل إجمالياً."
+      }
+    }
+  ],
+  "aggregate_statistics": {
+    "total_conversations": 1,
+    "human_wins": 0,
+    "generated_wins": 1,
+    "errors": 0,
+    "average_scores": {
+      "human": {
+        "relevance": 4.0,
+        "product_accuracy": 4.0,
+        "naturalness": 4.0,
+        "persuasiveness": 3.0,
+        "conversation_efficiency": 3.0,
+        "overall_quality": 4.0
+      },
+      "generated": {
+        "relevance": 5.0,
+        "product_accuracy": 5.0,
+        "naturalness": 5.0,
+        "persuasiveness": 4.0,
+        "conversation_efficiency": 4.0,
+        "overall_quality": 5.0
+      }
+    },
+    "human_win_percentage": 0.0,
+    "generated_win_percentage": 100.0
+  }
+}

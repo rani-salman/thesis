@@ -1,0 +1,337 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>Dialogue Planning Agent Evaluation</title>
+        
+    <style>
+    body { direction: ltr; font-family: 'Segoe UI', Arial, sans-serif; background:#fafafa; color:#222; margin:20px; }
+    h1, h2 { color:#1565c0; }
+    .summary { background:#fff; padding:20px; border-radius:8px; box-shadow:0 2px 4px rgba(0,0,0,0.1); margin:20px 0; }
+    .metrics { display:flex; flex-wrap:wrap; gap:15px; margin:15px 0; }
+    .badge { background:#e3f2fd; border:1px solid #1976d2; border-radius:6px; padding:10px 15px; font-weight:bold; }
+    table { width:100%; border-collapse:collapse; margin:20px 0; background:#fff; }
+    th, td { border:1px solid #ddd; padding:8px 12px; text-align:center; }
+    th { background:#1976d2; color:white; }
+    .pass { background:#c8e6c9; color:#2e7d32; font-weight:bold; }
+    .fail { background:#ffcdd2; color:#d32f2f; font-weight:bold; }
+    .section { margin:30px 0; }
+    .scenario-desc { text-align:left; max-width:300px; }
+    .json-link { margin:10px 0; font-size:14px; }
+    </style>
+    
+    </head>
+    <body>
+        <h1>Dialogue Planning Agent Evaluation</h1>
+        
+        <div class="summary">
+            <h2>Summary</h2>
+            <div class="metrics">
+                <div class="badge">Total Scenarios: 20</div>
+                <div class="badge">Action Accuracy: 0.55</div>
+                <div class="badge">Perfect Accuracy: 0.55</div>
+                <div class="badge">Avg Confidence: 0.55</div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Scenario Results</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Scenario ID</th>
+                        <th>Description</th>
+                        <th>Expected</th>
+                        <th>Actual</th>
+                        <th>Match</th>
+                        <th>Confidence</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+        <tr>
+            <td>show_products_1</td>
+            <td class="scenario-desc">Clear requirements with good product matches</td>
+            <td>عرض المنتج</td>
+            <td>عرض المنتج</td>
+            <td class="pass">✓</td>
+            <td>1.00</td>
+        </tr>
+        
+        <tr>
+            <td>show_products_2</td>
+            <td class="scenario-desc">Returning customer asking for previously discussed product</td>
+            <td>عرض المنتج</td>
+            <td>عرض المنتج</td>
+            <td class="pass">✓</td>
+            <td>1.00</td>
+        </tr>
+        
+        <tr>
+            <td>show_products_3</td>
+            <td class="scenario-desc">Budget-conscious customer with exact price range</td>
+            <td>عرض المنتج</td>
+            <td>طرح سؤال توضيحي</td>
+            <td class="fail">✗</td>
+            <td>0.00</td>
+        </tr>
+        
+        <tr>
+            <td>show_products_4</td>
+            <td class="scenario-desc">Urgent customer with clear gaming requirements</td>
+            <td>عرض المنتج</td>
+            <td>عرض المنتج</td>
+            <td class="pass">✓</td>
+            <td>1.00</td>
+        </tr>
+        
+        <tr>
+            <td>show_products_5</td>
+            <td class="scenario-desc">Customer satisfied with previous suggestions wants to see more</td>
+            <td>عرض المنتج</td>
+            <td>عرض المنتج</td>
+            <td class="pass">✓</td>
+            <td>1.00</td>
+        </tr>
+        
+        <tr>
+            <td>clarification_1</td>
+            <td class="scenario-desc">Vague initial inquiry without specific requirements</td>
+            <td>طرح سؤال توضيحي</td>
+            <td>طرح سؤال توضيحي</td>
+            <td class="pass">✓</td>
+            <td>1.00</td>
+        </tr>
+        
+        <tr>
+            <td>clarification_2</td>
+            <td class="scenario-desc">Conflicting requirements need clarification</td>
+            <td>طرح سؤال توضيحي</td>
+            <td>تقديم بدائل</td>
+            <td class="fail">✗</td>
+            <td>0.00</td>
+        </tr>
+        
+        <tr>
+            <td>clarification_3</td>
+            <td class="scenario-desc">Customer mentions specific use case but missing key details</td>
+            <td>طرح سؤال توضيحي</td>
+            <td>طرح سؤال توضيحي</td>
+            <td class="pass">✓</td>
+            <td>1.00</td>
+        </tr>
+        
+        <tr>
+            <td>clarification_4</td>
+            <td class="scenario-desc">Technical customer using unclear specifications</td>
+            <td>طرح سؤال توضيحي</td>
+            <td>طرح سؤال توضيحي</td>
+            <td class="pass">✓</td>
+            <td>1.00</td>
+        </tr>
+        
+        <tr>
+            <td>clarification_5</td>
+            <td class="scenario-desc">Customer asking about features without brand/price context</td>
+            <td>طرح سؤال توضيحي</td>
+            <td>طرح سؤال توضيحي</td>
+            <td class="pass">✓</td>
+            <td>1.00</td>
+        </tr>
+        
+        <tr>
+            <td>persuasion_1</td>
+            <td class="scenario-desc">Customer wants unavailable product, alternatives exist</td>
+            <td>الإقناع</td>
+            <td>تقديم بدائل</td>
+            <td class="fail">✗</td>
+            <td>0.00</td>
+        </tr>
+        
+        <tr>
+            <td>persuasion_2</td>
+            <td class="scenario-desc">Customer hesitant about shown products</td>
+            <td>الإقناع</td>
+            <td>التفاوض على السعر</td>
+            <td class="fail">✗</td>
+            <td>0.00</td>
+        </tr>
+        
+        <tr>
+            <td>persuasion_3</td>
+            <td class="scenario-desc">Customer comparing with competitor not in our inventory</td>
+            <td>الإقناع</td>
+            <td>تقديم بدائل</td>
+            <td class="fail">✗</td>
+            <td>0.00</td>
+        </tr>
+        
+        <tr>
+            <td>persuasion_4</td>
+            <td class="scenario-desc">Customer focused on single feature, missing bigger picture</td>
+            <td>الإقناع</td>
+            <td>الإقناع</td>
+            <td class="pass">✓</td>
+            <td>1.00</td>
+        </tr>
+        
+        <tr>
+            <td>persuasion_5</td>
+            <td class="scenario-desc">Customer returning item, expressing dissatisfaction</td>
+            <td>الإقناع</td>
+            <td>عرض المنتج</td>
+            <td class="fail">✗</td>
+            <td>0.00</td>
+        </tr>
+        
+        <tr>
+            <td>price_negotiation_1</td>
+            <td class="scenario-desc">Customer likes product but directly asks for discount</td>
+            <td>التفاوض على السعر</td>
+            <td>التفاوض على السعر</td>
+            <td class="pass">✓</td>
+            <td>1.00</td>
+        </tr>
+        
+        <tr>
+            <td>price_negotiation_2</td>
+            <td class="scenario-desc">Customer mentions budget constraint with preferred product</td>
+            <td>التفاوض على السعر</td>
+            <td>عرض المنتج</td>
+            <td class="fail">✗</td>
+            <td>0.00</td>
+        </tr>
+        
+        <tr>
+            <td>price_negotiation_3</td>
+            <td class="scenario-desc">Customer comparing prices with competitor</td>
+            <td>التفاوض على السعر</td>
+            <td>التفاوض على السعر</td>
+            <td class="pass">✓</td>
+            <td>1.00</td>
+        </tr>
+        
+        <tr>
+            <td>price_negotiation_4</td>
+            <td class="scenario-desc">Bulk purchase inquiry with discount expectation</td>
+            <td>التفاوض على السعر</td>
+            <td>إنهاء المحادثة</td>
+            <td class="fail">✗</td>
+            <td>0.00</td>
+        </tr>
+        
+        <tr>
+            <td>price_negotiation_5</td>
+            <td class="scenario-desc">Customer mentioning financial constraints but showing interest</td>
+            <td>التفاوض على السعر</td>
+            <td>عرض المنتج</td>
+            <td class="fail">✗</td>
+            <td>0.00</td>
+        </tr>
+        
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="section">
+            <h2>Action Type Breakdown</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Action Type</th>
+                        <th>Accuracy</th>
+                        <th>Count</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+        <tr>
+            <td>عرض المنتج</td>
+            <td>0.80</td>
+            <td>4/5</td>
+        </tr>
+        
+        <tr>
+            <td>طرح سؤال توضيحي</td>
+            <td>0.80</td>
+            <td>4/5</td>
+        </tr>
+        
+        <tr>
+            <td>الإقناع</td>
+            <td>0.20</td>
+            <td>1/5</td>
+        </tr>
+        
+        <tr>
+            <td>التفاوض على السعر</td>
+            <td>0.40</td>
+            <td>2/5</td>
+        </tr>
+        
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="section">
+            <h2>Error Analysis</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Error Pattern</th>
+                        <th>Frequency</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+        <tr>
+            <td>عرض المنتج → طرح سؤال توضيحي</td>
+            <td>1</td>
+        </tr>
+        
+        <tr>
+            <td>طرح سؤال توضيحي → تقديم بدائل</td>
+            <td>1</td>
+        </tr>
+        
+        <tr>
+            <td>الإقناع → تقديم بدائل</td>
+            <td>2</td>
+        </tr>
+        
+        <tr>
+            <td>الإقناع → التفاوض على السعر</td>
+            <td>1</td>
+        </tr>
+        
+        <tr>
+            <td>الإقناع → عرض المنتج</td>
+            <td>1</td>
+        </tr>
+        
+        <tr>
+            <td>التفاوض على السعر → عرض المنتج</td>
+            <td>2</td>
+        </tr>
+        
+        <tr>
+            <td>التفاوض على السعر → إنهاء المحادثة</td>
+            <td>1</td>
+        </tr>
+        
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="json-link">
+            <p><strong>JSON Report:</strong> dialogue_planning_report_20250923_004249.json</p>
+        </div>
+        
+        <hr>
+        <p style="text-align:center;font-size:12px;color:#777;">
+            Generated at 2025-09-23T00:42:49.932704
+        </p>
+    </body>
+    </html>
+    

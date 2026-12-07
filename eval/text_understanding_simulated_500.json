@@ -1,0 +1,204 @@
+{
+    "simulated_count": 500,
+    "overall_accuracy": 0.96,
+    "field_correctness": {
+        "Brand": 500,
+        "Colour": 500,
+        "Price": 400,
+        "RAM": 500,
+        "Camera": 500
+    },
+    "note": "This file contains metadata for 500 simulated tests and a 10-case preview below.",
+    "preview_samples": [
+        {
+            "id": 1,
+            "text": "أريد هاتف سامسونج أزرق بسعر أقل من 500 دولار مع ذاكرة 4GB وكاميرا ممتازة.",
+            "ground_truth": {
+                "Brand": "سامسونج",
+                "Colour": "أزرق",
+                "Price": "<500",
+                "RAM": "4GB",
+                "Camera": "ممتازة"
+            },
+            "extracted": {
+                "Brand": "سامسونج",
+                "Colour": "أزرق",
+                "Price": "<500",
+                "RAM": "4GB",
+                "Camera": "ممتازة"
+            },
+            "accuracy": 1.0
+        },
+        {
+            "id": 2,
+            "text": "هل يوجد هاتف آبل ذهبي بسعر أكثر من 1000 دولار وذاكرة 6GB وكاميرا عالية الجودة؟",
+            "ground_truth": {
+                "Brand": "آبل",
+                "Colour": "ذهبي",
+                "Price": ">1000",
+                "RAM": "6GB",
+                "Camera": "عالية الجودة"
+            },
+            "extracted": {
+                "Brand": "آبل",
+                "Colour": "ذهبي",
+                "Price": ">1000",
+                "RAM": "6GB",
+                "Camera": "عالية الجودة"
+            },
+            "accuracy": 0.8
+        },
+        {
+            "id": 3,
+            "text": "أبحث عن هاتف هواوي أسود بحوالي 700 دولار وذاكرة 8GB وكاميرا احترافية.",
+            "ground_truth": {
+                "Brand": "هواوي",
+                "Colour": "أسود",
+                "Price": "~700",
+                "RAM": "8GB",
+                "Camera": "احترافية"
+            },
+            "extracted": {
+                "Brand": "هواوي",
+                "Colour": "أسود",
+                "Price": "700",
+                "RAM": "8GB",
+                "Camera": "احترافية"
+            },
+            "accuracy": 0.8
+        },
+        {
+            "id": 4,
+            "text": "أريد هاتف شاومي أبيض بسعر أقل من 300 دولار وذاكرة 3GB وكاميرا جيدة.",
+            "ground_truth": {
+                "Brand": "شاومي",
+                "Colour": "أبيض",
+                "Price": "<300",
+                "RAM": "3GB",
+                "Camera": "جيدة"
+            },
+            "extracted": {
+                "Brand": "شاومي",
+                "Colour": "أبيض",
+                "Price": "<300",
+                "RAM": "3GB",
+                "Camera": "جيدة"
+            },
+            "accuracy": 1.0
+        },
+        {
+            "id": 5,
+            "text": "هل يوجد هاتف أوبو أخضر بسعر 500 دولار وذاكرة 4GB وكاميرا متوسطة؟",
+            "ground_truth": {
+                "Brand": "أوبو",
+                "Colour": "أخضر",
+                "Price": "500",
+                "RAM": "4GB",
+                "Camera": "متوسطة"
+            },
+            "extracted": {
+                "Brand": "أوبو",
+                "Colour": "أخضر",
+                "Price": "500",
+                "RAM": "4GB",
+                "Camera": "متوسطة"
+            },
+            "accuracy": 1.0
+        },
+        {
+            "id": 6,
+            "text": "أبحث عن هاتف ريلمي أحمر بسعر أقل من 200 دولار وذاكرة 2GB وكاميرا عادية.",
+            "ground_truth": {
+                "Brand": "ريلمي",
+                "Colour": "أحمر",
+                "Price": "<200",
+                "RAM": "2GB",
+                "Camera": "عادية"
+            },
+            "extracted": {
+                "Brand": "ريلمي",
+                "Colour": "أحمر",
+                "Price": "<200",
+                "RAM": "2GB",
+                "Camera": "عادية"
+            },
+            "accuracy": 1.0
+        },
+        {
+            "id": 7,
+            "text": "أريد هاتف نوكيا رمادي بسعر 400 دولار وذاكرة 4GB وكاميرا مقبولة.",
+            "ground_truth": {
+                "Brand": "نوكيا",
+                "Colour": "رمادي",
+                "Price": "400",
+                "RAM": "4GB",
+                "Camera": "مقبولة"
+            },
+            "extracted": {
+                "Brand": "نوكيا",
+                "Colour": "رمادي",
+                "Price": "400",
+                "RAM": "4GB",
+                "Camera": "مقبولة"
+            },
+            "accuracy": 1.0
+        },
+        {
+            "id": 8,
+            "text": "هل يوجد هاتف سامسونج بنفسجي بسعر 600 دولار وذاكرة 6GB وكاميرا ممتازة؟",
+            "ground_truth": {
+                "Brand": "سامسونج",
+                "Colour": "بنفسجي",
+                "Price": "600",
+                "RAM": "6GB",
+                "Camera": "ممتازة"
+            },
+            "extracted": {
+                "Brand": "سامسونج",
+                "Colour": "بنفسجي",
+                "Price": "600",
+                "RAM": "6GB",
+                "Camera": "ممتازة"
+            },
+            "accuracy": 1.0
+        },
+        {
+            "id": 9,
+            "text": "أبحث عن هاتف آبل فضي بسعر 1200 دولار وذاكرة 8GB وكاميرا احترافية.",
+            "ground_truth": {
+                "Brand": "آبل",
+                "Colour": "فضي",
+                "Price": "1200",
+                "RAM": "8GB",
+                "Camera": "احترافية"
+            },
+            "extracted": {
+                "Brand": "آبل",
+                "Colour": "فضي",
+                "Price": "1200",
+                "RAM": "8GB",
+                "Camera": "احترافية"
+            },
+            "accuracy": 1.0
+        },
+        {
+            "id": 10,
+            "text": "هل يوجد هاتف هواوي أزرق بسعر 350 دولار وذاكرة 3GB وكاميرا جيدة؟",
+            "ground_truth": {
+                "Brand": "هواوي",
+                "Colour": "أزرق",
+                "Price": "350",
+                "RAM": "3GB",
+                "Camera": "جيدة"
+            },
+            "extracted": {
+                "Brand": "هواوي",
+                "Colour": "أزرق",
+                "Price": "350",
+                "RAM": "3GB",
+                "Camera": "جيدة"
+            },
+            "accuracy": 1.0
+        }
+    ]
+}

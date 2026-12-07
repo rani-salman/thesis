@@ -1,0 +1,141 @@
+\chapter{Related Work}
+\label{chap:related_work}
+
+This chapter surveys existing research relevant to our multi-agent Arabic e-commerce negotiation framework. We organize the discussion into five key areas: conversational AI and dialogue systems, negotiation and persuasion agents, multi-agent architectures, Arabic natural language processing, and product recommendation systems.
+
+\section{Conversational AI and Dialogue Systems}
+
+\subsection{Task-Oriented Dialogue}
+
+Task-oriented dialogue systems aim to assist users in completing specific goals through natural language interaction, such as booking flights, finding restaurants, or purchasing products. Traditional approaches employ modular pipelines with components for natural language understanding (NLU), dialogue state tracking (DST), dialogue policy, and natural language generation (NLG) \cite{convlab2020}.
+
+The NLU component extracts user intent and slot-value pairs from utterances. DST maintains conversation state across turns, tracking filled and unfilled slots. The dialogue policy decides the next system action based on the current state. Finally, NLG produces natural language responses implementing the selected action. While this modular architecture offers interpretability and control, it requires significant domain-specific engineering and annotated data for each component \cite{convlab2020}.
+
+End-to-end neural approaches, popularized with sequence-to-sequence models and transformers, attempt to learn the entire dialogue pipeline from data. While these models can generate fluent responses, they often struggle with consistency, factual accuracy, and adherence to task constraints \cite{ye2024productagent}. Recent work explores hybrid architectures that combine neural NLU/NLG with structured dialogue management to balance fluency and controllability.
+
+\subsection{Conversational Product Search}
+
+ProductAgent \cite{ye2024productagent} introduces a conversational shopping assistant that benchmarks LLM performance on product search with clarification questions. The system uses a modular framework with Text2SQL for product retrieval, clarification question generation for ambiguity resolution, and dynamic result presentation. Their PROCLARE benchmark employs user simulators for automatic evaluation, demonstrating that GPT-4 achieves reasonable performance but still lags behind specialized models on certain metrics.
+
+Our work extends the ProductAgent concept in several ways: (1) we target Arabic language with its unique challenges, (2) we implement explicit negotiation and persuasion strategies rather than purely informational dialogue, (3) we introduce persona tracking to adapt strategies to individual buyers, and (4) we define a discrete action space for dialogue planning rather than free-form generation.
+
+The CIRCLE framework \cite{circle2023} addresses multi-turn query clarification using reinforcement learning to optimize question selection. They demonstrate that diverse, value-maximizing clarification questions improve task success rates. While CIRCLE focuses on information retrieval, we adapt their multi-turn clarification strategy to sales negotiation where clarification serves both information gathering and relationship building.
+
+CAMBIGNQ \cite{cambignq2023} provides a benchmark for ambiguous question answering with clarification, addressing the problem of underspecified queries. They categorize ambiguity types and propose generation strategies. We incorporate their ambiguity detection concepts into our Text Understanding Agent, particularly for identifying incomplete product specifications that require clarification.
+
+\subsection{LLM-Based Dialogue Agents}
+
+Recent advances in large language models (GPT-3, GPT-4, Claude) have enabled more flexible dialogue agents through prompt engineering and in-context learning \cite{ye2024productagent}. Rather than training task-specific models, practitioners provide LLMs with instructions, examples, and context to elicit desired behaviors. This approach reduces data requirements but introduces challenges in consistency, factual grounding, and controllability.
+
+Several frameworks have emerged for building LLM-based agents with tool use and structured reasoning. Toolformer \cite{toolformer2023} teaches language models to invoke external tools (calculators, search engines, databases) through self-supervised learning. ReAct \cite{react2023} combines reasoning and acting, interleaving thought steps with action execution to improve decision-making and interpretability.
+
+Our system adopts the tool-use paradigm, treating product database queries, slot extraction, and action selection as tools that the LLM can invoke. However, rather than relying on the LLM to self-organize tool use, we structure the pipeline explicitly through specialized agents, ensuring predictable behavior and easier debugging.
+
+\section{Negotiation and Persuasion Agents}
+
+\subsection{Negotiation Dialogue Strategies}
+
+Keizer et al. \cite{keizer2017persuasion} provide foundational work on evaluating persuasion strategies in negotiation dialogues, studying strategies such as offer, counteroffer, persuasion, and justification in task-oriented bargaining scenarios. They demonstrate that appropriate strategy selection significantly impacts negotiation outcomes, motivating the explicit modeling of negotiation actions in our system.
+
+Their taxonomy of negotiation moves—including propose, accept, reject, counter-propose, inquire, and argue—informs our action space design. We adapt these concepts to the e-commerce domain where the seller has information advantage (knows available products) but must balance persuasion with genuine value provision to maintain trust.
+
+The INA (Integrative Negotiation Agent) system \cite{ina2023} addresses multi-issue negotiation with clarification, counteroffers, and bundle negotiation. They model negotiation as a multi-attribute decision problem where agents explore the space of possible agreements. While INA focuses on symmetric negotiation between peers, we address asymmetric sales negotiation where the seller guides the process but must adapt to buyer preferences.
+
+The 2025 AI Negotiation Competition \cite{ainego2025} benchmarks LLM-based negotiation agents across strategies like empathy, assertiveness, fairness, and deal closure. Participating systems demonstrate various approaches to balancing competitive (maximizing seller profit) and cooperative (satisfying buyer needs) objectives. Our Dialogue Planning Agent incorporates similar strategic reasoning, selecting actions that balance product matching, persuasion, and relationship maintenance.
+
+\subsection{Sales and Persuasion in Dialogue}
+
+SalesAgent \cite{salesagent2024} demonstrates how sales dialogue strategies can be injected into LLMs using chain-of-thought reasoning. They fine-tune models on sales conversation datasets annotated with strategy labels (rapport building, need identification, objection handling, closing). Their results show that explicit strategy modeling improves both task success and user satisfaction.
+
+We build on SalesAgent's insight that sales strategies should be explicitly represented and selected rather than implicitly learned. However, rather than fine-tuning, we use prompt engineering and structured agent communication to implement strategy selection, enabling easier adaptation to new strategies and domains.
+
+The MAS2S system \cite{mas2s2023} personalizes clarification questions based on user profiles and task knowledge, demonstrating that adaptation to user characteristics improves dialogue effectiveness. Our Persona Tracking Agent extends this concept, maintaining not just static profiles but dynamic representations of buyer state that evolve throughout the negotiation.
+
+\section{Multi-Agent Architectures for LLM Systems}
+
+\subsection{Communicative Agent Frameworks}
+
+CAMEL (Communicative Agents for "Mind" Exploration of Large-Scale Language Model Societies) \cite{camel2023} introduces a framework for structured multi-agent LLM interactions where agents assume roles and communicate to solve complex tasks. They demonstrate that role-playing improves task completion in scenarios like programming, science, and creative writing.
+
+Our two-agent setup (buyer and seller) draws inspiration from CAMEL's role-playing approach, though we focus on a specific domain (e-commerce negotiation) rather than general problem-solving. The key distinction is that our system decomposes each role into specialized sub-agents (intent understanding, product matching, dialogue planning) rather than treating each role as a monolithic LLM.
+
+Voyager \cite{voyager2023} presents an embodied agent for open-ended exploration with self-reflection, planning, and memory mechanisms. Their architecture includes a skill library, automatic curriculum, and iterative prompting for continuous improvement. We adapt their memory management concepts for our History Tracking and Persona Tracking agents, maintaining conversation state and learning buyer preferences over time.
+
+\subsection{Graph-Based Agent Architectures}
+
+LangGraph \cite{langgraph2024} describes graph-based LLM agents with persistent memory and reasoning modules organized as directed graphs. Nodes represent processing steps (prompting, tool use, output parsing) and edges represent control flow. This architecture enables complex multi-step reasoning with backtracking and conditional execution.
+
+Our pipeline architecture can be viewed as a specific instantiation of the LangGraph paradigm, where agents form a directed acyclic graph (DAG) with sequential execution. The explicit pipeline structure sacrifices flexibility for predictability and interpretability, which we prioritize in the e-commerce domain where consistent behavior is essential.
+
+\section{Vision-Language Models for E-Commerce}
+
+\subsection{Multimodal Product Understanding}
+
+Recent vision-language models have demonstrated remarkable capabilities in understanding product images and extracting structured information. Florence-2 \cite{florence2_2024} is Microsoft's unified vision foundation model that handles diverse vision tasks including captioning, object detection, grounding, and visual question answering through a single prompt-based interface. Unlike specialized models trained for individual tasks, Florence-2 uses a sequence-to-sequence architecture that can be adapted to new vision tasks through simple prompt engineering or lightweight fine-tuning.
+
+For e-commerce applications, multimodal understanding enables buyers to share product images rather than describing items verbally, significantly reducing ambiguity. A buyer can send an image saying "I want something like this" rather than attempting to describe color, style, and features in text. This is particularly valuable when buyers lack technical vocabulary (common in cross-lingual scenarios) or when visual attributes (color, design, form factor) are critical but hard to describe precisely.
+
+\subsection{Visual Product Search and Retrieval}
+
+CLIP (Contrastive Language-Image Pre-training) and its successors have enabled zero-shot visual classification and image-text matching through joint embedding spaces. E-commerce platforms increasingly use such models for visual product search, where users upload images to find similar items. However, these approaches typically focus on retrieval similarity rather than structured attribute extraction.
+
+Our work extends beyond similarity-based retrieval by extracting explicit structured attributes (brand, model, color, device type) from images. This enables integration with slot-based dialogue systems where attributes can be verified, clarified, or modified through natural language interaction. For example, if the image shows a "blue iPhone," but the buyer says "I want it in black," the system can understand the modification request explicitly.
+
+\subsection{Fine-Tuning Vision Models for Domain-Specific Tasks}
+
+While pre-trained vision-language models provide strong baselines, domain-specific fine-tuning significantly improves performance on specialized tasks. We fine-tune Florence-2 on an e-commerce product dataset with structured attribute annotations, teaching the model to output product specifications in a consistent format suitable for downstream slot-filling agents.
+
+Parameter-efficient fine-tuning techniques like LoRA (Low-Rank Adaptation) enable adaptation without modifying all model weights, reducing computational costs and preventing catastrophic forgetting of general vision capabilities. This approach allows us to specialize Florence-2 for product attribute extraction while maintaining its broader vision understanding.
+
+\section{Arabic Natural Language Processing}
+
+\subsection{Arabic Language Models}
+
+Arabic NLP has historically lagged behind English due to morphological complexity, dialectal variation, and limited annotated resources. Recent transformer-based models have begun to address this gap. AraGPT2 \cite{antoun2020aragpt2} adapts GPT-2 architecture to Arabic, pre-training on diverse Arabic text from news, Wikipedia, and social media. Available in base, medium, and large sizes, AraGPT2 demonstrates strong performance on Arabic text generation tasks.
+
+We employ AraGPT2-medium in our system for intent extraction and response generation through prompt engineering. The model's pre-training on varied Arabic text provides robust language understanding, though domain-specific fine-tuning could further improve e-commerce terminology handling.
+
+AraBERT and related BERT-based models focus on masked language modeling and have shown strong performance on Arabic understanding tasks (NER, sentiment analysis, question answering). However, their bidirectional encoding makes them less suitable for generative tasks like response production, motivating our choice of the autoregressive AraGPT2.
+
+\subsection{Arabic NLP Tools and Resources}
+
+CAMeL Tools \cite{obeid2020camel} provides a comprehensive toolkit for Arabic text processing, including morphological analysis, tokenization, named entity recognition, and sentiment analysis. The library handles Modern Standard Arabic (MSA) and multiple dialects, offering essential preprocessing capabilities for Arabic NLP pipelines.
+
+We utilize CAMeL Tools for text normalization, handling Arabic-specific phenomena like letter variants (ta marbuta vs ha), diacritics removal, and normalization of numbers and punctuation. These preprocessing steps improve consistency in product matching and intent extraction.
+
+\subsection{Arabic Task-Oriented Dialogue}
+
+Research on Arabic task-oriented dialogue systems remains limited compared to English. Existing work primarily addresses information extraction and question answering rather than negotiation or persuasion. Our system contributes to this underexplored area by demonstrating that multi-agent architectures with LLMs can enable sophisticated Arabic dialogue capabilities without extensive domain-specific annotations.
+
+\section{Product Recommendation and Matching}
+
+E-commerce product recommendation traditionally employs collaborative filtering (user-item interaction patterns), content-based filtering (product attribute similarity), or hybrid approaches. In conversational settings, recommendations must adapt dynamically to explicitly stated preferences rather than relying solely on historical behavior.
+
+Our Product Matching Agent implements a constraint-based approach with flexible relaxation strategies. When exact matches are unavailable, the system prioritizes essential features (e.g., brand) while relaxing others (e.g., exact color match). This differs from typical recommendation systems that rank by predicted preference score, as we explicitly respect stated requirements while handling underspecification.
+
+The Text2SQL approach used in ProductAgent \cite{ye2024productagent} translates natural language queries to database queries, enabling precise retrieval. We adapt this concept but implement matching in code rather than generating SQL, providing tighter control over relaxation strategies and ranking logic.
+
+\section{Evaluation of Dialogue Systems}
+
+ConvLab-2 \cite{convlab2020} provides an open-source toolkit for building and evaluating dialogue systems, defining metrics like task success rate (achieving user goal), dialogue efficiency (turns to completion), and user satisfaction (subjective quality ratings). They advocate for multi-faceted evaluation combining automatic metrics, user simulation, and human assessment.
+
+BERTScore \cite{bertscore2020} evaluates text generation quality through semantic similarity computed with BERT embeddings, correlating better with human judgments than n-gram overlap metrics like BLEU. For dialogue evaluation, BERTScore can assess response appropriateness and coherence.
+
+Our evaluation framework (to be detailed in Chapter 6) will combine automatic metrics (slot-filling accuracy, product matching precision), user simulation (synthetic buyer-seller conversations), and qualitative analysis (dialogue coherence, persuasion effectiveness).
+
+\section{Summary and Positioning}
+
+This chapter has surveyed research across conversational AI, negotiation agents, multi-agent systems, Arabic NLP, and recommendation systems. Our work draws from multiple strands:
+
+\begin{itemize}
+    \item From ProductAgent \cite{ye2024productagent} and CIRCLE \cite{circle2023}, we adopt the concept of conversational product search with clarification questions.
+    \item From negotiation literature \cite{keizer2017persuasion, ainego2025}, we derive our action space and persuasion strategies.
+    \item From multi-agent frameworks \cite{camel2023, voyager2023}, we draw architectural principles for decomposing complex tasks into specialized communicating agents.
+    \item From SalesAgent \cite{salesagent2024}, we adopt explicit strategy modeling and chain-of-thought reasoning for sales dialogues.
+    \item From Arabic NLP \cite{antoun2020aragpt2, obeid2020camel}, we leverage language models and preprocessing tools.
+    \item From Florence-2 \cite{florence2_2024}, we adopt vision-language foundation models for structured product attribute extraction from images.
+\end{itemize}
+
+Our contribution lies in synthesizing these elements into a unified multimodal framework specifically designed for Arabic e-commerce negotiation. The multi-agent architecture combining text and image understanding with explicit action space, persona tracking, and persuasion strategies represents a novel combination that advances the state of the art in Arabic conversational commerce systems. To our knowledge, this is the first work to integrate fine-tuned vision models with Arabic dialogue agents for negotiation tasks.
+
+The following chapter details our methodology, describing the agent architecture, communication protocols, vision model fine-tuning, and algorithms that realize this vision.

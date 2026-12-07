@@ -1,0 +1,466 @@
+"""
+Data Manager Module
+Handles loading and filtering of product data from JSON
+Supports multiple device types: phones, laptops, cameras
+"""
+
+import json
+import pandas as pd
+from typing import List, Dict, Any, Optional
+from pathlib import Path
+import logging
+
+from config.settings import PRODUCTS_JSON_PATH, FILTER_CONFIG
+
+logger = logging.getLogger(__name__)
+
+
+class ProductDataManager:
+    """Manages product data loading and filtering operations"""
+    
+    def __init__(self, json_path: Path = PRODUCTS_JSON_PATH, device_type: str = "phone"):
+        """
+        Initialize ProductDataManager
+        
+        Args:
+            json_path: Default path (backward compatibility)
+            device_type: Type of device - 'phone', 'laptop', 'camera'
+        """
+        self.device_type = device_type
+        self.json_path = self._get_device_specific_path(json_path, device_type)
+        self.products_df = None
+        self.products_list = None
+        # Field mapping from our expected names to actual data field names
+        self.field_mapping = {
+            "Brand": "brand",
+            "Model": "model", 
+            "Battery": "battery",
+            "RAM": "ram",
+            "P_Camera": "p_camera",
+            "S_Camera": "s_camera",
+            "Radio": "radio",
+            "Display Size": "display size",
+            "Status": "status",
+            "Sim": "sim",
+            "GPS": "gps",
+            "OS": "os",
+            "Colour": "colour",
+            "Weight": "weight",
+            "Released": "released",
+            "Price": "price",
+            "img_url": "img_url",
+            "Rating": "rating"
+        }
+        self.load_data()
+    
+    def _get_device_specific_path(self, default_path: Path, device_type: str) -> Path:
+        """
+        Get the appropriate JSON file path based on device type
+        
+        Args:
+            default_path: Default JSON path
+            device_type: Device type (phone/laptop/camera)
+            
+        Returns:
+            Path to device-specific JSON file
+        """
+        data_dir = default_path.parent
+        device_files = {
+            "phone": data_dir / "phone_db_processed.json",
+            "laptop": data_dir / "laptop_db_processed.json",
+            "camera": data_dir / "camera_db_processed.json"
+        }
+        
+        device_path = device_files.get(device_type.lower(), default_path)
+        logger.info(f"Loading {device_type} database from: {device_path}")
+        return device_path
+    
+    def switch_device_type(self, device_type: str) -> bool:
+        """
+        Switch to a different device type database
+        
+        Args:
+            device_type: New device type (phone/laptop/camera)
+            
+        Returns:
+            True if successful, False if database not found
+        """
+        old_device = self.device_type
+        old_path = self.json_path
+        
+        # Get new path
+        self.device_type = device_type
+        self.json_path = self._get_device_specific_path(old_path, device_type)
+        
+        # Try to load new data
+        try:
+            self.load_data()
+            if not self.products_list:
+                # Failed to load - revert
+                logger.warning(f"Failed to load {device_type} database, reverting to {old_device}")
+                self.device_type = old_device
+                self.json_path = old_path
+                self.load_data()
+                return False
+            logger.info(f"Successfully switched from {old_device} to {device_type} database")
+            return True
+        except Exception as e:
+            logger.error(f"Error switching to {device_type}: {e}")
+            # Revert to old device
+            self.device_type = old_device
+            self.json_path = old_path
+            self.load_data()
+            return False
+    
+    def load_data(self) -> None:
+        """Load product data from JSON file"""
+        try:
+            with open(self.json_path, 'r', encoding='utf-8') as file:
+                self.products_list = json.load(file)
+            
+            # Clean and enhance the data
+            self.products_list = self._clean_data(self.products_list)
+            
+            self.products_df = pd.DataFrame(self.products_list)
+            logger.info(f"Loaded {len(self.products_list)} products from {self.json_path}")
+            
+        except FileNotFoundError:
+            logger.error(f"Product file not found: {self.json_path}")
+            self.products_list = []
+            self.products_df = pd.DataFrame()
+        except json.JSONDecodeError as e:
+            logger.error(f"Error parsing JSON file: {e}")
+            self.products_list = []
+            self.products_df = pd.DataFrame()
+    
+    def _clean_data(self, products: List[Dict]) -> List[Dict]:
+        """Clean and enhance product data"""
+        cleaned_products = []
+        
+        for product in products:
+            # Clean the product data
+            cleaned_product = {}
+            
+            for key, value in product.items():
+                # Clean string values
+                if isinstance(value, str):
+                    # Fix the img_url format
+                    if key == "img_url" and "and" in value:
+                        value = value.replace(" and ", "/").replace(" : and ", "://")
+                    
+                    # Clean other string fields
+                    value = value.strip()
+                
+                cleaned_product[key] = value
+            
+            # Ensure required fields exist
+            if cleaned_product.get('brand') and cleaned_product.get('model'):
+                cleaned_products.append(cleaned_product)
+        
+        logger.info(f"Cleaned data: {len(cleaned_products)} valid products")
+        return cleaned_products
+    
+    def filter_products(self, filters: Dict[str, Any]) -> List[Dict[str, Any]]:
+        """
+        Filter products based on provided criteria
+        
+        Args:
+            filters: Dictionary containing filter criteria
+                - Brand: str
+                - Colour: str  
+                - Price: int/float (max price)
+                - RAM: int (min RAM)
+                - etc.
+        
+        Returns:
+            List of matching products
+        """
+        if self.products_df.empty:
+            return []
+        
+        filtered_df = self.products_df.copy()
+        
+        # Apply filters using actual field names
+        for key, value in filters.items():
+            if value is None or value == "":
+                continue
+            
+            # Get the actual field name from mapping
+            actual_field = self.field_mapping.get(key, key.lower())
+            
+            if not actual_field in filtered_df.columns:
+                continue
+                
+            if key == "Brand" and value:
+                filtered_df = filtered_df[
+                    filtered_df[actual_field].astype(str).str.contains(value, case=False, na=False)
+                ]
+            
+            elif key == "Colour" and value:
+                # Handle Arabic color names
+                color_value = FILTER_CONFIG["color_mapping"].get(value, value)
+                filtered_df = filtered_df[
+                    filtered_df[actual_field].astype(str).str.contains(color_value, case=False, na=False)
+                ]
+            
+            elif key == "Price" and value:
+                try:
+                    max_price = float(value)
+                    filtered_df = filtered_df[filtered_df[actual_field] <= max_price]
+                except (ValueError, TypeError):
+                    logger.warning(f"Invalid price value: {value}")
+            
+            elif key == "RAM" and value:
+                try:
+                    # Extract numeric value from Arabic or English text
+                    min_ram = self._extract_ram_value(value)
+                    if min_ram:
+                        # Filter for RAM >= min_ram
+                        filtered_df = filtered_df[
+                            pd.to_numeric(filtered_df[actual_field], errors='coerce') >= min_ram
+                        ]
+                    else:
+                        logger.warning(f"Could not extract RAM value from: {value}")
+                        continue
+                except (ValueError, TypeError):
+                    logger.warning(f"Invalid RAM value: {value}")
+                    continue
+            
+            elif key == "OS" and value:
+                filtered_df = filtered_df[
+                    filtered_df[actual_field].astype(str).str.contains(value, case=False, na=False)
+                ]
+        
+        results = filtered_df.to_dict('records')
+        logger.info(f"Filter applied: {filters}, Found {len(results)} matching products")
+        
+        return results
+    
+    def get_partial_matches(self, filters: Dict[str, Any], max_results: int = 5) -> List[Dict[str, Any]]:
+        """
+        Get partial matches when exact filtering returns no results
+        Removes filters one by one in order of importance
+        """
+        # Order of filter removal (least important first)
+        filter_priority = ["Colour", "RAM", "Price", "Brand", "OS"]
+        
+        current_filters = filters.copy()
+        
+        for filter_to_remove in filter_priority:
+            if filter_to_remove in current_filters:
+                current_filters.pop(filter_to_remove)
+                results = self.filter_products(current_filters)
+                
+                if results:
+                    logger.info(f"Found {len(results)} partial matches after removing {filter_to_remove}")
+                    return results[:max_results]
+        
+        # If still no results, return top-rated products
+        if not self.products_df.empty:
+            # Sort by price since rating might be null
+            top_products = self.products_df.nlargest(max_results, 'price').to_dict('records')
+            logger.info(f"No partial matches found, returning {len(top_products)} top products")
+            return top_products
+        
+        return []
+    
+    def get_product_summary(self, product: Dict[str, Any]) -> str:
+        """Generate a summary string for a product"""
+        brand = product.get('brand', 'Unknown').title()
+        model = product.get('model', 'Unknown').title()
+        price = product.get('price', 'N/A')
+        ram = product.get('ram', 'N/A')
+        colour = product.get('colour', 'N/A').title()
+        
+        summary = f"{brand} {model}"
+        summary += f" - {price}$ "
+        summary += f"- {ram}GB RAM"
+        summary += f" - {colour}"
+        return summary
+    
+    def get_all_brands(self) -> List[str]:
+        """Get list of all available brands"""
+        if self.products_df.empty:
+            return []
+        brands = self.products_df['brand'].dropna().unique()
+        return [brand.title() for brand in brands if isinstance(brand, str)]
+    
+    def get_all_colors(self) -> List[str]:
+        """Get list of all available colors"""
+        if self.products_df.empty:
+            return []
+        colors = self.products_df['colour'].dropna().unique()
+        return [color.title() for color in colors if isinstance(color, str)]
+    
+    def get_price_range(self) -> tuple:
+        """Get min and max price range"""
+        if self.products_df.empty:
+            return (0, 0)
+        return (
+            self.products_df['price'].min(),
+            self.products_df['price'].max()
+        )
+
+    # ------------------------------------------------------------------
+    # New Partial Match / Ranking Logic
+    # ------------------------------------------------------------------
+    def get_ranked_matches(
+        self,
+        filters: Dict[str, Any],
+        top_n: int = 5,
+        min_match_ratio: float = 0.5
+    ) -> List[Dict[str, Any]]:
+        """Return top-N products ranked by how many filter criteria they satisfy.
+
+        A product does not need to match all criteria. We compute a per-product
+        match score = matched_fields / total_non_empty_filters. Products below
+        ``min_match_ratio`` are discarded. Remaining products are sorted by:
+            1. Highest match_score
+            2. Lowest price (if available)
+            3. Highest RAM (if available)
+
+        Each returned product dict is augmented with two helper keys:
+            _match_score (float) and _matched_fields (List[str])
+
+        Args:
+            filters: User filter criteria (Brand, Colour, Price, RAM, Camera, OS ...)
+            top_n: Max number of products to return.
+            min_match_ratio: Minimum fraction (0..1) of criteria that must match.
+
+        Returns:
+            List of up to ``top_n`` product dicts with scoring metadata.
+        """
+        if self.products_df is None or self.products_df.empty:
+            return []
+
+        # Normalize and count effective (non-empty) criteria
+        effective_filters = {k: v for k, v in filters.items() if v not in (None, "")}
+        if not effective_filters:
+            # No filters – return cheapest top_n products
+            base = self.products_df.sort_values(by=['price'], ascending=True).head(top_n)
+            products = base.to_dict('records')
+            for p in products:
+                p['_match_score'] = 0.0
+                p['_matched_fields'] = []
+            return products
+
+        total_criteria = len(effective_filters)
+
+        # Camera quality heuristic mapping (Arabic descriptors → min MP)
+        camera_quality_thresholds = {
+            "ممتازة": 12,
+            "عالية الجودة": 12,
+            "احترافية": 16,
+            "جيدة": 8,
+            "متوسطة": 5,
+            "عادية": 3
+        }
+
+        ranked: List[Dict[str, Any]] = []
+
+        for _, row in self.products_df.iterrows():
+            matched_fields = []
+            # Early collect numeric conversions
+            prod_price = row.get('price')
+            prod_ram_raw = row.get('ram')
+            try:
+                prod_ram = float(prod_ram_raw) if prod_ram_raw not in (None, "") else None
+            except ValueError:
+                prod_ram = None
+            prod_camera_raw = row.get('p_camera')
+            # Convert camera to numeric MP if possible
+            try:
+                prod_camera = float(prod_camera_raw)
+            except (TypeError, ValueError):
+                # crude parse (e.g., 'vga' -> 0.3)
+                prod_camera = 0.3 if isinstance(prod_camera_raw, str) and 'vga' in prod_camera_raw.lower() else None
+
+            # Track if brand was requested
+            brand_requested = 'Brand' in effective_filters and effective_filters['Brand']
+            brand_matched = False
+            
+            for key, value in effective_filters.items():
+                if key == 'Brand':
+                    if isinstance(value, str) and isinstance(row.get('brand'), str) and value.lower() in row.get('brand', '').lower():
+                        matched_fields.append(key)
+                        brand_matched = True
+                elif key == 'Colour':
+                    colour_val = value
+                    if isinstance(colour_val, str) and isinstance(row.get('colour'), str) and colour_val.lower() in row.get('colour', '').lower():
+                        matched_fields.append(key)
+                elif key == 'Price':
+                    try:
+                        max_price = float(value)
+                        if prod_price is not None and prod_price <= max_price:
+                            matched_fields.append(key)
+                    except (ValueError, TypeError):
+                        pass
+                elif key == 'RAM':
+                    try:
+                        min_ram = float(value)
+                        if prod_ram is not None and prod_ram >= min_ram:
+                            matched_fields.append(key)
+                    except (ValueError, TypeError):
+                        pass
+                elif key == 'Camera':
+                    # Interpret qualitative descriptor
+                    if isinstance(value, str):
+                        threshold = None
+                        for desc, mp in camera_quality_thresholds.items():
+                            if desc in value:
+                                threshold = mp
+                                break
+                        if threshold is not None and prod_camera is not None and prod_camera >= threshold:
+                            matched_fields.append(key)
+                elif key == 'OS':
+                    if isinstance(value, str) and isinstance(row.get('os'), str) and value.lower() in row.get('os', '').lower():
+                        matched_fields.append(key)
+                # Additional criteria can be added here
+
+            # If brand was specified, REQUIRE brand match
+            if brand_requested and not brand_matched:
+                continue
+            
+            match_score = len(matched_fields) / total_criteria if total_criteria else 0.0
+            if match_score >= min_match_ratio:
+                product_dict = row.to_dict()
+                product_dict['_match_score'] = round(match_score, 3)
+                product_dict['_matched_fields'] = matched_fields
+                ranked.append(product_dict)
+
+        if not ranked:
+            logger.info(f"Ranked matching found 0 products above ratio {min_match_ratio}")
+            return []
+
+        # Sort: highest score desc, then price asc (if comparable), then RAM desc
+        def sort_key(p: Dict[str, Any]):
+            price_val = p.get('price') if isinstance(p.get('price'), (int, float)) else float('inf')
+            try:
+                ram_val = float(p.get('ram'))
+            except (TypeError, ValueError):
+                ram_val = -1
+            return (-p.get('_match_score', 0.0), price_val, -ram_val)
+
+        ranked.sort(key=sort_key)
+        top_ranked = ranked[:top_n]
+        logger.info(
+            f"Ranked match: filters={effective_filters}, returned={len(top_ranked)} (min_ratio={min_match_ratio})"
+        )
+        return top_ranked
+    
+    def _extract_ram_value(self, ram_text: str) -> Optional[int]:
+        """
+        Extract numeric RAM value from Arabic or English text
+        Examples: '8 جيجابايت' -> 8, '4GB' -> 4, '16 جيجا' -> 16
+        """
+        import re
+        
+        # Remove any non-digit characters except for the number itself
+        # Look for digits in the text
+        digit_match = re.search(r'\d+', str(ram_text))
+        if digit_match:
+            try:
+                return int(digit_match.group())
+            except ValueError:
+                return None
+        return None

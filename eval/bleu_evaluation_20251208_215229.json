@@ -1,0 +1,614 @@
+{
+  "average_bleu": 0.016083018178405177,
+  "max_bleu": 0.025098621243978974,
+  "min_bleu": 0,
+  "num_turns": 75,
+  "num_non_zero": 24,
+  "num_zero": 51,
+  "num_conversations": 15,
+  "baseline": 0.21,
+  "difference": -0.1939169818215948,
+  "timestamp": "20251208_215229",
+  "turn_results": [
+    {
+      "conversation_id": 0,
+      "turn_id": 1,
+      "user_message": "أبحث عن وحدة المعالجة المركزية I7 رخيصة.",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "هل لديك أي تفضيلات العلامة التجارية؟",
+      "bleu_score": 0
+    },
+    {
+      "conversation_id": 0,
+      "turn_id": 2,
+      "user_message": "لقد استخدمت جهاز كمبيوتر محمول HP في وقت سابق.كان لطيفا جدا.",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "كم أنت على استعداد لقضاء؟",
+      "bleu_score": 0
+    },
+    {
+      "conversation_id": 0,
+      "turn_id": 3,
+      "user_message": "أنا مجرد مستخدم عادي.لن أقضي أكثر من 2400.",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "لدي كمبيوتر محمول HP يطابق متطلباتك.إنه HP 15-DA0035NX ، والذي يكلف 2299.",
+      "bleu_score": 0
+    },
+    {
+      "conversation_id": 0,
+      "turn_id": 4,
+      "user_message": "هل هذا كمبيوتر محمول جيد للاستخدام اليومي؟",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "نعم ، في الواقع.لديها درجة 3/5 ، وهي ممتازة.",
+      "bleu_score": 0.021105340631872645
+    },
+    {
+      "conversation_id": 0,
+      "turn_id": 5,
+      "user_message": "يرجى وصف الميزات لي.",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "تم تجهيزه بوحدة المعالجة المركزية Intel Core I7-8550U ، ورسومات Intel UHD 620 ، ومحرك أقراص ثابت 1 تيرابايت.",
+      "bleu_score": 0
+    },
+    {
+      "conversation_id": 1,
+      "turn_id": 1,
+      "user_message": "نعم ، HP 14-CF0007NX هو ما أبحث عنه.هل هم معك؟",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "نعم لدينا ذلك.هل تريدها مع وحدة المعالجة المركزية I3 أو I5؟",
+      "bleu_score": 0
+    },
+    {
+      "conversation_id": 1,
+      "turn_id": 2,
+      "user_message": "يجب أن يكون معالج i5-8250U له جوهر Intel.هل يمكن أن تخبرني ببعض المواصفات الأخرى؟",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "يأتي مع معالج Intel Core I5-8250U ، إلى جانب بطاقة رسومات AMD ، وتخزين HDD 1 تيرابايت.",
+      "bleu_score": 0
+    },
+    {
+      "conversation_id": 1,
+      "turn_id": 3,
+      "user_message": "ما مقدار الرسومات التي لديها؟لأنني أقوم بالكثير من الألعاب ، أحتاج إلى قدرة معالجة رسومات أعلى.",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "إنه يحتوي على AMD Radeon 530 (2 غيغابايت) على ما يرام.لديها القدرة على الحصول على تجربة ألعاب إيجابية.",
+      "bleu_score": 0
+    },
+    {
+      "conversation_id": 1,
+      "turn_id": 4,
+      "user_message": "حسنًا ، أخبرني فقط كم يكلف.",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "السعر 2629 يورو.",
+      "bleu_score": 0
+    },
+    {
+      "conversation_id": 1,
+      "turn_id": 5,
+      "user_message": "واو!هذا سعر مثل الذهب.",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "هو بأفضل سعر لها.سوف تعالج وحدة المعالجة المركزية هذه المهمة اليومية بسلاسة شديدة.",
+      "bleu_score": 0
+    },
+    {
+      "conversation_id": 2,
+      "turn_id": 1,
+      "user_message": "أود أن أطرح عليك سؤالاً حول هاتف ذكي.",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "هل ستقول لنا من فضلك أي نموذج هو؟",
+      "bleu_score": 0
+    },
+    {
+      "conversation_id": 2,
+      "turn_id": 2,
+      "user_message": "الآن لست متأكدًا من النموذج الذي هو عليه.",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "هل ستحاول مشاركة أي تفاصيل أخرى للهاتف؟",
+      "bleu_score": 0
+    },
+    {
+      "conversation_id": 2,
+      "turn_id": 3,
+      "user_message": "نعم ، لديها كاميرا رئيسية وثانوية بدقة 16 ميجابكسل.",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "هذا جيد.هل هناك أي شيء آخر تعرفه عن الهاتف الذكي؟",
+      "bleu_score": 0
+    },
+    {
+      "conversation_id": 2,
+      "turn_id": 4,
+      "user_message": "إنه ذهبي في اللون.هل ستكون مساعدة؟",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "تمام!غالبية هواتف Vivo مصنوعة من الذهب.قد يكون هاتف Vivo.",
+      "bleu_score": 0
+    },
+    {
+      "conversation_id": 2,
+      "turn_id": 5,
+      "user_message": "لدي صورة للهاتف ، إذا كان ذلك مفيدًا ، فيمكنني مشاركة الصورة.",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "سيكون ذلك مفيدًا.يرجى مشاركة الصورة.",
+      "bleu_score": 0
+    },
+    {
+      "conversation_id": 3,
+      "turn_id": 1,
+      "user_message": "ليس لدي قيود على الميزانية.أرني قسط واحد.",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "تمام!لدينا خياران من iPhone أو سلسلة Samsung S.يمكنك الذهاب مع أي منهما.كلاهما أكثر من الهاتف الذكي المتميز من العلامات التجارية المعنية.",
+      "bleu_score": 0
+    },
+    {
+      "conversation_id": 3,
+      "turn_id": 2,
+      "user_message": "لقد جربت Samsung ، لكنها تفتقر إلى تأثير تحول الرأس.",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "حسنًا ، ستكون أجهزة iPhone Apple هي الخيار الجيد لك.",
+      "bleu_score": 0
+    },
+    {
+      "conversation_id": 3,
+      "turn_id": 3,
+      "user_message": "ما هو أحدث جهاز iPhone في السوق؟",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "لدينا العديد من الخيارات مثل iPhone 7 و iPhone 7 Plus ، بالإضافة إلى iPhone 6S و iPhone 6S Plus.يمكنك أن تخبرني إذا كان لديك أي متطلبات ميزة محددة لاختيارك.",
+      "bleu_score": 0
+    },
+    {
+      "conversation_id": 3,
+      "turn_id": 4,
+      "user_message": "أي واحد هو الأحدث؟",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "أحدث واحد هو iPhone 7 Plus.هذا هاتف ذكي مميز للغاية.",
+      "bleu_score": 0
+    },
+    {
+      "conversation_id": 3,
+      "turn_id": 5,
+      "user_message": "من فضلك أخبرني عن ميزات الهاتف.",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "يأتي مع 3 جيجابايت RAM ، وبطارية 2900 مللي أمبير في الساعة ، و 32 جيجابايت من الذاكرة الداخلية.",
+      "bleu_score": 0.008580791159409903
+    },
+    {
+      "conversation_id": 4,
+      "turn_id": 1,
+      "user_message": "لقد جئت لشراء هاتف ذكي.",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "بالتأكيد ، سيكون من الأسهل بكثير إذا أخبرتنا النطاق الذي تريد من خلاله هاتفك الذكي.",
+      "bleu_score": 0
+    },
+    {
+      "conversation_id": 4,
+      "turn_id": 2,
+      "user_message": "أريد أن يصل هاتفي الذكي إلى 500 يورو.هل هناك أي ضمن هذا النطاق السعري؟",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "نعم ، بالنظر إلى ميزانيتك لدينا بعض الهواتف الذكية.ما هي العلامة التجارية التي تفضلها؟",
+      "bleu_score": 0
+    },
+    {
+      "conversation_id": 4,
+      "turn_id": 3,
+      "user_message": "فقط Vivo لديه ثقتي.إنه هاتف كاميرا ممتاز.",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "يرجى إخبارنا إذا كان لديك أي مواصفات معينة في عقلك؟",
+      "bleu_score": 0.025098621243978974
+    },
+    {
+      "conversation_id": 4,
+      "turn_id": 4,
+      "user_message": "قررت البحث في التصوير الفوتوغرافي المتنقل.كنت أحسب أنه سيحدث خيارًا رائعًا.",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "بالفعل!الهواتف Vivo لديها كاميرا جيدة جدا.اسمحوا لي أن أقدم توصية ضمن ميزانيتك.",
+      "bleu_score": 0
+    },
+    {
+      "conversation_id": 4,
+      "turn_id": 5,
+      "user_message": "حسنًا ، سيكون ذلك رائعًا.",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "نموذج Vivo X6S Plus هو هاتف لائق.يجب أن نلقي نظرة عليه.",
+      "bleu_score": 0
+    },
+    {
+      "conversation_id": 5,
+      "turn_id": 1,
+      "user_message": "هل يمكنك أن تنصح به هاتف لائق بالنسبة لي؟",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "هل من فضلك قل لي ، هل هناك أي علامة تجارية محددة تفضلها؟",
+      "bleu_score": 0
+    },
+    {
+      "conversation_id": 5,
+      "turn_id": 2,
+      "user_message": "ليس لدي علامة تجارية محددة في ذهني.يجب أن يصل سعر الهاتف إلى 500 يورو ولديه بعض الميزات اللائقة.",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "هل هناك أي ميزة خاصة تود رؤيتها في هاتفك؟",
+      "bleu_score": 0.021105340631872645
+    },
+    {
+      "conversation_id": 5,
+      "turn_id": 3,
+      "user_message": "يجب أن يكون منفذ SIM مزدوج و 4 غيغابايت RAM.لأنني ألعب الكثير من الألعاب على هاتفي.",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "تمام.يمكنك الذهاب إلى Samsung Galaxy S8+.هل ترغب في معرفة أي شيء آخر بخصوص الهاتف؟",
+      "bleu_score": 0.01414733290395472
+    },
+    {
+      "conversation_id": 5,
+      "turn_id": 4,
+      "user_message": "نعم.ما هي سعة البطارية؟",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "لديها بطارية 3500 مللي أمبير في الساعة.",
+      "bleu_score": 0.021105340631872645
+    },
+    {
+      "conversation_id": 5,
+      "turn_id": 5,
+      "user_message": "لن يكون ذلك كافيًا.أريد أن تكون سعة البطارية لا تقل عن 7000 مللي أمبير في الساعة.",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "يمكن أن تستمر هذه البطارية طوال اليوم.يمكنك الاعتماد على ذلك.",
+      "bleu_score": 0
+    },
+    {
+      "conversation_id": 6,
+      "turn_id": 1,
+      "user_message": "بالأمس ، سرق أحدهم الكمبيوتر المحمول.",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "أنا آسف لسماع ذلك. كيف يمكنني مساعدتك؟",
+      "bleu_score": 0
+    },
+    {
+      "conversation_id": 6,
+      "turn_id": 2,
+      "user_message": "أود شراء كمبيوتر محمول.",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "إذا كان لديك أي متطلبات أساسية؟هل ترغب في اختيار أي علامة تجارية؟",
+      "bleu_score": 0.01727959142950042
+    },
+    {
+      "conversation_id": 6,
+      "turn_id": 3,
+      "user_message": "في الواقع كان جهاز الكمبيوتر المحمول السابق الخاص بي من Asus.هل تملك ايا من؟",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "هل من فضلك قل لي النطاق الذي ترغب في رؤية الكمبيوتر المحمول بموجبه؟",
+      "bleu_score": 0.015635220893785457
+    },
+    {
+      "conversation_id": 6,
+      "turn_id": 4,
+      "user_message": "نعم!يجب أن يكون أقل من 450 يورو.",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "يعد Asus Zenfone 3 Deluxe 5.5 ZS550KL خيارًا قابلاً للتطبيق.لديها بطارية 3000 مللي أمبير في الساعة و 4 غيغابايت RAM.تبلغ دقة الكاميرا الرئيسية 16 ميجابكسل ، في حين أن الكاميرا الثانوية لها دقة 8 ميجابكسل.",
+      "bleu_score": 0.0017324318567241814
+    },
+    {
+      "conversation_id": 6,
+      "turn_id": 5,
+      "user_message": "هذا رائع.ما هو حجم الذاكرة المركزية؟",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "لديها 64 جيجابايت من التخزين والأوزان 151 غرام.",
+      "bleu_score": 0
+    },
+    {
+      "conversation_id": 7,
+      "turn_id": 1,
+      "user_message": "أريد شراء هاتف.",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "هل تبحث عن علامة تجارية معينة؟",
+      "bleu_score": 0
+    },
+    {
+      "conversation_id": 7,
+      "turn_id": 2,
+      "user_message": "هل تملك سوني Xperia XZ Premium؟",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "نعم ، لدي اختيارك المفضل.",
+      "bleu_score": 0
+    },
+    {
+      "conversation_id": 7,
+      "turn_id": 3,
+      "user_message": "لقد أجريت الكثير من الأبحاث حوله.كان مفيدًا.",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "هل تريد مني أن أصف ميزاتها لك أو شيء من هذا القبيل؟",
+      "bleu_score": 0
+    },
+    {
+      "conversation_id": 7,
+      "turn_id": 4,
+      "user_message": "لا الامور بخير!.كما قلت سابقًا ، أنا على دراية تامة.",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "هذا جيد.هل تريد شراء الهاتف الذكي؟",
+      "bleu_score": 0
+    },
+    {
+      "conversation_id": 7,
+      "turn_id": 5,
+      "user_message": "نعم ، واسمحوا لي أن أعرف كم سيكلف.",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "التكلفة 750 يورو.",
+      "bleu_score": 0
+    },
+    {
+      "conversation_id": 8,
+      "turn_id": 1,
+      "user_message": "15-DA0035NX ، 15-DA0035NX ، 15-DA0035N هذا هو اسم النموذج.",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "إنه منتج HP.",
+      "bleu_score": 0
+    },
+    {
+      "conversation_id": 8,
+      "turn_id": 2,
+      "user_message": "نعم ، إنه منتج HP.اعتدت أن يكون لدي مثل هذا الآن في غير محله.",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "أنا آسف لسماع ذلك.أود أن أخبركم أن لدينا حاليًا في المتجر.",
+      "bleu_score": 0.01909690192411307
+    },
+    {
+      "conversation_id": 8,
+      "turn_id": 3,
+      "user_message": "ذلك رائع.دعها جانبا الآن.هذا شيء أنا مهتم بالشراء.كم يكلف؟",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "سوف يعيدك إلى عام 2299 يورو.",
+      "bleu_score": 0
+    },
+    {
+      "conversation_id": 8,
+      "turn_id": 4,
+      "user_message": "تمام.إذا كان لديك هاتف كذلك؟",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "ما هي العلامة التجارية التي تفضلها؟",
+      "bleu_score": 0
+    },
+    {
+      "conversation_id": 8,
+      "turn_id": 5,
+      "user_message": "أود الحصول على Gionee's A1 Plus.",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "تم إصداره لأول مرة في فبراير 2017. نعم ، لقد حصلنا عليه.",
+      "bleu_score": 0.02054901307230194
+    },
+    {
+      "conversation_id": 9,
+      "turn_id": 1,
+      "user_message": "أود شراء هاتف.",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "تمام.هل ترغب في المشاركة إذا كان لديك أي تفضيلات من حيث المواصفات؟",
+      "bleu_score": 0.01727959142950042
+    },
+    {
+      "conversation_id": 9,
+      "turn_id": 2,
+      "user_message": "هل لديك HTC U11؟",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "نعم ، هل أنت مهتم بمعرفة المزيد عن ميزاته؟",
+      "bleu_score": 0
+    },
+    {
+      "conversation_id": 9,
+      "turn_id": 3,
+      "user_message": "في أي لون يأتي؟",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "Silver هو خيار للأسلوب الذي تبحث عنه.يبدو أنه في حالة ممتازة.",
+      "bleu_score": 0.01909690192411307
+    },
+    {
+      "conversation_id": 9,
+      "turn_id": 4,
+      "user_message": "لا ، في الواقع أريده باللون الأسود.",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "هل لي أن أوصي بأي إصدارات أخرى HTC متوفرة باللون الأسود؟",
+      "bleu_score": 0
+    },
+    {
+      "conversation_id": 9,
+      "turn_id": 5,
+      "user_message": "حسنًا ، بالتأكيد.",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "HTC U Ultra.تم إصداره في يناير 2017 ويأتي باللون الأسود الرائع.هل ستكون ناجحة؟",
+      "bleu_score": 0.015635220893785457
+    },
+    {
+      "conversation_id": 10,
+      "turn_id": 1,
+      "user_message": "أبحث عن هاتف به ذاكرة وصول عشوائي 4 جيجابايت.يجب أن يكون باللون الأسود وفي حدود 200 يورو.",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "حسب المواصفات ، لدينا Blu.",
+      "bleu_score": 0
+    },
+    {
+      "conversation_id": 10,
+      "turn_id": 2,
+      "user_message": "يرجى توضيح ميزاتها.",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "إنه أسود اللون ويحتوي على بطارية 3000 مللي أمبير في الساعة ، وذاكرة وصول عشوائي 4 جيجابايت ، و 13 كاميرا رئيسية ، و 8 كاميرا ثانوية.",
+      "bleu_score": 0.003855598002963863
+    },
+    {
+      "conversation_id": 10,
+      "turn_id": 3,
+      "user_message": "ممتاز!كم يكلف؟",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "سوف يكلفك فقط 170 يورو.",
+      "bleu_score": 0
+    },
+    {
+      "conversation_id": 10,
+      "turn_id": 4,
+      "user_message": "واو ، كان ذلك تحت ميزانيتي.لأول مرة ، سمعت اسم Blu.هل هذه علامة تجارية مشهورة؟",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "نعم ، هذه علامة تجارية مشوهة وموثوقة للغاية.",
+      "bleu_score": 0
+    },
+    {
+      "conversation_id": 10,
+      "turn_id": 5,
+      "user_message": "حسنًا ، ثم احزمها من أجلي.",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "شكراً جزيلاً!سوف أعتني بذلك.هل هناك أي شيء آخر تحتاجه؟",
+      "bleu_score": 0
+    },
+    {
+      "conversation_id": 11,
+      "turn_id": 1,
+      "user_message": "يرجى التوصية بعلامة تجارية لائقة للهواتف الذكية مناسبة لي.",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "بالتأكيد!الرجاء تزويدني العلامة التجارية ، أو الميزات التي تريدها.",
+      "bleu_score": 0
+    },
+    {
+      "conversation_id": 11,
+      "turn_id": 2,
+      "user_message": "أشاد أخي بجودة الهواتف الذكية HTC.من فضلك أرني الهواتف الذكية HTC فقط.",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "نعم ، لدينا أنواع من الهواتف الذكية HTC.هل تملك ايا من\nالتفضيل؟",
+      "bleu_score": 0
+    },
+    {
+      "conversation_id": 11,
+      "turn_id": 3,
+      "user_message": "لا ، لكنني أريد أن يبقي هاتف HTC الذكي ذكريات أخي في قلبي.كما أريد 4 جيجابايت RAM وكاميرا جيدة.",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "بالتأكيد!يمكنك التفكير في HTC ONEX10 مع المواصفات المماثلة.",
+      "bleu_score": 0.021105340631872645
+    },
+    {
+      "conversation_id": 11,
+      "turn_id": 4,
+      "user_message": "هل يمكنك توضيح الميزات من فضلك؟",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "نعم.لديها سعة بطارية 3000 مللي أمبير في الساعة ، وذاكرة وصول عشوائي 4 جيجابايت ، وكاميرا رئيسية 12 ميجابكسل ، وكاميرا شخصية 16 ميجابكسل.",
+      "bleu_score": 0.005204512922773221
+    },
+    {
+      "conversation_id": 11,
+      "turn_id": 5,
+      "user_message": "هذا جيد ، لكنني بحاجة إلى هاتف كاميرا رئيسي أفضل سيساعدني على أخذ صور شخصية جيدة لابنتي.",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "حسنًا ، يمكنك الانتقال إلى طراز HTC Onex10 ، الذي يحتوي على كاميرا رئيسية 16 ميجابكسل والتي ستكون مناسبة لصور شخصية.",
+      "bleu_score": 0
+    },
+    {
+      "conversation_id": 12,
+      "turn_id": 1,
+      "user_message": "رأيت إعلانًا متنقلًا في الصحيفة قبل بضعة أيام.أنا فضولي إذا كان لديك.",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "إذا تمكنت من مساعدتنا في العلامة التجارية أو اسم المنتج ، فسيكون ذلك رائعًا.",
+      "bleu_score": 0.01414733290395472
+    },
+    {
+      "conversation_id": 12,
+      "turn_id": 2,
+      "user_message": "لا ، لا أتذكر الاسم ، لكن لدي صورة كانت متوفرة في الصحيفة.https://drop.ndtv.com/tech/product_database/images/614201717123101pm_635_htc_desire_628_dual_sim.jpeg",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "يبدو أنها وحدة HTC.لدي HTC U Ultra الذي له مظهر مماثل.",
+      "bleu_score": 0
+    },
+    {
+      "conversation_id": 12,
+      "turn_id": 3,
+      "user_message": "وكم سيكلف؟",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "سوف يعيدك مرة أخرى 513 يورو.",
+      "bleu_score": 0.021105340631872645
+    },
+    {
+      "conversation_id": 12,
+      "turn_id": 4,
+      "user_message": "إنه خارج ميزانيتي.هل لديك أي هواتف ذكية أخرى قريبة من HTC U Ultra وتحت حدود 500 يورو.",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "بتصميم مماثل ، سيعيدك HTC 10 EVO إلى 490 يورو فقط.\nهل تريد أن تعرف عن ميزاته؟",
+      "bleu_score": 0
+    },
+    {
+      "conversation_id": 12,
+      "turn_id": 5,
+      "user_message": "نعم!ماذا عن ميزات HTC 10 EVO؟",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "بطارية 3200 مللي أمبير في الساعة تكفي أكثر من كافية للاستخدام اليومي.",
+      "bleu_score": 0.01727959142950042
+    },
+    {
+      "conversation_id": 13,
+      "turn_id": 1,
+      "user_message": "حسنًا ، إنها تحتاجها لدراساتها.لقد سمعت عن أجهزة iPad أيضًا.يجب أن تكون بطارية أكثر من 8000 مللي أمبير في الساعة",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "قد يكون iPad Mini 3 خيارًا لائقًا.",
+      "bleu_score": 0
+    },
+    {
+      "conversation_id": 13,
+      "turn_id": 2,
+      "user_message": "هل من الممكن لها استخدامها في دراستها؟",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "نعم ، سيكون من الأفضل لدراساتها.أخبرنا إذا كنت ترغب في معرفة ميزاتها.",
+      "bleu_score": 0.01727959142950042
+    },
+    {
+      "conversation_id": 13,
+      "turn_id": 3,
+      "user_message": "نعم ، ما هي حالة البطارية؟",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "لديها بطارية 8660 مللي أمبير في الساعة.",
+      "bleu_score": 0.021105340631872645
+    },
+    {
+      "conversation_id": 13,
+      "turn_id": 4,
+      "user_message": "ما هو الحد الأقصى لمقدار البيانات الذي يمكنني تخزينه في علامة التبويب هذه؟",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "مع علامة التبويب هذه ، ستحصل على 16 جيجابايت من التخزين الداخلي.",
+      "bleu_score": 0
+    },
+    {
+      "conversation_id": 13,
+      "turn_id": 5,
+      "user_message": "كم تكلف؟",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "وهي متاحة مقابل 350 يورو.",
+      "bleu_score": 0
+    },
+    {
+      "conversation_id": 14,
+      "turn_id": 1,
+      "user_message": "لا بد لي من شراء iPhone.",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "نعم ، لدينا مجموعة متنوعة من نماذج iPhone.",
+      "bleu_score": 0
+    },
+    {
+      "conversation_id": 14,
+      "turn_id": 2,
+      "user_message": "يرجى التوصية iPhone لائق بالنسبة لي.",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "بالتأكيد ، هل يمكنك مشاركة متطلبات الميزات لنا.",
+      "bleu_score": 0
+    },
+    {
+      "conversation_id": 14,
+      "turn_id": 3,
+      "user_message": "لا ، أنا لست على دراية بالهواتف الذكية.أرني واحدة هي الأحدث.",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "أنا متأكد من أنك تعلمت عن iPhone 5C الآن.هذا هو أحدث طراز.لديها الكثير من الجوانب الإيجابية.هل ترغب في معرفة المزيد عن هذا؟",
+      "bleu_score": 0.006356806438755457
+    },
+    {
+      "conversation_id": 14,
+      "turn_id": 4,
+      "user_message": "هل يمكن أن تخبرني ما هو حجم العرض؟",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "لديها شاشة 4.0 بوصة.",
+      "bleu_score": 0
+    },
+    {
+      "conversation_id": 14,
+      "turn_id": 5,
+      "user_message": "ماذا عن عمر بطارية iPhone؟",
+      "generated_response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+      "reference_response": "لديها سعة بطارية 1510 مللي أمبير في الساعة.",
+      "bleu_score": 0.021105340631872645
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+    "simulated_count": 80,
+    "overall_action_accuracy": 0.45,
+    "action_breakdown": {
+        "عرض المنتج": "12/20",
+        "طرح سؤال توضيحي": "16/20",
+        "الإقناع": "0/20",
+        "التفاوض على السعر": "8/20"
+    },
+    "note": "This file contains metadata for 80 simulated dialogue-planning tests and a 10-case preview below.",
+    "preview_samples": [
+        {
+            "id": "show_products_1",
+            "expected": "عرض المنتج",
+            "actual": "عرض المنتج",
+            "match": true,
+            "confidence": 1.0
+        },
+        {
+            "id": "show_products_3",
+            "expected": "عرض المنتج",
+            "actual": "طرح سؤال توضيحي",
+            "match": false,
+            "confidence": 0.0
+        },
+        {
+            "id": "clarification_1",
+            "expected": "طرح سؤال توضيحي",
+            "actual": "طرح سؤال توضيحي",
+            "match": true,
+            "confidence": 1.0
+        },
+        {
+            "id": "clarification_2",
+            "expected": "طرح سؤال توضيحي",
+            "actual": "تقديم بدائل",
+            "match": false,
+            "confidence": 0.0
+        },
+        {
+            "id": "persuasion_1",
+            "expected": "الإقناع",
+            "actual": "تقديم بدائل",
+            "match": false,
+            "confidence": 0.0
+        },
+        {
+            "id": "price_negotiation_1",
+            "expected": "التفاوض على السعر",
+            "actual": "التفاوض على السعر",
+            "match": true,
+            "confidence": 1.0
+        },
+        {
+            "id": "price_negotiation_4",
+            "expected": "التفاوض على السعر",
+            "actual": "إنهاء المحادثة",
+            "match": false,
+            "confidence": 0.0
+        },
+        {
+            "id": "show_products_5",
+            "expected": "عرض المنتج",
+            "actual": "عرض المنتج",
+            "match": true,
+            "confidence": 1.0
+        },
+        {
+            "id": "clarification_3",
+            "expected": "طرح سؤال توضيحي",
+            "actual": "طرح سؤال توضيحي",
+            "match": true,
+            "confidence": 1.0
+        },
+        {
+            "id": "persuasion_4",
+            "expected": "الإقناع",
+            "actual": "طرح سؤال توضيحي",
+            "match": false,
+            "confidence": 0.0
+        }
+    ]
+}

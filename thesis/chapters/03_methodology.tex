@@ -1,0 +1,913 @@
+\chapter{Methodology}
+\label{chap:methodology}
+
+This chapter presents the detailed methodology of our multi-agent Arabic e-commerce negotiation framework. We begin with an overview of the system architecture, then describe each agent's responsibilities, communication protocols, and algorithmic approaches. We also formalize the action space for dialogue planning and explain the persona modeling mechanisms that enable adaptive persuasion strategies.
+
+\section{System Architecture Overview}
+
+Our system adopts a pipeline-based multi-agent architecture where specialized agents sequentially process user input and incrementally build the system response. This design philosophy prioritizes interpretability, maintainability, and modularity over end-to-end optimization. Each agent has a well-defined responsibility, consumes inputs from previous agents, and produces outputs for downstream agents.
+
+Figure \ref{fig:architecture} illustrates the overall architecture. When a buyer utterance arrives, it flows through the following pipeline:
+
+\begin{enumerate}
+    \item \textbf{User Intent Generator} extracts structured intent (slot-value pairs) from Arabic text
+    \item \textbf{Image Understanding Agent} detects and processes product images from URLs using Florence-2
+    \item \textbf{Text Understanding Agent} enhances slot extraction with seller perspective reasoning and merges image-derived information
+    \item \textbf{Product Matching Agent} queries the product database with flexible matching
+    \item \textbf{Persona Tracking Agent (Buyer)} maintains and updates buyer persona
+    \item \textbf{Persona Tracking Agent (Seller)} tracks seller state and negotiation progress
+    \item \textbf{Dialogue Planning Agent} selects optimal action based on context
+    \item \textbf{Persuasion Strategy Agent} determines persuasion techniques to apply
+    \item \textbf{Response Generation Agent} produces natural Arabic response
+\end{enumerate}
+
+Each agent maintains its own state and communicates through structured JSON interfaces. This explicit structure enables independent development, testing, and replacement of agents without affecting the entire system.
+
+\subsection{Design Principles}
+
+Our architecture adheres to several key design principles:
+
+\textbf{Separation of Concerns:} Each agent handles a specific aspect of the negotiation process. Intent understanding is separate from product matching, which is separate from dialogue planning. This modularity enables focused optimization and easier debugging.
+
+\textbf{Explicit State Management:} Rather than relying on implicit LLM memory, we maintain explicit state representations (buyer persona, seller state, conversation history). This ensures consistent behavior and enables state inspection for debugging.
+
+\textbf{Structured Communication:} Agents communicate through well-defined JSON schemas rather than free-form text. This reduces ambiguity and enables type checking and validation.
+
+\textbf{Fallback Mechanisms:} Each agent implements graceful degradation when faced with unexpected inputs. For example, if intent extraction fails, the system defaults to asking clarification questions.
+
+\textbf{Extensibility:} New agents can be added to the pipeline without modifying existing agents. New persuasion strategies or matching algorithms can be integrated by extending specific agents.
+
+\section{Agent Descriptions and Responsibilities}
+
+\subsection{User Intent Generator}
+
+\subsubsection{Responsibility}
+The User Intent Generator extracts structured intent from Arabic buyer utterances, identifying product attributes (brand, color, price, RAM, camera) and user goals (search, compare, negotiate).
+
+\subsubsection{Input}
+\begin{itemize}
+    \item \texttt{user\_message}: Raw Arabic text from buyer
+    \item \texttt{conversation\_history}: Previous turns for context (optional)
+\end{itemize}
+
+\subsubsection{Output}
+\begin{verbatim}
+{
+    "Brand": "Samsung",
+    "Colour": "Blue", 
+    "Price": "Less than 500 dollars",
+    "RAM": "",
+    "Camera": "",
+    "intent_type": "product_search"
+}
+\end{verbatim}
+
+\subsubsection{Algorithm}
+The agent uses few-shot prompting with AraGPT to extract slot values:
+
+\begin{algorithm}
+\caption{Intent Extraction with AraGPT}
+\begin{algorithmic}[1]
+\STATE \textbf{Input:} user\_message, few\_shot\_examples
+\STATE \textbf{Output:} intent\_dict
+\STATE prompt $\leftarrow$ construct\_prompt(few\_shot\_examples, user\_message)
+\STATE response $\leftarrow$ AraGPT.generate(prompt, max\_tokens=150)
+\STATE intent\_dict $\leftarrow$ parse\_json(response)
+\STATE \textbf{if} parsing fails \textbf{then}
+\STATE \quad intent\_dict $\leftarrow$ extract\_with\_regex(response)
+\STATE \textbf{end if}
+\STATE \textbf{return} intent\_dict
+\end{algorithmic}
+\end{algorithm}
+
+The prompt template includes examples of Arabic utterances paired with their corresponding JSON slot representations. The model learns to map natural language expressions (e.g., "أقل من 500 دولار") to structured values (e.g., \texttt{Price: "<500"}).
+
+\subsection{Image Understanding Agent}
+
+\subsubsection{Responsibility}
+The Image Understanding Agent enriches the intent extraction process by analyzing product images that buyers may share. When a buyer message contains a URL (commonly from image hosting services or messaging apps), this agent downloads the image and extracts visual product attributes including brand, model name, color, and device type (phone, laptop, tablet, etc.). This multimodal capability enables buyers to show the exact product they want rather than describing it verbally, reducing ambiguity and improving matching accuracy.
+
+\subsubsection{Input}
+\begin{itemize}
+    \item \texttt{user\_message}: Raw Arabic text that may contain image URLs
+    \item \texttt{url\_pattern}: Regular expression to detect URLs (http://, https://, www.)
+\end{itemize}
+
+\subsubsection{Output}
+\begin{verbatim}
+{
+    "has_image": true,
+    "image_url": "https://example.com/phone.jpg",
+    "extracted_attributes": {
+        "Brand": "iPhone",
+        "Model": "14 Pro",
+        "Colour": "white",
+        "DeviceType": "phone"
+    },
+    "confidence": 0.92
+}
+\end{verbatim}
+
+\subsubsection{Algorithm}
+The agent uses a fine-tuned Florence-2 vision-language model for product attribute extraction:
+
+\begin{algorithm}
+\caption{Image Understanding with Florence-2}
+\begin{algorithmic}[1]
+\STATE \textbf{Input:} user\_message
+\STATE \textbf{Output:} image\_understanding\_result
+\STATE urls $\leftarrow$ extract\_urls(user\_message)
+\STATE \textbf{if} urls is empty \textbf{then}
+\STATE \quad \textbf{return} \{has\_image: false\}
+\STATE \textbf{end if}
+\STATE image $\leftarrow$ download\_image(urls[0])  \COMMENT{Process first URL}
+\STATE \textbf{if} download fails \textbf{then}
+\STATE \quad \textbf{return} \{has\_image: false, error: "download\_failed"\}
+\STATE \textbf{end if}
+\STATE image $\leftarrow$ preprocess(image)  \COMMENT{Resize, normalize}
+\STATE prompt $\leftarrow$ "Extract product attributes: brand, model, color, device type"
+\STATE attributes $\leftarrow$ Florence2Model.generate(image, prompt)
+\STATE parsed\_attrs $\leftarrow$ parse\_attributes(attributes)
+\STATE confidence $\leftarrow$ compute\_confidence(attributes)
+\STATE \textbf{return} \{has\_image: true, image\_url: urls[0], extracted\_attributes: parsed\_attrs, confidence: confidence\}
+\end{algorithmic}
+\end{algorithm}
+
+\subsubsection{Florence-2 Fine-Tuning}
+Florence-2 is Microsoft's unified vision-language foundation model \cite{florence2_2024} that supports multiple vision tasks through a single sequence-to-sequence interface. Unlike task-specific vision models, Florence-2 enables flexible prompt-based interaction, allowing domain-specific adaptation without separate classification heads.
+
+\textbf{Training Data Composition:} We fine-tune on 10,000+ e-commerce product images: 6,500 mobile phones, 2,000 laptops, 1,000 tablets, 500 accessories spanning 50+ brands (Apple, Samsung, Xiaomi, Huawei, OnePlus, etc.). Data exhibits diverse backgrounds (product catalogs, user-generated, outdoor), angles (0--30 degrees), lighting conditions (studio, natural, dim), and occlusions. Annotations include structured JSON with attributes in both Arabic and English to support code-switching common in bilingual contexts.
+
+\textbf{Fine-Tuning Methodology:} We employ parameter-efficient LoRA (Low-Rank Adaptation) with rank $r=8$ and alpha $=16$ applied to all query/value projections in vision and language transformer layers. The 230M-parameter Florence-2-base model is trained with learning rate $5 \times 10^{-4}$, batch size 32 (effective 128 with gradient accumulation), for 10 epochs with early stopping on validation F1-score with patience 3 epochs. Training uses AdamW optimizer with standard hyperparameters and uses 768$\times$768 pixel input resolution with random crop and flip augmentation.
+
+\textbf{Performance Results (on 1,500-image test set):}
+\begin{itemize}
+    \item \textbf{Brand Recognition Accuracy:} 89\% (vs. 75\% for CNN baseline ResNet-50)
+    \item \textbf{Model Identification:} 85\% exact match accuracy for device models
+    \item \textbf{Color Detection:} 92\% accuracy (vs. 84\% for CNN baseline)
+    \item \textbf{Device Type Classification:} 96\% multi-class accuracy (phone/laptop/tablet/accessory)
+    \item \textbf{Micro-averaged F1:} 0.88 across all attributes combined
+    \item \textbf{Robustness (out-of-distribution):} 82\% brand accuracy on unseen backgrounds; 84\% on extreme angles
+\end{itemize}
+
+\textbf{Comparison to CNN Baseline:} The previous thesis employed ResNet-50 with separate classification heads for each attribute. Florence-2 provides significant advantages: (1) unified architecture handling all attributes simultaneously, (2) stronger generalization from vision-language pre-training vs. ImageNet alone, (3) prompt-based flexibility to query new attributes without retraining, (4) 14\% absolute improvement in brand accuracy and 8\% in color detection, (5) generated textual descriptions provide interpretable explanations rather than just class labels.
+
+\subsubsection{Multimodal Fusion Strategy}
+The Image Understanding Agent runs in parallel with the User Intent Generator. The Text Understanding Agent merges information from both sources using confidence-weighted fusion:
+
+\begin{algorithm}
+\caption{Multimodal Attribute Fusion}
+\begin{algorithmic}[1]
+\STATE \textbf{Input:} text\_intent, image\_attributes, confidence\_threshold = 0.85
+\STATE merged\_attributes $\leftarrow$ initialize\_with(text\_intent)
+\STATE \textbf{for each} attribute in image\_attributes \textbf{do}
+\STATE \quad \textbf{if} image\_attributes[attribute].confidence $>$ threshold \textbf{then}
+\STATE \quad \quad // Override text with high-confidence visual information
+\STATE \quad \quad merged\_attributes[attribute] $\leftarrow$ image\_attributes[attribute].value
+\STATE \quad \textbf{else if} attribute $\notin$ merged\_attributes \textbf{then}
+\STATE \quad \quad // Add new attribute from image if not in text
+\STATE \quad \quad merged\_attributes[attribute] $\leftarrow$ image\_attributes[attribute].value
+\STATE \quad \textbf{end if}
+\STATE \textbf{end for}
+\STATE \textbf{return} merged\_attributes
+\end{algorithmic}
+\end{algorithm}
+
+\noindent The threshold-based approach leverages complementary modalities: text naturally expresses abstract preferences (``computer for work'', ``needs long battery'') while images provide precise visual attributes (exact color, device form factor). By prioritizing high-confidence visual outputs, we avoid ambiguity from linguistic descriptions while still using text for preference expression and context not visible in images (price budget, use case urgency).
+
+\subsection{Text Understanding Agent}
+
+\subsubsection{Responsibility}
+The Text Understanding Agent performs enhanced slot extraction with seller perspective reasoning, identifying not just what the buyer said but what information is still needed for effective product matching. Additionally, it merges information from the Image Understanding Agent with text-based intent extraction, resolving conflicts and prioritizing high-confidence visual attributes.
+
+\subsubsection{Input}
+\begin{itemize}
+    \item \texttt{user\_message}: Raw Arabic text
+    \item \texttt{intent}: Extracted intent from User Intent Generator
+    \item \texttt{image\_understanding}: Results from Image Understanding Agent (optional)
+\end{itemize}
+
+\subsubsection{Output}
+\begin{verbatim}
+{
+    "filled_slots": ["Brand", "Colour", "Price"],
+    "missing_slots": ["RAM", "Camera"],
+    "ambiguous_slots": [],
+    "confidence_scores": {
+        "Brand": 0.95,
+        "Colour": 0.88,
+        "Price": 0.92
+    }
+}
+\end{verbatim}
+
+\subsubsection{Algorithm}
+The agent analyzes which slots are sufficiently specified for product matching:
+
+\begin{algorithm}
+\caption{Text Understanding Analysis}
+\begin{algorithmic}[1]
+\STATE \textbf{Input:} intent, product\_schema
+\STATE \textbf{Output:} understanding\_analysis
+\STATE filled\_slots $\leftarrow$ [slot for slot in intent if intent[slot] $\neq$ ""]
+\STATE missing\_slots $\leftarrow$ [slot for slot in product\_schema if slot not in filled\_slots]
+\STATE ambiguous\_slots $\leftarrow$ identify\_ambiguity(intent)
+\STATE confidence\_scores $\leftarrow$ compute\_confidence(intent, linguistic\_features)
+\STATE \textbf{return} \{filled\_slots, missing\_slots, ambiguous\_slots, confidence\_scores\}
+\end{algorithmic}
+\end{algorithm}
+
+Ambiguity detection uses heuristics such as presence of multiple possible interpretations (e.g., "أزرق" could refer to multiple blue shades) or vague quantifiers (e.g., "رخيص" without specific price).
+
+\subsection{Product Matching Agent}
+
+\subsubsection{Responsibility}
+The Product Matching Agent queries the product database using flexible matching strategies, applying constraint relaxation when exact matches are unavailable.
+
+\subsubsection{Input}
+\begin{itemize}
+    \item \texttt{filter\_criteria}: Structured query from intent
+    \item \texttt{matching\_strategy}: "strict" or "flexible"
+\end{itemize}
+
+\subsubsection{Output}
+\begin{verbatim}
+{
+    "products": [list of matching products],
+    "total_count": 16,
+    "match_quality": "exact" | "partial" | "relaxed",
+    "relaxed_constraints": ["Colour"]
+}
+\end{verbatim}
+
+\subsubsection{Algorithm}
+The matching algorithm implements a staged relaxation strategy:
+
+\begin{algorithm}
+\caption{Flexible Product Matching}
+\begin{algorithmic}[1]
+\STATE \textbf{Input:} filter\_criteria, database
+\STATE \textbf{Output:} products, match\_quality
+\STATE products $\leftarrow$ query\_database(filter\_criteria, match\_mode="exact")
+\STATE \textbf{if} len(products) $>$ 0 \textbf{then}
+\STATE \quad \textbf{return} products, "exact"
+\STATE \textbf{end if}
+\STATE // Stage 1: Relax price constraint
+\STATE relaxed\_criteria $\leftarrow$ filter\_criteria with price\_tolerance=+10\%
+\STATE products $\leftarrow$ query\_database(relaxed\_criteria)
+\STATE \textbf{if} len(products) $>$ 0 \textbf{then}
+\STATE \quad \textbf{return} products, "partial"
+\STATE \textbf{end if}
+\STATE // Stage 2: Relax color constraint
+\STATE relaxed\_criteria $\leftarrow$ relaxed\_criteria without color
+\STATE products $\leftarrow$ query\_database(relaxed\_criteria)
+\STATE \textbf{return} products, "relaxed"
+\end{algorithmic}
+\end{algorithm}
+
+The relaxation hierarchy prioritizes essential attributes (brand, general price range) over preferences (exact color, minor features). The match quality indicator is passed to downstream agents to inform dialogue planning (e.g., "relaxed" matches trigger explanation of why exact matches are unavailable).
+
+\subsection{Persona Tracking Agent (Buyer)}
+
+\subsubsection{Responsibility}
+The Buyer Persona Tracking Agent maintains a dynamic representation of buyer state including preferences, communication style, urgency, and full conversation history.
+
+\subsubsection{State Structure}
+\begin{verbatim}
+{
+    "preferences": {
+        "Brand": "سامسونج",
+        "Colour": "أزرق",
+        "Price": "< 500"
+    },
+    "communication_style": "formal" | "casual",
+    "urgency_level": "high" | "medium" | "low",
+    "price_sensitivity": "high" | "medium" | "low",
+    "history": [
+        {
+            "timestamp": "2025-10-06T15:26:53",
+            "message": "أريد هاتف سامسونج أزرق",
+            "intent": {...},
+            "speaker": "buyer"
+        }
+    ],
+    "established_requirements": {
+        "Brand": "سامسونج",
+        "Colour": "أزرق"
+    }
+}
+\end{verbatim}
+
+\subsubsection{Update Algorithm}
+The persona is updated after each buyer utterance:
+
+\begin{algorithm}
+\caption{Buyer Persona Update}
+\begin{algorithmic}[1]
+\STATE \textbf{Input:} user\_message, intent, current\_persona
+\STATE \textbf{Output:} updated\_persona
+\STATE // Update established requirements
+\STATE \textbf{for each} slot in intent \textbf{do}
+\STATE \quad \textbf{if} intent[slot] $\neq$ "" \textbf{then}
+\STATE \quad \quad established\_requirements[slot] $\leftarrow$ intent[slot]
+\STATE \quad \textbf{end if}
+\STATE \textbf{end for}
+\STATE // Detect communication style
+\STATE style $\leftarrow$ analyze\_formality(user\_message)
+\STATE // Infer urgency from language cues
+\STATE urgency $\leftarrow$ detect\_urgency(user\_message, history)
+\STATE // Infer price sensitivity
+\STATE price\_sensitivity $\leftarrow$ analyze\_price\_mentions(user\_message, history)
+\STATE // Prevent duplicate messages in history
+\STATE \textbf{if} history is empty OR history[-1].message $\neq$ user\_message \textbf{then}
+\STATE \quad history.append(\{timestamp, user\_message, intent, speaker="buyer"\})
+\STATE \textbf{end if}
+\STATE \textbf{return} updated\_persona
+\end{algorithmic}
+\end{algorithm}
+
+Communication style analysis uses linguistic features such as use of formal vs. colloquial vocabulary, presence of politeness markers, and sentence complexity. Urgency detection looks for temporal expressions ("اليوم", "الآن", "بسرعة") and imperative constructions. Price sensitivity is inferred from emphasis on budget constraints and reactions to price information.
+
+\subsection{Persona Tracking Agent (Seller)}
+
+\subsubsection{Responsibility}
+The Seller Persona Tracking Agent maintains seller state including products presented, negotiation progress, and strategy history.
+
+\subsubsection{State Structure}
+\begin{verbatim}
+{
+    "slots_progress": {
+        "Brand": "سامسونج",
+        "Colour": "أزرق",
+        "Price": "< 500"
+    },
+    "products_presented": [
+        {product1}, {product2}, ...
+    ],
+    "offers_made": [
+        {
+            "product_id": "samsung_s5_sport",
+            "price": 500,
+            "timestamp": "2025-10-06T15:27:10"
+        }
+    ],
+    "negotiation_stage": "information_gathering" | 
+                         "product_presentation" | 
+                         "negotiation" | 
+                         "closing",
+    "action_history": [
+        {
+            "action": "ASK_CLARIFY",
+            "timestamp": "2025-10-06T15:27:05"
+        }
+    ]
+}
+\end{verbatim}
+
+\subsubsection{Update Algorithm}
+The seller state tracks what has been offered and what stage of negotiation is active:
+
+\begin{algorithm}
+\caption{Seller State Update}
+\begin{algorithmic}[1]
+\STATE \textbf{Input:} action, products, current\_seller\_state
+\STATE \textbf{Output:} updated\_seller\_state
+\STATE // Update products presented / offers made
+\STATE \textbf{if} action == "MAKE\_OFFER" \textbf{then}
+\STATE \quad products\_presented.extend(products)
+\STATE \quad offers\_made.append(\{product, price, timestamp\})
+\STATE \textbf{end if}
+\STATE // Update negotiation stage
+\STATE stage $\leftarrow$ infer\_stage(action\_history, slots\_progress)
+\STATE negotiation\_stage $\leftarrow$ stage
+\STATE // Record action
+\STATE action\_history.append(\{action, timestamp\})
+\STATE \textbf{return} updated\_seller\_state
+\end{algorithmic}
+\end{algorithm}
+
+Negotiation stage inference follows a state machine: information\_gathering (few slots filled, asking clarification) $\rightarrow$ product\_presentation (sufficient information, showing products) $\rightarrow$ negotiation (buyer expressing concerns, counteroffers) $\rightarrow$ closing (buyer showing purchase intent).
+
+\subsection{Dialogue Planning Agent}
+
+\subsubsection{Responsibility}
+The Dialogue Planning Agent selects the most appropriate action from the action space based on conversation state, buyer persona, and available products.
+
+\subsubsection{Action Space}
+We define four high-level dialogue actions:
+
+\begin{itemize}
+    \item \textbf{ASK\_CLARIFY}: Request missing information or resolve ambiguity
+    \item \textbf{MAKE\_OFFER}: Propose a concrete product from the database (with price and attributes)
+    \item \textbf{COUNTER\_OFFER}: Suggest alternatives or modified deals (upsell/downsell)
+    \item \textbf{PERSUADE}: Apply persuasive language or justification to influence buyer decision
+    \item \textbf{ACCEPT\_BUYER}: Confirm and accept a buyer's proposal (finalize deal)
+    \item \textbf{REJECT}: Politely refuse or indicate that constraints cannot be satisfied
+    \item \textbf{TERMINATE}: End negotiation with no deal when further conversation is unlikely
+\end{itemize}
+
+Each action has preconditions and effects that guide selection.
+
+\subsubsection{Input}
+\begin{verbatim}
+{
+    "slots": {...},
+    "products_count": 16,
+    "buyer_persona": {...},
+    "seller_state": {...}
+}
+\end{verbatim}
+
+\subsubsection{Output}
+\begin{verbatim}
+{
+    "action": "MAKE_OFFER",
+    "reasoning": "Sufficient information available, multiple products match",
+    "parameters": {
+        "products_to_offer": 3,
+        "emphasis": ["price", "features"]
+    }
+}
+\end{verbatim}
+
+\subsubsection{Selection Algorithm and Hierarchical Decision Logic}
+The planning algorithm implements stage-aware, rule-based decision-making augmented with LLM reasoning for ambiguous cases:
+
+\begin{algorithm}
+\caption{Dialogue Action Selection with Stage Inference}
+\begin{algorithmic}[1]
+\STATE \textbf{Input:} slots, products\_count, buyer\_persona, seller\_state, conversation\_history
+\STATE \textbf{Output:} selected\_action, confidence, parameters
+\STATE filled\_count $\leftarrow$ count\_filled\_slots(slots)
+\STATE stage $\leftarrow$ infer\_negotiation\_stage(seller\_state.action\_history)  
+\STATE // Possible values: information\_gathering, product\_presentation, negotiation, closing
+\STATE 
+\STATE // Decision 1: Insufficient information gathered
+\STATE \textbf{if} filled\_count $<$ MIN\_REQUIRED\_SLOTS \textbf{then}
+\STATE \quad critical\_slots $\leftarrow$ identify\_missing\_critical(slots, filled\_count, stage)
+\STATE \quad \textbf{return} ``ASK\_CLARIFY'', high\_confidence, \{ask\_about: critical\_slots\}
+\STATE \textbf{end if}
+\STATE 
+\STATE // Decision 2: No products match buyer requirements
+\STATE \textbf{if} products\_count == 0 \textbf{then}
+\STATE \quad \textbf{if} buyer\_persona.price\_sensitivity == ``high'' \textbf{then}
+\STATE \quad \quad \textbf{return} ``COUNTER\_OFFER'', medium\_confidence, \{relax\_price: 10\%\}
+\STATE \quad \textbf{else}
+\STATE \quad \quad \textbf{return} ``ASK\_CLARIFY'', high\_confidence, \{clarify: flexible\_attributes\}
+\STATE \quad \textbf{end if}
+\STATE \textbf{end if}
+\STATE 
+\STATE // Decision 3: Products available, none presented yet
+\STATE \textbf{if} products\_count $>$ 0 AND len(seller\_state.products\_presented) == 0 \textbf{then}
+\STATE \quad top\_products $\leftarrow$ rank\_by\_relevance(products, slots, buyer\_persona)
+\STATE \quad \textbf{return} ``MAKE\_OFFER'', high\_confidence, \{products: top\_products[0:3]\}
+\STATE \textbf{end if}
+\STATE 
+\STATE // Decision 4: In negotiation phase with buyer resistance
+\STATE \textbf{if} stage == ``negotiation'' \textbf{then}
+\STATE \quad \textbf{if} detect\_price\_concern(buyer\_persona, history) \textbf{then}
+\STATE \quad \quad cheaper\_options $\leftarrow$ filter\_by\_price(products, buyer\_persona.budget * 0.9)
+\STATE \quad \quad \textbf{return} ``COUNTER\_OFFER'', medium\_confidence, \{cheaper\_alternatives: cheaper\_options\}
+\STATE \quad \textbf{else if} detect\_feature\_questions(history) \textbf{then}
+\STATE \quad \quad \textbf{return} ``PERSUADE'', medium\_confidence, \{emphasize: feature\_priorities\}
+\STATE \quad \textbf{end if}
+\STATE \textbf{end if}
+\STATE 
+\STATE // Decision 5: Buyer shows clear purchase intent
+\STATE \textbf{if} buyer\_shows\_purchase\_intent(buyer\_persona, history) \textbf{then}
+\STATE \quad recommended\_product $\leftarrow$ select\_best\_match(products, slots, buyer\_history)
+\STATE \quad \textbf{return} ``ACCEPT\_BUYER'', high\_confidence, \{finalize: recommended\_product\}
+\STATE \textbf{end if}
+\STATE 
+\STATE // Fallback: Use LLM for complex edge cases
+\STATE context\_json $\leftarrow$ serialize(slots, products\_count, buyer\_persona, stage)
+\STATE llm\_response $\leftarrow$ AraGPT.generate(structured\_prompt(context\_json))
+\STATE action, confidence $\leftarrow$ parse\_json(llm\_response)
+\STATE \textbf{return} action, confidence, extract\_parameters(llm\_response)
+\end{algorithmic}
+\end{algorithm}
+
+\noindent \textbf{Key Decision Parameters:}
+\begin{itemize}
+    \item \texttt{MIN\_REQUIRED\_SLOTS}: Minimum 2 filled slots (default: Brand + Price)
+    \item \texttt{Negotiation Stage Inference}: Determined by action history pattern (ASK patterns $\rightarrow$ gathering, MAKE\_OFFER patterns $\rightarrow$ presentation, COUNTER/PERSUADE patterns $\rightarrow$ negotiation)
+    \item \texttt{Price Concern Detection}: Keyword detection for ``غالي'' (expensive), ``خصم'' (discount), ``تخفيف'' (reduce) with high statistical weight
+    \item \texttt{Feature Question Detection}: Repeated queries about specific attributes (camera, RAM, battery) indicating focus areas
+    \item \texttt{Purchase Intent Signals}: Positive responses to offers (``حسناً'' / OK), agreement on prices, requests for next steps
+\end{itemize}
+
+\noindent \textbf{Confidence Scoring:} High-confidence (0.9+) rule-based actions execute immediately for common scenarios. Medium-confidence (0.6--0.8) LLM-based actions handle ambiguous situations where multiple valid actions are plausible, enabling graceful degradation and transparent decision-making.
+
+\subsection{Persuasion Strategy Agent}
+
+\subsubsection{Responsibility}
+The Persuasion Strategy Agent determines when and how to apply persuasion techniques based on buyer persona and conversation context.
+
+\subsubsection{Persuasion Strategies}
+We implement several evidence-based persuasion strategies from sales literature \cite{salesagent2024, keizer2017persuasion}:
+
+\begin{itemize}
+    \item \textbf{Feature Emphasis}: Highlight product features matching buyer priorities
+    \item \textbf{Upselling}: Suggest higher-priced alternatives with better value proposition
+    \item \textbf{Downselling}: Offer budget-friendly alternatives when price is a barrier
+    \item \textbf{Social Proof}: Mention popularity or ratings (when available)
+    \item \textbf{Scarcity}: Indicate limited availability (ethically, when true)
+    \item \textbf{Value Framing}: Emphasize long-term value vs. upfront cost
+\end{itemize}
+
+\subsubsection{Selection Algorithm}
+Strategy selection adapts to buyer persona:
+
+\begin{algorithm}
+\caption{Persuasion Strategy Selection}
+\begin{algorithmic}[1]
+\STATE \textbf{Input:} action, buyer\_persona, products
+\STATE \textbf{Output:} persuasion\_strategies
+\STATE strategies $\leftarrow$ []
+\STATE \textbf{if} action == "SHOW\_PRODUCT" \textbf{then}
+\STATE \quad // Feature emphasis based on mentioned attributes
+\STATE \quad priorities $\leftarrow$ extract\_priorities(buyer\_persona.history)
+\STATE \quad strategies.append("emphasize", priorities)
+\STATE \textbf{end if}
+\STATE \textbf{if} action == "COUNTER\_OFFER" \textbf{then}
+\STATE \quad \textbf{if} buyer\_persona.price\_sensitivity == "high" \textbf{then}
+\STATE \quad \quad strategies.append("downsell", lower\_price\_products)
+\STATE \quad \textbf{else}
+\STATE \quad \quad strategies.append("upsell", \{value\_proposition\})
+\STATE \quad \textbf{end if}
+\STATE \textbf{end if}
+\STATE \textbf{if} buyer\_persona.urgency == "high" \textbf{then}
+\STATE \quad strategies.append("scarcity", \{availability\_info\})
+\STATE \textbf{end if}
+\STATE \textbf{return} strategies
+\end{algorithmic}
+\end{algorithm}
+
+The algorithm ensures ethical persuasion: upselling only occurs when genuine value exists, scarcity is mentioned only when true, and buyer budget constraints are respected rather than aggressively pushed.
+
+\subsection{Response Generation Agent}
+
+\subsubsection{Responsibility}
+The Response Generation Agent produces natural Arabic responses that implement the selected action with appropriate persuasion strategies and cultural/linguistic appropriateness.
+
+\subsubsection{Input}
+\begin{verbatim}
+{
+    "action": "MAKE_OFFER",
+    "action_parameters": {...},
+    "persuasion_strategies": [...],
+    "buyer_persona": {...},
+    "products": [...]
+}
+\end{verbatim}
+
+\subsubsection{Output}
+\begin{verbatim}
+{
+    "response": "شكرًا لاهتمامك بمنتجات سامسونج...",
+    "response_type": "product_presentation",
+    "products_mentioned": ["samsung_s5_sport"]
+}
+\end{verbatim}
+
+\subsubsection{Generation Algorithm}
+Response generation uses template-based construction augmented with LLM refinement:
+
+\begin{algorithm}
+\caption{Response Generation}
+\begin{algorithmic}[1]
+\STATE \textbf{Input:} action, parameters, persuasion, buyer\_persona, products
+\STATE \textbf{Output:} natural\_language\_response
+\STATE // Construct base template
+\STATE template $\leftarrow$ select\_template(action, buyer\_persona.communication\_style)
+\STATE // Fill product information
+\STATE product\_descriptions $\leftarrow$ format\_products(products, persuasion)
+\STATE // Generate response with AraGPT
+\STATE prompt $\leftarrow$ construct\_prompt(template, product\_descriptions, buyer\_persona)
+\STATE response $\leftarrow$ AraGPT.generate(prompt, max\_tokens=300, temperature=0.7)
+\STATE // Post-processing
+\STATE response $\leftarrow$ ensure\_politeness(response, buyer\_persona)
+\STATE response $\leftarrow$ add\_call\_to\_action(response, action)
+\STATE \textbf{return} response
+\end{algorithmic}
+\end{algorithm}
+
+Templates vary by action type and communication style. For formal buyers, responses use MSA (Modern Standard Arabic) with professional vocabulary. For casual buyers, responses incorporate more colloquial expressions while maintaining clarity.
+
+\section{Communication Protocols}
+
+\subsection{Inter-Agent Data Flow}
+
+Agents communicate through a structured pipeline where each agent's output becomes the next agent's input. We enforce JSON schema validation at each interface to catch errors early.
+
+\subsubsection{Pipeline Execution Flow}
+
+\begin{algorithm}
+\caption{Pipeline Execution}
+\begin{algorithmic}[1]
+\STATE \textbf{Input:} user\_message
+\STATE \textbf{Output:} system\_response
+\STATE // Stage 1: Intent Understanding
+\STATE intent $\leftarrow$ UserIntentGenerator.process(user\_message)
+\STATE understanding $\leftarrow$ TextUnderstandingAgent.process(intent, user\_message)
+\STATE // Stage 2: Product Retrieval
+\STATE products $\leftarrow$ ProductMatchingAgent.process(intent, understanding)
+\STATE // Stage 3: State Management
+\STATE buyer\_persona $\leftarrow$ BuyerPersonaAgent.update(intent, user\_message)
+\STATE seller\_state $\leftarrow$ SellerPersonaAgent.update(products, action\_history)
+\STATE // Stage 4: Action Selection
+\STATE action $\leftarrow$ DialoguePlanningAgent.select(intent, products, buyer\_persona, seller\_state)
+\STATE persuasion $\leftarrow$ PersuasionStrategyAgent.select(action, buyer\_persona)
+\STATE // Stage 5: Response Generation
+\STATE response $\leftarrow$ ResponseGenerationAgent.generate(action, persuasion, products, buyer\_persona)
+\STATE \textbf{return} response
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Error Handling and Fallbacks}
+
+Each agent implements error handling:
+
+\begin{itemize}
+    \item \textbf{Intent Extraction Failure}: Default to asking open clarification question
+    \item \textbf{Product Matching Failure}: Explain unavailability and ask for constraint relaxation
+    \item \textbf{Action Selection Uncertainty}: Default to ASK\_CLARIFY
+    \item \textbf{Response Generation Failure}: Use template-based fallback
+\end{itemize}
+
+\section{Formalization of Key Concepts}
+
+\subsection{Slot Representation}
+
+We represent buyer intent as a slot-value mapping:
+\[
+\text{Intent} = \{(s_i, v_i) \mid s_i \in \mathcal{S}, v_i \in \mathcal{V}_i \cup \{\emptyset\}\}
+\]
+
+where $\mathcal{S} = \{\text{Brand, Colour, Price, RAM, Camera}\}$ is the slot set, and $\mathcal{V}_i$ is the domain of values for slot $s_i$. The special value $\emptyset$ indicates an unfilled slot.
+
+\subsection{Action Space Formalization}
+
+The dialogue action space is:
+\[
+\mathcal{A} = \{\text{ASK\_CLARIFY}, \text{SHOW\_PRODUCT}, \text{COUNTER\_OFFER}, \text{CLOSE\_DEAL}\}
+\]
+
+Each action $a \in \mathcal{A}$ has preconditions $\text{Pre}(a)$ and effects $\text{Eff}(a)$:
+
+\begin{itemize}
+    \item $\text{Pre}(\text{ASK\_CLARIFY}) = |\{s \mid (s, \emptyset) \in \text{Intent}\}| > 0$
+    \item $\text{Pre}(\text{SHOW\_PRODUCT}) = |\text{Products}| > 0$
+    \item $\text{Eff}(\text{SHOW\_PRODUCT}) = \text{Products\_Presented} \leftarrow \text{Products}$
+\end{itemize}
+
+\subsection{Buyer Persona as State}
+
+The buyer persona at turn $t$ is a tuple:
+\[
+\text{Persona}_t = (P_t, S_t, U_t, PS_t, H_t)
+\]
+
+where:
+\begin{itemize}
+    \item $P_t$: Preferences (established slot values)
+    \item $S_t$: Communication style
+    \item $U_t$: Urgency level
+    \item $PS_t$: Price sensitivity
+    \item $H_t$: Conversation history up to turn $t$
+\end{itemize}
+
+The persona evolves as:
+\[
+\text{Persona}_{t+1} = \text{Update}(\text{Persona}_t, \text{Intent}_{t+1}, \text{Message}_{t+1})
+\]
+
+\section{Arabic Language Considerations}
+
+\subsection{Morphological Handling}
+
+Arabic morphological complexity requires special preprocessing:
+
+\begin{itemize}
+    \item \textbf{Normalization}: Convert letter variants (ة $\rightarrow$ ه, ى $\rightarrow$ ي)
+    \item \textbf{Diacritic Removal}: Strip diacritics for matching (بِسْمِ $\rightarrow$ بسم)
+    \item \textbf{Tokenization}: Use CAMeL Tools for morpheme-aware tokenization
+\end{itemize}
+
+\subsection{Dialectal Variation}
+
+While our system primarily targets Modern Standard Arabic (MSA), we handle common dialectal variations through:
+
+\begin{itemize}
+    \item \textbf{Lexicon Expansion}: Include dialectal synonyms for key terms (e.g., "موبايل" vs "هاتف")
+    \item \textbf{Robust Matching}: Fuzzy matching for brand names and colors
+    \item \textbf{Code-Switching Detection}: Identify English loanwords common in e-commerce ("سمارتفون", "كاميرا")
+\end{itemize}
+
+\section{Product Database Schema}
+
+Our product database stores mobile phone specifications with the following schema:
+
+\begin{verbatim}
+Product = {
+    "id": unique_identifier,
+    "brand": manufacturer_name,
+    "model": model_name,
+    "colour": color_string,
+    "price": numeric_value,
+    "ram": GB_value,
+    "p_camera": megapixels,
+    "s_camera": megapixels,
+    "battery": mAh_value,
+    "display_size": inches,
+    "weight": grams,
+    "released": year,
+    "rating": 0-5 (optional),
+    "img_url": product_image_url
+}
+\end{verbatim}
+
+Flexible matching operates on normalized attribute values, with fuzzy string matching for brand/model and range matching for numeric attributes.
+
+\section{Summary}
+
+This chapter has detailed the methodology underlying our multi-agent Arabic e-commerce negotiation framework. The pipeline architecture with nine specialized agents provides a modular, interpretable approach to conversational commerce. Key innovations include:
+
+\begin{itemize}
+    \item Multimodal input processing combining text understanding with vision-based product attribute extraction
+    \item Fine-tuned Florence-2 model for extracting structured product information from images
+    \item Explicit action space for dialogue planning grounded in negotiation literature
+    \item Dynamic buyer persona tracking enabling adaptive persuasion strategies
+    \item Flexible product matching with constraint relaxation
+    \item Separation of planning (action selection) from execution (response generation)
+    \item Arabic language handling with morphological preprocessing and dialectal robustness
+\end{itemize}
+
+\section{Evaluation Methodology}
+\label{sec:evaluation_methodology}
+
+Evaluating conversational negotiation systems requires a multi-faceted approach that assesses individual components, dialogue quality, and overall system effectiveness. We propose a comprehensive three-level evaluation framework: component-level testing, dialogue-level analysis, and system-level assessment.
+
+\subsection{Component-Level Evaluation}
+
+\subsubsection{Intent Extraction Performance}
+We evaluate the User Intent Generator using standard information extraction metrics on a held-out test set of 500 annotated Arabic utterances:
+
+\begin{itemize}
+    \item \textbf{Slot-level F1-score}: Precision and recall for each slot type (Brand, Color, Price, RAM, Camera, etc.)
+    \item \textbf{Exact Match Accuracy}: Percentage of utterances where all slots are correctly extracted
+    \item \textbf{Partial Match Accuracy}: Percentage where at least 80\% of filled slots are correct
+\end{itemize}
+
+\textbf{Baseline comparison}: Compare against rule-based extraction, AraBERT-based NER, and GPT-4 with zero-shot prompting.
+
+\subsubsection{Image Understanding Accuracy}
+Evaluate the fine-tuned Florence-2 model on a test set of 1,000 product images with ground-truth annotations:
+
+\begin{itemize}
+    \item \textbf{Brand Recognition Accuracy}: Percentage of correctly identified brands
+    \item \textbf{Model Identification Accuracy}: Exact match on model names
+    \item \textbf{Color Detection Accuracy}: Correctness of color extraction
+    \item \textbf{Device Type Classification}: Multi-class accuracy for phone/laptop/tablet/accessory
+    \item \textbf{Attribute-level F1-score}: Micro and macro-averaged F1 across all attributes
+    \item \textbf{Robustness Testing}: Performance under varying image quality, backgrounds, angles, and occlusions
+\end{itemize}
+
+\textbf{Baseline comparison}: Compare against CLIP zero-shot classification, base Florence-2 without fine-tuning, and GPT-4V (Vision).
+
+\subsubsection{Product Matching Precision and Recall}
+Evaluate product retrieval using a curated set of 200 test queries with known relevant products:
+
+\begin{itemize}
+    \item \textbf{Precision@k}: Percentage of retrieved products (top-1, top-3, top-5) that are relevant
+    \item \textbf{Recall@k}: Percentage of relevant products retrieved in top-k results
+    \item \textbf{Mean Reciprocal Rank (MRR)}: Average inverse rank of first relevant product
+    \item \textbf{Constraint Satisfaction Rate}: Percentage of results that satisfy all hard constraints
+\end{itemize}
+
+\textbf{Test scenarios}: Exact matches, partial specifications, conflicting constraints, budget-constrained queries.
+
+\subsubsection{Dialogue Planning Appropriateness}
+Assess whether selected actions are appropriate given conversation context:
+
+\begin{itemize}
+    \item \textbf{Human Annotation Study}: Present 100 dialogue contexts to 3 expert annotators who rate selected actions (ASK\_CLARIFY, SHOW\_PRODUCT, COUNTER\_OFFER, CLOSE\_DEAL) as appropriate/inappropriate
+    \item \textbf{Inter-Annotator Agreement}: Compute Fleiss' Kappa to assess rating consistency
+    \item \textbf{Action Distribution Analysis}: Compare action selection frequencies against expected distributions for different dialogue stages (opening, exploration, negotiation, closing)
+\end{itemize}
+
+\subsection{Dialogue-Level Evaluation}
+
+\subsubsection{Dialogue Coherence and Quality}
+Evaluate multi-turn conversation quality using both automatic and human assessments:
+
+\begin{itemize}
+    \item \textbf{Turn-Level Coherence}: BERTScore similarity between adjacent turns to detect contextual consistency
+    \item \textbf{Reference-Free Coherence}: UniEval coherence scores assessing logical flow
+    \item \textbf{Repetition Rate}: Percentage of turns that repeat previously stated information
+    \item \textbf{Information Progression}: Rate at which new information is introduced and old slots are filled
+\end{itemize}
+
+\subsubsection{Task Success Rate}
+Define task success based on dialogue outcome:
+
+\begin{itemize}
+    \item \textbf{Full Success}: Buyer accepts a product recommendation that matches stated requirements
+    \item \textbf{Partial Success}: Buyer receives relevant recommendations but doesn't commit
+    \item \textbf{Failure}: Conversation ends without relevant recommendations or buyer explicitly rejects all options
+\end{itemize}
+
+Measure success rates across 100 simulated dialogues with buyer personas of varying specificity and flexibility.
+
+\subsubsection{Dialogue Efficiency}
+Assess conversation efficiency through:
+
+\begin{itemize}
+    \item \textbf{Average Turns to Completion}: Number of exchanges before task success or failure
+    \item \textbf{Slot Filling Rate}: Average number of turns required to fill all critical slots
+    \item \textbf{Redundant Clarifications}: Percentage of clarification questions asking for already-provided information (indicates poor history tracking)
+\end{itemize}
+
+\subsubsection{Persuasion Effectiveness}
+Evaluate persuasion strategies through controlled experiments:
+
+\begin{itemize}
+    \item \textbf{Upselling Success Rate}: When system suggests higher-priced alternatives, percentage accepted by buyer simulation
+    \item \textbf{Feature Emphasis Impact}: Compare dialogue outcomes with vs. without feature-based persuasion
+    \item \textbf{Persona Adaptation}: Measure whether persuasion strategies differ appropriately for high vs. low price sensitivity personas
+\end{itemize}
+
+\subsection{System-Level Evaluation}
+
+\subsubsection{User Study with Native Arabic Speakers}
+Conduct user studies with 30 native Arabic speakers interacting with the system:
+
+\begin{itemize}
+    \item \textbf{Task Scenarios}: Each participant completes 3 shopping tasks (find specific phone, find laptop within budget, compare two products)
+    \item \textbf{Subjective Ratings} (1-5 Likert scale):
+    \begin{itemize}
+        \item Ease of communication
+        \item System understanding of requests
+        \item Relevance of recommendations
+        \item Naturalness of responses
+        \item Persuasiveness without being pushy
+        \item Overall satisfaction
+    \end{itemize}
+    \item \textbf{Qualitative Feedback}: Open-ended questions about system strengths, weaknesses, and suggestions
+\end{itemize}
+
+\subsubsection{A/B Testing Against Baselines}
+Compare system performance against two baseline approaches:
+
+\begin{itemize}
+    \item \textbf{Baseline A}: Rule-based chatbot with keyword matching and fixed dialogue flows
+    \item \textbf{Baseline B}: End-to-end GPT-4 with single-prompt system message (no agent decomposition)
+\end{itemize}
+
+\textbf{Metrics}: Task success rate, dialogue efficiency, user satisfaction scores, product recommendation relevance.
+
+\subsubsection{Arabic Dialect Robustness}
+Test system performance across Arabic dialects:
+
+\begin{itemize}
+    \item \textbf{Dialect Coverage}: Evaluate on test sets in Levantine, Egyptian, Gulf, and Maghrebi dialects
+    \item \textbf{Code-Switching Handling}: Test mixed Arabic-English utterances common in technology discussions
+    \item \textbf{Dialectal Slot Extraction}: Compare F1-scores across dialects to identify coverage gaps
+\end{itemize}
+
+\subsubsection{Error Analysis and Failure Cases}
+Systematic analysis of system failures:
+
+\begin{itemize}
+    \item \textbf{Error Categorization}: Classify failures as intent extraction errors, product matching failures, inappropriate actions, or generation issues
+    \item \textbf{Failure Recovery}: Measure system's ability to recover from errors through clarifications
+    \item \textbf{Cascading Error Analysis}: Identify when errors in early pipeline stages propagate to later agents
+\end{itemize}
+
+\subsection{Benchmark Dataset Construction}
+
+To enable reproducible evaluation and future research, we construct the \textbf{ArabicNegotiateQA} benchmark dataset:
+
+\begin{itemize}
+    \item 500 annotated Arabic utterances with ground-truth slot labels
+    \item 1,000 product images with attribute annotations
+    \item 100 full multi-turn dialogues (10-20 turns each) with gold-standard action labels
+    \item Buyer personas with varying preferences and negotiation styles
+    \item Product database of 5,000+ mobile phones, laptops, tablets with Arabic descriptions
+\end{itemize}
+
+This dataset will be released publicly to support Arabic conversational commerce research.
+
+\subsection{Summary}
+
+This comprehensive evaluation framework addresses the full spectrum of system capabilities from low-level component accuracy to high-level user satisfaction. The multi-level approach ensures that:
+
+\begin{enumerate}
+    \item Individual agents perform their specialized functions correctly (component-level)
+    \item Agents integrate coherently to produce natural, goal-directed dialogues (dialogue-level)
+    \item The complete system delivers value to end-users and outperforms baseline approaches (system-level)
+\end{enumerate}
+
+The detailed evaluation results and analysis will be presented in Chapter 6.
+
+The following chapter describes the technical implementation of this methodology, including prompt engineering techniques, Florence-2 fine-tuning procedures, system integration, and deployment considerations.

@@ -1,0 +1,270 @@
+
+================================================================================
+--- Page 1 ---
+================================================================================
+Evaluating Multi-Agent
+for Arabic Negotiation
+A Comprehensive Comparison Study
+================================================================================
+--- Page 2 ---
+================================================================================
+The Baseline: End-to-End Fine-Tuned
+LLM
+• Previous Thesis Approach:
+– AraGPT-2 (124M parameters) fine-tuned
+– CNN (ResNet-50) for image features
+– RL with composite rewards
+– Trained on 2,000 dialogue pairs
+• Reported Performance:
+– BLEU-4: 0.21
+– Human ratings: Fluency 3.55/5, Consistency 3.31/5
+– CNN: 75% brand accuracy, 84% color accuracy
+• This is what we need to match or beat
+================================================================================
+--- Page 3 ---
+================================================================================
+Metric 1: Human Ratings (1-5 Scale)
+• What: Native Arabic speakers judge quality
+– Fluency: Is Arabic grammatically correct?
+– Consistency: Does it match conversation context?
+– Persuasion: How persuasive is the seller?
+– Specificity: Did the model include concrete and relevant details?
+– Engagement: Did the model demonstrate sustained interest in continuing the conversation?
+• Why: Humans are ultimate judges; BLEU misses meaning
+• How:
+– 3-5 native Arabic speakers
+– Rate 100 test responses from both systems
+– Compute average ratings
+– Check inter-annotator agreement (ICC > 0.7)
+• Success Target: Ratings > 3.55 with p < 0.05
+================================================================================
+--- Page 4 ---
+================================================================================
+Inter-Annotator Agreement (ICC)
+• What: Measures how much annotators agree
+• Example:
+– Response A: [4, 4, 5] → ICC = 0.85 (good)
+– Response B: [2, 4, 5] → ICC = 0.35 (poor)
+• Why It Matters:
+– Proves ratings aren't random or biased
+• Required: ICC > 0.7 for reliability
+• ICC = 0.9: Excellent | 0.7: Good | 0.3: Poor
+================================================================================
+--- Page 5 ---
+================================================================================
+Metric 2: Image Understanding
+Accuracy
+• What: Brand and color and type extraction from images
+• Why: Florence-2 (ours) vs CNN (baseline)
+– Previous thesis: 75% brand, 84% color
+– Proves multimodal improvement
+• How:
+– Test on 200 product images
+– Ground-truth labels available
+– Compare Florence-2 vs CNN accuracy
+• Success Target: >75% brand, >84% color
+• Note: Component-level evaluation (already done)
+================================================================================
+--- Page 6 ---
+================================================================================
+Metric 1: Task Success Rate (NEW)
+• What: End-to-end conversation success
+– Full Success: Buyer goal completely satisfied
+– Partial: Some requirements met
+– Failure: Wrong product or no offer
+• Why: MOST IMPORTANT METRIC
+– Previous thesis didn't measure this
+– Good BLEU ≠ actually helping users
+– Measures real-world effectiveness
+• How: 100 scenarios like 'Find Samsung under $500'
+– Human evaluator judges outcome
+• Success Target: ≥70% full success rate
+================================================================================
+--- Page 7 ---
+================================================================================
+Results
+Performance: 32/50 (72%)
+• 32 Perfect Matches (64%): Recommended products exactly
+matched customer requirements
+– Brand matching: HP, Samsung, Sony, HTC, Acer, Canon, Dell
+– Price ranges respected
+– Specs provided when requested
+• 4 Correct Rejections (8%): Properly rejected tablet requests
+(unsupported product category)
+Failures: 14/25 (28%)
+• Brand mismatches: some customers asked for Nikon cameras, got
+Agfa instead
+• Price mismatch: 1 customer had $200 budget, offered $250
+product
+================================================================================
+--- Page 8 ---
+================================================================================
+Task Success - Example Scenario
+• Buyer Goal: 'Samsung phone under $500 with camera'
+• Multi-Agent System:
+– Extracts: {brand: Samsung, price: <$500}
+– Matches: Galaxy A54 ($449, 50MP camera)
+– Offers: 'Samsung Galaxy A54 at $449'
+– ✓ FULL SUCCESS (right brand, price, feature)
+• End-to-End Baseline:
+– Generates: 'Samsung Galaxy S23' ($799)
+– ✗ PARTIAL (right brand, WRONG price)
+• Why: Multi-agent retrieves real products from DB
+================================================================================
+--- Page 9 ---
+================================================================================
+Metric 2: Hallucination Rate (NEW)
+• What: Frequency of fake product information
+• Examples of Hallucinations:
+– 'This iPhone has 128GB RAM' (impossible)
+– Mentions non-existent products
+– Wrong specs, wrong prices
+• Why: Agentic systems require accuracy and trust
+• How:
+– Run 200 test conversations
+– Check each response for factual errors
+– Compare against product database
+– Automated script can cross check all the products discussed against the database
+• Success Target: <5% hallucination rate
+• Multi-Agent advantage: Uses database retrieval
+================================================================================
+--- Page 10 ---
+================================================================================
+Results
+• At first, we had a 9% hallucination rate in the
+products that the agent was suggesting
+• We made changes to the prompt to make it
+stricter in terms of items it can suggest and
+only allow items that are given from the
+product matching agent
+• For now, we didn’t get any other
+hallucinations
+================================================================================
+--- Page 11 ---
+================================================================================
+Metric 3: LLM as a judge to compare
+the human and the generated
+conversation
+• We employed GPT-4 as an automated judge to
+compare our Arabic chatbot against human
+salesperson responses across 50 conversation
+pairs.
+• Initial customer messages were synthesized from
+real PPD dataset conversations, generating
+parallel responses from both human baseline and
+our system.
+• Each pair was evaluated on five criteria
+(Relevance, Product Accuracy, Naturalness,
+Persuasiveness, and Overall Quality) using a 1-5
+scale with Arabic justifications.
+================================================================================
+--- Page 12 ---
+================================================================================
+Results
+• Win Rate:
+– Generated System: 34/50 (72%)
+– Human Baseline: 15/50 (28%)
+Criterion Human Generated
+Relevance 4.2 4.28
+Product Accuracy 3.68 3.72
+Persuasiveness 3.76 3.48
+Overall Quality 4 3.72
+Naturalness 4.32 3.96
+================================================================================
+--- Page 13 ---
+================================================================================
+Proposed replacement
+• We still need to use the human dataset in our evaluation but BLEU
+and Cross Entropy don’t seem to be the right criteria
+• We can extract using automation the number of turns, the offer to
+counteroffer pattern, whether a deal is reached and use these to
+evaluate our results
+• We have already the results for human evaluation of the previous
+paper and we are using the same metrics in addition to 3 new
+metric added.
+• LLM as a judge that takes as input the original human conversation
+in the dataset and our generated conversation and compare them
+in terms of negotiation, answer quality and strategy reasoning
+instead of semantic alignment
+• The new Metrics in addition to the comparison with the extracted
+components should give us enough to be able to replace the
+evaluation using BLEU and Cross Entropy
+================================================================================
+--- Page 14 ---
+================================================================================
+Metric 6: Statistical Significance
+Testing (NEW)
+• What: Prove improvements aren't random chance
+• The Question:
+– Multi-agent: 75% success vs Baseline: 68%
+– Is this difference real or just luck?
+• How:
+– Run each system 5 times (different seeds)
+– Compute mean ± standard deviation
+– Apply t-test → get p-value
+– If p < 0.05 → statistically significant!
+– Report effect size (Cohen's d)
+• Why: be able to answer the question: 'Is it significant?'
+• Required for rigorous research
+================================================================================
+--- Page 15 ---
+================================================================================
+Expected Results Table (Hypothetical)
+Metric Multi-Agent Baseline p-value Cohen's d Result
+─────────────────────────────────────────────────────────────────────────────────────
+BLEU-4 0.24 ± 0.01 0.21 ± 0.02 0.08 0.42 Not significant
+Fluency (1-5) 3.82 ± 0.15 3.55 ± 0.18 0.02 0.51 ✓ Significant
+Consistency (1-5) 3.65 ± 0.12 3.31 ± 0.20 0.03 0.55 ✓ Significant
+Persuasion (1-5) 3.71 ± 0.18 3.27 ± 0.22 0.01 0.62 ✓ Significant
+Task Success (%) 75.2 ± 2.1 68.4 ± 3.2 0.03 0.58 ✓ Significant
+Hallucination (%) 4.1 ± 0.8 16.3 ± 2.5 <0.001 1.85 ✓ Highly sig
+Brand Accuracy (%) 89 ± 1.2 75 ± 2.1 <0.001 2.15 ✓ Highly sig
+Note: p < 0.05 = significant, Cohen's d > 0.5 = medium/large effect
+================================================================================
+--- Page 16 ---
+================================================================================
+Interpreting p-values and Effect Sizes
+• p-value (Is it real?):
+– p < 0.05 → Significant (95% confident)
+– p < 0.01 → Highly significant (99% confident)
+– p > 0.05 → Not significant (could be chance)
+• Cohen's d (How big?):
+– d = 0.2 → Small effect
+– d = 0.5 → Medium effect
+– d = 0.8 → Large effect
+• Example: Task Success p=0.03, d=0.58
+– Meaning: 97% confident it's real + medium effect
+– Both p-value AND effect size matter!
+================================================================================
+--- Page 17 ---
+================================================================================
+3-Phase Evaluation Timeline
+• Phase 1: Component-Level
+– Image Understanding: 200 images
+– Intent Extraction: 500 utterances
+– Product Matching: 100 queries
+• Phase 2: System-Level Automated
+– Implement baseline, run 100 dialogues × 5
+– Compute automated metrics
+– Failure mode analysis, statistical tests
+• Phase 3: Human Evaluation
+– 3-5 Arabic annotators
+– Rate 100 responses, compute ICC
+================================================================================
+--- Page 18 ---
+================================================================================
+Summary for this week’s findings
+• Our multi-agent system achieves a BLEU score of 0.18 in zero-shot
+evaluation (vs 0.21 baseline trained on this data).
+• This lower score reflects our factual accuracy approach rather than
+memorized patterns.
+– In our approach, we are using logic and the conversation history to determine the next
+step of the conversation, and this made it so that that our conversations are not getting
+generated in the same way as they were in the previous paper
+– This different approach caused a big difference in the structure of the answers between
+our results and the human dataset
+– This lead me to see that BLEU and cross entropy are not good criteria to evaluate our
+progress
+• 0% hallucination rate (all specs from database)
+• 76% response success rate: Meaning that 76% of the tested conversations
+converged to an agreement.

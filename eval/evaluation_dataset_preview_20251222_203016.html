@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluation Dataset Preview</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; background: #f5f5f5; }
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 10px; margin-bottom: 30px; }
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 30px; }
+        .stat-card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .stat-value { font-size: 32px; font-weight: bold; color: #667eea; }
+        .stat-label { color: #666; margin-top: 5px; }
+        .conversation-pair { background: white; padding: 20px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .section-title { font-size: 18px; font-weight: bold; color: #333; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 2px solid #667eea; }
+        .message { padding: 12px; margin: 8px 0; border-radius: 6px; }
+        .synthesized { background: #e3f2fd; border-left: 4px solid #2196f3; }
+        .human-turn { background: #f1f8e9; border-left: 4px solid #8bc34a; }
+        .generated-turn { background: #fff3e0; border-left: 4px solid #ff9800; }
+        .speaker { font-weight: bold; color: #555; margin-bottom: 5px; }
+        .turn-num { color: #999; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📊 Evaluation Dataset Preview</h1>
+        <p>Created: 2025-12-22T20:30:16.568410</p>
+        <p>Total Conversations: 10</p>
+    </div>
+    
+    <div class="stats">
+        <div class="stat-card">
+            <div class="stat-value">10</div>
+            <div class="stat-label">Human Conversations</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">10</div>
+            <div class="stat-label">Generated Conversations</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">10</div>
+            <div class="stat-label">Synthesized Messages</div>
+        </div>
+    </div>
+
+    <div class="conversation-pair">
+        <h3>Conversation 0</h3>
+        
+        <div class="section-title">📝 Synthesized Initial Message</div>
+        <div class="message synthesized">
+            مرحبا وصباح الخير، أود مساعدتكم في شراء جهاز كمبيوتر محمول HP رخيص مع معالج I7، فقد استخدمت HP سابقاً وكان لطيفاً جداً.
+        </div>
+        
+        <div class="section-title">👤 Human Conversation (First 3 turns)</div>
+
+        <div class="message human-turn">
+            <div class="speaker">🗣️ Customer <span class="turn-num">(Turn 1)</span></div>
+            مرحبا وصباح الخير.هل يمكن أن تساعدني في شراء جهاز كمبيوتر محمول؟
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">💼 Seller <span class="turn-num">(Turn 2)</span></div>
+            مرحبا وصباح الخير.أنا هنا لمساعدتك.هل لديك أي متطلبات المواصفات؟
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">🗣️ Customer <span class="turn-num">(Turn 3)</span></div>
+            أبحث عن وحدة المعالجة المركزية I7 رخيصة.
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">💼 Seller <span class="turn-num">(Turn 4)</span></div>
+            هل لديك أي تفضيلات العلامة التجارية؟
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">🗣️ Customer <span class="turn-num">(Turn 5)</span></div>
+            لقد استخدمت جهاز كمبيوتر محمول HP في وقت سابق.كان لطيفا جدا.
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">💼 Seller <span class="turn-num">(Turn 6)</span></div>
+            كم أنت على استعداد لقضاء؟
+        </div>
+
+        <div class="section-title">🤖 Generated Response</div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            صباح الخير! للأسف، لا يوجد لدينا جهاز HP بمعالج i7 ضمن الميزانية الرخيصة. لكن يمكنك النظر في hp 15 - db0001nx بسعر 1999.0$. هل ترغب في معرفة المزيد عن المواصفات الأخرى لهذا الجهاز؟
+        </div>
+
+    </div>
+
+    <div class="conversation-pair">
+        <h3>Conversation 1</h3>
+        
+        <div class="section-title">📝 Synthesized Initial Message</div>
+        <div class="message synthesized">
+            مرحباً، أود شراء كمبيوتر محمول HP 14-CF0007NX بمعالج Intel Core i5-8250U. هل يمكن أن تخبرني ببعض المواصفات الأخرى؟
+        </div>
+        
+        <div class="section-title">👤 Human Conversation (First 3 turns)</div>
+
+        <div class="message human-turn">
+            <div class="speaker">🗣️ Customer <span class="turn-num">(Turn 1)</span></div>
+            أهلاً بك!أود شراء كمبيوتر محمول.
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">💼 Seller <span class="turn-num">(Turn 2)</span></div>
+            مرحبا هل ترغب في إخبارنا بمتطلباتك؟
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">🗣️ Customer <span class="turn-num">(Turn 3)</span></div>
+            نعم ، HP 14-CF0007NX هو ما أبحث عنه.هل هم معك؟
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">💼 Seller <span class="turn-num">(Turn 4)</span></div>
+            نعم لدينا ذلك.هل تريدها مع وحدة المعالجة المركزية I3 أو I5؟
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">🗣️ Customer <span class="turn-num">(Turn 5)</span></div>
+            يجب أن يكون معالج i5-8250U له جوهر Intel.هل يمكن أن تخبرني ببعض المواصفات الأخرى؟
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">💼 Seller <span class="turn-num">(Turn 6)</span></div>
+            يأتي مع معالج Intel Core I5-8250U ، إلى جانب بطاقة رسومات AMD ، وتخزين HDD 1 تيرابايت.
+        </div>
+
+        <div class="section-title">🤖 Generated Response</div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            بالطبع، HP 14-CF0007NX يأتي بشاشة عرض بحجم 14 بوصة بدقة Full HD، وذاكرة وصول عشوائي 8 جيجابايت. هل تود معرفة خيارات الدفع المتاحة لإتمام عملية الشراء؟
+        </div>
+
+    </div>
+
+    <div class="conversation-pair">
+        <h3>Conversation 2</h3>
+        
+        <div class="section-title">📝 Synthesized Initial Message</div>
+        <div class="message synthesized">
+            مرحباً، مساء الخير. أود أن أطرح عليك سؤالاً حول هاتف ذكي، لكنني لست متأكدًا من النموذج الذي هو عليه.
+        </div>
+        
+        <div class="section-title">👤 Human Conversation (First 3 turns)</div>
+
+        <div class="message human-turn">
+            <div class="speaker">🗣️ Customer <span class="turn-num">(Turn 1)</span></div>
+            مرحبا و مساء الخير.
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">💼 Seller <span class="turn-num">(Turn 2)</span></div>
+            مرحبا و مساء الخير. كيف يمكن أن نساعدك؟
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">🗣️ Customer <span class="turn-num">(Turn 3)</span></div>
+            أود أن أطرح عليك سؤالاً حول هاتف ذكي.
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">💼 Seller <span class="turn-num">(Turn 4)</span></div>
+            هل ستقول لنا من فضلك أي نموذج هو؟
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">🗣️ Customer <span class="turn-num">(Turn 5)</span></div>
+            الآن لست متأكدًا من النموذج الذي هو عليه.
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">💼 Seller <span class="turn-num">(Turn 6)</span></div>
+            هل ستحاول مشاركة أي تفاصيل أخرى للهاتف؟
+        </div>
+
+        <div class="section-title">🤖 Generated Response</div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            مرحباً، مساء الخير. بناءً على المنتجات المعروضة، هل تبحث عن هاتف بتصميم أنيق وبطارية طويلة العمر؟ إذا كان الأمر كذلك، فقد يكون هاتف "Acer Liquid Z6 Plus" خياراً مناسباً لك. هل ترغب في معرفة المزيد حول هذا الطراز؟
+        </div>
+
+    </div>
+
+    <div class="conversation-pair">
+        <h3>Conversation 3</h3>
+        
+        <div class="section-title">📝 Synthesized Initial Message</div>
+        <div class="message synthesized">
+            مرحباً وصباح الخير، أرغب في شراء هاتف محمول فاخر يلفت الانتباه ويترك تأثيراً قوياً، وليس لدي قيود على الميزانية. لقد جربت Samsung لكنها لم تحقق التأثير المطلوب.
+        </div>
+        
+        <div class="section-title">👤 Human Conversation (First 3 turns)</div>
+
+        <div class="message human-turn">
+            <div class="speaker">🗣️ Customer <span class="turn-num">(Turn 1)</span></div>
+            مرحبا وصباح الخير.أرغب في شراء هاتف محمول ذو تأثير يوجه الجميع على الجميع.
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">💼 Seller <span class="turn-num">(Turn 2)</span></div>
+            أهلاً بك!هل ستقول لي من فضلك ميزانيتك؟
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">🗣️ Customer <span class="turn-num">(Turn 3)</span></div>
+            ليس لدي قيود على الميزانية.أرني قسط واحد.
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">💼 Seller <span class="turn-num">(Turn 4)</span></div>
+            تمام!لدينا خياران من iPhone أو سلسلة Samsung S.يمكنك الذهاب مع أي منهما.كلاهما أكثر من الهاتف الذكي المتميز من العلامات التجارية المعنية.
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">🗣️ Customer <span class="turn-num">(Turn 5)</span></div>
+            لقد جربت Samsung ، لكنها تفتقر إلى تأثير تحول الرأس.
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">💼 Seller <span class="turn-num">(Turn 6)</span></div>
+            حسنًا ، ستكون أجهزة iPhone Apple هي الخيار الجيد لك.
+        </div>
+
+        <div class="section-title">🤖 Generated Response</div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            أوصي بـ Samsung Galaxy S8 باللون الأسود منتصف الليل، فهو هاتف فاخر بتصميم أنيق وشاشة منحنية لافتة للنظر. هل ترغب في معرفة المزيد عن خيارات الدفع أو كيفية إتمام عملية الشراء؟
+        </div>
+
+    </div>
+
+    <div class="conversation-pair">
+        <h3>Conversation 4</h3>
+        
+        <div class="section-title">📝 Synthesized Initial Message</div>
+        <div class="message synthesized">
+            مرحبا صباح الخير، أود شراء كاميرا نيكون لائقة.
+        </div>
+        
+        <div class="section-title">👤 Human Conversation (First 3 turns)</div>
+
+        <div class="message human-turn">
+            <div class="speaker">🗣️ Customer <span class="turn-num">(Turn 1)</span></div>
+            مرحبا صباح الخير.
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">💼 Seller <span class="turn-num">(Turn 2)</span></div>
+            مرحبًا ، كيف يمكنني مساعدتك؟
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">🗣️ Customer <span class="turn-num">(Turn 3)</span></div>
+            أود شراء كاميرا لائقة.
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">💼 Seller <span class="turn-num">(Turn 4)</span></div>
+            نعم ، لدينا مجموعة متنوعة من الكاميرات من مختلف الشركات المصنعة.أي واحد تريد التسوق منا؟
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">🗣️ Customer <span class="turn-num">(Turn 5)</span></div>
+            يجب أن تكون كاميرا نيكون.
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">💼 Seller <span class="turn-num">(Turn 6)</span></div>
+            بالتأكيد!لدينا مجموعة متنوعة من الكاميرا وفقًا لتفضيلاتك.هل ستخبرني من فضلك أن أعرف ميزانيتك؟
+        </div>
+
+        <div class="section-title">🤖 Generated Response</div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: إتمام الصفقة)</span></div>
+            تهانينا على اختيارك المتميز! تم إتمام صفقة شراء كاميرا Agfa ePhoto 1280 بسعر 179$. نحن ممتنون لثقتك بنا ونتمنى لك تجربة رائعة مع المنتج. شكراً لتعاملك معنا!
+        </div>
+
+    </div>
+
+    <p style="text-align: center; color: #999; margin-top: 40px;">
+        Showing first 5 conversation pairs. Full dataset in JSON file.
+    </p>
+</body>
+</html>

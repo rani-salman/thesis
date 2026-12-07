@@ -1,0 +1,2494 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LLM Judge Evaluation Report</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; background: #f5f5f5; }
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 10px; margin-bottom: 30px; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .stat-card { background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); text-align: center; }
+        .stat-value { font-size: 48px; font-weight: bold; color: #667eea; margin-bottom: 10px; }
+        .stat-label { color: #666; font-size: 14px; }
+        .scores-comparison { background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 30px; }
+        .score-row { display: grid; grid-template-columns: 200px 1fr 1fr; gap: 20px; padding: 15px 0; border-bottom: 1px solid #eee; }
+        .score-label { font-weight: bold; color: #333; }
+        .score-bar { height: 30px; border-radius: 5px; display: flex; align-items: center; padding: 0 10px; color: white; font-weight: bold; }
+        .human-bar { background: linear-gradient(90deg, #43e97b 0%, #38f9d7 100%); }
+        .generated-bar { background: linear-gradient(90deg, #fa709a 0%, #fee140 100%); }
+        .conversation { background: white; padding: 25px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .winner-badge { display: inline-block; padding: 5px 15px; border-radius: 20px; font-weight: bold; color: white; }
+        .winner-human { background: #43e97b; }
+        .winner-generated { background: #fa709a; }
+        .message-box { background: #f8f9fa; padding: 15px; border-radius: 5px; margin: 10px 0; border-left: 4px solid #667eea; }
+        .response-box { background: #e8f5e9; padding: 15px; border-radius: 5px; margin: 10px 0; border-left: 4px solid #43e97b; }
+        .generated-box { background: #fff3e0; padding: 15px; border-radius: 5px; margin: 10px 0; border-left: 4px solid #ff9800; }
+        .scores-table { width: 100%; margin-top: 15px; }
+        .scores-table td { padding: 8px; }
+        .justification { font-style: italic; color: #666; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎯 LLM Judge Evaluation Report</h1>
+        <p>تقييم مقارن بين محادثات البائعين البشريين والنظام الآلي</p>
+        <p>تاريخ التقييم: 2026-01-04T16:00:32.631238</p>
+        <p>نموذج التقييم: gpt-4o</p>
+    </div>
+    
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-value">50</div>
+            <div class="stat-label">إجمالي المحادثات</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">16</div>
+            <div class="stat-label">فوز البشري (32.0%)</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">34</div>
+            <div class="stat-label">فوز النظام الآلي (68.0%)</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">0</div>
+            <div class="stat-label">أخطاء التقييم</div>
+        </div>
+    </div>
+    
+    <div class="scores-comparison">
+        <h2>📊 مقارنة متوسط الدرجات</h2>
+
+        <div class="score-row">
+            <div class="score-label">الملاءمة</div>
+            <div class="score-bar human-bar" style="width: 85.60000000000001%;">4.28/5</div>
+            <div class="score-bar generated-bar" style="width: 84.00000000000001%;">4.2/5</div>
+        </div>
+
+        <div class="score-row">
+            <div class="score-label">دقة المنتج</div>
+            <div class="score-bar human-bar" style="width: 74.4%;">3.72/5</div>
+            <div class="score-bar generated-bar" style="width: 73.6%;">3.68/5</div>
+        </div>
+
+        <div class="score-row">
+            <div class="score-label">الطبيعية</div>
+            <div class="score-bar human-bar" style="width: 79.2%;">3.96/5</div>
+            <div class="score-bar generated-bar" style="width: 86.4%;">4.32/5</div>
+        </div>
+
+        <div class="score-row">
+            <div class="score-label">القوة الإقناعية</div>
+            <div class="score-bar human-bar" style="width: 69.6%;">3.48/5</div>
+            <div class="score-bar generated-bar" style="width: 75.2%;">3.76/5</div>
+        </div>
+
+        <div class="score-row">
+            <div class="score-label">كفاءة المحادثة</div>
+            <div class="score-bar human-bar" style="width: 68.8%;">3.44/5</div>
+            <div class="score-bar generated-bar" style="width: 76.0%;">3.8/5</div>
+        </div>
+
+        <div class="score-row">
+            <div class="score-label">الجودة الإجمالية</div>
+            <div class="score-bar human-bar" style="width: 74.4%;">3.72/5</div>
+            <div class="score-bar generated-bar" style="width: 80.0%;">4.0/5</div>
+        </div>
+
+    </div>
+    
+    <h2>📝 تفاصيل كل محادثة</h2>
+
+    <div class="conversation">
+        <h3>المحادثة 0 <span class="winner-generated winner-badge">الفائز: النظام الآلي</span></h3>
+        
+        <div style="background: #e3f2fd; padding: 15px; border-radius: 5px; margin: 15px 0;">
+            <h4>📊 إحصائيات المحادثة:</h4>
+            <p>👤 البشري: 38 دورة - ✅ تم الإتمام</p>
+            <p>🤖 النظام: 20 دورة - ✅ تم الإتمام</p>
+        </div>
+        
+        <h4>رسالة العميل الأولية:</h4>
+        <div class="message-box">مرحباً وصباح الخير، أود شراء كمبيوتر محمول HP مع وحدة معالجة مركزية I7 بسعر رخيص، حيث أنني استخدمت HP سابقاً وكان رائعاً.</div>
+        
+        <h4>المحادثة البشرية (A) - عينة:</h4>
+        <div class="response-box">👤 العميل (دور 1):
+مرحبا وصباح الخير.هل يمكن أن تساعدني في شراء جهاز كمبيوتر محمول؟
+
+💼 البائع (دور 2):
+مرحبا وصباح الخير.أنا هنا لمساعدتك.هل لديك أي متطلبات المواصفات؟
+
+👤 العميل (دور 3):
+أبحث عن وحدة المعالجة المركزية I7 رخيصة.
+
+💼 البائع (دور 4):
+هل لديك أي تفضيلات العلامة التجارية؟
+
+👤 العميل (دور 5):
+لقد استخدمت جهاز كمبيوتر محمول HP في وقت سابق.كان لطيفا جدا.
+
+💼 البائع (دور 6):
+كم أنت على استعداد لقضاء؟
+
+👤 العميل (دور 7):
+أنا مجرد مستخدم عادي.لن أقضي أكثر من 2400.
+
+💼 البائع (دور 8):
+لدي كمبيوتر...</div>
+        
+        <h4>المحادثة الآلية (B) - عينة:</h4>
+        <div class="generated-box">👤 العميل (دور 1):
+مرحباً وصباح الخير، أود شراء كمبيوتر محمول HP مع وحدة معالجة مركزية I7 بسعر رخيص، حيث أنني استخدمت HP سابقاً وكان رائعاً.
+
+🤖 البائع (دور 1):
+مرحباً، يمكنك النظر في جهاز HP 15 - db0001nx بسعر 1999.0$. يتميز هذا الجهاز بمعالج AMD Ryzen، وهو خيار اقتصادي وجيد للأداء اليومي. هل ترغب في معرفة المزيد عن ميزاته الأخرى؟
+
+👤 العميل (دور 2):
+مرحباً، شكراً على المعلومات. هل يمكنك أن تخبرني عن مواصفات البطارية والكاميرا في جهاز HP 15 - db0001nx، بالإضافة إلى تفاصيل المعالج؟
+
+🤖 البائع (دور 2...</div>
+        
+        <h4>الدرجات والتبريرات:</h4>
+        <table class="scores-table">
+            <tr>
+                <th>المعيار</th>
+                <th>البشري (A)</th>
+                <th>النظام الآلي (B)</th>
+            </tr>
+
+            <tr>
+                <td><strong>الملاءمة</strong></td>
+                <td>4/5<br><span class="justification">المحادثة تعالج استفسارات العميل بشكل جيد لكنها تتشتت قليلاً عند الحديث عن الهاتف.</span></td>
+                <td>5/5<br><span class="justification">المحادثة تعالج استفسارات العميل بشكل مباشر ومناسب.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>دقة المنتج</strong></td>
+                <td>4/5<br><span class="justification">المعلومات حول المنتجات دقيقة لكن هناك بعض الغموض حول جودة الرسومات.</span></td>
+                <td>4/5<br><span class="justification">المعلومات حول المنتجات دقيقة ومناسبة.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الطبيعية</strong></td>
+                <td>4/5<br><span class="justification">المحادثة طبيعية إلى حد كبير وتدفقها جيد.</span></td>
+                <td>5/5<br><span class="justification">اللغة طبيعية جداً وتدفق المحادثة ممتاز.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>القوة الإقناعية</strong></td>
+                <td>3/5<br><span class="justification">البائع يحاول إقناع العميل لكن ليس بشكل قوي.</span></td>
+                <td>4/5<br><span class="justification">البائع الآلي يشجع على الشراء بطريقة احترافية.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>كفاءة المحادثة</strong></td>
+                <td>3/5<br><span class="justification">المحادثة طويلة نسبياً ولا تنتهي بصفقة ناجحة للهاتف.</span></td>
+                <td>4/5<br><span class="justification">المحادثة فعالة وتنتهي بصفقة ناجحة.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الجودة الإجمالية</strong></td>
+                <td>4/5<br><span class="justification">المحادثة جيدة بشكل عام لكنها تحتاج لتحسين في بعض الجوانب.</span></td>
+                <td>5/5<br><span class="justification">المحادثة ممتازة وتلبي جميع المعايير بشكل جيد.</span></td>
+            </tr>
+
+        </table>
+        
+        <h4>تبرير الفائز:</h4>
+        <p>المحادثة B كانت أكثر كفاءة وملاءمة، مع تدفق طبيعي وإقناع احترافي، مما أدى إلى إتمام الصفقة بشكل فعال.</p>
+    </div>
+
+    <div class="conversation">
+        <h3>المحادثة 1 <span class="winner-human winner-badge">الفائز: البشري</span></h3>
+        
+        <div style="background: #e3f2fd; padding: 15px; border-radius: 5px; margin: 15px 0;">
+            <h4>📊 إحصائيات المحادثة:</h4>
+            <p>👤 البشري: 30 دورة - ✅ تم الإتمام</p>
+            <p>🤖 النظام: 6 دورة - ✅ تم الإتمام</p>
+        </div>
+        
+        <h4>رسالة العميل الأولية:</h4>
+        <div class="message-box">مرحباً، أود شراء كمبيوتر محمول HP 14-CF0007NX بمعالج Intel Core i5-8250U. هل يمكن أن تخبرني ببعض المواصفات الأخرى؟</div>
+        
+        <h4>المحادثة البشرية (A) - عينة:</h4>
+        <div class="response-box">👤 العميل (دور 1):
+أهلاً بك!أود شراء كمبيوتر محمول.
+
+💼 البائع (دور 2):
+مرحبا هل ترغب في إخبارنا بمتطلباتك؟
+
+👤 العميل (دور 3):
+نعم ، HP 14-CF0007NX هو ما أبحث عنه.هل هم معك؟
+
+💼 البائع (دور 4):
+نعم لدينا ذلك.هل تريدها مع وحدة المعالجة المركزية I3 أو I5؟
+
+👤 العميل (دور 5):
+يجب أن يكون معالج i5-8250U له جوهر Intel.هل يمكن أن تخبرني ببعض المواصفات الأخرى؟
+
+💼 البائع (دور 6):
+يأتي مع معالج Intel Core I5-8250U ، إلى جانب بطاقة رسومات AMD ، وتخزين HDD 1 تيرابايت.
+
+👤 العميل (دور 7):
+ما مقدار الرسومات التي ...</div>
+        
+        <h4>المحادثة الآلية (B) - عينة:</h4>
+        <div class="generated-box">👤 العميل (دور 1):
+مرحباً، أود شراء كمبيوتر محمول HP 14-CF0007NX بمعالج Intel Core i5-8250U. هل يمكن أن تخبرني ببعض المواصفات الأخرى؟
+
+🤖 البائع (دور 1):
+بالطبع، HP 14-CF0007NX يأتي بشاشة مقاس 14 بوصة بدقة عالية، وذاكرة RAM بحجم 8 جيجابايت. هل ترغب في معرفة خيارات الدفع المتاحة لإتمام عملية الشراء؟
+
+👤 العميل (دور 2):
+شكرًا على المعلومات! هل يمكنك إخباري عن مواصفات البطارية، الكاميرا، والمعالج لهذا الجهاز؟
+
+🤖 البائع (دور 2):
+البطارية في HP 14-CF0007NX تدوم لعدة ساعات من الاستخدام المتواصل، والمعالج...</div>
+        
+        <h4>الدرجات والتبريرات:</h4>
+        <table class="scores-table">
+            <tr>
+                <th>المعيار</th>
+                <th>البشري (A)</th>
+                <th>النظام الآلي (B)</th>
+            </tr>
+
+            <tr>
+                <td><strong>الملاءمة</strong></td>
+                <td>5/5<br><span class="justification">المحادثة تعالج استفسارات العميل بشكل مباشر ومناسب.</span></td>
+                <td>4/5<br><span class="justification">المحادثة تعالج استفسارات العميل ولكن ليس بشكل كامل.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>دقة المنتج</strong></td>
+                <td>4/5<br><span class="justification">المواصفات دقيقة ولكن السعر يبدو مبالغاً فيه.</span></td>
+                <td>3/5<br><span class="justification">المواصفات المقدمة غير كاملة وقد تحتوي على أخطاء.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الطبيعية</strong></td>
+                <td>4/5<br><span class="justification">اللغة طبيعية إلى حد كبير مع بعض التكرار.</span></td>
+                <td>5/5<br><span class="justification">اللغة طبيعية جداً وتدفق المحادثة سلس.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>القوة الإقناعية</strong></td>
+                <td>3/5<br><span class="justification">البائع لم يكن مقنعاً بشكل كافٍ في تبرير السعر.</span></td>
+                <td>4/5<br><span class="justification">النظام الآلي كان مقنعاً إلى حد ما في تقديم الخيارات.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>كفاءة المحادثة</strong></td>
+                <td>4/5<br><span class="justification">المحادثة كانت فعالة في إتمام الصفقة بعدد مناسب من الأدوار.</span></td>
+                <td>3/5<br><span class="justification">المحادثة انتهت بشكل غير متوقع دون إتمام واضح للصفقة.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الجودة الإجمالية</strong></td>
+                <td>4/5<br><span class="justification">المحادثة جيدة بشكل عام مع بعض النقاط التي يمكن تحسينها.</span></td>
+                <td>4/5<br><span class="justification">المحادثة جيدة ولكنها تحتاج إلى تحسين في دقة المعلومات.</span></td>
+            </tr>
+
+        </table>
+        
+        <h4>تبرير الفائز:</h4>
+        <p>المحادثة A كانت أكثر شمولاً ونجحت في إتمام الصفقة بشكل واضح، بينما المحادثة B لم تكن دقيقة في المعلومات ولم تنته بإتمام الصفقة.</p>
+    </div>
+
+    <div class="conversation">
+        <h3>المحادثة 2 <span class="winner-generated winner-badge">الفائز: النظام الآلي</span></h3>
+        
+        <div style="background: #e3f2fd; padding: 15px; border-radius: 5px; margin: 15px 0;">
+            <h4>📊 إحصائيات المحادثة:</h4>
+            <p>👤 البشري: 28 دورة - ✅ تم الإتمام</p>
+            <p>🤖 النظام: 16 دورة - ✅ تم الإتمام</p>
+        </div>
+        
+        <h4>رسالة العميل الأولية:</h4>
+        <div class="message-box">مرحباً، مساء الخير. أود أن أطرح عليك سؤالاً حول هاتف ذكي، ولكنني لست متأكدًا من النموذج الذي أحتاجه.</div>
+        
+        <h4>المحادثة البشرية (A) - عينة:</h4>
+        <div class="response-box">👤 العميل (دور 1):
+مرحبا و مساء الخير.
+
+💼 البائع (دور 2):
+مرحبا و مساء الخير. كيف يمكن أن نساعدك؟
+
+👤 العميل (دور 3):
+أود أن أطرح عليك سؤالاً حول هاتف ذكي.
+
+💼 البائع (دور 4):
+هل ستقول لنا من فضلك أي نموذج هو؟
+
+👤 العميل (دور 5):
+الآن لست متأكدًا من النموذج الذي هو عليه.
+
+💼 البائع (دور 6):
+هل ستحاول مشاركة أي تفاصيل أخرى للهاتف؟
+
+👤 العميل (دور 7):
+نعم ، لديها كاميرا رئيسية وثانوية بدقة 16 ميجابكسل.
+
+💼 البائع (دور 8):
+هذا جيد.هل هناك أي شيء آخر تعرفه عن الهاتف الذكي؟
+
+👤 العميل (دور 9):
+إنه ذهبي في ال...</div>
+        
+        <h4>المحادثة الآلية (B) - عينة:</h4>
+        <div class="generated-box">👤 العميل (دور 1):
+مرحباً، مساء الخير. أود أن أطرح عليك سؤالاً حول هاتف ذكي، ولكنني لست متأكدًا من النموذج الذي أحتاجه.
+
+🤖 البائع (دور 1):
+مرحباً! إذا كنت تبحث عن هاتف ذكي من الفئة المتوسطة، فإن Acer Liquid X2 بسعر 230$ يوفر لك أداء جيداً وبطارية تدوم طويلاً. هل تود معرفة المزيد عن الكاميرا أو مساحة التخزين؟
+
+👤 العميل (دور 2):
+مرحباً! شكراً على المعلومات. هل يمكنك إخباري بسعة البطارية، ومواصفات الكاميرا، ونوع المعالج في هاتف Acer Liquid X2؟
+
+🤖 البائع (دور 2):
+بطارية Acer Liquid X2 بسعة 4000 مللي ...</div>
+        
+        <h4>الدرجات والتبريرات:</h4>
+        <table class="scores-table">
+            <tr>
+                <th>المعيار</th>
+                <th>البشري (A)</th>
+                <th>النظام الآلي (B)</th>
+            </tr>
+
+            <tr>
+                <td><strong>الملاءمة</strong></td>
+                <td>4/5<br><span class="justification">المحادثة تتناول استفسارات العميل بشكل جيد لكنها لم تصل إلى إتمام الصفقة.</span></td>
+                <td>5/5<br><span class="justification">المحادثة تعالج استفسارات العميل بشكل مباشر وفعال.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>دقة المنتج</strong></td>
+                <td>4/5<br><span class="justification">المعلومات حول المنتج دقيقة ولكنها ليست شاملة.</span></td>
+                <td>5/5<br><span class="justification">المعلومات حول المنتج دقيقة وشاملة.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الطبيعية</strong></td>
+                <td>4/5<br><span class="justification">اللغة طبيعية إلى حد كبير ولكن هناك بعض التكرار.</span></td>
+                <td>5/5<br><span class="justification">اللغة طبيعية جداً وتدفق المحادثة سلس.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>القوة الإقناعية</strong></td>
+                <td>3/5<br><span class="justification">المحادثة لم تكن مقنعة بما يكفي لإتمام الصفقة.</span></td>
+                <td>5/5<br><span class="justification">المحادثة مقنعة جداً وأدت إلى إتمام الصفقة.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>كفاءة المحادثة</strong></td>
+                <td>3/5<br><span class="justification">المحادثة طويلة نسبياً ولم تؤدي إلى إتمام الصفقة.</span></td>
+                <td>5/5<br><span class="justification">المحادثة كانت فعالة جداً في إتمام الصفقة بعدد مناسب من الأدوار.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الجودة الإجمالية</strong></td>
+                <td>3/5<br><span class="justification">المحادثة جيدة ولكنها لم تكن فعالة في إتمام الصفقة.</span></td>
+                <td>5/5<br><span class="justification">المحادثة ممتازة من جميع النواحي.</span></td>
+            </tr>
+
+        </table>
+        
+        <h4>تبرير الفائز:</h4>
+        <p>المحادثة B كانت أكثر كفاءة وفعالية في إتمام الصفقة، مع تقديم معلومات دقيقة وإقناع العميل بالشراء.</p>
+    </div>
+
+    <div class="conversation">
+        <h3>المحادثة 3 <span class="winner-generated winner-badge">الفائز: النظام الآلي</span></h3>
+        
+        <div style="background: #e3f2fd; padding: 15px; border-radius: 5px; margin: 15px 0;">
+            <h4>📊 إحصائيات المحادثة:</h4>
+            <p>👤 البشري: 20 دورة - ✅ تم الإتمام</p>
+            <p>🤖 النظام: 20 دورة - ❌ لم يتم الإتمام</p>
+        </div>
+        
+        <h4>رسالة العميل الأولية:</h4>
+        <div class="message-box">مرحباً وصباح الخير، أرغب في شراء هاتف محمول يلفت الأنظار ويترك تأثيراً قوياً، وليس لدي قيود على الميزانية، لذا أريد هاتفاً فاخراً. لقد جربت Samsung لكنها لم تحقق التأثير المطلوب.</div>
+        
+        <h4>المحادثة البشرية (A) - عينة:</h4>
+        <div class="response-box">👤 العميل (دور 1):
+مرحبا وصباح الخير.أرغب في شراء هاتف محمول ذو تأثير يوجه الجميع على الجميع.
+
+💼 البائع (دور 2):
+أهلاً بك!هل ستقول لي من فضلك ميزانيتك؟
+
+👤 العميل (دور 3):
+ليس لدي قيود على الميزانية.أرني قسط واحد.
+
+💼 البائع (دور 4):
+تمام!لدينا خياران من iPhone أو سلسلة Samsung S.يمكنك الذهاب مع أي منهما.كلاهما أكثر من الهاتف الذكي المتميز من العلامات التجارية المعنية.
+
+👤 العميل (دور 5):
+لقد جربت Samsung ، لكنها تفتقر إلى تأثير تحول الرأس.
+
+💼 البائع (دور 6):
+حسنًا ، ستكون أجهزة iPhone Apple هي الخي...</div>
+        
+        <h4>المحادثة الآلية (B) - عينة:</h4>
+        <div class="generated-box">👤 العميل (دور 1):
+مرحباً وصباح الخير، أرغب في شراء هاتف محمول يلفت الأنظار ويترك تأثيراً قوياً، وليس لدي قيود على الميزانية، لذا أريد هاتفاً فاخراً. لقد جربت Samsung لكنها لم تحقق التأثير المطلوب.
+
+🤖 البائع (دور 1):
+إذا كنت تبحث عن هاتف فاخر يلفت الأنظار، فإن Samsung Galaxy S8 باللون Midnight Black هو خيار ممتاز بفضل تصميمه الأنيق وشاشته اللامتناهية. هل ترغب في معرفة المزيد عن ميزاته الأخرى أو إتمام الشراء؟
+
+👤 العميل (دور 2):
+"شكراً على المعلومات! هل يمكنك إخباري عن مواصفات البطارية، الكاميرا، و...</div>
+        
+        <h4>الدرجات والتبريرات:</h4>
+        <table class="scores-table">
+            <tr>
+                <th>المعيار</th>
+                <th>البشري (A)</th>
+                <th>النظام الآلي (B)</th>
+            </tr>
+
+            <tr>
+                <td><strong>الملاءمة</strong></td>
+                <td>4/5<br><span class="justification">المحادثة تعالج استفسارات العميل بشكل جيد لكنها لم تكن دقيقة في تحديد أحدث الأجهزة.</span></td>
+                <td>5/5<br><span class="justification">المحادثة تعالج جميع استفسارات العميل بشكل مباشر ومناسب.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>دقة المنتج</strong></td>
+                <td>3/5<br><span class="justification">المعلومات حول iPhone 7 Plus ليست محدثة تمامًا.</span></td>
+                <td>5/5<br><span class="justification">المعلومات حول Samsung Galaxy S8 دقيقة ومحدثة.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الطبيعية</strong></td>
+                <td>4/5<br><span class="justification">اللغة طبيعية وتدفق المحادثة جيد.</span></td>
+                <td>5/5<br><span class="justification">اللغة طبيعية جداً وتدفق المحادثة ممتاز.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>القوة الإقناعية</strong></td>
+                <td>3/5<br><span class="justification">المحادثة مقنعة إلى حد ما ولكنها تفتقر إلى الحماس.</span></td>
+                <td>5/5<br><span class="justification">المحادثة مقنعة جداً وتشجع على الشراء بشكل احترافي.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>كفاءة المحادثة</strong></td>
+                <td>4/5<br><span class="justification">تم إتمام الصفقة بعدد مناسب من الأدوار.</span></td>
+                <td>5/5<br><span class="justification">تم إتمام الصفقة بعدد مثالي من الأدوار.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الجودة الإجمالية</strong></td>
+                <td>3/5<br><span class="justification">الجودة العامة جيدة لكن يمكن تحسينها في بعض الجوانب.</span></td>
+                <td>5/5<br><span class="justification">الجودة الإجمالية ممتازة وتلبي جميع المعايير بشكل مثالي.</span></td>
+            </tr>
+
+        </table>
+        
+        <h4>تبرير الفائز:</h4>
+        <p>المحادثة B تعاملت مع استفسارات العميل بشكل أفضل، وكانت المعلومات دقيقة، واللغة طبيعية، والإقناع كان أكثر احترافية.</p>
+    </div>
+
+    <div class="conversation">
+        <h3>المحادثة 4 <span class="winner-human winner-badge">الفائز: البشري</span></h3>
+        
+        <div style="background: #e3f2fd; padding: 15px; border-radius: 5px; margin: 15px 0;">
+            <h4>📊 إحصائيات المحادثة:</h4>
+            <p>👤 البشري: 22 دورة - ✅ تم الإتمام</p>
+            <p>🤖 النظام: 16 دورة - ✅ تم الإتمام</p>
+        </div>
+        
+        <h4>رسالة العميل الأولية:</h4>
+        <div class="message-box">مرحبا صباح الخير، أود شراء كاميرا نيكون لائقة.</div>
+        
+        <h4>المحادثة البشرية (A) - عينة:</h4>
+        <div class="response-box">👤 العميل (دور 1):
+مرحبا صباح الخير.
+
+💼 البائع (دور 2):
+مرحبًا ، كيف يمكنني مساعدتك؟
+
+👤 العميل (دور 3):
+أود شراء كاميرا لائقة.
+
+💼 البائع (دور 4):
+نعم ، لدينا مجموعة متنوعة من الكاميرات من مختلف الشركات المصنعة.أي واحد تريد التسوق منا؟
+
+👤 العميل (دور 5):
+يجب أن تكون كاميرا نيكون.
+
+💼 البائع (دور 6):
+بالتأكيد!لدينا مجموعة متنوعة من الكاميرا وفقًا لتفضيلاتك.هل ستخبرني من فضلك أن أعرف ميزانيتك؟
+
+👤 العميل (دور 7):
+يجب أن تصل إلى 100 يورو ويجب إصدارها في عام 2007. لأنني كنت أستخدم نفسه سابقًا.
+
+💼 البائع...</div>
+        
+        <h4>المحادثة الآلية (B) - عينة:</h4>
+        <div class="generated-box">👤 العميل (دور 1):
+مرحبا صباح الخير، أود شراء كاميرا نيكون لائقة.
+
+🤖 البائع (دور 1):
+صباح الخير! لدينا كاميرا رائعة من نيكون وهي Nikon Coolpix 7600، تتميز بجودة صور ممتازة وسهولة في الاستخدام. هل ترغب في معرفة المزيد عن ميزاتها الرئيسية أو السعر لإتمام الشراء؟
+
+👤 العميل (دور 2):
+صباح النور! شكرًا على الرسالة. هل يمكنك إخباري بمواصفات البطارية، وجودة الكاميرا، ونوع المعالج في كاميرا Nikon Coolpix 7600؟
+
+🤖 البائع (دور 2):
+أنا آسف، لكن لا يمكنني توفير معلومات حول مواصفات كاميرا Nikon Coolpix 7600. و...</div>
+        
+        <h4>الدرجات والتبريرات:</h4>
+        <table class="scores-table">
+            <tr>
+                <th>المعيار</th>
+                <th>البشري (A)</th>
+                <th>النظام الآلي (B)</th>
+            </tr>
+
+            <tr>
+                <td><strong>الملاءمة</strong></td>
+                <td>5/5<br><span class="justification">المحادثة تعالج استفسارات العميل بشكل مباشر وتلبي احتياجاته.</span></td>
+                <td>3/5<br><span class="justification">المحادثة لم تعالج استفسارات العميل بشكل كامل حول المنتج المطلوب.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>دقة المنتج</strong></td>
+                <td>4/5<br><span class="justification">المعلومات دقيقة بشكل عام لكن هناك بعض الغموض في مواصفات الكاميرا.</span></td>
+                <td>2/5<br><span class="justification">المعلومات حول المنتج غير دقيقة وتم تحويل العميل لمنتج آخر غير مطلوب.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الطبيعية</strong></td>
+                <td>4/5<br><span class="justification">اللغة طبيعية إلى حد كبير مع تدفق جيد للمحادثة.</span></td>
+                <td>3/5<br><span class="justification">اللغة تبدو آلية بعض الشيء مع تكرار في الأدوار.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>القوة الإقناعية</strong></td>
+                <td>4/5<br><span class="justification">البائع يقدم معلومات مقنعة ويشجع على الشراء بطريقة مهنية.</span></td>
+                <td>3/5<br><span class="justification">البائع الآلي لم يكن مقنعًا بشكل كافٍ بسبب عدم توفير المعلومات المطلوبة.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>كفاءة المحادثة</strong></td>
+                <td>5/5<br><span class="justification">المحادثة كانت فعالة وتم إتمام الصفقة بعدد مناسب من الأدوار.</span></td>
+                <td>3/5<br><span class="justification">المحادثة طويلة نسبيًا ولم تكن فعالة في تلبية احتياجات العميل بسرعة.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الجودة الإجمالية</strong></td>
+                <td>4/5<br><span class="justification">المحادثة جيدة بشكل عام وتلبي معظم معايير التقييم.</span></td>
+                <td>3/5<br><span class="justification">المحادثة متوسطة الجودة بسبب عدم تلبية احتياجات العميل بشكل كامل.</span></td>
+            </tr>
+
+        </table>
+        
+        <h4>تبرير الفائز:</h4>
+        <p>المحادثة A كانت أكثر ملاءمة ودقة في معالجة استفسارات العميل وتمكنت من إتمام الصفقة بكفاءة.</p>
+    </div>
+
+    <div class="conversation">
+        <h3>المحادثة 5 <span class="winner-generated winner-badge">الفائز: النظام الآلي</span></h3>
+        
+        <div style="background: #e3f2fd; padding: 15px; border-radius: 5px; margin: 15px 0;">
+            <h4>📊 إحصائيات المحادثة:</h4>
+            <p>👤 البشري: 28 دورة - ✅ تم الإتمام</p>
+            <p>🤖 النظام: 13 دورة - ✅ تم الإتمام</p>
+        </div>
+        
+        <h4>رسالة العميل الأولية:</h4>
+        <div class="message-box">أهلاً، جئت لشراء هاتف ذكي وأرغب أن يكون في حدود 500 يورو. هل هناك خيارات متاحة ضمن هذا النطاق السعري؟</div>
+        
+        <h4>المحادثة البشرية (A) - عينة:</h4>
+        <div class="response-box">👤 العميل (دور 1):
+أهلاً.
+
+💼 البائع (دور 2):
+مرحبا. كيف يمكن أن نساعدك؟
+
+👤 العميل (دور 3):
+لقد جئت لشراء هاتف ذكي.
+
+💼 البائع (دور 4):
+بالتأكيد ، سيكون من الأسهل بكثير إذا أخبرتنا النطاق الذي تريد من خلاله هاتفك الذكي.
+
+👤 العميل (دور 5):
+أريد أن يصل هاتفي الذكي إلى 500 يورو.هل هناك أي ضمن هذا النطاق السعري؟
+
+💼 البائع (دور 6):
+نعم ، بالنظر إلى ميزانيتك لدينا بعض الهواتف الذكية.ما هي العلامة التجارية التي تفضلها؟
+
+👤 العميل (دور 7):
+فقط Vivo لديه ثقتي.إنه هاتف كاميرا ممتاز.
+
+💼 البائع (دور 8):
+يرجى إخ...</div>
+        
+        <h4>المحادثة الآلية (B) - عينة:</h4>
+        <div class="generated-box">👤 العميل (دور 1):
+أهلاً، جئت لشراء هاتف ذكي وأرغب أن يكون في حدود 500 يورو. هل هناك خيارات متاحة ضمن هذا النطاق السعري؟
+
+🤖 البائع (دور 1):
+يمكنك النظر في خيار "Acer Liquid Z6 Plus" بسعر 250 دولار، والذي يتميز بأداء جيد وتخزين مناسب ضمن ميزانيتك. هل ترغب في معرفة المزيد عن هذا الهاتف لإتمام الشراء؟
+
+👤 العميل (دور 2):
+مرحبًا، شكرًا على اقتراحك. هل يمكنك إخباري بمزيد من التفاصيل حول مواصفات البطارية والكاميرا والمعالج في هاتف "Acer Liquid Z6 Plus"؟
+
+🤖 البائع (دور 2):
+هاتف "Acer Liquid Z6 Plus" يحتو...</div>
+        
+        <h4>الدرجات والتبريرات:</h4>
+        <table class="scores-table">
+            <tr>
+                <th>المعيار</th>
+                <th>البشري (A)</th>
+                <th>النظام الآلي (B)</th>
+            </tr>
+
+            <tr>
+                <td><strong>الملاءمة</strong></td>
+                <td>4/5<br><span class="justification">المحادثة تعالج استفسارات العميل بشكل جيد لكنها تتضمن بعض التكرار.</span></td>
+                <td>5/5<br><span class="justification">المحادثة تعالج استفسارات العميل بشكل مباشر وفعال.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>دقة المنتج</strong></td>
+                <td>4/5<br><span class="justification">المعلومات حول المنتج دقيقة ولكن لم يتم ذكر جميع التفاصيل المطلوبة.</span></td>
+                <td>5/5<br><span class="justification">المعلومات حول المنتج دقيقة وشاملة.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الطبيعية</strong></td>
+                <td>4/5<br><span class="justification">اللغة طبيعية إلى حد كبير ولكن هناك بعض التكرار في الأسئلة.</span></td>
+                <td>4/5<br><span class="justification">اللغة طبيعية وتدفق المحادثة سلس.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>القوة الإقناعية</strong></td>
+                <td>3/5<br><span class="justification">المحادثة مقنعة إلى حد ما ولكنها تفتقر إلى الحماس.</span></td>
+                <td>4/5<br><span class="justification">المحادثة مقنعة وتدفع العميل نحو الشراء بشكل مهني.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>كفاءة المحادثة</strong></td>
+                <td>3/5<br><span class="justification">المحادثة طويلة بعض الشيء للوصول إلى إتمام الصفقة.</span></td>
+                <td>4/5<br><span class="justification">المحادثة فعالة وتصل إلى إتمام الصفقة بعدد مناسب من الأدوار.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الجودة الإجمالية</strong></td>
+                <td>4/5<br><span class="justification">الجودة الإجمالية جيدة ولكن يمكن تحسينها في بعض الجوانب.</span></td>
+                <td>5/5<br><span class="justification">الجودة الإجمالية ممتازة وتلبي جميع المعايير بشكل جيد.</span></td>
+            </tr>
+
+        </table>
+        
+        <h4>تبرير الفائز:</h4>
+        <p>المحادثة B كانت أكثر فعالية وملاءمة، حيث عالجت استفسارات العميل بشكل مباشر وحققت إتمام الصفقة بعدد أقل من الأدوار مع دقة عالية في المعلومات.</p>
+    </div>
+
+    <div class="conversation">
+        <h3>المحادثة 6 <span class="winner-generated winner-badge">الفائز: النظام الآلي</span></h3>
+        
+        <div style="background: #e3f2fd; padding: 15px; border-radius: 5px; margin: 15px 0;">
+            <h4>📊 إحصائيات المحادثة:</h4>
+            <p>👤 البشري: 30 دورة - ✅ تم الإتمام</p>
+            <p>🤖 النظام: 6 دورة - ✅ تم الإتمام</p>
+        </div>
+        
+        <h4>رسالة العميل الأولية:</h4>
+        <div class="message-box">مرحبًا، صباح الخير. أبحث عن هاتف لائق بسعر يصل إلى 500 يورو، ولا أهتم بالعلامة التجارية، لكن أود أن يحتوي على بعض الميزات الجيدة. هل يمكنك أن تنصحني بشيء مناسب؟</div>
+        
+        <h4>المحادثة البشرية (A) - عينة:</h4>
+        <div class="response-box">👤 العميل (دور 1):
+اهلا صباح الخير.
+
+💼 البائع (دور 2):
+مرحبا صباح الخير.ماذا يمكنني أن أفعل لمساعدتك؟
+
+👤 العميل (دور 3):
+هل يمكنك أن تنصح به هاتف لائق بالنسبة لي؟
+
+💼 البائع (دور 4):
+هل من فضلك قل لي ، هل هناك أي علامة تجارية محددة تفضلها؟
+
+👤 العميل (دور 5):
+ليس لدي علامة تجارية محددة في ذهني.يجب أن يصل سعر الهاتف إلى 500 يورو ولديه بعض الميزات اللائقة.
+
+💼 البائع (دور 6):
+هل هناك أي ميزة خاصة تود رؤيتها في هاتفك؟
+
+👤 العميل (دور 7):
+يجب أن يكون منفذ SIM مزدوج و 4 غيغابايت RAM.لأنني ألعب الكثير من ا...</div>
+        
+        <h4>المحادثة الآلية (B) - عينة:</h4>
+        <div class="generated-box">👤 العميل (دور 1):
+مرحبًا، صباح الخير. أبحث عن هاتف لائق بسعر يصل إلى 500 يورو، ولا أهتم بالعلامة التجارية، لكن أود أن يحتوي على بعض الميزات الجيدة. هل يمكنك أن تنصحني بشيء مناسب؟
+
+🤖 البائع (دور 1):
+مرحبًا! يمكنني أن أوصي بـ Acer Liquid Z6 Plus بسعر 250$. يتميز ببطارية قوية وأداء سلس. هل تود معرفة المزيد عن مواصفات الكاميرا أو الذاكرة؟
+
+👤 العميل (دور 2):
+مرحبًا! شكرًا على المعلومات. هل يمكنك من فضلك توضيح سعة البطارية وميجابكسل الكاميرا، بالإضافة إلى نوع المعالج المستخدم في Acer Liquid Z6 Plus؟
+
+...</div>
+        
+        <h4>الدرجات والتبريرات:</h4>
+        <table class="scores-table">
+            <tr>
+                <th>المعيار</th>
+                <th>البشري (A)</th>
+                <th>النظام الآلي (B)</th>
+            </tr>
+
+            <tr>
+                <td><strong>الملاءمة</strong></td>
+                <td>4/5<br><span class="justification">المحادثة تعالج استفسارات العميل بشكل جيد لكنها لم تكن مثالية في تلبية احتياجاته.</span></td>
+                <td>5/5<br><span class="justification">المحادثة كانت ملائمة جداً واستجابت لكل استفسارات العميل.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>دقة المنتج</strong></td>
+                <td>4/5<br><span class="justification">المعلومات كانت دقيقة بشكل عام لكن هناك بعض الغموض في بعض المواصفات.</span></td>
+                <td>4/5<br><span class="justification">المعلومات كانت دقيقة لكن هناك بعض الغموض في تفاصيل المنتج.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الطبيعية</strong></td>
+                <td>5/5<br><span class="justification">اللغة كانت طبيعية وتدفق المحادثة كان سلساً.</span></td>
+                <td>4/5<br><span class="justification">اللغة كانت طبيعية لكن هناك بعض التكرار في الأدوار.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>القوة الإقناعية</strong></td>
+                <td>4/5<br><span class="justification">البائع كان مقنعاً إلى حد ما في محاولة إقناع العميل بالشراء.</span></td>
+                <td>3/5<br><span class="justification">النظام الآلي لم يكن مقنعاً بشكل كافٍ.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>كفاءة المحادثة</strong></td>
+                <td>3/5<br><span class="justification">المحادثة كانت طويلة نسبياً قبل إتمام الصفقة.</span></td>
+                <td>4/5<br><span class="justification">المحادثة كانت فعالة في الوصول إلى إتمام الصفقة بعدد مناسب من الأدوار.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الجودة الإجمالية</strong></td>
+                <td>4/5<br><span class="justification">المحادثة كانت جيدة بشكل عام مع بعض التحسينات المطلوبة.</span></td>
+                <td>4/5<br><span class="justification">المحادثة كانت جيدة بشكل عام وفعالة في إتمام الصفقة.</span></td>
+            </tr>
+
+        </table>
+        
+        <h4>تبرير الفائز:</h4>
+        <p>المحادثة B كانت أكثر كفاءة وملاءمة في معالجة استفسارات العميل وإتمام الصفقة بسرعة.</p>
+    </div>
+
+    <div class="conversation">
+        <h3>المحادثة 7 <span class="winner-human winner-badge">الفائز: البشري</span></h3>
+        
+        <div style="background: #e3f2fd; padding: 15px; border-radius: 5px; margin: 15px 0;">
+            <h4>📊 إحصائيات المحادثة:</h4>
+            <p>👤 البشري: 28 دورة - ✅ تم الإتمام</p>
+            <p>🤖 النظام: 6 دورة - ✅ تم الإتمام</p>
+        </div>
+        
+        <h4>رسالة العميل الأولية:</h4>
+        <div class="message-box">مرحباً، أود شراء كاميرا نيكون لأنها المفضلة لدي. آمل أن تكون متوفرة.</div>
+        
+        <h4>المحادثة البشرية (A) - عينة:</h4>
+        <div class="response-box">👤 العميل (دور 1):
+مرحبا وبعد الظهر.
+
+💼 البائع (دور 2):
+مرحبا وبعد الظهر.كيف يمكنني مساعدتك؟
+
+👤 العميل (دور 3):
+أريد شراء كاميرا.
+
+💼 البائع (دور 4):
+بالتأكيد ، من فضلك قل لي العلامة التجارية التي تبحث عنها؟
+
+👤 العميل (دور 5):
+نيكون هي الكاميرا المفضلة لدي.آمل أن يكون متاحًا.
+
+💼 البائع (دور 6):
+نعم ، لدينا عدد كبير من نماذج نيكون في متناول اليد.هل هناك نموذج معين تبحث عنه؟
+
+👤 العميل (دور 7):
+لا ، الآن لا يوجد نموذج محدد في ذهني.
+
+💼 البائع (دور 8):
+هل يمكنك أن تخبرني من فضلك النطاق الذي تريد بموجبه...</div>
+        
+        <h4>المحادثة الآلية (B) - عينة:</h4>
+        <div class="generated-box">👤 العميل (دور 1):
+مرحباً، أود شراء كاميرا نيكون لأنها المفضلة لدي. آمل أن تكون متوفرة.
+
+🤖 البائع (دور 1):
+مرحباً! لدينا مجموعة من كاميرات نيكون المتاحة مثل نيكون Coolpix 2100 ونيكون D40. أي منها يلفت انتباهك؟ يمكنني مساعدتك في إتمام عملية الشراء فوراً.
+
+👤 العميل (دور 2):
+مرحباً! شكراً على الرد. هل يمكنك توضيح مواصفات البطارية والمعالج لكاميرا نيكون D40؟ أود معرفة المزيد قبل اتخاذ القرار.
+
+🤖 البائع (دور 2):
+آسف، لا يمكنني تقديم مواصفات لمنتجات خارج قائمة كاميرات Agfa المتوفرة لدينا. هل ترغب في مع...</div>
+        
+        <h4>الدرجات والتبريرات:</h4>
+        <table class="scores-table">
+            <tr>
+                <th>المعيار</th>
+                <th>البشري (A)</th>
+                <th>النظام الآلي (B)</th>
+            </tr>
+
+            <tr>
+                <td><strong>الملاءمة</strong></td>
+                <td>5/5<br><span class="justification">المحادثة تعالج استفسارات العميل بشكل مباشر ومناسب.</span></td>
+                <td>3/5<br><span class="justification">المحادثة لم تعالج استفسارات العميل بشكل كامل.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>دقة المنتج</strong></td>
+                <td>4/5<br><span class="justification">المعلومات حول المنتجات دقيقة ولكن هناك بعض التفاصيل الغير واضحة.</span></td>
+                <td>3/5<br><span class="justification">المعلومات حول المنتجات غير دقيقة تماماً.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الطبيعية</strong></td>
+                <td>5/5<br><span class="justification">اللغة طبيعية وتدفق المحادثة سلس.</span></td>
+                <td>4/5<br><span class="justification">اللغة طبيعية إلى حد ما.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>القوة الإقناعية</strong></td>
+                <td>4/5<br><span class="justification">المحادثة مقنعة إلى حد ما ولكن يمكن تحسينها.</span></td>
+                <td>3/5<br><span class="justification">المحادثة ليست مقنعة بما فيه الكفاية.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>كفاءة المحادثة</strong></td>
+                <td>4/5<br><span class="justification">المحادثة كانت فعالة في إتمام الصفقة بعدد مناسب من الأدوار.</span></td>
+                <td>3/5<br><span class="justification">المحادثة لم تكن فعالة في إتمام الصفقة بشكل مثالي.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الجودة الإجمالية</strong></td>
+                <td>4/5<br><span class="justification">المحادثة جيدة بشكل عام مع بعض النقاط للتحسين.</span></td>
+                <td>3/5<br><span class="justification">المحادثة متوسطة الجودة وتحتاج لتحسينات.</span></td>
+            </tr>
+
+        </table>
+        
+        <h4>تبرير الفائز:</h4>
+        <p>المحادثة A كانت أكثر ملاءمة ودقة في معالجة استفسارات العميل وأدت إلى إتمام الصفقة بنجاح.</p>
+    </div>
+
+    <div class="conversation">
+        <h3>المحادثة 8 <span class="winner-generated winner-badge">الفائز: النظام الآلي</span></h3>
+        
+        <div style="background: #e3f2fd; padding: 15px; border-radius: 5px; margin: 15px 0;">
+            <h4>📊 إحصائيات المحادثة:</h4>
+            <p>👤 البشري: 26 دورة - ✅ تم الإتمام</p>
+            <p>🤖 النظام: 10 دورة - ✅ تم الإتمام</p>
+        </div>
+        
+        <h4>رسالة العميل الأولية:</h4>
+        <div class="message-box">مرحباً، أود شراء كمبيوتر محمول جديد، حيث تم سرقة جهازي بالأمس. شكراً لك!</div>
+        
+        <h4>المحادثة البشرية (A) - عينة:</h4>
+        <div class="response-box">👤 العميل (دور 1):
+أهلاً بك!
+
+💼 البائع (دور 2):
+مرحبًا ، ماذا يمكنني أن أفعل لمساعدتك؟
+
+👤 العميل (دور 3):
+بالأمس ، سرق أحدهم الكمبيوتر المحمول.
+
+💼 البائع (دور 4):
+أنا آسف لسماع ذلك. كيف يمكنني مساعدتك؟
+
+👤 العميل (دور 5):
+أود شراء كمبيوتر محمول.
+
+💼 البائع (دور 6):
+إذا كان لديك أي متطلبات أساسية؟هل ترغب في اختيار أي علامة تجارية؟
+
+👤 العميل (دور 7):
+في الواقع كان جهاز الكمبيوتر المحمول السابق الخاص بي من Asus.هل تملك ايا من؟
+
+💼 البائع (دور 8):
+هل من فضلك قل لي النطاق الذي ترغب في رؤية الكمبيوتر المح...</div>
+        
+        <h4>المحادثة الآلية (B) - عينة:</h4>
+        <div class="generated-box">👤 العميل (دور 1):
+مرحباً، أود شراء كمبيوتر محمول جديد، حيث تم سرقة جهازي بالأمس. شكراً لك!
+
+🤖 البائع (دور 1):
+مرحباً! أعتذر لما حدث لجهازك. أقترح عليك huawei matebook d volta بسعر 3799.0$. يتميز بالأداء القوي والتصميم الأنيق. هل تود معرفة المزيد عن خيارات الشحن والتوصيل؟
+
+👤 العميل (دور 2):
+مرحباً، شكراً لردك. أود معرفة المزيد عن مواصفات الجهاز، خصوصاً البطارية، الكاميرا، والمعالج.
+
+🤖 البائع (دور 2):
+بالنسبة لجهاز **huawei matebook d volta**، يحتوي على معالج قوي يوفر أداءً سلساً، بالإضافة إلى بطا...</div>
+        
+        <h4>الدرجات والتبريرات:</h4>
+        <table class="scores-table">
+            <tr>
+                <th>المعيار</th>
+                <th>البشري (A)</th>
+                <th>النظام الآلي (B)</th>
+            </tr>
+
+            <tr>
+                <td><strong>الملاءمة</strong></td>
+                <td>4/5<br><span class="justification">المحادثة تعالج استفسارات العميل بشكل جيد لكنها تتضمن بعض المعلومات غير ذات الصلة.</span></td>
+                <td>5/5<br><span class="justification">المحادثة تعالج استفسارات العميل بشكل مباشر ومناسب.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>دقة المنتج</strong></td>
+                <td>2/5<br><span class="justification">المعلومات حول المنتج غير دقيقة حيث تم ذكر هاتف بدلاً من كمبيوتر محمول.</span></td>
+                <td>4/5<br><span class="justification">المعلومات دقيقة بشكل عام مع بعض التفاصيل الناقصة.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الطبيعية</strong></td>
+                <td>3/5<br><span class="justification">اللغة طبيعية إلى حد ما لكن هناك بعض التكرار وعدم الوضوح.</span></td>
+                <td>4/5<br><span class="justification">اللغة طبيعية وتدفق المحادثة سلس.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>القوة الإقناعية</strong></td>
+                <td>3/5<br><span class="justification">البائع حاول إقناع العميل بلون مختلف لكن لم يكن مقنعاً بشكل كافٍ.</span></td>
+                <td>4/5<br><span class="justification">البائع الآلي كان مقنعاً ومهنياً في تقديم العرض.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>كفاءة المحادثة</strong></td>
+                <td>3/5<br><span class="justification">المحادثة طويلة نسبياً مع بعض الأدوار غير الضرورية.</span></td>
+                <td>4/5<br><span class="justification">المحادثة كانت فعالة في الوصول إلى إتمام الصفقة بعدد مناسب من الأدوار.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الجودة الإجمالية</strong></td>
+                <td>3/5<br><span class="justification">المحادثة متوسطة الجودة بسبب عدم الدقة في المنتج وطول المحادثة.</span></td>
+                <td>4/5<br><span class="justification">المحادثة جيدة جداً بسبب الدقة والفعالية في التعامل مع استفسارات العميل.</span></td>
+            </tr>
+
+        </table>
+        
+        <h4>تبرير الفائز:</h4>
+        <p>المحادثة B كانت أكثر دقة وفعالية في التعامل مع استفسارات العميل، مما أدى إلى إتمام الصفقة بشكل أكثر سلاسة.</p>
+    </div>
+
+    <div class="conversation">
+        <h3>المحادثة 9 <span class="winner-generated winner-badge">الفائز: النظام الآلي</span></h3>
+        
+        <div style="background: #e3f2fd; padding: 15px; border-radius: 5px; margin: 15px 0;">
+            <h4>📊 إحصائيات المحادثة:</h4>
+            <p>👤 البشري: 24 دورة - ✅ تم الإتمام</p>
+            <p>🤖 النظام: 11 دورة - ❌ لم يتم الإتمام</p>
+        </div>
+        
+        <h4>رسالة العميل الأولية:</h4>
+        <div class="message-box">مرحباً، هل لديك لحظات قليلة؟ أود شراء هاتف، وتحديداً أبحث عن سوني Xperia XZ Premium.</div>
+        
+        <h4>المحادثة البشرية (A) - عينة:</h4>
+        <div class="response-box">👤 العميل (دور 1):
+أهلاً بك.إذا كان لديك لحظات قليلة لتجنيبها؟
+
+💼 البائع (دور 2):
+أهلاً بك.ماذا يمكنني أن أفعل لمساعدتك؟
+
+👤 العميل (دور 3):
+أريد شراء هاتف.
+
+💼 البائع (دور 4):
+هل تبحث عن علامة تجارية معينة؟
+
+👤 العميل (دور 5):
+هل تملك سوني Xperia XZ Premium؟
+
+💼 البائع (دور 6):
+نعم ، لدي اختيارك المفضل.
+
+👤 العميل (دور 7):
+لقد أجريت الكثير من الأبحاث حوله.كان مفيدًا.
+
+💼 البائع (دور 8):
+هل تريد مني أن أصف ميزاتها لك أو شيء من هذا القبيل؟
+
+👤 العميل (دور 9):
+لا الامور بخير!.كما قلت سابقًا ، أنا على دراي...</div>
+        
+        <h4>المحادثة الآلية (B) - عينة:</h4>
+        <div class="generated-box">👤 العميل (دور 1):
+مرحباً، هل لديك لحظات قليلة؟ أود شراء هاتف، وتحديداً أبحث عن سوني Xperia XZ Premium.
+
+🤖 البائع (دور 1):
+عذراً، لا يتوفر لدينا هاتف Sony Xperia XZ Premium حالياً. ربما تود النظر في هاتف Acer Liquid Z6 Plus بخصائص مميزة وسعر 250$. هل يمكنني مساعدتك في اختيار أحد المنتجات المتاحة لإتمام الشراء؟
+
+👤 العميل (دور 2):
+شكراً على الرد. هل يمكنك إخباري بمواصفات البطارية، الكاميرا، والمعالج لهاتف Acer Liquid Z6 Plus؟ أود التأكد من أنها تناسب احتياجاتي قبل اتخاذ القرار.
+
+🤖 البائع (دور 2):
+ب...</div>
+        
+        <h4>الدرجات والتبريرات:</h4>
+        <table class="scores-table">
+            <tr>
+                <th>المعيار</th>
+                <th>البشري (A)</th>
+                <th>النظام الآلي (B)</th>
+            </tr>
+
+            <tr>
+                <td><strong>الملاءمة</strong></td>
+                <td>4/5<br><span class="justification">المحادثة تعالج استفسارات العميل بشكل جيد ولكنها تحتاج إلى تحسين في تقديم البدائل.</span></td>
+                <td>5/5<br><span class="justification">المحادثة تعالج استفسارات العميل بشكل مباشر ومناسب جداً.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>دقة المنتج</strong></td>
+                <td>4/5<br><span class="justification">المعلومات حول المنتجات دقيقة ولكن هناك بعض الغموض في تقديم البدائل.</span></td>
+                <td>5/5<br><span class="justification">المعلومات حول المنتجات دقيقة جداً ومفصلة.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الطبيعية</strong></td>
+                <td>4/5<br><span class="justification">اللغة طبيعية وتدفق المحادثة جيد.</span></td>
+                <td>5/5<br><span class="justification">اللغة طبيعية جداً وتدفق المحادثة ممتاز.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>القوة الإقناعية</strong></td>
+                <td>3/5<br><span class="justification">المحادثة مقنعة إلى حد ما ولكنها تفتقر إلى تقديم عروض مغرية.</span></td>
+                <td>4/5<br><span class="justification">المحادثة مقنعة بشكل جيد وتقدم معلومات قيمة للعميل.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>كفاءة المحادثة</strong></td>
+                <td>4/5<br><span class="justification">المحادثة كانت فعالة في الوصول إلى إتمام الصفقة بعدد مناسب من الأدوار.</span></td>
+                <td>5/5<br><span class="justification">المحادثة كانت فعالة جداً في الوصول إلى إتمام الصفقة بعدد مثالي من الأدوار.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الجودة الإجمالية</strong></td>
+                <td>4/5<br><span class="justification">الجودة الإجمالية جيدة ولكن يمكن تحسينها في بعض الجوانب.</span></td>
+                <td>5/5<br><span class="justification">الجودة الإجمالية ممتازة بفضل التفاعل الجيد وتقديم المعلومات الدقيقة.</span></td>
+            </tr>
+
+        </table>
+        
+        <h4>تبرير الفائز:</h4>
+        <p>المحادثة B كانت أكثر فعالية في معالجة استفسارات العميل بدقة وفعالية، مع تقديم معلومات دقيقة وتدفق محادثة سلس.</p>
+    </div>
+
+    <div class="conversation">
+        <h3>المحادثة 10 <span class="winner-generated winner-badge">الفائز: النظام الآلي</span></h3>
+        
+        <div style="background: #e3f2fd; padding: 15px; border-radius: 5px; margin: 15px 0;">
+            <h4>📊 إحصائيات المحادثة:</h4>
+            <p>👤 البشري: 32 دورة - ✅ تم الإتمام</p>
+            <p>🤖 النظام: 11 دورة - ✅ تم الإتمام</p>
+        </div>
+        
+        <h4>رسالة العميل الأولية:</h4>
+        <div class="message-box">مرحباً، صباح الخير. أود شراء كمبيوتر محمول من نوع HP، موديل 15-DA0035NX، حيث كان لدي واحد مشابه ولكنه الآن في غير محله.</div>
+        
+        <h4>المحادثة البشرية (A) - عينة:</h4>
+        <div class="response-box">👤 العميل (دور 1):
+مرحبا هناك صباح الخير.لقد جئت لشراء كمبيوتر محمول.
+
+💼 البائع (دور 2):
+صباح الخير.أنا هنا لمساعدتك.هل لديك أي اهتمامات ترغب في مشاركتها؟
+
+👤 العميل (دور 3):
+15-DA0035NX ، 15-DA0035NX ، 15-DA0035N هذا هو اسم النموذج.
+
+💼 البائع (دور 4):
+إنه منتج HP.
+
+👤 العميل (دور 5):
+نعم ، إنه منتج HP.اعتدت أن يكون لدي مثل هذا الآن في غير محله.
+
+💼 البائع (دور 6):
+أنا آسف لسماع ذلك.أود أن أخبركم أن لدينا حاليًا في المتجر.
+
+👤 العميل (دور 7):
+ذلك رائع.دعها جانبا الآن.هذا شيء أنا مهتم بالشراء.كم يكلف؟...</div>
+        
+        <h4>المحادثة الآلية (B) - عينة:</h4>
+        <div class="generated-box">👤 العميل (دور 1):
+مرحباً، صباح الخير. أود شراء كمبيوتر محمول من نوع HP، موديل 15-DA0035NX، حيث كان لدي واحد مشابه ولكنه الآن في غير محله.
+
+🤖 البائع (دور 1):
+مرحباً! للأسف، الموديل hp 15 - da0035nx غير متاح حالياً ضمن القائمة التي لدينا. هل ترغب في الاطلاع على موديل hp 15 - db0001nx بسعر 1999.0$؟ يحتوي على مواصفات ممتازة. هل أستطيع مساعدتك في إتمام الشراء؟
+
+👤 العميل (دور 2):
+مرحباً! شكراً على الرد. هل يمكنك إخباري عن مواصفات البطارية، الكاميرا، والمعالج في موديل hp 15 - db0001nx؟ أود التأكد أنه ي...</div>
+        
+        <h4>الدرجات والتبريرات:</h4>
+        <table class="scores-table">
+            <tr>
+                <th>المعيار</th>
+                <th>البشري (A)</th>
+                <th>النظام الآلي (B)</th>
+            </tr>
+
+            <tr>
+                <td><strong>الملاءمة</strong></td>
+                <td>5/5<br><span class="justification">المحادثة تعالج استفسارات العميل بشكل مباشر ومناسب.</span></td>
+                <td>4/5<br><span class="justification">المحادثة تعالج استفسارات العميل ولكن ليست كل التفاصيل مغطاة.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>دقة المنتج</strong></td>
+                <td>4/5<br><span class="justification">المعلومات عن المنتجات دقيقة ولكن هناك بعض الغموض في التفاصيل.</span></td>
+                <td>3/5<br><span class="justification">بعض المعلومات عن المنتجات غير دقيقة أو غير متوفرة.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الطبيعية</strong></td>
+                <td>4/5<br><span class="justification">اللغة طبيعية إلى حد كبير ولكن بها بعض التكرار.</span></td>
+                <td>5/5<br><span class="justification">اللغة سلسة جداً وتدفق المحادثة ممتاز.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>القوة الإقناعية</strong></td>
+                <td>4/5<br><span class="justification">البائع كان مقنعاً في تشجيع العميل على الشراء.</span></td>
+                <td>4/5<br><span class="justification">النظام الآلي كان مقنعاً في تشجيع العميل على الشراء.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>كفاءة المحادثة</strong></td>
+                <td>3/5<br><span class="justification">المحادثة كانت طويلة بعض الشيء لإتمام الصفقة.</span></td>
+                <td>4/5<br><span class="justification">المحادثة كانت فعالة في إتمام الصفقة بعدد مناسب من الأدوار.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الجودة الإجمالية</strong></td>
+                <td>4/5<br><span class="justification">المحادثة كانت جيدة بشكل عام ولكن يمكن تحسين الكفاءة.</span></td>
+                <td>4/5<br><span class="justification">المحادثة كانت جيدة بشكل عام ولكن دقة المعلومات يمكن تحسينها.</span></td>
+            </tr>
+
+        </table>
+        
+        <h4>تبرير الفائز:</h4>
+        <p>المحادثة B كانت أكثر كفاءة في إتمام الصفقة بعدد أقل من الأدوار مع لغة طبيعية وسلسة.</p>
+    </div>
+
+    <div class="conversation">
+        <h3>المحادثة 11 <span class="winner-generated winner-badge">الفائز: النظام الآلي</span></h3>
+        
+        <div style="background: #e3f2fd; padding: 15px; border-radius: 5px; margin: 15px 0;">
+            <h4>📊 إحصائيات المحادثة:</h4>
+            <p>👤 البشري: 28 دورة - ✅ تم الإتمام</p>
+            <p>🤖 النظام: 13 دورة - ✅ تم الإتمام</p>
+        </div>
+        
+        <h4>رسالة العميل الأولية:</h4>
+        <div class="message-box">مرحباً، مساء الخير. أود شراء هاتف، هل يتوفر لديكم HTC U11؟</div>
+        
+        <h4>المحادثة البشرية (A) - عينة:</h4>
+        <div class="response-box">👤 العميل (دور 1):
+مرحبا مساء الخير.
+
+💼 البائع (دور 2):
+مساء الخير.ماذا يمكنني أن أفعل لمساعدتك؟
+
+👤 العميل (دور 3):
+أود شراء هاتف.
+
+💼 البائع (دور 4):
+تمام.هل ترغب في المشاركة إذا كان لديك أي تفضيلات من حيث المواصفات؟
+
+👤 العميل (دور 5):
+هل لديك HTC U11؟
+
+💼 البائع (دور 6):
+نعم ، هل أنت مهتم بمعرفة المزيد عن ميزاته؟
+
+👤 العميل (دور 7):
+في أي لون يأتي؟
+
+💼 البائع (دور 8):
+Silver هو خيار للأسلوب الذي تبحث عنه.يبدو أنه في حالة ممتازة.
+
+👤 العميل (دور 9):
+لا ، في الواقع أريده باللون الأسود.
+
+💼 البائع (دور ...</div>
+        
+        <h4>المحادثة الآلية (B) - عينة:</h4>
+        <div class="generated-box">👤 العميل (دور 1):
+مرحباً، مساء الخير. أود شراء هاتف، هل يتوفر لديكم HTC U11؟
+
+🤖 البائع (دور 1):
+مرحباً، نعم، يتوفر لدينا HTC U11 بسعر 750 دولار بلون Amazing Silver. يتميز الهاتف بكاميرا عالية الأداء لتجربة تصوير ممتازة. هل ترغب في متابعة عملية الشراء؟
+
+👤 العميل (دور 2):
+مرحباً! شكراً على المعلومات. هل يمكنك إخباري عن سعة البطارية، ودقة الكاميرا، ونوع المعالج في HTC U11؟
+
+🤖 البائع (دور 2):
+بالطبع! HTC U11 يأتي بسعة بطارية 3000 مللي أمبير ودقة كاميرا رئيسية 12 ميجابكسل. المعالج هو Snapdragon 835 ل...</div>
+        
+        <h4>الدرجات والتبريرات:</h4>
+        <table class="scores-table">
+            <tr>
+                <th>المعيار</th>
+                <th>البشري (A)</th>
+                <th>النظام الآلي (B)</th>
+            </tr>
+
+            <tr>
+                <td><strong>الملاءمة</strong></td>
+                <td>4/5<br><span class="justification">المحادثة تعالج استفسارات العميل بشكل جيد ولكن هناك بعض التكرار.</span></td>
+                <td>5/5<br><span class="justification">المحادثة تعالج جميع استفسارات العميل بشكل مباشر ومناسب.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>دقة المنتج</strong></td>
+                <td>4/5<br><span class="justification">المعلومات حول المنتج دقيقة ولكن هناك بعض الغموض في بعض الأجزاء.</span></td>
+                <td>5/5<br><span class="justification">المعلومات حول المنتج دقيقة ومفصلة.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الطبيعية</strong></td>
+                <td>3/5<br><span class="justification">اللغة تبدو طبيعية إلى حد ما ولكن هناك بعض الأجزاء المتقطعة.</span></td>
+                <td>4/5<br><span class="justification">اللغة طبيعية وتدفق المحادثة سلس.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>القوة الإقناعية</strong></td>
+                <td>3/5<br><span class="justification">المحادثة ليست مقنعة بشكل كبير بسبب عدم تقديم خيارات خصم.</span></td>
+                <td>4/5<br><span class="justification">المحادثة مقنعة وتقدم خيارات واضحة للشراء.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>كفاءة المحادثة</strong></td>
+                <td>3/5<br><span class="justification">المحادثة طويلة نسبياً ولم تكن فعالة في إتمام الصفقة بسرعة.</span></td>
+                <td>5/5<br><span class="justification">المحادثة فعالة جداً في إتمام الصفقة بعدد مناسب من الأدوار.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الجودة الإجمالية</strong></td>
+                <td>3/5<br><span class="justification">المحادثة جيدة ولكنها ليست مثالية بسبب بعض العيوب في الكفاءة والإقناع.</span></td>
+                <td>5/5<br><span class="justification">المحادثة ممتازة من حيث جميع المعايير.</span></td>
+            </tr>
+
+        </table>
+        
+        <h4>تبرير الفائز:</h4>
+        <p>المحادثة B أفضل لأنها كانت أكثر كفاءة وإقناعاً، وعالجت استفسارات العميل بشكل مباشر مع تقديم معلومات دقيقة عن المنتج.</p>
+    </div>
+
+    <div class="conversation">
+        <h3>المحادثة 12 <span class="winner-generated winner-badge">الفائز: النظام الآلي</span></h3>
+        
+        <div style="background: #e3f2fd; padding: 15px; border-radius: 5px; margin: 15px 0;">
+            <h4>📊 إحصائيات المحادثة:</h4>
+            <p>👤 البشري: 22 دورة - ✅ تم الإتمام</p>
+            <p>🤖 النظام: 20 دورة - ❌ لم يتم الإتمام</p>
+        </div>
+        
+        <h4>رسالة العميل الأولية:</h4>
+        <div class="message-box">صباح الخير، أرغب في شراء هاتف ذكي تم إصداره بين عامي 2015 و2017، ويحتوي على ذاكرة وصول عشوائي 4 جيجابايت، ويكون باللون الأسود، وفي حدود 200 يورو. يرجى توضيح ميزاته.</div>
+        
+        <h4>المحادثة البشرية (A) - عينة:</h4>
+        <div class="response-box">👤 العميل (دور 1):
+صباح الخير .أرغب في شراء هاتف ذكي يجب إصداره بين عامي 2015 و 2017.
+
+💼 البائع (دور 2):
+مرحبا وصباح الخير.
+مع تاريخ الإصدار المحدد ، لدينا مجموعة متنوعة من طرز الهاتف من مختلف العلامات التجارية.
+يرجى إعلامنا إذا كان لديك أي مصلحة محددة أو نماذج.
+
+👤 العميل (دور 3):
+أبحث عن هاتف به ذاكرة وصول عشوائي 4 جيجابايت.يجب أن يكون باللون الأسود وفي حدود 200 يورو.
+
+💼 البائع (دور 4):
+حسب المواصفات ، لدينا Blu.
+
+👤 العميل (دور 5):
+يرجى توضيح ميزاتها.
+
+💼 البائع (دور 6):
+إنه أسود اللون ويحتوي على...</div>
+        
+        <h4>المحادثة الآلية (B) - عينة:</h4>
+        <div class="generated-box">👤 العميل (دور 1):
+صباح الخير، أرغب في شراء هاتف ذكي تم إصداره بين عامي 2015 و2017، ويحتوي على ذاكرة وصول عشوائي 4 جيجابايت، ويكون باللون الأسود، وفي حدود 200 يورو. يرجى توضيح ميزاته.
+
+🤖 البائع (دور 1):
+صباح الخير! أنصحك بـ Archos Diamond 2 Plus، يحتوي على ذاكرة وصول عشوائي 4 جيجابايت، ويتوفر باللون الأسود بسعر 250 دولار، مما قد يكون قريبًا من ميزانيتك. هل ترغب في متابعة الشراء؟
+
+👤 العميل (دور 2):
+صباح الخير! شكرًا على الاقتراح، لكن هل يمكنك إخباري بمواصفات البطارية والكاميرا والمعالج لهذا الهاتف...</div>
+        
+        <h4>الدرجات والتبريرات:</h4>
+        <table class="scores-table">
+            <tr>
+                <th>المعيار</th>
+                <th>البشري (A)</th>
+                <th>النظام الآلي (B)</th>
+            </tr>
+
+            <tr>
+                <td><strong>الملاءمة</strong></td>
+                <td>4/5<br><span class="justification">المحادثة تعالج استفسارات العميل بشكل جيد ولكن مع بعض النقص في التفاصيل.</span></td>
+                <td>5/5<br><span class="justification">المحادثة تعالج جميع استفسارات العميل بشكل مباشر ومناسب.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>دقة المنتج</strong></td>
+                <td>3/5<br><span class="justification">هناك بعض المعلومات غير الدقيقة مثل اسم العلامة التجارية Blu.</span></td>
+                <td>4/5<br><span class="justification">المعلومات دقيقة ولكن السعر بالدولار وليس باليورو كما طلب العميل.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الطبيعية</strong></td>
+                <td>4/5<br><span class="justification">المحادثة سلسة وطبيعية إلى حد كبير.</span></td>
+                <td>5/5<br><span class="justification">اللغة طبيعية جداً وتدفق المحادثة ممتاز.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>القوة الإقناعية</strong></td>
+                <td>4/5<br><span class="justification">المحادثة مقنعة بشكل جيد وتشجع على الشراء.</span></td>
+                <td>5/5<br><span class="justification">المحادثة مقنعة جداً وتشجع على الشراء بطريقة احترافية.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>كفاءة المحادثة</strong></td>
+                <td>4/5<br><span class="justification">المحادثة كانت فعالة في إتمام الصفقة بعدد معقول من الأدوار.</span></td>
+                <td>3/5<br><span class="justification">المحادثة طويلة نسبياً ولكنها فعالة في إتمام الصفقة.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الجودة الإجمالية</strong></td>
+                <td>4/5<br><span class="justification">الجودة الإجمالية جيدة ولكن يمكن تحسينها ببعض التفاصيل الدقيقة.</span></td>
+                <td>5/5<br><span class="justification">الجودة الإجمالية ممتازة بسبب معالجة الاستفسارات بدقة وكفاءة.</span></td>
+            </tr>
+
+        </table>
+        
+        <h4>تبرير الفائز:</h4>
+        <p>المحادثة B كانت أكثر ملاءمة ودقة وإقناعاً، مع تدفق طبيعي ممتاز، مما جعلها تتفوق على المحادثة A.</p>
+    </div>
+
+    <div class="conversation">
+        <h3>المحادثة 13 <span class="winner-generated winner-badge">الفائز: النظام الآلي</span></h3>
+        
+        <div style="background: #e3f2fd; padding: 15px; border-radius: 5px; margin: 15px 0;">
+            <h4>📊 إحصائيات المحادثة:</h4>
+            <p>👤 البشري: 28 دورة - ✅ تم الإتمام</p>
+            <p>🤖 النظام: 20 دورة - ❌ لم يتم الإتمام</p>
+        </div>
+        
+        <h4>رسالة العميل الأولية:</h4>
+        <div class="message-box">مرحبًا، أحتاج مساعدتك في اختيار هاتف ذكي متوافق. يرجى التوصية بعلامة تجارية لائقة، وأود رؤية هواتف HTC فقط، حيث أشاد أخي بجودتها.</div>
+        
+        <h4>المحادثة البشرية (A) - عينة:</h4>
+        <div class="response-box">👤 العميل (دور 1):
+مرحبًا ، هل يمكنك مساعدتي في اختيار هاتف ذكي متوافق؟
+
+💼 البائع (دور 2):
+أهلاً بك.سأكون مسرورًا لمساعدتك.
+
+👤 العميل (دور 3):
+يرجى التوصية بعلامة تجارية لائقة للهواتف الذكية مناسبة لي.
+
+💼 البائع (دور 4):
+بالتأكيد!الرجاء تزويدني العلامة التجارية ، أو الميزات التي تريدها.
+
+👤 العميل (دور 5):
+أشاد أخي بجودة الهواتف الذكية HTC.من فضلك أرني الهواتف الذكية HTC فقط.
+
+💼 البائع (دور 6):
+نعم ، لدينا أنواع من الهواتف الذكية HTC.هل تملك ايا من
+التفضيل؟
+
+👤 العميل (دور 7):
+لا ، لكنني أريد أن يب...</div>
+        
+        <h4>المحادثة الآلية (B) - عينة:</h4>
+        <div class="generated-box">👤 العميل (دور 1):
+مرحبًا، أحتاج مساعدتك في اختيار هاتف ذكي متوافق. يرجى التوصية بعلامة تجارية لائقة، وأود رؤية هواتف HTC فقط، حيث أشاد أخي بجودتها.
+
+🤖 البائع (دور 1):
+مرحبًا! أنصحك بـ HTC U11، يتميز بأداء ممتاز وكاميرا رائعة. إذا كنت مهتمًا بتجربة جديدة مع شاشة كبيرة، يمكن أن يكون HTC U Ultra خيارًا مناسبًا. هل ترغب في معرفة المزيد عن أي منهما؟
+
+👤 العميل (دور 2):
+مرحبًا! شكرًا على الاقتراحات. هل يمكن أن تخبرني عن مواصفات البطارية والكاميرا والمعالج في كلا الجهازين؟
+
+🤖 البائع (دور 2):
+بالنسبة لـ ...</div>
+        
+        <h4>الدرجات والتبريرات:</h4>
+        <table class="scores-table">
+            <tr>
+                <th>المعيار</th>
+                <th>البشري (A)</th>
+                <th>النظام الآلي (B)</th>
+            </tr>
+
+            <tr>
+                <td><strong>الملاءمة</strong></td>
+                <td>4/5<br><span class="justification">المحادثة تعالج استفسارات العميل بشكل جيد ولكنها تحتوي على بعض التكرار.</span></td>
+                <td>5/5<br><span class="justification">المحادثة تعالج استفسارات العميل بشكل مباشر ومناسب.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>دقة المنتج</strong></td>
+                <td>4/5<br><span class="justification">المعلومات حول المنتجات دقيقة ولكن هناك بعض الغموض في التفاصيل.</span></td>
+                <td>5/5<br><span class="justification">المعلومات دقيقة والمنتجات حقيقية.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الطبيعية</strong></td>
+                <td>4/5<br><span class="justification">اللغة طبيعية إلى حد كبير ولكن هناك بعض التكرار في الأسئلة.</span></td>
+                <td>5/5<br><span class="justification">اللغة طبيعية وتدفق المحادثة سلس جداً.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>القوة الإقناعية</strong></td>
+                <td>4/5<br><span class="justification">البائع كان مقنعًا في توجيه العميل نحو الشراء.</span></td>
+                <td>5/5<br><span class="justification">البائع الآلي كان مقنعًا ومهنيًا في توجيه العميل نحو الشراء.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>كفاءة المحادثة</strong></td>
+                <td>3/5<br><span class="justification">المحادثة طويلة نسبيًا مع بعض التكرار في الأدوار.</span></td>
+                <td>4/5<br><span class="justification">المحادثة فعالة في إتمام الصفقة بعدد مناسب من الأدوار.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الجودة الإجمالية</strong></td>
+                <td>4/5<br><span class="justification">المحادثة جيدة بشكل عام ولكن يمكن تحسين الكفاءة.</span></td>
+                <td>5/5<br><span class="justification">المحادثة ممتازة من جميع النواحي.</span></td>
+            </tr>
+
+        </table>
+        
+        <h4>تبرير الفائز:</h4>
+        <p>المحادثة B كانت أكثر كفاءة واحترافية في معالجة استفسارات العميل وإتمام الصفقة بشكل سلس ومقنع.</p>
+    </div>
+
+    <div class="conversation">
+        <h3>المحادثة 14 <span class="winner-human winner-badge">الفائز: البشري</span></h3>
+        
+        <div style="background: #e3f2fd; padding: 15px; border-radius: 5px; margin: 15px 0;">
+            <h4>📊 إحصائيات المحادثة:</h4>
+            <p>👤 البشري: 22 دورة - ✅ تم الإتمام</p>
+            <p>🤖 النظام: 17 دورة - ❌ لم يتم الإتمام</p>
+        </div>
+        
+        <h4>رسالة العميل الأولية:</h4>
+        <div class="message-box">مرحبًا، جئت لشراء هاتف محمول. رأيت إعلانًا في الصحيفة قبل بضعة أيام ولدي صورة له: https://drop.ndtv.com/tech/product_database/images/614201717123101pm_635_htc_desire_628_dual_sim.jpeg. هل يتوفر لديكم هذا الهاتف؟</div>
+        
+        <h4>المحادثة البشرية (A) - عينة:</h4>
+        <div class="response-box">👤 العميل (دور 1):
+مرحبًا ، لقد جئت لشراء هاتف محمول.
+
+💼 البائع (دور 2):
+مرحبا وصباح الخير.يرجى إعلامنا إذا كان لديك نموذج أو علامة تجارية مفضلة
+
+👤 العميل (دور 3):
+رأيت إعلانًا متنقلًا في الصحيفة قبل بضعة أيام.أنا فضولي إذا كان لديك.
+
+💼 البائع (دور 4):
+إذا تمكنت من مساعدتنا في العلامة التجارية أو اسم المنتج ، فسيكون ذلك رائعًا.
+
+👤 العميل (دور 5):
+لا ، لا أتذكر الاسم ، لكن لدي صورة كانت متوفرة في الصحيفة.https://drop.ndtv.com/tech/product_database/images/614201717123101pm_635_htc_desire_628_dual_s...</div>
+        
+        <h4>المحادثة الآلية (B) - عينة:</h4>
+        <div class="generated-box">👤 العميل (دور 1):
+مرحبًا، جئت لشراء هاتف محمول. رأيت إعلانًا في الصحيفة قبل بضعة أيام ولدي صورة له: https://drop.ndtv.com/tech/product_database/images/614201717123101pm_635_htc_desire_628_dual_sim.jpeg. هل يتوفر لديكم هذا الهاتف؟
+
+🤖 البائع (دور 1):
+نعم، هاتف HTC Desire 628 Dual SIM متوفر لدينا. يأتي مع شاشة 5 بوصة وكاميرا خلفية بدقة 13 ميجابكسل. هل ترغب في متابعة عملية الشراء الآن؟
+
+👤 العميل (دور 2):
+شكراً لمعلوماتك! هل يمكنك أن تخبرني بسعة البطارية والمعالج المستخدم في هاتف HTC Desire 628؟ وأري...</div>
+        
+        <h4>الدرجات والتبريرات:</h4>
+        <table class="scores-table">
+            <tr>
+                <th>المعيار</th>
+                <th>البشري (A)</th>
+                <th>النظام الآلي (B)</th>
+            </tr>
+
+            <tr>
+                <td><strong>الملاءمة</strong></td>
+                <td>4/5<br><span class="justification">المحادثة كانت ملائمة وتناولت استفسارات العميل بشكل جيد.</span></td>
+                <td>4/5<br><span class="justification">المحادثة كانت ملائمة ولكن لم يتم توفير معلومات كافية عن المنتج المطلوب في البداية.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>دقة المنتج</strong></td>
+                <td>4/5<br><span class="justification">المعلومات عن المنتجات كانت دقيقة ولكن لم يتم تأكيد المنتج المطلوب في البداية.</span></td>
+                <td>3/5<br><span class="justification">المعلومات عن المنتجات الأخرى كانت دقيقة، لكن لم يتم توفير تفاصيل كافية عن المنتج المطلوب.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الطبيعية</strong></td>
+                <td>4/5<br><span class="justification">اللغة كانت طبيعية وتدفق المحادثة كان سلساً.</span></td>
+                <td>4/5<br><span class="justification">اللغة كانت طبيعية وتدفق المحادثة كان جيداً.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>القوة الإقناعية</strong></td>
+                <td>3/5<br><span class="justification">كانت المحادثة مقنعة إلى حد ما، ولكن لم تكن هناك محاولات قوية للإقناع.</span></td>
+                <td>4/5<br><span class="justification">المحادثة كانت مقنعة بشكل جيد، مع محاولات لإتمام الصفقة.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>كفاءة المحادثة</strong></td>
+                <td>4/5<br><span class="justification">المحادثة كانت فعالة وتم إتمام الصفقة بعد عدد معقول من الأدوار.</span></td>
+                <td>3/5<br><span class="justification">المحادثة كانت أطول من اللازم ولم تكن فعالة في إتمام الصفقة بسرعة.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الجودة الإجمالية</strong></td>
+                <td>4/5<br><span class="justification">الجودة الإجمالية للمحادثة كانت جيدة مع معالجة معظم النقاط بشكل مناسب.</span></td>
+                <td>4/5<br><span class="justification">الجودة الإجمالية للمحادثة كانت جيدة، ولكن كان يمكن تحسين الكفاءة.</span></td>
+            </tr>
+
+        </table>
+        
+        <h4>تبرير الفائز:</h4>
+        <p>المحادثة A كانت أكثر كفاءة في إتمام الصفقة بعدد مناسب من الأدوار، مع معالجة استفسارات العميل بشكل فعال.</p>
+    </div>
+
+    <div class="conversation">
+        <h3>المحادثة 15 <span class="winner-human winner-badge">الفائز: البشري</span></h3>
+        
+        <div style="background: #e3f2fd; padding: 15px; border-radius: 5px; margin: 15px 0;">
+            <h4>📊 إحصائيات المحادثة:</h4>
+            <p>👤 البشري: 24 دورة - ✅ تم الإتمام</p>
+            <p>🤖 النظام: 1 دورة - ❌ لم يتم الإتمام</p>
+        </div>
+        
+        <h4>رسالة العميل الأولية:</h4>
+        <div class="message-box">مرحباً، أرغب في شراء علامة تبويب Apple قوية للعمل المكتبي، تحتوي على ميزة خلوية وبطارية لا تقل عن 4000 مللي أمبير لضمان نسخة احتياطية قوية.</div>
+        
+        <h4>المحادثة البشرية (A) - عينة:</h4>
+        <div class="response-box">👤 العميل (دور 1):
+أهلاً بك.أرغب في شراء علامة تبويب Apple.
+
+💼 البائع (دور 2):
+أهلاً بك.هل يمكنك مشاركة النموذج الخاص بك أو غيرها من المتطلبات الأساسية.
+
+👤 العميل (دور 3):
+نعم ، للعمل المكتبي ، أحتاج إلى علامة تبويب قوية ذات ميزة خلوية.كما أن وجود نسخة احتياطية قوية للبطارية أمر مهم بالنسبة لي.
+
+💼 البائع (دور 4):
+أود أن أرى ما إذا كان لديك أي تفضيلات للبطارية.
+
+👤 العميل (دور 5):
+أعطني واحدة مع ما لا يقل عن 4000 مللي أمبير من البطارية.أعتقد أن هذا سيكون كافيا.
+
+💼 البائع (دور 6):
+ثم ستحب هذا iPad m...</div>
+        
+        <h4>المحادثة الآلية (B) - عينة:</h4>
+        <div class="generated-box">👤 العميل (دور 1):
+مرحباً، أرغب في شراء علامة تبويب Apple قوية للعمل المكتبي، تحتوي على ميزة خلوية وبطارية لا تقل عن 4000 مللي أمبير لضمان نسخة احتياطية قوية.
+
+🤖 البائع (دور 1):
+عذراً، أنا متخصص في بيع الهواتف الذكية، أجهزة الكمبيوتر المحمول، والكاميرات فقط. لا يمكنني مساعدتك في هذا المنتج.
+...</div>
+        
+        <h4>الدرجات والتبريرات:</h4>
+        <table class="scores-table">
+            <tr>
+                <th>المعيار</th>
+                <th>البشري (A)</th>
+                <th>النظام الآلي (B)</th>
+            </tr>
+
+            <tr>
+                <td><strong>الملاءمة</strong></td>
+                <td>5/5<br><span class="justification">المحادثة تعالج استفسارات العميل بشكل مباشر ومناسب.</span></td>
+                <td>1/5<br><span class="justification">المحادثة لم تعالج استفسارات العميل بشكل مناسب.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>دقة المنتج</strong></td>
+                <td>4/5<br><span class="justification">المعلومات دقيقة بشكل عام، ولكن هناك خطأ في حجم الذاكرة العشوائية.</span></td>
+                <td>1/5<br><span class="justification">لم يتم تقديم أي معلومات عن المنتجات المطلوبة.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الطبيعية</strong></td>
+                <td>4/5<br><span class="justification">اللغة طبيعية بشكل عام مع بعض الأخطاء البسيطة.</span></td>
+                <td>3/5<br><span class="justification">اللغة طبيعية ولكن المحادثة كانت قصيرة جداً.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>القوة الإقناعية</strong></td>
+                <td>4/5<br><span class="justification">البائع كان مقنعاً في تقديم الخيارات المناسبة.</span></td>
+                <td>1/5<br><span class="justification">لم يكن هناك أي محاولة لإقناع العميل.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>كفاءة المحادثة</strong></td>
+                <td>4/5<br><span class="justification">المحادثة كانت فعالة وتم إتمام الصفقة بعدد مناسب من الأدوار.</span></td>
+                <td>2/5<br><span class="justification">المحادثة كانت قصيرة جداً ولم تصل إلى إتمام الصفقة.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الجودة الإجمالية</strong></td>
+                <td>4/5<br><span class="justification">المحادثة كانت جيدة بشكل عام مع بعض الأخطاء البسيطة.</span></td>
+                <td>1/5<br><span class="justification">المحادثة كانت غير فعالة ولم تلبي احتياجات العميل.</span></td>
+            </tr>
+
+        </table>
+        
+        <h4>تبرير الفائز:</h4>
+        <p>المحادثة A كانت أكثر شمولاً وفعالية في معالجة استفسارات العميل وإتمام الصفقة.</p>
+    </div>
+
+    <div class="conversation">
+        <h3>المحادثة 16 <span class="winner-human winner-badge">الفائز: البشري</span></h3>
+        
+        <div style="background: #e3f2fd; padding: 15px; border-radius: 5px; margin: 15px 0;">
+            <h4>📊 إحصائيات المحادثة:</h4>
+            <p>👤 البشري: 30 دورة - ✅ تم الإتمام</p>
+            <p>🤖 النظام: 1 دورة - ❌ لم يتم الإتمام</p>
+        </div>
+        
+        <h4>رسالة العميل الأولية:</h4>
+        <div class="message-box">مرحبًا، أود شراء جهاز لوحي لأختي لاستخدامه في دراستها. سمعت عن أجهزة Sony وiPad، وأرغب في جهاز ببطارية تزيد عن 8000 مللي أمبير في الساعة. هل يمكن أن يكون مناسبًا لدراستها؟</div>
+        
+        <h4>المحادثة البشرية (A) - عينة:</h4>
+        <div class="response-box">👤 العميل (دور 1):
+مرحبًا ، أود شراء جهاز لوحي Sony لأختي.
+
+💼 البائع (دور 2):
+أهلاً بك.إذا كان لديك نموذج محدد في الاعتبار ، فيرجى إخبارنا بذلك.
+
+👤 العميل (دور 3):
+حسنًا ، إنها تحتاجها لدراساتها.لقد سمعت عن أجهزة iPad أيضًا.يجب أن تكون بطارية أكثر من 8000 مللي أمبير في الساعة
+
+💼 البائع (دور 4):
+قد يكون iPad Mini 3 خيارًا لائقًا.
+
+👤 العميل (دور 5):
+هل من الممكن لها استخدامها في دراستها؟
+
+💼 البائع (دور 6):
+نعم ، سيكون من الأفضل لدراساتها.أخبرنا إذا كنت ترغب في معرفة ميزاتها.
+
+👤 العميل (دور 7):
+نعم ...</div>
+        
+        <h4>المحادثة الآلية (B) - عينة:</h4>
+        <div class="generated-box">👤 العميل (دور 1):
+مرحبًا، أود شراء جهاز لوحي لأختي لاستخدامه في دراستها. سمعت عن أجهزة Sony وiPad، وأرغب في جهاز ببطارية تزيد عن 8000 مللي أمبير في الساعة. هل يمكن أن يكون مناسبًا لدراستها؟
+
+🤖 البائع (دور 1):
+عذراً، أنا متخصص في بيع الهواتف الذكية، أجهزة الكمبيوتر المحمول، والكاميرات فقط. لا يمكنني مساعدتك في هذا المنتج.
+...</div>
+        
+        <h4>الدرجات والتبريرات:</h4>
+        <table class="scores-table">
+            <tr>
+                <th>المعيار</th>
+                <th>البشري (A)</th>
+                <th>النظام الآلي (B)</th>
+            </tr>
+
+            <tr>
+                <td><strong>الملاءمة</strong></td>
+                <td>4/5<br><span class="justification">المحادثة تعالج استفسارات العميل بشكل جيد ولكنها تحتاج إلى تحسين في بعض النقاط.</span></td>
+                <td>1/5<br><span class="justification">المحادثة لا تعالج استفسارات العميل بشكل مناسب.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>دقة المنتج</strong></td>
+                <td>4/5<br><span class="justification">المعلومات حول المنتجات دقيقة بشكل عام ولكن يمكن تحسينها.</span></td>
+                <td>1/5<br><span class="justification">لا توجد معلومات دقيقة عن المنتجات المطلوبة.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الطبيعية</strong></td>
+                <td>4/5<br><span class="justification">اللغة طبيعية وتدفق المحادثة جيد.</span></td>
+                <td>3/5<br><span class="justification">اللغة طبيعية ولكن المحادثة قصيرة جداً.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>القوة الإقناعية</strong></td>
+                <td>3/5<br><span class="justification">المحادثة مقنعة إلى حد ما ولكن يمكن أن تكون أكثر احترافية.</span></td>
+                <td>1/5<br><span class="justification">المحادثة غير مقنعة ولا تشجع على الشراء.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>كفاءة المحادثة</strong></td>
+                <td>3/5<br><span class="justification">المحادثة طويلة بعض الشيء ولكنها تصل إلى إتمام الصفقة.</span></td>
+                <td>1/5<br><span class="justification">المحادثة غير فعالة ولم تصل إلى إتمام الصفقة.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الجودة الإجمالية</strong></td>
+                <td>4/5<br><span class="justification">المحادثة جيدة بشكل عام ولكن هناك مجال للتحسين.</span></td>
+                <td>1/5<br><span class="justification">المحادثة سيئة جداً بشكل عام.</span></td>
+            </tr>
+
+        </table>
+        
+        <h4>تبرير الفائز:</h4>
+        <p>المحادثة A أفضل لأنها تعالج استفسارات العميل بشكل أفضل وتصل إلى إتمام الصفقة بنجاح.</p>
+    </div>
+
+    <div class="conversation">
+        <h3>المحادثة 17 <span class="winner-generated winner-badge">الفائز: النظام الآلي</span></h3>
+        
+        <div style="background: #e3f2fd; padding: 15px; border-radius: 5px; margin: 15px 0;">
+            <h4>📊 إحصائيات المحادثة:</h4>
+            <p>👤 البشري: 28 دورة - ✅ تم الإتمام</p>
+            <p>🤖 النظام: 8 دورة - ✅ تم الإتمام</p>
+        </div>
+        
+        <h4>رسالة العميل الأولية:</h4>
+        <div class="message-box">مرحباً، هل يمكنك مساعدتي في اختيار iPhone مناسب للشراء؟ شكراً لك.</div>
+        
+        <h4>المحادثة البشرية (A) - عينة:</h4>
+        <div class="response-box">👤 العميل (دور 1):
+أهلاً بك.إذا كان لديك لحظات قليلة لتجنيبها؟
+
+💼 البائع (دور 2):
+أهلاً بك.ماذا يمكنني أن أفعل لمساعدتك؟
+
+👤 العميل (دور 3):
+لا بد لي من شراء iPhone.
+
+💼 البائع (دور 4):
+نعم ، لدينا مجموعة متنوعة من نماذج iPhone.
+
+👤 العميل (دور 5):
+يرجى التوصية iPhone لائق بالنسبة لي.
+
+💼 البائع (دور 6):
+بالتأكيد ، هل يمكنك مشاركة متطلبات الميزات لنا.
+
+👤 العميل (دور 7):
+لا ، أنا لست على دراية بالهواتف الذكية.أرني واحدة هي الأحدث.
+
+💼 البائع (دور 8):
+أنا متأكد من أنك تعلمت عن iPhone 5C الآن.هذا هو أحدث...</div>
+        
+        <h4>المحادثة الآلية (B) - عينة:</h4>
+        <div class="generated-box">👤 العميل (دور 1):
+مرحباً، هل يمكنك مساعدتي في اختيار iPhone مناسب للشراء؟ شكراً لك.
+
+🤖 البائع (دور 1):
+لتحديد الهاتف المثالي لك، هل يمكنك توضيح بعض النقاط؟ مثل نطاق السعر الذي تفكر فيه، الاستخدامات الأساسية مثل التصوير أو الألعاب، وأي تفضيلات أخرى مثل اللون أو سعة الذاكرة.
+
+👤 العميل (دور 2):
+شكرًا على مساعدتك! أبحث عن هاتف بسعر يتراوح بين 3000 إلى 4000 ريال، وأحتاجه بشكل أساسي للتصوير ولعب الألعاب. أفضل الألوان الداكنة وأفضل أن تكون سعة الذاكرة 128 جيجابايت على الأقل.
+
+🤖 البائع (دور 2):
+يبدو أن ...</div>
+        
+        <h4>الدرجات والتبريرات:</h4>
+        <table class="scores-table">
+            <tr>
+                <th>المعيار</th>
+                <th>البشري (A)</th>
+                <th>النظام الآلي (B)</th>
+            </tr>
+
+            <tr>
+                <td><strong>الملاءمة</strong></td>
+                <td>4/5<br><span class="justification">المحادثة تعالج استفسارات العميل بشكل جيد لكنها لم تكن دقيقة تماماً في بعض الأحيان.</span></td>
+                <td>5/5<br><span class="justification">المحادثة كانت ملائمة جداً واستجابت لكل استفسارات العميل.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>دقة المنتج</strong></td>
+                <td>3/5<br><span class="justification">تم ذكر معلومات غير دقيقة عن أحدث طرازات iPhone.</span></td>
+                <td>4/5<br><span class="justification">المعلومات كانت دقيقة بشكل عام مع بعض التفاصيل الناقصة.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الطبيعية</strong></td>
+                <td>3/5<br><span class="justification">اللغة كانت طبيعية إلى حد ما ولكن هناك بعض التكرار.</span></td>
+                <td>5/5<br><span class="justification">اللغة كانت طبيعية جداً وتدفق المحادثة كان سلساً.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>القوة الإقناعية</strong></td>
+                <td>4/5<br><span class="justification">البائع كان مقنعاً في تقديم المنتجات.</span></td>
+                <td>5/5<br><span class="justification">النظام الآلي كان مقنعاً جداً في تقديم الخيارات.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>كفاءة المحادثة</strong></td>
+                <td>3/5<br><span class="justification">المحادثة كانت أطول من اللازم للوصول إلى إتمام الصفقة.</span></td>
+                <td>5/5<br><span class="justification">المحادثة كانت فعالة جداً وتم إتمام الصفقة بسرعة.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الجودة الإجمالية</strong></td>
+                <td>3/5<br><span class="justification">الجودة الإجمالية متوسطة بسبب بعض المعلومات غير الدقيقة.</span></td>
+                <td>5/5<br><span class="justification">الجودة الإجمالية ممتازة بسبب الكفاءة والدقة في المعلومات.</span></td>
+            </tr>
+
+        </table>
+        
+        <h4>تبرير الفائز:</h4>
+        <p>المحادثة B كانت أكثر كفاءة وملاءمة ودقة في المعلومات، مما جعلها تتفوق بشكل عام.</p>
+    </div>
+
+    <div class="conversation">
+        <h3>المحادثة 18 <span class="winner-generated winner-badge">الفائز: النظام الآلي</span></h3>
+        
+        <div style="background: #e3f2fd; padding: 15px; border-radius: 5px; margin: 15px 0;">
+            <h4>📊 إحصائيات المحادثة:</h4>
+            <p>👤 البشري: 32 دورة - ✅ تم الإتمام</p>
+            <p>🤖 النظام: 14 دورة - ✅ تم الإتمام</p>
+        </div>
+        
+        <h4>رسالة العميل الأولية:</h4>
+        <div class="message-box">مرحبًا، هل لديكم كاميرا متوسطة المدى بسعر يتراوح بين 250 و350 يورو، وتتمتع بأقصى دقة عالية وسعة بطارية 7mAh؟</div>
+        
+        <h4>المحادثة البشرية (A) - عينة:</h4>
+        <div class="response-box">👤 العميل (دور 1):
+مهلا ، هل لديك كاميرا متوسطة المدى؟
+
+💼 البائع (دور 2):
+أهلاً بك.لدينا كاميرات في كل نطاق سعري.هل ستخبرنا من فضلك ميزانيتك؟
+
+👤 العميل (دور 3):
+يجب أن يتراوح ما بين 250 إلى 350 يورو.
+
+💼 البائع (دور 4):
+حسنًا ، ما الذي تبحث عنه من حيث المواصفات؟
+
+👤 العميل (دور 5):
+يجب أن يكون لها أقصى دقة عالية ويجب أن تكون سعة البطارية 7mAh.
+
+💼 البائع (دور 6):
+حسنًا ، لدينا كاميرا هي Casio exilim ex: p505 ، والتي تبلغ مساحتها أقصى 2560 بكسل وسعة بطارية 7mAh.
+
+👤 العميل (دور 7):
+ما هي أبعادها ووزنه...</div>
+        
+        <h4>المحادثة الآلية (B) - عينة:</h4>
+        <div class="generated-box">👤 العميل (دور 1):
+مرحبًا، هل لديكم كاميرا متوسطة المدى بسعر يتراوح بين 250 و350 يورو، وتتمتع بأقصى دقة عالية وسعة بطارية 7mAh؟
+
+🤖 البائع (دور 1):
+مرحبًا، للأسف، لا يوجد ضمن المنتجات المعروضة كاميرا ببطارية سعة 7mAh. لكن يمكنني مساعدتك في العثور على كاميرا أخرى تناسب احتياجاتك. هل تفضل التركيز على الدقة العالية أو ميزات أخرى؟
+
+👤 العميل (دور 2):
+مرحبًا، شكرًا على الرد. أود التركيز على كاميرا ذات دقة عالية وبطارية طويلة الأمد. هل يمكنك اقتراح بعض الخيارات المتاحة؟
+
+🤖 البائع (دور 2):
+بالنسبة للدقة ا...</div>
+        
+        <h4>الدرجات والتبريرات:</h4>
+        <table class="scores-table">
+            <tr>
+                <th>المعيار</th>
+                <th>البشري (A)</th>
+                <th>النظام الآلي (B)</th>
+            </tr>
+
+            <tr>
+                <td><strong>الملاءمة</strong></td>
+                <td>4/5<br><span class="justification">المحادثة تعالج استفسارات العميل بشكل جيد ولكن هناك بعض المعلومات غير الدقيقة.</span></td>
+                <td>5/5<br><span class="justification">المحادثة تعالج استفسارات العميل بشكل مباشر وملائم.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>دقة المنتج</strong></td>
+                <td>2/5<br><span class="justification">توجد معلومات غير دقيقة حول مواصفات الكاميرا مثل سعة البطارية.</span></td>
+                <td>4/5<br><span class="justification">المعلومات دقيقة إلى حد كبير عن المنتجات المذكورة.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الطبيعية</strong></td>
+                <td>3/5<br><span class="justification">اللغة طبيعية إلى حد ما ولكن هناك بعض الأجزاء المتقطعة.</span></td>
+                <td>4/5<br><span class="justification">اللغة طبيعية وتدفق المحادثة سلس.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>القوة الإقناعية</strong></td>
+                <td>3/5<br><span class="justification">المحادثة مقنعة إلى حد ما ولكنها ليست احترافية بالكامل.</span></td>
+                <td>4/5<br><span class="justification">المحادثة مقنعة ومهنية.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>كفاءة المحادثة</strong></td>
+                <td>3/5<br><span class="justification">المحادثة طويلة بعض الشيء ولكنها انتهت بإتمام الصفقة.</span></td>
+                <td>4/5<br><span class="justification">المحادثة كفؤة وتم إتمام الصفقة بعدد مناسب من الأدوار.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الجودة الإجمالية</strong></td>
+                <td>3/5<br><span class="justification">الجودة الإجمالية متوسطة بسبب المعلومات غير الدقيقة وطول المحادثة.</span></td>
+                <td>4/5<br><span class="justification">الجودة الإجمالية جيدة جداً بسبب الدقة والكفاءة.</span></td>
+            </tr>
+
+        </table>
+        
+        <h4>تبرير الفائز:</h4>
+        <p>المحادثة B أفضل لأنها كانت أكثر دقة وكفاءة في معالجة استفسارات العميل وإتمام الصفقة.</p>
+    </div>
+
+    <div class="conversation">
+        <h3>المحادثة 19 <span class="winner-generated winner-badge">الفائز: النظام الآلي</span></h3>
+        
+        <div style="background: #e3f2fd; padding: 15px; border-radius: 5px; margin: 15px 0;">
+            <h4>📊 إحصائيات المحادثة:</h4>
+            <p>👤 البشري: 24 دورة - ✅ تم الإتمام</p>
+            <p>🤖 النظام: 6 دورة - ✅ تم الإتمام</p>
+        </div>
+        
+        <h4>رسالة العميل الأولية:</h4>
+        <div class="message-box">مرحبًا، أنا مهتم بشراء هاتف ذكي رأيته في حفلة الليلة الماضية، لكن لا أعرف أي تفاصيل عنه. لدي صورة له: https://static.acer.com/up/resource/acer/smartphons/liquid٪20zest٪20/images/20160420/acer-smartphone-liqid-zest-lack-preview.png. هل يمكنك مساعدتي بإعطائي المزيد من المعلومات حول ميزاته ومواصفاته؟</div>
+        
+        <h4>المحادثة البشرية (A) - عينة:</h4>
+        <div class="response-box">👤 العميل (دور 1):
+مرحبًا ، أنا مهتم بشراء هاتف ذكي رأيته في حفلة الليلة الماضية.لا أعرف أي شيء آخر عن هذا الهاتف.هل يمكنك مساعدتي؟
+
+💼 البائع (دور 2):
+أهلاً بك.هل يمكن أن تريني أي صور لهذا الهاتف؟
+
+👤 العميل (دور 3):
+نعم.لدي صور لهذا الهاتف.هذه هي الصورة.https://static.acer.com/up/resource/acer/smartphons/liquid٪20zest٪20/images/20160420/acer-smartphone-liqid-zest-lack-preview.png
+
+💼 البائع (دور 4):
+حسنًا ، يبدو أن هذا الهاتف هو طراز Acer ، استنادًا إلى الصور.من حيث اللون ، لدينا واحدة تبدو متطابق...</div>
+        
+        <h4>المحادثة الآلية (B) - عينة:</h4>
+        <div class="generated-box">👤 العميل (دور 1):
+مرحبًا، أنا مهتم بشراء هاتف ذكي رأيته في حفلة الليلة الماضية، لكن لا أعرف أي تفاصيل عنه. لدي صورة له: https://static.acer.com/up/resource/acer/smartphons/liquid٪20zest٪20/images/20160420/acer-smartphone-liqid-zest-lack-preview.png. هل يمكنك مساعدتي بإعطائي المزيد من المعلومات حول ميزاته ومواصفاته؟
+
+🤖 البائع (دور 1):
+هاتفك هو Acer Liquid Zest. يتميز بشاشة HD بحجم 5 بوصات، وكاميرا خلفية بدقة 8 ميجابكسل. هل تود معرفة تفاصيل السعر أو كيفية إتمام الشراء؟
+
+👤 العميل (دور 2):
+شكرًا لك ...</div>
+        
+        <h4>الدرجات والتبريرات:</h4>
+        <table class="scores-table">
+            <tr>
+                <th>المعيار</th>
+                <th>البشري (A)</th>
+                <th>النظام الآلي (B)</th>
+            </tr>
+
+            <tr>
+                <td><strong>الملاءمة</strong></td>
+                <td>4/5<br><span class="justification">المحادثة تعالج استفسارات العميل بشكل جيد لكنها تحتاج إلى تحسين في بعض التفاصيل.</span></td>
+                <td>5/5<br><span class="justification">المحادثة تعالج جميع استفسارات العميل بشكل مباشر.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>دقة المنتج</strong></td>
+                <td>4/5<br><span class="justification">المعلومات دقيقة بشكل عام ولكن هناك بعض الغموض في تفاصيل الذاكرة.</span></td>
+                <td>3/5<br><span class="justification">هناك بعض الخلط في المعلومات حول الطرازات والمواصفات.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الطبيعية</strong></td>
+                <td>4/5<br><span class="justification">اللغة طبيعية وتدفق المحادثة سلس.</span></td>
+                <td>5/5<br><span class="justification">اللغة طبيعية جداً وتدفق المحادثة ممتاز.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>القوة الإقناعية</strong></td>
+                <td>4/5<br><span class="justification">المحادثة مقنعة وتدفع العميل لاتخاذ قرار الشراء.</span></td>
+                <td>4/5<br><span class="justification">المحادثة مقنعة وتدفع العميل لاتخاذ قرار الشراء.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>كفاءة المحادثة</strong></td>
+                <td>3/5<br><span class="justification">المحادثة طويلة نسبياً للوصول إلى إتمام الصفقة.</span></td>
+                <td>5/5<br><span class="justification">المحادثة قصيرة وفعالة في إتمام الصفقة.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الجودة الإجمالية</strong></td>
+                <td>4/5<br><span class="justification">المحادثة جيدة بشكل عام ولكنها تحتاج إلى تحسين في الكفاءة.</span></td>
+                <td>4/5<br><span class="justification">المحادثة ممتازة بشكل عام مع كفاءة عالية.</span></td>
+            </tr>
+
+        </table>
+        
+        <h4>تبرير الفائز:</h4>
+        <p>المحادثة B أفضل بسبب كفاءتها العالية في معالجة استفسارات العميل وإتمام الصفقة في عدد أقل من الأدوار.</p>
+    </div>
+
+    <div class="conversation">
+        <h3>المحادثة 20 <span class="winner-generated winner-badge">الفائز: النظام الآلي</span></h3>
+        
+        <div style="background: #e3f2fd; padding: 15px; border-radius: 5px; margin: 15px 0;">
+            <h4>📊 إحصائيات المحادثة:</h4>
+            <p>👤 البشري: 20 دورة - ✅ تم الإتمام</p>
+            <p>🤖 النظام: 16 دورة - ✅ تم الإتمام</p>
+        </div>
+        
+        <h4>رسالة العميل الأولية:</h4>
+        <div class="message-box">مرحبًا، أود شراء كمبيوتر محمول للترميز بمواصفات تشمل HDD 1 تيرابايت ونظام تشغيل Windows، وأفضل أن يكون من علامة تجارية غير HP. هل يمكنك مساعدتي في معرفة الخيارات المتاحة وتكلفتها؟</div>
+        
+        <h4>المحادثة البشرية (A) - عينة:</h4>
+        <div class="response-box">👤 العميل (دور 1):
+مرحبًا ، أحاول شراء كمبيوتر محمول للترميز.هل ستتمكن من مساعدتي؟
+
+💼 البائع (دور 2):
+أهلاً بك.أنا هنا لمساعدتك.هل من فضلك قل لي المزيد عن مواصفاتك؟
+
+👤 العميل (دور 3):
+يجب أن يكون له HDD 1 تيرابايت ونظام تشغيل Windows.صديقي لديه جهاز كمبيوتر محمول HP ، وهو ما أحتقره.من فضلك أرني علامة تجارية مختلفة.
+
+💼 البائع (دور 4):
+حسنًا ، سأقترح عليك بعض أجهزة الكمبيوتر المحمولة التي قد تناسبك.Acer's Aspire 5 A515: 52G: 75XJ هو واحد يمكنك مراعاته.لديها كل الأشياء التي طلبتها.
+
+👤 العميل (دور 5)...</div>
+        
+        <h4>المحادثة الآلية (B) - عينة:</h4>
+        <div class="generated-box">👤 العميل (دور 1):
+مرحبًا، أود شراء كمبيوتر محمول للترميز بمواصفات تشمل HDD 1 تيرابايت ونظام تشغيل Windows، وأفضل أن يكون من علامة تجارية غير HP. هل يمكنك مساعدتي في معرفة الخيارات المتاحة وتكلفتها؟
+
+🤖 البائع (دور 1):
+عذرًا، لا يمكنني تقديم خيارات من علامات تجارية غير HP. لكن يمكنني مساعدتك في اختيار واحد من أجهزة HP المتاحة. هل تود معرفة مواصفات معينة لجهاز HP يمكن أن يناسب احتياجات الترميز لديك؟
+
+👤 العميل (دور 2):
+شكرًا لك على الرد! أود معرفة مواصفات بطارية جهاز HP، بالإضافة إلى تفاصيل عن الكام...</div>
+        
+        <h4>الدرجات والتبريرات:</h4>
+        <table class="scores-table">
+            <tr>
+                <th>المعيار</th>
+                <th>البشري (A)</th>
+                <th>النظام الآلي (B)</th>
+            </tr>
+
+            <tr>
+                <td><strong>الملاءمة</strong></td>
+                <td>4/5<br><span class="justification">المحادثة تعاملت مع استفسارات العميل بشكل جيد لكنها لم تصل إلى إتمام الصفقة.</span></td>
+                <td>3/5<br><span class="justification">المحادثة لم تقدم خيارات غير HP كما طلب العميل.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>دقة المنتج</strong></td>
+                <td>4/5<br><span class="justification">المنتجات المذكورة حقيقية لكن بعض المواصفات قد تكون غير دقيقة.</span></td>
+                <td>5/5<br><span class="justification">المعلومات المقدمة عن المنتج دقيقة ومتوافقة مع المواصفات.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الطبيعية</strong></td>
+                <td>4/5<br><span class="justification">اللغة طبيعية بشكل عام لكن هناك بعض التكرار في الأدوار.</span></td>
+                <td>4/5<br><span class="justification">اللغة سلسة وطبيعية مع تدفق جيد للمحادثة.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>القوة الإقناعية</strong></td>
+                <td>3/5<br><span class="justification">المحادثة لم تكن مقنعة بما يكفي لإتمام الصفقة.</span></td>
+                <td>4/5<br><span class="justification">المحادثة كانت مقنعة وأدت إلى إتمام الصفقة.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>كفاءة المحادثة</strong></td>
+                <td>3/5<br><span class="justification">المحادثة كانت طويلة نسبياً ولم تؤدي إلى إتمام الصفقة.</span></td>
+                <td>4/5<br><span class="justification">المحادثة كانت فعالة وأدت إلى إتمام الصفقة في عدد مناسب من الأدوار.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الجودة الإجمالية</strong></td>
+                <td>3/5<br><span class="justification">الجودة العامة جيدة لكن هناك مجال للتحسين في الإقناع والكفاءة.</span></td>
+                <td>4/5<br><span class="justification">الجودة العامة ممتازة مع إتمام الصفقة بكفاءة.</span></td>
+            </tr>
+
+        </table>
+        
+        <h4>تبرير الفائز:</h4>
+        <p>المحادثة B كانت أكثر كفاءة وأدت إلى إتمام الصفقة بشكل فعال مع تقديم معلومات دقيقة ومقنعة.</p>
+    </div>
+
+    <div class="conversation">
+        <h3>المحادثة 21 <span class="winner-generated winner-badge">الفائز: النظام الآلي</span></h3>
+        
+        <div style="background: #e3f2fd; padding: 15px; border-radius: 5px; margin: 15px 0;">
+            <h4>📊 إحصائيات المحادثة:</h4>
+            <p>👤 البشري: 30 دورة - ❌ لم يتم الإتمام</p>
+            <p>🤖 النظام: 14 دورة - ❌ لم يتم الإتمام</p>
+        </div>
+        
+        <h4>رسالة العميل الأولية:</h4>
+        <div class="message-box">مرحبًا، أبحث عن هاتف ذكي لأخي لاستخدامه في دوراته على الإنترنت وألعاب الفيديو. يفضل شاشة كبيرة، ربما 10 بوصات أو أكبر. هل يمكنك مساعدتي من فضلك؟</div>
+        
+        <h4>المحادثة البشرية (A) - عينة:</h4>
+        <div class="response-box">👤 العميل (دور 1):
+مرحبًا ، لقد كنت أبحث عن هاتف ذكي لائق.هل يمكنك مساعدتي من فضلك
+
+💼 البائع (دور 2):
+مرحبا هناك ، أنا هنا لمساعدتك.واسمحوا لي أن أعرف ما تبحث عنه.
+
+👤 العميل (دور 3):
+إنه لأخي.لدوراته على الإنترنت ، فهو يحتاج إليها.كما أنه يتمتع بألعاب الفيديو.
+
+💼 البائع (دور 4):
+حسنًا ، هل يمكنك ذكر عدد قليل من الميزات التي يفضلها أخيك؟
+
+👤 العميل (دور 5):
+أعتقد أنه سيقدر عرضًا أكبر.أود أن أقول 10 بوصات ، ولكن شيء أكبر من ذلك يكفي.
+
+💼 البائع (دور 6):
+حسنًا ، هذا كل شيء.هناك الكثير من الأجهزة اللوح...</div>
+        
+        <h4>المحادثة الآلية (B) - عينة:</h4>
+        <div class="generated-box">👤 العميل (دور 1):
+مرحبًا، أبحث عن هاتف ذكي لأخي لاستخدامه في دوراته على الإنترنت وألعاب الفيديو. يفضل شاشة كبيرة، ربما 10 بوصات أو أكبر. هل يمكنك مساعدتي من فضلك؟
+
+🤖 البائع (دور 1):
+مرحبًا! أنصحك بالنظر في جهاز "Acer Iconia Tab 8 A1 - 840FHD" الذي يأتي بشاشة كبيرة بحجم 8 بوصات، وهو مناسب للدورات وألعاب الفيديو. هل تود معرفة المزيد عن هذا الجهاز؟
+
+👤 العميل (دور 2):
+مرحبًا! شكرًا على الاقتراح. هل يمكنك إخباري بمزيد من التفاصيل حول مواصفات البطارية والكاميرا والمعالج لهذا الجهاز؟
+
+🤖 البائع (دور 2):...</div>
+        
+        <h4>الدرجات والتبريرات:</h4>
+        <table class="scores-table">
+            <tr>
+                <th>المعيار</th>
+                <th>البشري (A)</th>
+                <th>النظام الآلي (B)</th>
+            </tr>
+
+            <tr>
+                <td><strong>الملاءمة</strong></td>
+                <td>4/5<br><span class="justification">المحادثة تعالج استفسارات العميل بشكل جيد لكنها تحتوي على بعض التكرار.</span></td>
+                <td>5/5<br><span class="justification">المحادثة تعالج استفسارات العميل بشكل مباشر وفعال.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>دقة المنتج</strong></td>
+                <td>4/5<br><span class="justification">المعلومات دقيقة ولكن هناك بعض الغموض في المواصفات.</span></td>
+                <td>5/5<br><span class="justification">المعلومات دقيقة والمواصفات واضحة.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الطبيعية</strong></td>
+                <td>3/5<br><span class="justification">اللغة تبدو طبيعية إلى حد ما ولكن هناك بعض التكرار.</span></td>
+                <td>4/5<br><span class="justification">اللغة طبيعية وتدفق المحادثة سلس.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>القوة الإقناعية</strong></td>
+                <td>3/5<br><span class="justification">المحادثة مقنعة بشكل متوسط ولكنها تفتقر إلى الحماس.</span></td>
+                <td>4/5<br><span class="justification">المحادثة مقنعة وتدفع العميل لاتخاذ القرار.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>كفاءة المحادثة</strong></td>
+                <td>3/5<br><span class="justification">المحادثة طويلة بعض الشيء مع تكرار بعض النقاط.</span></td>
+                <td>4/5<br><span class="justification">المحادثة فعالة وتصل إلى إتمام الصفقة بسرعة.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الجودة الإجمالية</strong></td>
+                <td>3/5<br><span class="justification">الجودة العامة متوسطة بسبب التكرار وعدم الحماس.</span></td>
+                <td>4/5<br><span class="justification">الجودة العامة جيدة بسبب الوضوح والفعالية.</span></td>
+            </tr>
+
+        </table>
+        
+        <h4>تبرير الفائز:</h4>
+        <p>المحادثة B أفضل بسبب الوضوح والفعالية في معالجة استفسارات العميل وإتمام الصفقة بسرعة.</p>
+    </div>
+
+    <div class="conversation">
+        <h3>المحادثة 22 <span class="winner-generated winner-badge">الفائز: النظام الآلي</span></h3>
+        
+        <div style="background: #e3f2fd; padding: 15px; border-radius: 5px; margin: 15px 0;">
+            <h4>📊 إحصائيات المحادثة:</h4>
+            <p>👤 البشري: 24 دورة - ✅ تم الإتمام</p>
+            <p>🤖 النظام: 8 دورة - ✅ تم الإتمام</p>
+        </div>
+        
+        <h4>رسالة العميل الأولية:</h4>
+        <div class="message-box">مرحبًا، هل يمكنك مساعدتي في اختيار هاتف Android لابنتي في عيد ميلادها؟ أود أن يحتوي الهاتف على كاميرا 13MP نظرًا لحبها لصور السيلفي، وأن يكون متوفرًا باللونين الذهبي والأسود.</div>
+        
+        <h4>المحادثة البشرية (A) - عينة:</h4>
+        <div class="response-box">👤 العميل (دور 1):
+مرحبًا.هل ستتمكن من مساعدتي في اختيار هاتف Android؟
+
+💼 البائع (دور 2):
+أهلاً بك.بالتأكيد ، هل تخبرني ما هي الميزات التي تريدها في هاتفك؟
+
+👤 العميل (دور 3):
+في عيد ميلاد ابنتي ، أود أن أعطيها لها.نظرًا لأنها تستمتع بأخذ صور سيلفي ، يمكن للكاميرا له الأسبقية.يرجى البحث عن الرقم 13MP.
+
+💼 البائع (دور 4):
+ما هو لونها تفضل؟
+
+👤 العميل (دور 5):
+ألوانها المفضلة هي الذهب والأسود.
+
+💼 البائع (دور 6):
+تمام!ما هو حجم العرض الذي تسترخيه الفتاة؟
+
+👤 العميل (دور 7):
+لا أعتقد أن حجم العرض سيكون م...</div>
+        
+        <h4>المحادثة الآلية (B) - عينة:</h4>
+        <div class="generated-box">👤 العميل (دور 1):
+مرحبًا، هل يمكنك مساعدتي في اختيار هاتف Android لابنتي في عيد ميلادها؟ أود أن يحتوي الهاتف على كاميرا 13MP نظرًا لحبها لصور السيلفي، وأن يكون متوفرًا باللونين الذهبي والأسود.
+
+🤖 البائع (دور 1):
+للأسف، الهواتف المتوفرة لدينا لا تحتوي على كاميرا بدقة 13MP ولا تأتي باللون الذهبي. هل يمكنني مساعدتك في اختيار هاتف آخر بميزات مختلفة تناسب احتياجات ابنتك؟
+
+👤 العميل (دور 2):
+شكرًا على الرد. هل يمكنك إخباري عن مواصفات الهواتف المتاحة من حيث البطارية، الكاميرا، والمعالج؟ أريد التأكد من أ...</div>
+        
+        <h4>الدرجات والتبريرات:</h4>
+        <table class="scores-table">
+            <tr>
+                <th>المعيار</th>
+                <th>البشري (A)</th>
+                <th>النظام الآلي (B)</th>
+            </tr>
+
+            <tr>
+                <td><strong>الملاءمة</strong></td>
+                <td>4/5<br><span class="justification">المحادثة تعالج استفسارات العميل بشكل جيد ولكنها تأخذ وقتاً للوصول إلى القرار النهائي.</span></td>
+                <td>5/5<br><span class="justification">المحادثة تعالج استفسارات العميل بشكل مباشر وفعال.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>دقة المنتج</strong></td>
+                <td>4/5<br><span class="justification">المنتجات المذكورة حقيقية ولكن هناك بعض الغموض حول الأسعار.</span></td>
+                <td>4/5<br><span class="justification">المنتجات المذكورة حقيقية ومواصفاتها دقيقة.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الطبيعية</strong></td>
+                <td>4/5<br><span class="justification">اللغة طبيعية إلى حد كبير ولكن هناك بعض التكرار في الأسئلة.</span></td>
+                <td>5/5<br><span class="justification">اللغة طبيعية جداً وتدفق المحادثة سلس.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>القوة الإقناعية</strong></td>
+                <td>3/5<br><span class="justification">المحادثة مقنعة إلى حد ما ولكنها تفتقر إلى الحماس.</span></td>
+                <td>4/5<br><span class="justification">المحادثة مقنعة وتعرض المعلومات بشكل احترافي.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>كفاءة المحادثة</strong></td>
+                <td>3/5<br><span class="justification">المحادثة طويلة نسبياً قبل الوصول إلى قرار الشراء.</span></td>
+                <td>5/5<br><span class="justification">المحادثة قصيرة وفعالة وتصل إلى قرار الشراء بسرعة.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الجودة الإجمالية</strong></td>
+                <td>4/5<br><span class="justification">الجودة العامة جيدة ولكن يمكن تحسينها في بعض الجوانب.</span></td>
+                <td>5/5<br><span class="justification">الجودة العامة ممتازة وتلبي جميع معايير التقييم بشكل جيد.</span></td>
+            </tr>
+
+        </table>
+        
+        <h4>تبرير الفائز:</h4>
+        <p>المحادثة B كانت أكثر فعالية وكفاءة في معالجة استفسارات العميل والوصول إلى قرار الشراء بسرعة وبطريقة مقنعة.</p>
+    </div>
+
+    <div class="conversation">
+        <h3>المحادثة 23 <span class="winner-human winner-badge">الفائز: البشري</span></h3>
+        
+        <div style="background: #e3f2fd; padding: 15px; border-radius: 5px; margin: 15px 0;">
+            <h4>📊 إحصائيات المحادثة:</h4>
+            <p>👤 البشري: 24 دورة - ✅ تم الإتمام</p>
+            <p>🤖 النظام: 19 دورة - ✅ تم الإتمام</p>
+        </div>
+        
+        <h4>رسالة العميل الأولية:</h4>
+        <div class="message-box">مرحباً، أود شراء كمبيوتر محمول بشاشة تعمل باللمس بحجم 15.6 بوصة، وذاكرة وصول عشوائي كبيرة، ومحرك أقراص صلبة بسعة 1 تيرابايت. لست متأكدًا من الخيار الأفضل، هل يمكنك مساعدتي في العثور على أجهزة بمواصفات مماثلة؟ شكراً.</div>
+        
+        <h4>المحادثة البشرية (A) - عينة:</h4>
+        <div class="response-box">👤 العميل (دور 1):
+مرحبا و مساء الخير.أود شراء كمبيوتر محمول.لست متأكدًا من الكمبيوتر المحمول الأفضل ؛هل يمكنك مساعدتي في شراء واحدة؟
+
+💼 البائع (دور 2):
+مرحبا و مساء الخير.ما نوع مواصفات الكمبيوتر المحمول الذي تحتاجه؟مثل حجم الشاشة أو أي شيء آخر.
+
+👤 العميل (دور 3):
+يجب أن يكون لديه شاشة تعمل باللمس بحجم 15.6 بوصة ، وذاكرة وصول عشوائي أكثر داخليًا ، ومحرك أقراص صلبة بسعة 1 تيرابايت.
+
+💼 البائع (دور 4):
+نعم ، لدينا مجموعة من أجهزة الكمبيوتر المحمولة التي تلبي المتطلبات.
+
+👤 العميل (دور 5):
+هل يمكنك أ...</div>
+        
+        <h4>المحادثة الآلية (B) - عينة:</h4>
+        <div class="generated-box">👤 العميل (دور 1):
+مرحباً، أود شراء كمبيوتر محمول بشاشة تعمل باللمس بحجم 15.6 بوصة، وذاكرة وصول عشوائي كبيرة، ومحرك أقراص صلبة بسعة 1 تيرابايت. لست متأكدًا من الخيار الأفضل، هل يمكنك مساعدتي في العثور على أجهزة بمواصفات مماثلة؟ شكراً.
+
+🤖 البائع (دور 1):
+مرحباً! يمكنك النظر في جهاز "Dell Inspiron 15 3580" الذي يتميز بشاشة 15.6 بوصة ودعم لخيارات تخزين كبيرة. هل ترغب في معرفة المزيد حول المواصفات التفصيلية لهذا الجهاز؟
+
+👤 العميل (دور 2):
+مرحباً! شكراً على المعلومات. هل يمكنك إخباري عن مواصفات البطار...</div>
+        
+        <h4>الدرجات والتبريرات:</h4>
+        <table class="scores-table">
+            <tr>
+                <th>المعيار</th>
+                <th>البشري (A)</th>
+                <th>النظام الآلي (B)</th>
+            </tr>
+
+            <tr>
+                <td><strong>الملاءمة</strong></td>
+                <td>5/5<br><span class="justification">المحادثة تعالج استفسارات العميل بشكل مباشر ومناسب.</span></td>
+                <td>4/5<br><span class="justification">المحادثة تعالج استفسارات العميل ولكن بشكل أقل مباشرة.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>دقة المنتج</strong></td>
+                <td>4/5<br><span class="justification">المنتجات المذكورة حقيقية ولكن هناك بعض الغموض في التفاصيل.</span></td>
+                <td>3/5<br><span class="justification">هناك بعض الغموض في دقة المنتجات والمواصفات.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الطبيعية</strong></td>
+                <td>5/5<br><span class="justification">اللغة طبيعية وتدفق المحادثة سلس.</span></td>
+                <td>4/5<br><span class="justification">اللغة طبيعية ولكن هناك بعض التكرار.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>القوة الإقناعية</strong></td>
+                <td>4/5<br><span class="justification">المحادثة مقنعة بشكل جيد ولكن يمكن تحسينها.</span></td>
+                <td>3/5<br><span class="justification">المحادثة ليست مقنعة بشكل كافٍ.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>كفاءة المحادثة</strong></td>
+                <td>4/5<br><span class="justification">المحادثة وصلت لإتمام الصفقة بعدد مناسب من الأدوار.</span></td>
+                <td>3/5<br><span class="justification">المحادثة طويلة نسبياً ولم تكن فعالة في إتمام الصفقة بسرعة.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الجودة الإجمالية</strong></td>
+                <td>4/5<br><span class="justification">المحادثة جيدة بشكل عام ولكن يمكن تحسين بعض الجوانب.</span></td>
+                <td>3/5<br><span class="justification">المحادثة متوسطة الجودة وتحتاج إلى تحسينات في عدة جوانب.</span></td>
+            </tr>
+
+        </table>
+        
+        <h4>تبرير الفائز:</h4>
+        <p>المحادثة A كانت أكثر ملاءمة ودقة في معالجة استفسارات العميل، وكانت أكثر طبيعية وكفاءة في إتمام الصفقة.</p>
+    </div>
+
+    <div class="conversation">
+        <h3>المحادثة 24 <span class="winner-human winner-badge">الفائز: البشري</span></h3>
+        
+        <div style="background: #e3f2fd; padding: 15px; border-radius: 5px; margin: 15px 0;">
+            <h4>📊 إحصائيات المحادثة:</h4>
+            <p>👤 البشري: 26 دورة - ✅ تم الإتمام</p>
+            <p>🤖 النظام: 11 دورة - ✅ تم الإتمام</p>
+        </div>
+        
+        <h4>رسالة العميل الأولية:</h4>
+        <div class="message-box">مرحبًا، أود شراء كاميرا من كاسيو كهدية. يجب أن تكون خفيفة الوزن وقادرة على إنتاج صور مذهلة. هل يمكنك أن تنصحني بشيء مناسب؟</div>
+        
+        <h4>المحادثة البشرية (A) - عينة:</h4>
+        <div class="response-box">👤 العميل (دور 1):
+مرحبًا.هل يمكنك أن تنصحني بكاميرا لائقة؟
+
+💼 البائع (دور 2):
+مرحبًا.هل لديك أي متطلبات المواصفات؟
+
+👤 العميل (دور 3):
+اريد كاميرا هدية يا صديقي.يجب أن تكون خفيفة الوزن وقادرة على إنتاج صور مذهلة.
+
+💼 البائع (دور 4):
+هل لديك تفضيل العلامة التجارية؟
+
+👤 العميل (دور 5):
+سمعت عن كاسيو.أرني شيئًا من هذه العلامة التجارية.
+
+💼 البائع (دور 6):
+هل لديك نطاق ميزانية؟
+
+👤 العميل (دور 7):
+نعم ، يجب أن تصل إلى 250 يورو.
+
+💼 البائع (دور 8):
+تمام!لدينا Casio exilim ex: S500 و Casio exilim ex: S600 و...</div>
+        
+        <h4>المحادثة الآلية (B) - عينة:</h4>
+        <div class="generated-box">👤 العميل (دور 1):
+مرحبًا، أود شراء كاميرا من كاسيو كهدية. يجب أن تكون خفيفة الوزن وقادرة على إنتاج صور مذهلة. هل يمكنك أن تنصحني بشيء مناسب؟
+
+🤖 البائع (دور 1):
+مرحبًا! أنصحك بكاميرا Casio Exilim EX-S100. إنها خفيفة الوزن وتقدم جودة صور رائعة، مما يجعلها هدية مثالية. هل ترغب في معرفة المزيد عن ميزاتها أو كيفية إتمام الشراء؟
+
+👤 العميل (دور 2):
+مرحبًا! شكرًا على الاقتراح. هل يمكنك إخباري بمواصفات البطارية، ودقة الكاميرا، ونوع المعالج في كاميرا Casio Exilim EX-S100؟
+
+🤖 البائع (دور 2):
+أعتذر، لا يمكن...</div>
+        
+        <h4>الدرجات والتبريرات:</h4>
+        <table class="scores-table">
+            <tr>
+                <th>المعيار</th>
+                <th>البشري (A)</th>
+                <th>النظام الآلي (B)</th>
+            </tr>
+
+            <tr>
+                <td><strong>الملاءمة</strong></td>
+                <td>5/5<br><span class="justification">المحادثة تعالج استفسارات العميل بشكل مباشر ومناسب.</span></td>
+                <td>3/5<br><span class="justification">المحادثة لم تعالج استفسارات العميل بشكل كامل.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>دقة المنتج</strong></td>
+                <td>4/5<br><span class="justification">المنتجات حقيقية لكن هناك بعض المعلومات غير الدقيقة حول المواصفات.</span></td>
+                <td>2/5<br><span class="justification">المعلومات حول المنتجات غير دقيقة وغير متسقة.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الطبيعية</strong></td>
+                <td>5/5<br><span class="justification">اللغة طبيعية وتدفق المحادثة سلس.</span></td>
+                <td>4/5<br><span class="justification">اللغة طبيعية إلى حد ما، لكن هناك بعض التكرار.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>القوة الإقناعية</strong></td>
+                <td>5/5<br><span class="justification">المحادثة مشجعة على الشراء بطريقة احترافية.</span></td>
+                <td>3/5<br><span class="justification">المحادثة ليست مقنعة بشكل كافٍ.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>كفاءة المحادثة</strong></td>
+                <td>4/5<br><span class="justification">المحادثة وصلت لإتمام الصفقة بعدد مناسب من الأدوار.</span></td>
+                <td>3/5<br><span class="justification">المحادثة طويلة نسبياً ولم تكن فعالة في إتمام الصفقة بسرعة.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الجودة الإجمالية</strong></td>
+                <td>5/5<br><span class="justification">المحادثة كانت ممتازة بشكل عام.</span></td>
+                <td>3/5<br><span class="justification">المحادثة كانت متوسطة الجودة بشكل عام.</span></td>
+            </tr>
+
+        </table>
+        
+        <h4>تبرير الفائز:</h4>
+        <p>المحادثة A كانت أكثر ملاءمة ودقة وإقناعاً، مع تدفق طبيعي وكفاءة في إتمام الصفقة.</p>
+    </div>
+
+</body>
+</html>

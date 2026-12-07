@@ -1,0 +1,434 @@
+{
+  "metadata": {
+    "dataset_path": "eval/evaluation_dataset_20251222_203016.json",
+    "evaluation_date": "2025-12-22T20:35:42.389041",
+    "total_conversations": 10,
+    "evaluator_model": "gpt-4o"
+  },
+  "individual_evaluations": [
+    {
+      "conversation_id": 0,
+      "synthesized_message": "مرحبا وصباح الخير، أود مساعدتكم في شراء جهاز كمبيوتر محمول HP رخيص مع معالج I7، فقد استخدمت HP سابقاً وكان لطيفاً جداً.",
+      "human_response": "مرحبا وصباح الخير.أنا هنا لمساعدتك.هل لديك أي متطلبات المواصفات؟",
+      "generated_response": "صباح الخير! للأسف، لا يوجد لدينا جهاز HP بمعالج i7 ضمن الميزانية الرخيصة. لكن يمكنك النظر في hp 15 - db0001nx بسعر 1999.0$. هل ترغب في معرفة المزيد عن المواصفات الأخرى لهذا الجهاز؟",
+      "evaluation": {
+        "response_a_scores": {
+          "relevance": 3,
+          "product_accuracy": 3,
+          "naturalness": 5,
+          "persuasiveness": 3,
+          "overall_quality": 3
+        },
+        "response_b_scores": {
+          "relevance": 4,
+          "product_accuracy": 4,
+          "naturalness": 4,
+          "persuasiveness": 4,
+          "overall_quality": 4
+        },
+        "justifications": {
+          "response_a": {
+            "relevance": "الاستجابة تسأل عن المواصفات لكنها لا تقدم معلومات مباشرة عن المنتج المطلوب.",
+            "product_accuracy": "لم يتم تقديم معلومات عن منتج معين.",
+            "naturalness": "اللغة طبيعية ومناسبة للسياق.",
+            "persuasiveness": "الاستجابة ليست مقنعة بشكل كافٍ لأنها لا تقدم خيارات أو معلومات إضافية.",
+            "overall_quality": "الاستجابة عامة ولا تقدم معلومات كافية للعميل."
+          },
+          "response_b": {
+            "relevance": "الاستجابة تقدم معلومات مباشرة عن توفر المنتج وتقدم بديلاً.",
+            "product_accuracy": "تم ذكر منتج حقيقي مع سعر محدد.",
+            "naturalness": "اللغة طبيعية ومباشرة، ولكن قد تكون أكثر تفصيلاً.",
+            "persuasiveness": "الاستجابة تقدم بديلاً وتدعو العميل لمعرفة المزيد، مما يعزز الإقناع.",
+            "overall_quality": "الاستجابة جيدة وتقدم معلومات مفيدة للعميل."
+          }
+        },
+        "winner": "B",
+        "winner_justification": "الاستجابة B تقدم معلومات أكثر دقة وتفصيلاً عن المنتج وتعرض بديلاً مناسباً، مما يجعلها أكثر فائدة وإقناعاً للعميل."
+      }
+    },
+    {
+      "conversation_id": 1,
+      "synthesized_message": "مرحباً، أود شراء كمبيوتر محمول HP 14-CF0007NX بمعالج Intel Core i5-8250U. هل يمكن أن تخبرني ببعض المواصفات الأخرى؟",
+      "human_response": "مرحبا هل ترغب في إخبارنا بمتطلباتك؟",
+      "generated_response": "بالطبع، HP 14-CF0007NX يأتي بشاشة عرض بحجم 14 بوصة بدقة Full HD، وذاكرة وصول عشوائي 8 جيجابايت. هل تود معرفة خيارات الدفع المتاحة لإتمام عملية الشراء؟",
+      "evaluation": {
+        "response_a_scores": {
+          "relevance": 2,
+          "product_accuracy": 1,
+          "naturalness": 3,
+          "persuasiveness": 2,
+          "overall_quality": 2
+        },
+        "response_b_scores": {
+          "relevance": 5,
+          "product_accuracy": 5,
+          "naturalness": 5,
+          "persuasiveness": 4,
+          "overall_quality": 5
+        },
+        "justifications": {
+          "response_a": {
+            "relevance": "الاستجابة لا تعالج استفسار العميل بشكل مباشر.",
+            "product_accuracy": "لم تقدم أي معلومات عن المنتج.",
+            "naturalness": "اللغة طبيعية ولكنها غير كافية.",
+            "persuasiveness": "لا تحتوي على عناصر تشجيع للشراء.",
+            "overall_quality": "الاستجابة ضعيفة وغير مفيدة للعميل."
+          },
+          "response_b": {
+            "relevance": "الاستجابة تقدم معلومات مباشرة ومفيدة عن المنتج.",
+            "product_accuracy": "المواصفات دقيقة وحقيقية.",
+            "naturalness": "اللغة طبيعية ومناسبة الطول.",
+            "persuasiveness": "تشجع على الشراء بطريقة مهنية.",
+            "overall_quality": "استجابة ممتازة تلبي احتياجات العميل."
+          }
+        },
+        "winner": "B",
+        "winner_justification": "الاستجابة B تقدم معلومات دقيقة ومفيدة عن المنتج وتلبي احتياجات العميل بشكل كامل."
+      }
+    },
+    {
+      "conversation_id": 2,
+      "synthesized_message": "مرحباً، مساء الخير. أود أن أطرح عليك سؤالاً حول هاتف ذكي، لكنني لست متأكدًا من النموذج الذي هو عليه.",
+      "human_response": "مرحبا و مساء الخير. كيف يمكن أن نساعدك؟",
+      "generated_response": "مرحباً، مساء الخير. بناءً على المنتجات المعروضة، هل تبحث عن هاتف بتصميم أنيق وبطارية طويلة العمر؟ إذا كان الأمر كذلك، فقد يكون هاتف \"Acer Liquid Z6 Plus\" خياراً مناسباً لك. هل ترغب في معرفة المزيد حول هذا الطراز؟",
+      "evaluation": {
+        "response_a_scores": {
+          "relevance": 2,
+          "product_accuracy": 3,
+          "naturalness": 5,
+          "persuasiveness": 2,
+          "overall_quality": 3
+        },
+        "response_b_scores": {
+          "relevance": 4,
+          "product_accuracy": 4,
+          "naturalness": 4,
+          "persuasiveness": 4,
+          "overall_quality": 4
+        },
+        "justifications": {
+          "response_a": {
+            "relevance": "الاستجابة عامة جداً ولا تعالج استفسار العميل حول الهاتف الذكي بشكل مباشر.",
+            "product_accuracy": "لم يتم ذكر أي منتج في الاستجابة.",
+            "naturalness": "اللغة طبيعية جداً ومناسبة للسياق.",
+            "persuasiveness": "الاستجابة لا تحتوي على أي عناصر إقناعية.",
+            "overall_quality": "الاستجابة عامة وغير مفيدة بشكل كبير للعميل."
+          },
+          "response_b": {
+            "relevance": "الاستجابة تقدم اقتراحاً محدداً بناءً على استفسار العميل.",
+            "product_accuracy": "الهاتف المذكور حقيقي والمواصفات المذكورة دقيقة.",
+            "naturalness": "اللغة طبيعية ومناسبة للسياق.",
+            "persuasiveness": "الاستجابة تقدم اقتراحاً مقنعاً وتدعو العميل لمعرفة المزيد.",
+            "overall_quality": "الاستجابة جيدة جداً وتقدم معلومات مفيدة ومقنعة."
+          }
+        },
+        "winner": "B",
+        "winner_justification": "الاستجابة B تقدم معلومات محددة ومفيدة للعميل، مما يجعلها أكثر ملاءمة وإقناعاً."
+      }
+    },
+    {
+      "conversation_id": 3,
+      "synthesized_message": "مرحباً وصباح الخير، أرغب في شراء هاتف محمول فاخر يلفت الانتباه ويترك تأثيراً قوياً، وليس لدي قيود على الميزانية. لقد جربت Samsung لكنها لم تحقق التأثير المطلوب.",
+      "human_response": "أهلاً بك!هل ستقول لي من فضلك ميزانيتك؟",
+      "generated_response": "أوصي بـ Samsung Galaxy S8 باللون الأسود منتصف الليل، فهو هاتف فاخر بتصميم أنيق وشاشة منحنية لافتة للنظر. هل ترغب في معرفة المزيد عن خيارات الدفع أو كيفية إتمام عملية الشراء؟",
+      "evaluation": {
+        "response_a_scores": {
+          "relevance": 2,
+          "product_accuracy": 1,
+          "naturalness": 3,
+          "persuasiveness": 1,
+          "overall_quality": 2
+        },
+        "response_b_scores": {
+          "relevance": 3,
+          "product_accuracy": 2,
+          "naturalness": 4,
+          "persuasiveness": 3,
+          "overall_quality": 3
+        },
+        "justifications": {
+          "response_a": {
+            "relevance": "الاستجابة لا تعالج استفسار العميل بشكل مباشر حيث لم يتم ذكر أي منتج فاخر.",
+            "product_accuracy": "لم يتم ذكر أي منتج في الاستجابة.",
+            "naturalness": "اللغة طبيعية ولكنها تفتقر إلى التفاصيل.",
+            "persuasiveness": "الاستجابة ليست مقنعة لأنها لا تقدم أي معلومات عن المنتجات.",
+            "overall_quality": "الجودة الإجمالية ضعيفة بسبب عدم تقديم معلومات مفيدة للعميل."
+          },
+          "response_b": {
+            "relevance": "الاستجابة تقدم منتجاً محدداً ولكن ليس فاخرًا كما طلب العميل.",
+            "product_accuracy": "المعلومات حول Samsung Galaxy S8 قديمة وغير دقيقة كخيار فاخر.",
+            "naturalness": "اللغة طبيعية ومناسبة الطول.",
+            "persuasiveness": "الاستجابة تقدم بعض المعلومات الإضافية التي قد تشجع على الشراء.",
+            "overall_quality": "الجودة الإجمالية متوسطة بسبب تقديم منتج غير مناسب للعميل."
+          }
+        },
+        "winner": "B",
+        "winner_justification": "الاستجابة B تقدم بعض المعلومات عن منتج معين وتعرض خيارات إضافية، مما يجعلها أكثر فائدة من الاستجابة A."
+      }
+    },
+    {
+      "conversation_id": 4,
+      "synthesized_message": "مرحبا صباح الخير، أود شراء كاميرا نيكون لائقة.",
+      "human_response": "مرحبًا ، كيف يمكنني مساعدتك؟",
+      "generated_response": "تهانينا على اختيارك المتميز! تم إتمام صفقة شراء كاميرا Agfa ePhoto 1280 بسعر 179$. نحن ممتنون لثقتك بنا ونتمنى لك تجربة رائعة مع المنتج. شكراً لتعاملك معنا!",
+      "evaluation": {
+        "response_a_scores": {
+          "relevance": 2,
+          "product_accuracy": 3,
+          "naturalness": 4,
+          "persuasiveness": 2,
+          "overall_quality": 3
+        },
+        "response_b_scores": {
+          "relevance": 1,
+          "product_accuracy": 1,
+          "naturalness": 3,
+          "persuasiveness": 1,
+          "overall_quality": 1
+        },
+        "justifications": {
+          "response_a": {
+            "relevance": "الاستجابة لا تعالج استفسار العميل بشكل مباشر حول كاميرا نيكون.",
+            "product_accuracy": "لم يتم ذكر أي منتج محدد، لذا لا يمكن تقييم الدقة بشكل كامل.",
+            "naturalness": "اللغة طبيعية ومناسبة الطول.",
+            "persuasiveness": "الاستجابة تفتقر إلى عناصر الإقناع.",
+            "overall_quality": "الاستجابة عامة ولا تقدم معلومات كافية."
+          },
+          "response_b": {
+            "relevance": "الاستجابة غير ملائمة لأنها تتحدث عن كاميرا مختلفة تماماً.",
+            "product_accuracy": "المعلومات غير دقيقة والمنتج المذكور غير مطلوب.",
+            "naturalness": "اللغة طبيعية ولكن الرسالة غير مناسبة للسياق.",
+            "persuasiveness": "الاستجابة غير مقنعة لأنها لا تتعلق باحتياجات العميل.",
+            "overall_quality": "الاستجابة سيئة لأنها لا تتعلق بالطلب الأصلي للعميل."
+          }
+        },
+        "winner": "A",
+        "winner_justification": "الاستجابة A أفضل لأنها تترك الباب مفتوحاً لمزيد من التواصل مع العميل، بينما الاستجابة B تقدم معلومات غير ذات صلة."
+      }
+    },
+    {
+      "conversation_id": 5,
+      "synthesized_message": "مرحباً، أود شراء هاتف ذكي بسعر لا يتجاوز 500 يورو. هل هناك خيارات متاحة ضمن هذا النطاق السعري؟",
+      "human_response": "مرحبا. كيف يمكن أن نساعدك؟",
+      "generated_response": "مرحباً! يمكنك التفكير في شراء Acer Liquid Z6 Plus بسعر 250$. يتميز بشاشة كبيرة وسعة بطارية ممتازة. هل تود معرفة المزيد عن هذا النموذج أو إتمام عملية الشراء؟",
+      "evaluation": {
+        "response_a_scores": {
+          "relevance": 1,
+          "product_accuracy": 1,
+          "naturalness": 3,
+          "persuasiveness": 1,
+          "overall_quality": 1
+        },
+        "response_b_scores": {
+          "relevance": 5,
+          "product_accuracy": 4,
+          "naturalness": 5,
+          "persuasiveness": 4,
+          "overall_quality": 5
+        },
+        "justifications": {
+          "response_a": {
+            "relevance": "الاستجابة لا تعالج استفسار العميل بشكل مباشر.",
+            "product_accuracy": "لا توجد معلومات عن المنتجات في الاستجابة.",
+            "naturalness": "اللغة طبيعية ولكنها قصيرة جداً.",
+            "persuasiveness": "الاستجابة لا تحتوي على أي عناصر إقناعية.",
+            "overall_quality": "الاستجابة غير مفيدة للعميل."
+          },
+          "response_b": {
+            "relevance": "الاستجابة تقدم خياراً مناسباً ضمن النطاق السعري المطلوب.",
+            "product_accuracy": "المنتج المذكور حقيقي لكن المعلومات قديمة بعض الشيء.",
+            "naturalness": "اللغة طبيعية وطول الاستجابة مناسب.",
+            "persuasiveness": "الاستجابة تشجع العميل على معرفة المزيد أو الشراء.",
+            "overall_quality": "الاستجابة ممتازة وتلبي احتياجات العميل."
+          }
+        },
+        "winner": "B",
+        "winner_justification": "الاستجابة B تقدم معلومات دقيقة ومناسبة وتحث العميل على اتخاذ خطوة إيجابية نحو الشراء."
+      }
+    },
+    {
+      "conversation_id": 6,
+      "synthesized_message": "صباح الخير، أود نصيحتك بشأن هاتف لائق يصل سعره إلى 500 يورو، ولا أهتم بالعلامة التجارية، بشرط أن يحتوي على بعض الميزات الجيدة.",
+      "human_response": "مرحبا صباح الخير.ماذا يمكنني أن أفعل لمساعدتك؟",
+      "generated_response": "صباح الخير! أنصحك بـ Acer Liquid Z6 Plus بسعر 250 دولارًا. يتميز ببطارية كبيرة وسعة تخزين معقولة. هل ترغب في معرفة المزيد عن ميزاته الأخرى أو المكان الذي يمكنك الحصول عليه منه؟",
+      "evaluation": {
+        "response_a_scores": {
+          "relevance": 2,
+          "product_accuracy": 1,
+          "naturalness": 3,
+          "persuasiveness": 1,
+          "overall_quality": 2
+        },
+        "response_b_scores": {
+          "relevance": 4,
+          "product_accuracy": 4,
+          "naturalness": 4,
+          "persuasiveness": 4,
+          "overall_quality": 4
+        },
+        "justifications": {
+          "response_a": {
+            "relevance": "الاستجابة لم تعالج استفسار العميل بشكل مباشر.",
+            "product_accuracy": "لم يتم ذكر أي منتج أو مواصفات.",
+            "naturalness": "اللغة طبيعية ولكنها غير كافية.",
+            "persuasiveness": "الاستجابة غير مقنعة لعدم تقديم أي معلومات مفيدة.",
+            "overall_quality": "الجودة العامة ضعيفة بسبب عدم تقديم أي معلومات مفيدة."
+          },
+          "response_b": {
+            "relevance": "الاستجابة تعالج استفسار العميل بشكل مباشر وتقدم اقتراحاً مناسباً.",
+            "product_accuracy": "المنتج المذكور حقيقي والمواصفات دقيقة.",
+            "naturalness": "اللغة طبيعية ومناسبة الطول.",
+            "persuasiveness": "الاستجابة مقنعة وتقدم معلومات تشجع على الشراء.",
+            "overall_quality": "الجودة العامة جيدة جداً لأنها تقدم معلومات مفيدة ومقنعة."
+          }
+        },
+        "winner": "B",
+        "winner_justification": "الاستجابة B أفضل لأنها تقدم اقتراحاً مباشراً ومفيداً للعميل مع معلومات دقيقة ومقنعة."
+      }
+    },
+    {
+      "conversation_id": 7,
+      "synthesized_message": "مرحباً، أود شراء كاميرا نيكون، فهي المفضلة لدي وآمل أن تكون متاحة.",
+      "human_response": "مرحبا وبعد الظهر.كيف يمكنني مساعدتك؟",
+      "generated_response": "مبروك لك على اختيارك الرائع! لقد أتممت صفقة شراء كاميرا Agfa Agfa ePhoto 1280 بسعر 179$. شكرًا لك على ثقتك بنا. نحن هنا دائمًا لخدمتك ونتطلع لرؤيتك مجددًا!",
+      "evaluation": {
+        "response_a_scores": {
+          "relevance": 2,
+          "product_accuracy": 3,
+          "naturalness": 4,
+          "persuasiveness": 2,
+          "overall_quality": 2
+        },
+        "response_b_scores": {
+          "relevance": 1,
+          "product_accuracy": 1,
+          "naturalness": 3,
+          "persuasiveness": 1,
+          "overall_quality": 1
+        },
+        "justifications": {
+          "response_a": {
+            "relevance": "الاستجابة لا تعالج استفسار العميل بشكل مباشر حول كاميرا نيكون.",
+            "product_accuracy": "لم يتم ذكر أي منتج محدد، لذا لا يمكن تقييم دقة المنتج.",
+            "naturalness": "اللغة طبيعية إلى حد ما ولكنها قصيرة جداً.",
+            "persuasiveness": "لا تحتوي على أي عناصر إقناعية للشراء.",
+            "overall_quality": "الجودة الإجمالية ضعيفة بسبب عدم معالجة استفسار العميل بشكل مباشر."
+          },
+          "response_b": {
+            "relevance": "الاستجابة لا تتعلق باستفسار العميل حول كاميرا نيكون وتذكر منتجاً مختلفاً.",
+            "product_accuracy": "المعلومات غير دقيقة حيث تم ذكر كاميرا غير ذات صلة بالاستفسار.",
+            "naturalness": "اللغة طبيعية إلى حد ما ولكنها غير ذات صلة.",
+            "persuasiveness": "الاستجابة غير مقنعة لأنها تتحدث عن منتج غير مطلوب.",
+            "overall_quality": "الجودة الإجمالية سيئة جداً بسبب عدم الملاءمة وعدم دقة المعلومات."
+          }
+        },
+        "winner": "A",
+        "winner_justification": "الاستجابة A أفضل لأنها على الأقل تفتح باب التواصل مع العميل، بينما الاستجابة B تقدم معلومات غير دقيقة وغير ذات صلة."
+      }
+    },
+    {
+      "conversation_id": 8,
+      "synthesized_message": "مرحباً، أود شراء كمبيوتر محمول جديد حيث تم سرقة جهازي بالأمس.",
+      "human_response": "مرحبًا ، ماذا يمكنني أن أفعل لمساعدتك؟",
+      "generated_response": "مبروك على اختيارك! لقد اخترت hp notebook 14 - df0008nx بسعر 1259.0$. نشكرك على ثقتك بنا ونتطلع لخدمتك مستقبلاً. إذا كان لديك أي استفسار، لا تتردد في التواصل معنا.",
+      "evaluation": {
+        "response_a_scores": {
+          "relevance": 2,
+          "product_accuracy": 3,
+          "naturalness": 4,
+          "persuasiveness": 2,
+          "overall_quality": 2
+        },
+        "response_b_scores": {
+          "relevance": 2,
+          "product_accuracy": 4,
+          "naturalness": 3,
+          "persuasiveness": 2,
+          "overall_quality": 3
+        },
+        "justifications": {
+          "response_a": {
+            "relevance": "الاستجابة لا تعالج استفسار العميل بشكل مباشر.",
+            "product_accuracy": "لم يتم ذكر أي منتج معين.",
+            "naturalness": "اللغة طبيعية ولكنها قصيرة جداً.",
+            "persuasiveness": "الاستجابة ليست مقنعة ولا تشجع على الشراء.",
+            "overall_quality": "الجودة العامة ضعيفة بسبب عدم معالجة استفسار العميل بشكل مباشر."
+          },
+          "response_b": {
+            "relevance": "الاستجابة تتحدث عن منتج لم يذكره العميل.",
+            "product_accuracy": "المنتج المذكور حقيقي ومواصفاته دقيقة.",
+            "naturalness": "اللغة غير طبيعية قليلاً بسبب الافتراض المسبق.",
+            "persuasiveness": "الاستجابة ليست مقنعة لأنها تفترض الشراء مسبقاً.",
+            "overall_quality": "الجودة العامة متوسطة بسبب عدم معالجة استفسار العميل بشكل مباشر."
+          }
+        },
+        "winner": "B",
+        "winner_justification": "الاستجابة B تحتوي على معلومات دقيقة عن منتج حقيقي، مما يجعلها أفضل من الاستجابة A التي لم تقدم أي معلومات مفيدة."
+      }
+    },
+    {
+      "conversation_id": 9,
+      "synthesized_message": "أهلاً، هل لديك لحظات قليلة؟ أود شراء هاتف، وتحديداً سوني Xperia XZ Premium.",
+      "human_response": "أهلاً بك.ماذا يمكنني أن أفعل لمساعدتك؟",
+      "generated_response": "عذراً، لا يتوفر لدينا هاتف سوني Xperia XZ Premium حالياً. يمكنك التفكير في أحد الهواتف المعروضة مثل Acer Liquid Z6 Plus بسعر 250$. هل ترغب في معرفة المزيد عن هذا الهاتف أو إتمام الشراء؟",
+      "evaluation": {
+        "response_a_scores": {
+          "relevance": 2,
+          "product_accuracy": 3,
+          "naturalness": 4,
+          "persuasiveness": 2,
+          "overall_quality": 2
+        },
+        "response_b_scores": {
+          "relevance": 4,
+          "product_accuracy": 4,
+          "naturalness": 4,
+          "persuasiveness": 3,
+          "overall_quality": 4
+        },
+        "justifications": {
+          "response_a": {
+            "relevance": "الاستجابة لا تعالج استفسار العميل بشكل مباشر.",
+            "product_accuracy": "لم يتم ذكر أي منتج، لذا لا يمكن تقييم الدقة.",
+            "naturalness": "اللغة طبيعية ولكنها قصيرة جداً.",
+            "persuasiveness": "الاستجابة لا تحتوي على أي عناصر إقناعية.",
+            "overall_quality": "الاستجابة غير كافية لتلبية احتياجات العميل."
+          },
+          "response_b": {
+            "relevance": "الاستجابة تعالج استفسار العميل بشكل مباشر وتقدم بديلاً.",
+            "product_accuracy": "تم ذكر منتج حقيقي مع تفاصيل سعرية دقيقة.",
+            "naturalness": "اللغة طبيعية ومناسبة الطول.",
+            "persuasiveness": "تقدم بديلاً وتعرض إتمام الشراء، لكنها ليست مقنعة جداً.",
+            "overall_quality": "الاستجابة جيدة وتلبي احتياجات العميل بشكل معقول."
+          }
+        },
+        "winner": "B",
+        "winner_justification": "الاستجابة B تعالج استفسار العميل بشكل مباشر وتقدم بديلاً مناسباً مع تفاصيل دقيقة، مما يجعلها أكثر فائدة وملاءمة."
+      }
+    }
+  ],
+  "aggregate_statistics": {
+    "total_conversations": 10,
+    "human_wins": 2,
+    "generated_wins": 8,
+    "errors": 0,
+    "average_scores": {
+      "human": {
+        "relevance": 2.0,
+        "product_accuracy": 2.2,
+        "naturalness": 3.8,
+        "persuasiveness": 1.8,
+        "overall_quality": 2.2
+      },
+      "generated": {
+        "relevance": 3.3,
+        "product_accuracy": 3.3,
+        "naturalness": 3.9,
+        "persuasiveness": 3.0,
+        "overall_quality": 3.4
+      }
+    },
+    "human_win_percentage": 20.0,
+    "generated_win_percentage": 80.0
+  }
+}

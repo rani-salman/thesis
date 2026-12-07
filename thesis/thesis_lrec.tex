@@ -1,0 +1,77 @@
+% Thesis rewritten to follow LREC 2026 template
+\documentclass[10pt, a4paper]{article}
+\usepackage[review]{lrec2026}
+
+\title{Arabic E-commerce Chatbot: Design, Evaluation, and AraGPT Integration}
+
+\name{Author Name}
+
+\address{Affiliation \\\ author@example.com}
+
+\abstract{
+This thesis describes the design, implementation, and evaluation of an Arabic e-commerce chatbot focused on mobile phone and laptop sales. We implemented a modular pipeline integrating slot-filling, product matching, dialogue planning, and AraGPT-based generation, and developed an evaluation pipeline that compares multi-turn generated conversations against human baseline conversations. Key contributions include: a robust multi-turn customer simulator for fair evaluation, improved acceptance-detection and product-tracking mechanisms, and an LLM-as-judge evaluation protocol with six criteria. \\\newline \\Keywords{Arabic NLP, e-commerce chatbot, AraGPT, evaluation, dialogue systems}
+}
+
+\begin{document}
+\maketitleabstract
+
+\section{Introduction}
+Motivation and goals: build an Arabic conversational agent for phone/laptop sales, focus on reproducible evaluation and integration of Arabic-capable LLMs.
+
+\section{Related Work}
+Review of Arabic dialogue systems, AraGPT/mARBERT-like models, and evaluation methods for transactional dialogue.
+
+\section{System Architecture}
+Describe pipeline components: \textbf{Intent extraction}, \textbf{Slot filling}, \textbf{Product retrieval}, \textbf{Dialogue planner}, \textbf{Response generator}. Include data sources and product DB format (brand/model/price fields).
+
+% Thesis rewritten to follow LREC 2026 template using existing chapter files
+\documentclass[10pt, a4paper]{article}
+\usepackage[review]{lrec2026}
+
+	itle{Arabic E-commerce Chatbot: Design, Evaluation, and AraGPT Integration}
+
+\name{Author Name}
+
+\address{Affiliation \\
+         author@example.com}
+
+\abstract{
+This thesis describes the design, implementation, and evaluation of an Arabic e-commerce chatbot focused on mobile phone and laptop sales. The work integrates a modular multi-agent pipeline, multimodal product understanding, and a rigorous LLM-based evaluation protocol. Key contributions include a multi-agent negotiation framework, a multi-turn customer simulator for fair comparison, improved acceptance-detection and product-tracking mechanisms, and an LLM-as-judge evaluation pipeline with six criteria. \\\newline \\\Keywords{Arabic NLP, e-commerce chatbot, AraGPT, evaluation, dialogue systems}
+}
+
+\begin{document}
+\maketitleabstract
+
+% Map book-style \chapter to article-style \section for included chapter files
+\let\chapter\section
+
+% Include existing chapter files (these were authored during the project)
+\input{thesis/chapters/01_introduction.tex}
+\input{thesis/chapters/02_related_work.tex}
+\input{thesis/chapters/03_methodology.tex}
+
+% Implementation and System Architecture (brief summary if not present as a chapter)
+\section{Implementation and System Architecture}
+This section summarizes the implemented pipeline and engineering details. The system adopts a modular pipeline consisting of: intent extraction (AraGPT-based prompts), image understanding (Florence-2 fine-tuned with LoRA), product matching (flexible staged relaxation), persona tracking (buyer and seller state), dialogue planning (discrete action space), persuasion strategies, and response generation. The codebase contains data managers for device-specific JSON databases with product entries using `brand`, `model`, and `price` fields.
+
+\section{Evaluation and Experimental Setup}
+% Insert the detailed Evaluation chapter authored in the chapters folder
+\input{thesis/chapters/06_evaluation.tex}
+
+\section{Results Summary}
+An example automated evaluation run generated 25 conversation pairs and produced a 68\% win rate for the generated pipeline against human baselines. Reports and detailed per-conversation scoring are available in the project under the `eval/` folder (for example `eval/llm_judge_report_20260104_160245.html`). Known practical issues (LLM rate limits, occasional acceptance-detection regressions) and temporary mitigations (truncation of repetitive confirmations for the current run) are discussed in the Evaluation chapter.
+
+\section{Discussion and Future Work}
+The modular approach shows advantages in interpretability, reduced hallucination rates, and component-level debugging. Future work prioritizes fixing acceptance-detection policy to avoid redundant confirmations, expanding evaluation to larger cohorts, and conducting human-subject studies.
+
+\section{Acknowledgements}
+We thank project contributors and annotators. Funding and institutional acknowledgements go here.
+
+\section{Ethical Considerations}
+We consider privacy, potential biases in product recommendations, and user consent in data collection. Deployment should follow privacy-by-design and include guardrails against manipulative persuasion.
+
+\bibliographystyle{lrec2026-natbib}
+\bibliography{references}
+
+\end{document}
+Place funding and contributor acknowledgements here.

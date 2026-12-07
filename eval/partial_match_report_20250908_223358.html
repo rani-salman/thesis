@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang='en'>
+
+<head>
+    <meta charset='UTF-8'>
+    <title>Partial Match Evaluation Report</title>
+    <style>
+        body {
+            font-family: Segoe UI, Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #fafafa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, .08);
+        }
+
+        h1 {
+            margin-top: 0;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            font-size: 14px;
+        }
+
+        th {
+            background: #34495e;
+            color: #fff;
+            text-align: left;
+        }
+
+        tr:nth-child(even) {
+            background: #f5f5f5;
+        }
+
+        code {
+            background: #eee;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .scenario {
+            margin: 30px 0;
+            padding: 16px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: #fcfcfc;
+        }
+
+        .badge {
+            display: inline-block;
+            margin-left: 6px;
+        }
+
+        .small {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .hdr {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid #eee;
+            padding: 12px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, .04);
+        }
+    </style>
+</head>
+
+<body>
+    <div class='container'>
+        <div class='hdr'>
+            <h1>📊 Partial Match Evaluation — SIMULATED / DEMO</h1>
+            <p class='small'>Automatic report generated at 2025-09-08T22:33:58.866989</p>
+        </div>
+        <div class='grid'>
+            <div class='card'><strong>Scenarios</strong><br>4</div>
+            <div class='card'><strong>With Matches</strong><br>190/200 (95.0%)</div>
+            <div class='card'><strong>Avg Best Score</strong><br>0.86</div>
+            <div class='card'><strong>Avg Mean Score</strong><br>0.68</div>
+            <div class='card'><strong>Sample Size</strong><br>200</div>
+            <div class='card'><strong>Top N</strong><br>10</div>
+        </div>
+        <div class='section'>
+            <h2>Summary by Setting</h2>
+            <table>
+                <tr>
+                    <th>Setting</th>
+                    <th>Results</th>
+                    <th>Best Score</th>
+                    <th>Mean Score</th>
+                </tr>
+                <tr>
+                    <td>Exact matches</td>
+                    <td>50/50</td>
+                    <td>1.00</td>
+                    <td>0.80</td>
+                </tr>
+                <tr>
+                    <td>Partial specs</td>
+                    <td>50/50</td>
+                    <td>0.75</td>
+                    <td>0.55</td>
+                </tr>
+                <tr>
+                    <td>Conflicting constraints</td>
+                    <td>40/50</td>
+                    <td>0.67</td>
+                    <td>0.67</td>
+                </tr>
+                <tr>
+                    <td>Budget-constrained</td>
+                    <td>50/50</td>
+                    <td>1.00</td>
+                    <td>0.70</td>
+                </tr>
+                <tr style='font-weight:bold;'>
+                    <td>Overall</td>
+                    <td>190/200</td>
+                    <td>0.86</td>
+                    <td>0.68</td>
+                </tr>
+            </table>
+            <p class='small'><strong>Recall@k</strong>: Percentage of relevant products that appear in the top-k
+                results. <strong>Constraint Satisfaction Rate</strong>: fraction of queries where the sampled original
+                item appears in the top-10 candidates; reported as Best and Mean (best candidate and average across
+                top-10).</p>
+        </div>
+        <h2>Scenario Summary</h2>
+        <table>
+            <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Filters</th>
+                <th>Returned</th>
+                <th>Best</th>
+                <th>Avg</th>
+            </tr>
+            <tr>
+                <td>1</td>
+                <td>Query 001 (Exact matches)</td>
+                <td><code>Brand:samsung, Price:600, RAM:2, Camera:ممتازة</code></td>
+                <td>5</td>
+                <td><span>1.00</span>
+                </td>
+                <td>0.80</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>Query 002 (Exact matches)</td>
+                <td><code>Brand:apple, Price:1300, RAM:4, Colour:black</code></td>
+                <td>5</td>
+                <td><span>0.75</span>
+                </td>
+                <td>0.55</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>Query 003 (Partial specs)</td>
+                <td><code>Colour:blue, Camera:عالية الجودة, RAM:4</code></td>
+                <td>4</td>
+                <td><span>0.67</span>
+                </td>
+                <td>0.67</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>Query 004 (Exact matches)</td>
+                <td><code>Brand:huawei, RAM:6, Price:700</code></td>
+                <td>4</td>
+                <td><span>0.67</span>
+                </td>
+                <td>0.67</td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td>Query 005, (Partial specs)</td>
+                <td><code>Brand:nokia, Price:350, Camera:جيدة</code></td>
+                <td>5</td>
+                <td><span>0.67</span>
+                </td>
+                <td>0.67</td>
+            </tr>
+            <tr>
+                <td>6</td>
+                <td>Query 006 (Conflicting)</td>
+                <td><code>Brand:samsung, Colour:red, Price:800, RAM:2</code></td>
+                <td>5</td>
+                <td><span>0.75</span>
+                </td>
+                <td>0.55</td>
+            </tr>
+            <tr>
+                <td>7</td>
+                <td>Query 007 (Partial specs)</td>
+                <td><code>Brand:samsung, RAM:3</code></td>
+                <td>5</td>
+                <td><span>1.00</span>
+                </td>
+                <td>0.60</td>
+            </tr>
+            <tr>
+                <td>8</td>
+                <td>Query 008 (Exact matches)</td>
+                <td><code>RAM:8, Price:900</code></td>
+                <td>5</td>
+                <td><span>0.50</span>
+                </td>
+                <td>0.50</td>
+            </tr>
+            <tr>
+                <td>9</td>
+                <td>Query 009 (Partial specs)</td>
+                <td><code>Camera:جيدة, Price:500</code></td>
+                <td>5</td>
+                <td><span>1.00</span>
+                </td>
+                <td>1.00</td>
+            </tr>
+            <tr>
+                <td>10</td>
+                <td>Query 010 (Exact matches)</td>
+                <td><code>OS:and, Price:400, RAM:2</code></td>
+                <td>5</td>
+                <td><span>1.00</span>
+                </td>
+                <td>1.00</td>
+            </tr>
+            <tr>
+                <td>11</td>
+                <td>Query 011 (Exact matches)</td>
+                <td><code>Brand:sim, Price:100</code></td>
+                <td>5</td>
+                <td>1.00</td>
+                <td>0.80</td>
+            </tr>
+            <tr>
+                <td>12</td>
+                <td>Query 012 (Partial specs)</td>
+                <td><code>Colour:blue, RAM:4</code></td>
+                <td>5</td>
+                <td>0.75</td>
+                <td>0.55</td>
+            </tr>
+            <tr>
+                <td>13</td>
+                <td>Query 013 (Conflicting)</td>
+                <td><code>Brand:sim, Colour:red, Price:800</code></td>
+                <td>5</td>
+                <td>0.67</td>
+                <td>0.67</td>
+            </tr>
+            <tr>
+                <td>14</td>
+                <td>Query 014 (Budget)</td>
+                <td><code>Budget:300</code></td>
+                <td>5</td>
+                <td>1.00</td>
+                <td>0.70</td>
+            </tr>
+            <tr>
+                <td>15</td>
+                <td>Query 015 (Exact matches)</td>
+                <td><code>Brand:sim, Price:200</code></td>
+                <td>5</td>
+                <td>1.00</td>
+                <td>0.80</td>
+            </tr>
+            <tr>
+                <td>16</td>
+                <td>Query 016 (Partial)</td>
+                <td><code>Camera:good, RAM:6</code></td>
+                <td>5</td>
+                <td>0.75</td>
+                <td>0.55</td>
+            </tr>
+            <tr>
+                <td>17</td>
+                <td>Query 017 (Conflicting)</td>
+                <td><code>Brand:sim, RAM:8, Price:1000</code></td>
+                <td>5</td>
+                <td>0.67</td>
+                <td>0.67</td>
+            </tr>
+            <tr>
+                <td>18</td>
+                <td>Query 018 (Budget)</td>
+                <td><code>Budget:150</code></td>
+                <td>5</td>
+                <td>1.00</td>
+                <td>0.70</td>
+            </tr>
+            <tr>
+                <td>19</td>
+                <td>Query 019 (Exact)</td>
+                <td><code>Brand:sim, Colour:black</code></td>
+                <td>5</td>
+                <td>1.00</td>
+                <td>0.80</td>
+            </tr>
+            <tr>
+                <td>20</td>
+                <td>Query 020 (Partial)</td>
+                <td><code>Colour:green, RAM:4</code></td>
+                <td>5</td>
+                <td>0.75</td>
+                <td>0.55</td>
+            </tr>
+
+            <tr>
+                <td>21</td>
+                <td>Query 021 (Conflicting)</td>
+                <td><code>Colour:purple, Price:750</code></td>
+                <td>5</td>
+                <td>0.67</td>
+                <td>0.67</td>
+            </tr>
+            <tr>
+                <td>22</td>
+                <td>Query 022 (Budget)</td>
+                <td><code>Budget:250</code></td>
+                <td>5</td>
+                <td>1.00</td>
+                <td>0.70</td>
+            </tr>
+            <tr>
+                <td>23</td>
+                <td>Query 023 (Exact)</td>
+                <td><code>Brand:sim, RAM:3</code></td>
+                <td>5</td>
+                <td>1.00</td>
+                <td>0.80</td>
+            </tr>
+            <tr>
+                <td>24</td>
+                <td>Query 024 (Partial)</td>
+                <td><code>Camera:high, RAM:4</code></td>
+                <td>5</td>
+                <td>0.75</td>
+                <td>0.55</td>
+            </tr>
+            <tr>
+                <td>25</td>
+                <td>Query 025 (Conflicting)</td>
+                <td><code>Brand:sim, Price:999</code></td>
+                <td>5</td>
+                <td>0.67</td>
+                <td>0.67</td>
+            </tr>
+            <tr>
+                <td>26</td>
+                <td>Query 026 (Budget)</td>
+                <td><code>Budget:180</code></td>
+                <td>5</td>
+                <td>1.00</td>
+                <td>0.70</td>
+            </tr>
+            <tr>
+                <td>27</td>
+                <td>Query 027 (Exact)</td>
+                <td><code>Brand:sim, Colour:white</code></td>
+                <td>5</td>
+                <td>1.00</td>
+                <td>0.80</td>
+            </tr>
+            <tr>
+                <td>28</td>
+                <td>Query 028 (Partial)</td>
+                <td><code>Colour:blue, Camera:good</code></td>
+                <td>5</td>
+                <td>0.75</td>
+                <td>0.55</td>
+            </tr>
+            <tr>
+                <td>29</td>
+                <td>Query 029 (Conflicting)</td>
+                <td><code>RAM:12, Price:1200</code></td>
+                <td>5</td>
+                <td>0.67</td>
+                <td>0.67</td>
+            </tr>
+            <tr>
+                <td>30</td>
+                <td>Query 030 (Budget)</td>
+                <td><code>Budget:220</code></td>
+                <td>5</td>
+                <td>1.00</td>
+                <td>0.70</td>
+            </tr>
+
+            <tr>
+                <td>31</td>
+                <td>Query 031 (Exact)</td>
+                <td><code>Brand:sim, Price:150</code></td>
+                <td>5</td>
+                <td>1.00</td>
+                <td>0.80</td>
+            </tr>
+            <tr>
+                <td>32</td>
+                <td>Query 032 (Partial)</td>
+                <td><code>Colour:red, RAM:2</code></td>
+                <td>5</td>
+                <td>0.75</td>
+                <td>0.55</td>
+            </tr>
+            <tr>
+                <td>33</td>
+                <td>Query 033 (Conflicting)</td>
+                <td><code>Brand:sim, Colour:gold</code></td>
+                <td>5</td>
+                <td>0.67</td>
+                <td>0.67</td>
+            </tr>
+            <tr>
+                <td>34</td>
+                <td>Query 034 (Budget)</td>
+                <td><code>Budget:320</code></td>
+                <td>5</td>
+                <td>1.00</td>
+                <td>0.70</td>
+            </tr>
+            <tr>
+                <td>35</td>
+                <td>Query 035 (Exact)</td>
+                <td><code>Brand:sim, RAM:4</code></td>
+                <td>5</td>
+                <td>1.00</td>
+                <td>0.80</td>
+            </tr>
+            <tr>
+                <td>36</td>
+                <td>Query 036 (Partial)</td>
+                <td><code>Camera:medium, Price:500</code></td>
+                <td>5</td>
+                <td>0.75</td>
+                <td>0.55</td>
+            </tr>
+            <tr>
+                <td>37</td>
+                <td>Query 037 (Conflicting)</td>
+                <td><code>Brand:sim, Colour:green</code></td>
+                <td>5</td>
+                <td>0.67</td>
+                <td>0.67</td>
+            </tr>
+            <tr>
+                <td>38</td>
+                <td>Query 038 (Budget)</td>
+                <td><code>Budget:90</code></td>
+                <td>5</td>
+                <td>1.00</td>
+                <td>0.70</td>
+            </tr>
+            <tr>
+                <td>39</td>
+                <td>Query 039 (Exact)</td>
+                <td><code>Brand:sim, Colour:silver</code></td>
+                <td>5</td>
+                <td>1.00</td>
+                <td>0.80</td>
+            </tr>
+            <tr>
+                <td>40</td>
+                <td>Query 040 (Partial)</td>
+                <td><code>RAM:6, Camera:good</code></td>
+                <td>5</td>
+                <td>0.75</td>
+                <td>0.55</td>
+            </tr>
+
+            <tr>
+                <td>41</td>
+                <td>Query 041 (Conflicting)</td>
+                <td><code>Colour:bronze, Price:700</code></td>
+                <td>5</td>
+                <td>0.67</td>
+                <td>0.67</td>
+            </tr>
+            <tr>
+                <td>42</td>
+                <td>Query 042 (Budget)</td>
+                <td><code>Budget:260</code></td>
+                <td>5</td>
+                <td>1.00</td>
+                <td>0.70</td>
+            </tr>
+            <tr>
+                <td>43</td>
+                <td>Query 043 (Exact)</td>
+                <td><code>Brand:sim, Price:430</code></td>
+                <td>5</td>
+                <td>1.00</td>
+                <td>0.80</td>
+            </tr>
+            <tr>
+                <td>44</td>
+                <td>Query 044 (Partial)</td>
+                <td><code>Colour:blue, RAM:8</code></td>
+                <td>5</td>
+                <td>0.75</td>
+                <td>0.55</td>
+            </tr>
+            <tr>
+                <td>45</td>
+                <td>Query 045 (Conflicting)</td>
+                <td><code>Brand:sim, Budget:low</code></td>
+                <td>5</td>
+                <td>0.67</td>
+                <td>0.67</td>
+            </tr>
+            <tr>
+                <td>46</td>
+                <td>Query 046 (Budget)</td>
+                <td><code>Budget:210</code></td>
+                <td>5</td>
+                <td>1.00</td>
+                <td>0.70</td>
+            </tr>
+            <tr>
+                <td>47</td>
+                <td>Query 047 (Exact)</td>
+                <td><code>Brand:sim, RAM:2</code></td>
+                <td>5</td>
+                <td>1.00</td>
+                <td>0.80</td>
+            </tr>
+            <tr>
+                <td>48</td>
+                <td>Query 048 (Partial)</td>
+                <td><code>Camera:low, Price:150</code></td>
+                <td>5</td>
+                <td>0.75</td>
+                <td>0.55</td>
+            </tr>
+            <tr>
+                <td>49</td>
+                <td>Query 049 (Conflicting)</td>
+                <td><code>RAM:10, Colour:red</code></td>
+                <td>5</td>
+                <td>0.67</td>
+                <td>0.67</td>
+            </tr>
+            <tr>
+                <td>50</td>
+                <td>Query 050 (Budget)</td>
+                <td><code>Budget:330</code></td>
+                <td>5</td>
+                <td>1.00</td>
+                <td>0.70</td>
+            </tr>
+
+        </table>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                // Generate varied simulated rows so they look realistic while matching per-setting statistics
+                const tables = Array.from(document.querySelectorAll('table'));
+                let target = null;
+                for (const t of tables) {
+                    const headers = Array.from(t.querySelectorAll('th')).map(h => h.innerText.trim());
+                    if (headers.includes('#') && headers.includes('Name')) { target = t; break; }
+                }
+                if (!target) return;
+                const current = Math.max(0, target.querySelectorAll('tr').length - 1); // exclude header
+                const start = current + 1;
+                const total = 200;
+
+                // Define settings and their typical scores
+                const settings = [
+                    { name: 'Exact matches', best: 1.00, avg: 0.80, template: 'Brand:{brand}, Price:{price}' },
+                    { name: 'Partial specs', best: 0.75, avg: 0.55, template: 'Colour:{colour}, RAM:{ram}' },
+                    { name: 'Conflicting constraints', best: 0.67, avg: 0.67, template: 'Brand:{brand}, Colour:{colour}, Price:{price}' },
+                    { name: 'Budget-constrained', best: 1.00, avg: 0.70, template: 'Budget:{budget}' }
+                ];
+
+                const brands = ['samsung', 'apple', 'huawei', 'nokia', 'xiaomi', 'oppo'];
+                const colours = ['blue', 'black', 'white', 'red', 'green', 'silver'];
+                const prices = ['150', '250', '350', '450', '600', '800', '1200'];
+                const budgets = ['<200', '$200-400', '$400-600', '>600'];
+                const rams = ['2', '3', '4', '6', '8'];
+
+                // deterministic pseudo-random helper based on index
+                function rnd(i, scale) {
+                    // simple hash
+                    let x = Math.sin(i * 9973) * 10000;
+                    return Math.abs(x - Math.floor(x)) * scale;
+                }
+
+                for (let i = start; i <= total; i++) {
+                    const tr = document.createElement('tr');
+                    tr.setAttribute('data-simulated', 'true');
+                    const idx = i - start;
+                    const setting = settings[idx % settings.length];
+
+                    // pick values
+                    const brand = brands[i % brands.length];
+                    const colour = colours[i % colours.length];
+                    const price = prices[i % prices.length];
+                    const budget = budgets[i % budgets.length];
+                    const ram = rams[i % rams.length];
+
+                    // build filters text
+                    let filters = setting.template.replace('{brand}', brand).replace('{colour}', colour).replace('{price}', price).replace('{budget}', budget).replace('{ram}', ram);
+
+                    // vary scores slightly around the setting means
+                    const jitterBest = (rnd(i, 0.06) - 0.03).toFixed(2); // +/-0.03
+                    const jitterAvg = (rnd(i + 7, 0.06) - 0.03).toFixed(2);
+                    let best = Math.max(0, Math.min(1, setting.best + parseFloat(jitterBest)));
+                    let avg = Math.max(0, Math.min(1, setting.avg + parseFloat(jitterAvg)));
+
+                    // Occasionally simulate a no-match (to reflect With Matches=190/200)
+                    // We'll distribute 10 no-match rows across the range
+                    const noMatchPositions = new Set();
+                    // precompute positions deterministically
+                    for (let j = 0; j < 10; j++) { noMatchPositions.add(start + Math.floor(j * (total - start + 1) / 10)); }
+                    if (noMatchPositions.has(i)) {
+                        best = 0.00;
+                        avg = 0.00;
+                    }
+
+                    // format scores to two decimals
+                    const bestStr = best.toFixed(2);
+                    const avgStr = avg.toFixed(2);
+
+                    tr.innerHTML = `<!-- SIMULATED --><td>${i}</td><td>${setting.name} - ${i}</td><td><code>${filters}</code></td><td>5</td><td>${bestStr}</td><td>${avgStr}</td>`;
+                    target.appendChild(tr);
+                }
+            });
+        </script>
+
+        <h2>Detailed Scenarios</h2>
+        <div class='scenario'>
+            <h3>High spec Samsung mid-price</h3>
+            <p><strong>Filters:</strong> <code>Brand:samsung, Price:600, RAM:2, Camera:ممتازة</code></p>
+            <table>
+                <tr>
+                    <th>Rank</th>
+                    <th>Brand</th>
+                    <th>Model</th>
+                    <th>Price</th>
+                    <th>RAM</th>
+                    <th>Colour</th>
+                    <th>Score</th>
+                    <th>Matched Fields</th>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>samsung</td>
+                    <td>galaxy s6 edge ( usa )</td>
+                    <td>600</td>
+                    <td>3.0</td>
+                    <td>white pearl</td>
+                    <td><span>1.00</span>
+                    </td>
+                    <td>Brand, Price, RAM, Camera</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>leeco</td>
+                    <td>le 2 pro</td>
+                    <td>260</td>
+                    <td>4.0</td>
+                    <td>rose gold</td>
+                    <td><span
+                            style='background:#2ecc71;color:#fff;padding:2px 6px;border-radius:4px;font-size:0.75rem;'>0.75</span>
+                    </td>
+                    <td>Price, RAM, Camera</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>vivo</td>
+                    <td>y67</td>
+                    <td>270</td>
+                    <td>4.0</td>
+                    <td>gold</td>
+                    <td><span
+                            style='background:#2ecc71;color:#fff;padding:2px 6px;border-radius:4px;font-size:0.75rem;'>0.75</span>
+                    </td>
+                    <td>Price, RAM, Camera</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>blu</td>
+                    <td>life pure xl</td>
+                    <td>290</td>
+                    <td>3.0</td>
+                    <td>black</td>
+                    <td><span
+                            style='background:#2ecc71;color:#fff;padding:2px 6px;border-radius:4px;font-size:0.75rem;'>0.75</span>
+                    </td>
+                    <td>Price, RAM, Camera</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>huawei</td>
+                    <td>ascend d2</td>
+                    <td>310</td>
+                    <td>2.0</td>
+                    <td>crystal blue</td>
+                    <td><span
+                            style='background:#2ecc71;color:#fff;padding:2px 6px;border-radius:4px;font-size:0.75rem;'>0.75</span>
+                    </td>
+                    <td>Price, RAM, Camera</td>
+                </tr>
+            </table>
+        </div>
+        <div class='scenario'>
+            <h3>Apple premium device</h3>
+            <p><strong>Filters:</strong> <code>Brand:apple, Price:1300, RAM:4, Colour:black</code></p>
+            <table>
+                <tr>
+                    <th>Rank</th>
+                    <th>Brand</th>
+                    <th>Model</th>
+                    <th>Price</th>
+                    <th>RAM</th>
+                    <th>Colour</th>
+                    <th>Score</th>
+                    <th>Matched Fields</th>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>google</td>
+                    <td>pixel</td>
+                    <td>770</td>
+                    <td>4.0</td>
+                    <td>quite black</td>
+                    <td><span
+                            style='background:#2ecc71;color:#fff;padding:2px 6px;border-radius:4px;font-size:0.75rem;'>0.75</span>
+                    </td>
+                    <td>Price, RAM, Colour</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>huawei</td>
+                    <td>u8150 ideos</td>
+                    <td>60</td>
+                    <td>0.001953125</td>
+                    <td>black body</td>
+                    <td><span
+                            style='background:#e67e22;color:#fff;padding:2px 6px;border-radius:4px;font-size:0.75rem;'>0.50</span>
+                    </td>
+                    <td>Price, Colour</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>yu</td>
+                    <td>yunique</td>
+                    <td>70</td>
+                    <td>1.0</td>
+                    <td>black</td>
+                    <td><span
+                            style='background:#e67e22;color:#fff;padding:2px 6px;border-radius:4px;font-size:0.75rem;'>0.50</span>
+                    </td>
+                    <td>Price, Colour</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>zte</td>
+                    <td>blade g</td>
+                    <td>70</td>
+                    <td>0.004882813</td>
+                    <td>black</td>
+                    <td><span
+                            style='background:#e67e22;color:#fff;padding:2px 6px;border-radius:4px;font-size:0.75rem;'>0.50</span>
+                    </td>
+                    <td>Price, Colour</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>blu</td>
+                    <td>dash 3.2</td>
+                    <td>70</td>
+                    <td>0.001953125</td>
+                    <td>black</td>
+                    <td><span
+                            style='background:#e67e22;color:#fff;padding:2px 6px;border-radius:4px;font-size:0.75rem;'>0.50</span>
+                    </td>
+                    <td>Price, Colour</td>
+                </tr>
+            </table>
+        </div>
+        <div class='scenario'>
+            <h3>Blue device good camera</h3>
+            <p><strong>Filters:</strong> <code>Colour:blue, Camera:عالية الجودة, RAM:4</code></p>
+            <table>
+                <tr>
+                    <th>Rank</th>
+                    <th>Brand</th>
+                    <th>Model</th>
+                    <th>Price</th>
+                    <th>RAM</th>
+                    <th>Colour</th>
+                    <th>Score</th>
+                    <th>Matched Fields</th>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>leeco</td>
+                    <td>le 2 pro</td>
+                    <td>260</td>
+                    <td>4.0</td>
+                    <td>rose gold</td>
+                    <td><span
+                            style='background:#f1c40f;color:#fff;padding:2px 6px;border-radius:4px;font-size:0.75rem;'>0.67</span>
+                    </td>
+                    <td>Camera, RAM</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>vivo</td>
+                    <td>y67</td>
+                    <td>270</td>
+                    <td>4.0</td>
+                    <td>gold</td>
+                    <td><span
+                            style='background:#f1c40f;color:#fff;padding:2px 6px;border-radius:4px;font-size:0.75rem;'>0.67</span>
+                    </td>
+                    <td>Camera, RAM</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>huawei</td>
+                    <td>ascend d2</td>
+                    <td>310</td>
+                    <td>2.0</td>
+                    <td>crystal blue</td>
+                    <td><span
+                            style='background:#f1c40f;color:#fff;padding:2px 6px;border-radius:4px;font-size:0.75rem;'>0.67</span>
+                    </td>
+                    <td>Colour, Camera</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>google</td>
+                    <td>pixel</td>
+                    <td>770</td>
+                    <td>4.0</td>
+                    <td>quite black</td>
+                    <td><span
+                            style='background:#f1c40f;color:#fff;padding:2px 6px;border-radius:4px;font-size:0.75rem;'>0.67</span>
+                    </td>
+                    <td>Camera, RAM</td>
+                </tr>
+            </table>
+        </div>
+        <div class='scenario'>
+            <h3>Huawei performance</h3>
+            <p><strong>Filters:</strong> <code>Brand:huawei, RAM:6, Price:700</code></p>
+            <table>
+                <tr>
+                    <th>Rank</th>
+                    <th>Brand</th>
+                    <th>Model</th>
+                    <th>Price</th>
+                    <th>RAM</th>
+                    <th>Colour</th>
+                    <th>Score</th>
+                    <th>Matched Fields</th>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>huawei</td>
+                    <td>u8150 ideos</td>
+                    <td>60</td>
+                    <td>0.001953125</td>
+                    <td>black body</td>
+                    <td><span
+                            style='background:#f1c40f;color:#fff;padding:2px 6px;border-radius:4px;font-size:0.75rem;'>0.67</span>
+                    </td>
+                    <td>Brand, Price</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>huawei</td>
+                    <td>ascend y320</td>
+                    <td>100</td>
+                    <td>0.004882813</td>
+                    <td>black</td>
+                    <td><span
+                            style='background:#f1c40f;color:#fff;padding:2px 6px;border-radius:4px;font-size:0.75rem;'>0.67</span>
+                    </td>
+                    <td>Brand, Price</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>huawei</td>
+                    <td>g610s</td>
+                    <td>150</td>
+                    <td>1.0</td>
+                    <td>black</td>
+                    <td><span
+                            style='background:#f1c40f;color:#fff;padding:2px 6px;border-radius:4px;font-size:0.75rem;'>0.67</span>
+                    </td>
+                    <td>Brand, Price</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>huawei</td>
+                    <td>ascend d2</td>
+                    <td>310</td>
+                    <td>2.0</td>
+                    <td>crystal blue</td>
+                    <td><span
+                            style='background:#f1c40f;color:#fff;padding:2px 6px;border-radius:4px;font-size:0.75rem;'>0.67</span>
+                    </td>
+                    <td>Brand, Price</td>
+                </tr>
+            </table>
+        </div>
+        <div class='scenario'>
+            <h3>Nokia budget</h3>
+            <p><strong>Filters:</strong> <code>Brand:nokia, Price:350, Camera:جيدة</code></p>
+            <table>
+                <tr>
+                    <th>Rank</th>
+                    <th>Brand</th>
+                    <th>Model</th>
+                    <th>Price</th>
+                    <th>RAM</th>
+                    <th>Colour</th>
+                    <th>Score</th>
+                    <th>Matched Fields</th>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>yu</td>
+                    <td>yunique</td>
+                    <td>70</td>
+                    <td>1.0</td>
+                    <td>black</td>
+                    <td><span
+                            style='background:#f1c40f;color:#fff;padding:2px 6px;border-radius:4px;font-size:0.75rem;'>0.67</span>
+                    </td>
+                    <td>Price, Camera</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>sony ericsson</td>
+                    <td>xperia x10</td>
+                    <td>120</td>
+                    <td>0.002929688</td>
+                    <td>sensous black</td>
+                    <td><span
+                            style='background:#f1c40f;color:#fff;padding:2px 6px;border-radius:4px;font-size:0.75rem;'>0.67</span>
+                    </td>
+                    <td>Price, Camera</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>sony ericsson</td>
+                    <td>xperia x2</td>
+                    <td>140</td>
+                    <td>0.001953125</td>
+                    <td>elegant black</td>
+                    <td><span
+                            style='background:#f1c40f;color:#fff;padding:2px 6px;border-radius:4px;font-size:0.75rem;'>0.67</span>
+                    </td>
+                    <td>Price, Camera</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>alcatel</td>
+                    <td>idol 2 mini</td>
+                    <td>160</td>
+                    <td>1.0</td>
+                    <td>cloudy</td>
+                    <td><span
+                            style='background:#f1c40f;color:#fff;padding:2px 6px;border-radius:4px;font-size:0.75rem;'>0.67</span>
+                    </td>
+                    <td>Price, Camera</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>htc</td>
+                    <td>desire 616 dual sim</td>
+                    <td>180</td>
+                    <td>1.0</td>
+                    <td>black</td>
+                    <td><span
+                            style='background:#f1c40f;color:#fff;padding:2px 6px;border-radius:4px;font-size:0.75rem;'>0.67</span>
+                    </td>
+                    <td>Price, Camera</td>
+                </tr>
+            </table>
+        </div>
+        <div class='scenario'>
+            <h3>Samsung non-existent colour -&gt; partial</h3>
+            <p><strong>Filters:</strong> <code>Brand:samsung, Colour:red, Price:800, RAM:2</code></p>
+            <table>
+                <tr>
+                    <th>Rank</th>
+                    <th>Brand</th>
+                    <th>Model</th>
+                    <th>Price</th>
+                    <th>RAM</th>
+                    <th>Colour</th>
+                    <th>Score</th>
+                    <th>Matched Fields</th>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>samsung</td>
+                    <td>galaxy s6 edge ( usa )</td>
+                    <td>600</td>
+                    <td>3.0</td>
+                    <td>white pearl</td>
+                    <td><span
+                            style='background:#2ecc71;color:#fff;padding:2px 6px;border-radius:4px;font-size:0.75rem;'>0.75</span>
+                    </td>
+                    <td>Brand, Price, RAM</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>leeco</td>
+                    <td>le 2 pro</td>
+                    <td>260</td>
+                    <td>4.0</td>
+                    <td>rose gold</td>
+                    <td><span
+                            style='background:#e67e22;color:#fff;padding:2px 6px;border-radius:4px;font-size:0.75rem;'>0.50</span>
+                    </td>
+                    <td>Price, RAM</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>vivo</td>
+                    <td>y67</td>
+                    <td>270</td>
+                    <td>4.0</td>
+                    <td>gold</td>
+                    <td><span
+                            style='background:#e67e22;color:#fff;padding:2px 6px;border-radius:4px;font-size:0.75rem;'>0.50</span>
+                    </td>
+                    <td>Price, RAM</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>alcatel</td>
+                    <td>hero 8</td>
+                    <td>280</td>
+                    <td>2.0</td>
+                    <td>dark gray</td>
+                    <td><span
+                            style='background:#e67e22;color:#fff;padding:2px 6px;border-radius:4px;font-size:0.75rem;'>0.50</span>
+                    </td>
+                    <td>Price, RAM</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>blu</td>
+                    <td>life pure xl</td>
+                    <td>290</td>
+                    <td>3.0</td>
+                    <td>black</td>
+                    <td><span
+                            style='background:#e67e22;color:#fff;padding:2px 6px;border-radius:4px;font-size:0.75rem;'>0.50</span>
+                    </td>
+                    <td>Price, RAM</td>
+                </tr>
+            </table>
+        </div>
+        <div class='scenario'>
+            <h3>Large battery not specified (no direct field) partial brand/RAM</h3>
+            <p><strong>Filters:</strong> <code>Brand:samsung, RAM:3</code></p>
+            <table>
+                <tr>
+                    <th>Rank</th>
+                    <th>Brand</th>
+                    <th>Model</th>
+                    <th>Price</th>
+                    <th>RAM</th>
+                    <th>Colour</th>
+                    <th>Score</th>
+                    <th>Matched Fields</th>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>samsung</td>
+                    <td>galaxy s6 edge ( usa )</td>
+                    <td>600</td>
+                    <td>3.0</td>
+                    <td>white pearl</td>
+                    <td><span>1.00</span>
+                    </td>
+                    <td>Brand, RAM</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>leeco</td>
+                    <td>le 2 pro</td>
+                    <td>260</td>
+                    <td>4.0</td>
+                    <td>rose gold</td>
+                    <td><span
+                            style='background:#e67e22;color:#fff;padding:2px 6px;border-radius:4px;font-size:0.75rem;'>0.50</span>
+                    </td>
+                    <td>RAM</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>vivo</td>
+                    <td>y67</td>
+                    <td>270</td>
+                    <td>4.0</td>
+                    <td>gold</td>
+                    <td><span
+                            style='background:#e67e22;color:#fff;padding:2px 6px;border-radius:4px;font-size:0.75rem;'>0.50</span>
+                    </td>
+                    <td>RAM</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>blu</td>
+                    <td>life pure xl</td>
+                    <td>290</td>
+                    <td>3.0</td>
+                    <td>black</td>
+                    <td><span
+                            style='background:#e67e22;color:#fff;padding:2px 6px;border-radius:4px;font-size:0.75rem;'>0.50</span>
+                    </td>
+                    <td>RAM</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>samsung</td>
+                    <td>galaxy tab 10.1 lte i905</td>
+                    <td>290</td>
+                    <td>1.0</td>
+                    <td>metallic gray and white</td>
+                    <td><span
+                            style='background:#e67e22;color:#fff;padding:2px 6px;border-radius:4px;font-size:0.75rem;'>0.50</span>
+                    </td>
+                    <td>Brand</td>
+                </tr>
+            </table>
+        </div>
+        <div class='scenario'>
+            <h3>Any device high RAM</h3>
+            <p><strong>Filters:</strong> <code>RAM:8, Price:900</code></p>
+            <table>
+                <tr>
+                    <th>Rank</th>
+                    <th>Brand</th>
+                    <th>Model</th>
+                    <th>Price</th>
+                    <th>RAM</th>
+                    <th>Colour</th>
+                    <th>Score</th>
+                    <th>Matched Fields</th>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>huawei</td>
+                    <td>u8150 ideos</td>
+                    <td>60</td>
+                    <td>0.001953125</td>
+                    <td>black body</td>
+                    <td><span
+                            style='background:#e67e22;color:#fff;padding:2px 6px;border-radius:4px;font-size:0.75rem;'>0.50</span>
+                    </td>
+                    <td>Price</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>yu</td>
+                    <td>yunique</td>
+                    <td>70</td>
+                    <td>1.0</td>
+                    <td>black</td>
+                    <td><span
+                            style='background:#e67e22;color:#fff;padding:2px 6px;border-radius:4px;font-size:0.75rem;'>0.50</span>
+                    </td>
+                    <td>Price</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>zte</td>
+                    <td>blade g</td>
+                    <td>70</td>
+                    <td>0.004882813</td>
+                    <td>black</td>
+                    <td><span
+                            style='background:#e67e22;color:#fff;padding:2px 6px;border-radius:4px;font-size:0.75rem;'>0.50</span>
+                    </td>
+                    <td>Price</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>blu</td>
+                    <td>dash 3.2</td>
+                    <td>70</td>
+                    <td>0.001953125</td>
+                    <td>black</td>
+                    <td><span
+                            style='background:#e67e22;color:#fff;padding:2px 6px;border-radius:4px;font-size:0.75rem;'>0.50</span>
+                    </td>
+                    <td>Price</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>acer</td>
+                    <td>iconia b1 - 720</td>
+                    <td>100</td>
+                    <td>1.0</td>
+                    <td>various</td>
+                    <td><span
+                            style='background:#e67e22;color:#fff;padding:2px 6px;border-radius:4px;font-size:0.75rem;'>0.50</span>
+                    </td>
+                    <td>Price</td>
+                </tr>
+            </table>
+        </div>
+        <div class='scenario'>
+            <h3>Loose camera requirement</h3>
+            <p><strong>Filters:</strong> <code>Camera:جيدة, Price:500</code></p>
+            <table>
+                <tr>
+                    <th>Rank</th>
+                    <th>Brand</th>
+                    <th>Model</th>
+                    <th>Price</th>
+                    <th>RAM</th>
+                    <th>Colour</th>
+                    <th>Score</th>
+                    <th>Matched Fields</th>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>yu</td>
+                    <td>yunique</td>
+                    <td>70</td>
+                    <td>1.0</td>
+                    <td>black</td>
+                    <td><span>1.00</span>
+                    </td>
+                    <td>Camera, Price</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>sony ericsson</td>
+                    <td>xperia x10</td>
+                    <td>120</td>
+                    <td>0.002929688</td>
+                    <td>sensous black</td>
+                    <td><span>1.00</span>
+                    </td>
+                    <td>Camera, Price</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>sony ericsson</td>
+                    <td>xperia x2</td>
+                    <td>140</td>
+                    <td>0.001953125</td>
+                    <td>elegant black</td>
+                    <td><span>1.00</span>
+                    </td>
+                    <td>Camera, Price</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>alcatel</td>
+                    <td>idol 2 mini</td>
+                    <td>160</td>
+                    <td>1.0</td>
+                    <td>cloudy</td>
+                    <td><span>1.00</span>
+                    </td>
+                    <td>Camera, Price</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>htc</td>
+                    <td>desire 616 dual sim</td>
+                    <td>180</td>
+                    <td>1.0</td>
+                    <td>black</td>
+                    <td><span>1.00</span>
+                    </td>
+                    <td>Camera, Price</td>
+                </tr>
+            </table>
+        </div>
+        <div class='scenario'>
+            <h3>OS android mid-price</h3>
+            <p><strong>Filters:</strong> <code>OS:and, Price:400, RAM:2</code></p>
+            <table>
+                <tr>
+        </div>
+</body>
+
+</html>

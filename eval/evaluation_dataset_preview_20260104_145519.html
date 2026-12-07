@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluation Dataset Preview</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; background: #f5f5f5; }
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 10px; margin-bottom: 30px; }
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 30px; }
+        .stat-card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .stat-value { font-size: 32px; font-weight: bold; color: #667eea; }
+        .stat-label { color: #666; margin-top: 5px; }
+        .conversation-pair { background: white; padding: 20px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .section-title { font-size: 18px; font-weight: bold; color: #333; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 2px solid #667eea; }
+        .message { padding: 12px; margin: 8px 0; border-radius: 6px; }
+        .synthesized { background: #e3f2fd; border-left: 4px solid #2196f3; }
+        .human-turn { background: #f1f8e9; border-left: 4px solid #8bc34a; }
+        .generated-turn { background: #fff3e0; border-left: 4px solid #ff9800; }
+        .speaker { font-weight: bold; color: #555; margin-bottom: 5px; }
+        .turn-num { color: #999; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📊 Evaluation Dataset Preview</h1>
+        <p>Created: 2026-01-04T14:55:19.456497</p>
+        <p>Total Conversations: 1</p>
+    </div>
+    
+    <div class="stats">
+        <div class="stat-card">
+            <div class="stat-value">1</div>
+            <div class="stat-label">Human Conversations</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">1</div>
+            <div class="stat-label">Generated Conversations</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">1</div>
+            <div class="stat-label">Synthesized Messages</div>
+        </div>
+    </div>
+
+    <div class="conversation-pair">
+        <h3>Conversation 0</h3>
+        
+        <div class="section-title">📝 Synthesized Initial Message</div>
+        <div class="message synthesized">
+            مرحبا وصباح الخير، أريد شراء كمبيوتر محمول HP رخيص مع معالج I7، فقد كان لدي جهاز HP سابقًا وكان لطيفًا جدًا.
+        </div>
+        
+        <div class="section-title">👤 Human Conversation (First 3 turns)</div>
+
+        <div class="message human-turn">
+            <div class="speaker">🗣️ Customer <span class="turn-num">(Turn 1)</span></div>
+            مرحبا وصباح الخير.هل يمكن أن تساعدني في شراء جهاز كمبيوتر محمول؟
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">💼 Seller <span class="turn-num">(Turn 2)</span></div>
+            مرحبا وصباح الخير.أنا هنا لمساعدتك.هل لديك أي متطلبات المواصفات؟
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">🗣️ Customer <span class="turn-num">(Turn 3)</span></div>
+            أبحث عن وحدة المعالجة المركزية I7 رخيصة.
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">💼 Seller <span class="turn-num">(Turn 4)</span></div>
+            هل لديك أي تفضيلات العلامة التجارية؟
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">🗣️ Customer <span class="turn-num">(Turn 5)</span></div>
+            لقد استخدمت جهاز كمبيوتر محمول HP في وقت سابق.كان لطيفا جدا.
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">💼 Seller <span class="turn-num">(Turn 6)</span></div>
+            كم أنت على استعداد لقضاء؟
+        </div>
+
+        <div class="section-title">🤖 Generated Response</div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            صباح الخير! أُوصي بالنظر إلى HP 15 - da1019nx، فهو يأتي بمعالج Intel Core i7 ويقدم أداءً متميزًا بسعر معقول. هل ترغب في معرفة المزيد عن خيارات الدفع أو الخصومات المتاحة؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            عذرًا، لا يمكنني تقديم معلومات عن HP 15 - da1019nx. لكن يمكنني مساعدتك بخصوص HP 15 - db0001nx، الذي يحتوي على بطارية تدوم لفترة جيدة ومعالج قوي. هل تود متابعة الشراء أو معرفة المزيد عن هذا الطراز؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            HP 15 - db0001nx يأتي بمعالج AMD Ryzen 5 الذي يوفر أداءً ممتازًا، وبطارية تدوم لساعات طويلة، ما يجعله مناسبًا للاستخدام اليومي. لا يحتوي على كاميرا مدمجة عالية الدقة. هل ترغب في إتمام عملية الشراء؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            HP 15 - db0001nx يأتي بسعة تخزين تبلغ 1 تيرابايت، مما يوفر لك مساحة واسعة للملفات والبرامج. هل ترغب في معرفة خيارات الشحن أو الضمان المتاحة مع هذا الجهاز؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            مدة الضمان المتاحة مع HP 15 - db0001nx عادةً سنة واحدة من تاريخ الشراء، تشمل العيوب الفنية. هل ترغب في معرفة خيارات الشحن المتوفرة لإتمام عملية الشراء الآن؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            بالنسبة للشحن، يمكنك اختيار الشحن السريع الذي يستغرق 2-3 أيام عمل، أو الشحن القياسي الذي يستغرق 5-7 أيام عمل. هل ترغب في إتمام عملية الشراء وتحديد خيار الشحن المفضل لديك؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            ممتاز، يمكنك إتمام الشراء لجهاز "hp 15 - db0001nx" بسعر 1999.0$. سيتم شحنه إليك خلال 2-3 أيام عمل عبر الشحن السريع. هل ترغب في متابعة عملية الدفع الآن؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            بالطبع، لنبدأ عملية الدفع لجهاز "hp 15 - db0001nx" بسعر 1999.0$. سيتم شحنه إليك عبر الشحن السريع خلال 2-3 أيام عمل. هل تود متابعة إدخال تفاصيل الدفع الآن؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            بالطبع، يمكننا البدء في عملية الدفع لجهاز "hp 15 - db0001nx" بسعر 1999.0$. يرجى إدخال تفاصيل الدفع لإكمال العملية. هل تحتاج أي مساعدة إضافية لإتمام الدفع؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            شكرًا لتأكيدك. سيتم الآن متابعة عملية الدفع لجهاز "hp 15 - db0001nx" بسعر 1999.0$. إذا كان لديك أي أسئلة أو تحتاج لمساعدة إضافية أثناء عملية الدفع، فلا تتردد في إخباري.
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            شكرًا لتأكيدك. سيتم الآن متابعة عملية الدفع لجهاز "hp 15 - db0001nx" بسعر 1999.0$. إذا كان لديك أي أسئلة أو تحتاج مساعدة إضافية أثناء الدفع، لا تتردد في إخباري. هل تحتاج إلى أي شيء آخر؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            شكرًا لتأكيدك على عملية الشراء. إذا كنت بحاجة لمزيد من المعلومات عن أي من المنتجات مثل "hp 15 - db0001nx"، لا تتردد في سؤالي. هل ترغب في معرفة شيء محدد قبل إتمام الدفع؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: إتمام الصفقة)</span></div>
+            تهانينا على إتمام الصفقة بنجاح! لقد اخترت جهاز hp notebook 14 - df0008nx بسعر 1259.0$. شكرًا لاختيارك لنا، ونحن في خدمتك لأي استفسارات مستقبلية.
+        </div>
+
+    </div>
+
+    <p style="text-align: center; color: #999; margin-top: 40px;">
+        Showing first 5 conversation pairs. Full dataset in JSON file.
+    </p>
+</body>
+</html>

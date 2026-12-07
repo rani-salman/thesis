@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluation Dataset Preview</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; background: #f5f5f5; }
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 10px; margin-bottom: 30px; }
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 30px; }
+        .stat-card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .stat-value { font-size: 32px; font-weight: bold; color: #667eea; }
+        .stat-label { color: #666; margin-top: 5px; }
+        .conversation-pair { background: white; padding: 20px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .section-title { font-size: 18px; font-weight: bold; color: #333; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 2px solid #667eea; }
+        .message { padding: 12px; margin: 8px 0; border-radius: 6px; }
+        .synthesized { background: #e3f2fd; border-left: 4px solid #2196f3; }
+        .human-turn { background: #f1f8e9; border-left: 4px solid #8bc34a; }
+        .generated-turn { background: #fff3e0; border-left: 4px solid #ff9800; }
+        .speaker { font-weight: bold; color: #555; margin-bottom: 5px; }
+        .turn-num { color: #999; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📊 Evaluation Dataset Preview</h1>
+        <p>Created: 2026-01-04T15:59:17.044487</p>
+        <p>Total Conversations: 25</p>
+    </div>
+    
+    <div class="stats">
+        <div class="stat-card">
+            <div class="stat-value">25</div>
+            <div class="stat-label">Human Conversations</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">25</div>
+            <div class="stat-label">Generated Conversations</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">25</div>
+            <div class="stat-label">Synthesized Messages</div>
+        </div>
+    </div>
+
+    <div class="conversation-pair">
+        <h3>Conversation 0</h3>
+        
+        <div class="section-title">📝 Synthesized Initial Message</div>
+        <div class="message synthesized">
+            مرحباً وصباح الخير، أود شراء كمبيوتر محمول HP مع وحدة معالجة مركزية I7 بسعر رخيص، حيث أنني استخدمت HP سابقاً وكان رائعاً.
+        </div>
+        
+        <div class="section-title">👤 Human Conversation (First 3 turns)</div>
+
+        <div class="message human-turn">
+            <div class="speaker">🗣️ Customer <span class="turn-num">(Turn 1)</span></div>
+            مرحبا وصباح الخير.هل يمكن أن تساعدني في شراء جهاز كمبيوتر محمول؟
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">💼 Seller <span class="turn-num">(Turn 2)</span></div>
+            مرحبا وصباح الخير.أنا هنا لمساعدتك.هل لديك أي متطلبات المواصفات؟
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">🗣️ Customer <span class="turn-num">(Turn 3)</span></div>
+            أبحث عن وحدة المعالجة المركزية I7 رخيصة.
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">💼 Seller <span class="turn-num">(Turn 4)</span></div>
+            هل لديك أي تفضيلات العلامة التجارية؟
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">🗣️ Customer <span class="turn-num">(Turn 5)</span></div>
+            لقد استخدمت جهاز كمبيوتر محمول HP في وقت سابق.كان لطيفا جدا.
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">💼 Seller <span class="turn-num">(Turn 6)</span></div>
+            كم أنت على استعداد لقضاء؟
+        </div>
+
+        <div class="section-title">🤖 Generated Response</div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            مرحباً، يمكنك النظر في جهاز HP 15 - db0001nx بسعر 1999.0$. يتميز هذا الجهاز بمعالج AMD Ryzen، وهو خيار اقتصادي وجيد للأداء اليومي. هل ترغب في معرفة المزيد عن ميزاته الأخرى؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            بالنسبة لجهاز HP 15 - db0001nx، يحتوي على معالج AMD Ryzen لأداء موثوق. البطارية توفر استخداماً يصل لعدة ساعات. للأسف، لا يحتوي الجهاز على كاميرا عالية الدقة. هل ترغب في متابعة الشراء؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            بالنسبة لجهاز HP 15 - db0001nx، البطارية تدوم حتى 7 ساعات تقريباً، والكاميرا الأمامية ذات دقة VGA. هل ترغب في متابعة الشراء أو معرفة تفاصيل إضافية؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            بالنسبة لجهاز HP 15 - db0001nx، عادةً ما يتوفر ضمان لمدة سنة يغطي العيوب التصنيعية. يمكن تمديد الضمان مقابل تكلفة إضافية. هل تود معرفة المزيد عن كيفية تمديد الضمان أو متابعة الشراء؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            تمديد الضمان لجهاز HP 15 - db0001nx قد يكلف حوالي 150$ للسنة الإضافية، ويقدم دعم فني متقدم وحماية ضد الأضرار العرضية. هل ترغب في إضافة هذا الخيار إلى عملية الشراء؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            بالطبع! سأضيف تمديد الضمان لجهاز HP 15 - db0001nx إلى طلبك. سيكون لديك حماية إضافية ودعم فني مميز. هل تود متابعة عملية الشراء الآن؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            تم إضافة تمديد الضمان لجهاز HP 15 - db0001nx إلى طلبك، وسيكون السعر الإجمالي 2149.0$. يمكنك الآن إتمام عملية الشراء عبر الدفع الإلكتروني أو في المتجر. هل تود متابعة الدفع الآن؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            شكرًا لك على تأكيدك. يمكنك الآن متابعة الدفع لإتمام عملية الشراء لجهاز HP 15 - db0001nx مع تمديد الضمان. إذا كان لديك أي أسئلة أخرى أو تحتاج لمساعدة إضافية، لا تتردد في الاتصال بنا. هل تود المتابعة الآن؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            شكرًا لك على إتمام الدفع! إذا كنت بحاجة إلى أي مساعدة إضافية أو لديك استفسارات حول أي من الأجهزة المذكورة، لا تتردد في إخبارنا. هل هناك أي شيء آخر يمكننا مساعدتك به اليوم؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            شكرًا على ثقتك بنا! إذا كنت بحاجة لمزيد من المعلومات حول مواصفات الأجهزة مثل HP 14 - cf0007nx أو تحتاج لمساعدة إضافية، لا تتردد في إخبارنا. هل هناك شيء آخر يمكنني مساعدتك به؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            شكرًا لك على تأكيدك! يمكنك الآن إتمام عملية الشراء لجهاز HP 15 - db0001nx بسعر 1999.0$. إذا كنت بحاجة إلى أي مساعدة إضافية، لا تتردد في الاتصال بنا. هل تود المتابعة الآن؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            شكرًا لك على اختيارك! يمكنك الآن إتمام الشراء لجهاز hp 15 - db0001nx بسعر 1999.0$. هل تحتاج لأي مساعدة إضافية قبل أن نكمل عملية الشراء؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            شكرًا لتأكيدك! جهاز HP 15 - db0001nx بسعر 1999.0$ هو خيار رائع. يتميز بأداء ممتاز لمعالجة المهام اليومية. هل تود متابعة خطوات الدفع الآن؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            لإتمام عملية الدفع لجهاز HP 15 - db0001nx بسعر 1999.0$، يمكنك المتابعة عبر اختيار طريقة الدفع المفضلة لديك. هل تحتاج إلى مساعدة في اختيار طريقة الدفع الأنسب لك؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            ممتاز، يمكنك اختيار طريقة الدفع المفضلة لديك الآن لإتمام شراء جهاز HP 15 - db0001nx بسعر 1999.0$. إذا كان لديك أي استفسار إضافي حول عملية الدفع، لا تتردد في إخباري!
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            شكرًا لاختيارك جهاز HP 15 - db0001nx بسعر 1999.0$. لإتمام عملية الشراء، يمكنك استخدام بطاقتك الائتمانية أو طرق الدفع الرقمي المتاحة. هل تحتاج إلى مساعدة في متابعة عملية الدفع؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            لإتمام عملية شراء HP 15 - db0001nx بسعر 1999.0$, يمكنك استخدام بطاقتك الائتمانية أو الدفع الرقمي. هل تفضل أن أساعدك في إعداد الدفع الآن؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            شكراً لك على اختيارك. يمكنك متابعة الدفع باستخدام بطاقتك الائتمانية أو الطرق الرقمية المتاحة. إذا كان لديك أي استفسار إضافي حول العملية، هل يمكنني مساعدتك في شيء آخر؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            شكرًا لاختيارك الشراء. تأكد من اتباع خطوات الدفع بسهولة باستخدام البطاقة الائتمانية أو الدفع الرقمي. هل ترغب في معرفة المزيد عن ميزات محددة في الأجهزة التي اخترت منها؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: إتمام الصفقة)</span></div>
+            تهانينا على إتمام الصفقة بنجاح! لقد اخترت منتجًا رائعًا: hp notebook 14 - df0008nx بسعر 1259.0$. نحن نقدر ثقتك بنا ونتمنى لك تجربة رائعة مع جهازك الجديد. شكراً لتعاملك معنا!
+        </div>
+
+    </div>
+
+    <div class="conversation-pair">
+        <h3>Conversation 1</h3>
+        
+        <div class="section-title">📝 Synthesized Initial Message</div>
+        <div class="message synthesized">
+            مرحباً، أود شراء كمبيوتر محمول HP 14-CF0007NX بمعالج Intel Core i5-8250U. هل يمكن أن تخبرني ببعض المواصفات الأخرى؟
+        </div>
+        
+        <div class="section-title">👤 Human Conversation (First 3 turns)</div>
+
+        <div class="message human-turn">
+            <div class="speaker">🗣️ Customer <span class="turn-num">(Turn 1)</span></div>
+            أهلاً بك!أود شراء كمبيوتر محمول.
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">💼 Seller <span class="turn-num">(Turn 2)</span></div>
+            مرحبا هل ترغب في إخبارنا بمتطلباتك؟
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">🗣️ Customer <span class="turn-num">(Turn 3)</span></div>
+            نعم ، HP 14-CF0007NX هو ما أبحث عنه.هل هم معك؟
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">💼 Seller <span class="turn-num">(Turn 4)</span></div>
+            نعم لدينا ذلك.هل تريدها مع وحدة المعالجة المركزية I3 أو I5؟
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">🗣️ Customer <span class="turn-num">(Turn 5)</span></div>
+            يجب أن يكون معالج i5-8250U له جوهر Intel.هل يمكن أن تخبرني ببعض المواصفات الأخرى؟
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">💼 Seller <span class="turn-num">(Turn 6)</span></div>
+            يأتي مع معالج Intel Core I5-8250U ، إلى جانب بطاقة رسومات AMD ، وتخزين HDD 1 تيرابايت.
+        </div>
+
+        <div class="section-title">🤖 Generated Response</div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            بالطبع، HP 14-CF0007NX يأتي بشاشة مقاس 14 بوصة بدقة عالية، وذاكرة RAM بحجم 8 جيجابايت. هل ترغب في معرفة خيارات الدفع المتاحة لإتمام عملية الشراء؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            البطارية في HP 14-CF0007NX تدوم لعدة ساعات من الاستخدام المتواصل، والمعالج هو Intel Core i5-8250U. هل ترغب في معرفة توفر الألوان لإتمام عملية الشراء؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            الكاميرا في HP 14-CF0007NX هي كاميرا ويب بدقة قياسية تستخدم بشكل رئيسي لمكالمات الفيديو. هل ترغب في متابعة عملية الشراء أو تحتاج إلى معلومات إضافية حول خيارات الضمان؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            مدة الضمان لجهاز HP 14-CF0007NX عادةً تكون سنة واحدة وتشمل العيوب التصنيعية والدعم الفني. هل تود المضي قدمًا في إتمام عملية الشراء الآن؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            خيارات الدفع المتاحة تشمل الدفع النقدي أو باستخدام بطاقات الائتمان. يمكنك أيضاً الاستفادة من خطط التقسيط عبر بعض البنوك. هل ترغب في معرفة المزيد عن كيفية إتمام الشراء؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: إتمام الصفقة)</span></div>
+            تهانينا على إتمام الصفقة بنجاح! لقد اخترت المنتج الرائع: hp notebook 14 - df0008nx بسعر 1259.0$. نشكرك على ثقتك بنا ونتمنى لك تجربة ممتازة مع جهازك الجديد!
+        </div>
+
+    </div>
+
+    <div class="conversation-pair">
+        <h3>Conversation 2</h3>
+        
+        <div class="section-title">📝 Synthesized Initial Message</div>
+        <div class="message synthesized">
+            مرحباً، مساء الخير. أود أن أطرح عليك سؤالاً حول هاتف ذكي، ولكنني لست متأكدًا من النموذج الذي أحتاجه.
+        </div>
+        
+        <div class="section-title">👤 Human Conversation (First 3 turns)</div>
+
+        <div class="message human-turn">
+            <div class="speaker">🗣️ Customer <span class="turn-num">(Turn 1)</span></div>
+            مرحبا و مساء الخير.
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">💼 Seller <span class="turn-num">(Turn 2)</span></div>
+            مرحبا و مساء الخير. كيف يمكن أن نساعدك؟
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">🗣️ Customer <span class="turn-num">(Turn 3)</span></div>
+            أود أن أطرح عليك سؤالاً حول هاتف ذكي.
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">💼 Seller <span class="turn-num">(Turn 4)</span></div>
+            هل ستقول لنا من فضلك أي نموذج هو؟
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">🗣️ Customer <span class="turn-num">(Turn 5)</span></div>
+            الآن لست متأكدًا من النموذج الذي هو عليه.
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">💼 Seller <span class="turn-num">(Turn 6)</span></div>
+            هل ستحاول مشاركة أي تفاصيل أخرى للهاتف؟
+        </div>
+
+        <div class="section-title">🤖 Generated Response</div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            مرحباً! إذا كنت تبحث عن هاتف ذكي من الفئة المتوسطة، فإن Acer Liquid X2 بسعر 230$ يوفر لك أداء جيداً وبطارية تدوم طويلاً. هل تود معرفة المزيد عن الكاميرا أو مساحة التخزين؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            بطارية Acer Liquid X2 بسعة 4000 مللي أمبير، مما يوفر عمر استخدام طويل. الكاميرا الرئيسية بدقة 13 ميجابكسل، ومعالج ثماني النواة يضمن أداءً سلساً. هل ترغب في معرفة المزيد عن خيارات الشراء المتاحة؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            البطارية في Acer Liquid X2 تدوم ليوم كامل من الاستخدام المتوسط. الكاميرا تقدم أداءً مقبولاً في الإضاءة المنخفضة، بفضل حساساتها المتطورة. هل ترغب في إتمام الشراء أو لديك استفسارات أخرى؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            هاتف Acer Liquid X2 يأتي بذاكرة تخزين داخلية سعة 32 جيجابايت، ويمكنك توسيعها باستخدام بطاقة microSD لتلبية احتياجاتك. هل ترغب في معرفة المزيد عن خيارات الدفع أو الشحن؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            بالطبع، يمكنك الدفع نقداً أو عبر بطاقة ائتمان. يأتي Acer Liquid X2 مع ضمان لمدة عام وسياسة استرجاع خلال 14 يوماً. هل ترغب في إتمام الشراء الآن؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            يمكنك إتمام الشراء لهاتف Acer Liquid X2 بسعر 230$. سنقوم بترتيب عملية الشحن فور تأكيد الدفع. هل تود أن نكمل الإجراءات الآن لتسليم الهاتف بأسرع وقت؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            رائع! سيتم شحن هاتف Acer Liquid X2 بسعر 230$ إلى عنوانك فور تأكيد الدفع. هل هناك أي تفاصيل إضافية تحتاجها قبل أن نكمل عملية الشراء؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            شكرًا لتأكيدك! سيتم تجهيز Acer Liquid X2 للشحن فور تأكيد الدفع. إذا كان لديك أي استفسارات إضافية حول الشحن أو تحتاج مساعدة أخرى، لا تتردد في إبلاغنا. هل هناك أي شيء آخر يمكنني مساعدتك به؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            شكرًا لتأكيدك! سيتم تجهيز Acer Liquid X2 للشحن فور تأكيد الدفع. هل ترغب بالتأكيد على عنوان الشحن أو إضافة أي تعليمات خاصة للتسليم؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            تم تأكيد عنوان الشحن. سنقوم بإرسال Acer Liquid X2 إلى العنوان المذكور فور تأكيد الدفع. هل ترغب في متابعة حالة الشحن عبر البريد الإلكتروني؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            سأقوم بمتابعة حالة الشحن عبر بريدك الإلكتروني فور تأكيد الدفع. شكرًا لاختيارك Acer Liquid X2. هل ترغب في تلقي إشعارات إضافية عن طريق الرسائل النصية؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            تم تفعيل الإشعارات عبر الرسائل النصية. سنقوم بإرسال تحديثات حالة الشحن للـ Acer Liquid X2 مباشرةً إلى هاتفك. هل هناك أي شيء آخر يمكنني مساعدتك به قبل إتمام الصفقة؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            شكرًا لتأكيدك! سنقوم بالمتابعة عبر البريد الإلكتروني والرسائل النصية. هل ترغب في إضافة ضمان ممتد للـ Acer Liquid X2؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            تم إضافة الضمان الممتد للـ Acer Liquid X2. ستتلقى تغطية إضافية لعامين على المشاكل غير المتوقعة. هل ترغب في استلام الجهاز في المتجر أو تفضل توصيله إلى منزلك؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            تم ترتيب توصيل الـ Acer Liquid X2 إلى منزلك. سيتم شحنه خلال 3-5 أيام عمل. هل تود معرفة المزيد عن خيارات الدفع المتاحة أم هناك شيء آخر أستطيع مساعدتك به؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: إتمام الصفقة)</span></div>
+            تهانينا على إتمام الصفقة بنجاح! نود أن نذكرك بمنتجنا المميز: acer iconia talk s بسعر 170$. شكرًا لك على اختيارنا وثقتك بنا. إذا كان لديك أي استفسارات، نحن هنا للمساعدة!
+        </div>
+
+    </div>
+
+    <div class="conversation-pair">
+        <h3>Conversation 3</h3>
+        
+        <div class="section-title">📝 Synthesized Initial Message</div>
+        <div class="message synthesized">
+            مرحباً وصباح الخير، أرغب في شراء هاتف محمول يلفت الأنظار ويترك تأثيراً قوياً، وليس لدي قيود على الميزانية، لذا أريد هاتفاً فاخراً. لقد جربت Samsung لكنها لم تحقق التأثير المطلوب.
+        </div>
+        
+        <div class="section-title">👤 Human Conversation (First 3 turns)</div>
+
+        <div class="message human-turn">
+            <div class="speaker">🗣️ Customer <span class="turn-num">(Turn 1)</span></div>
+            مرحبا وصباح الخير.أرغب في شراء هاتف محمول ذو تأثير يوجه الجميع على الجميع.
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">💼 Seller <span class="turn-num">(Turn 2)</span></div>
+            أهلاً بك!هل ستقول لي من فضلك ميزانيتك؟
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">🗣️ Customer <span class="turn-num">(Turn 3)</span></div>
+            ليس لدي قيود على الميزانية.أرني قسط واحد.
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">💼 Seller <span class="turn-num">(Turn 4)</span></div>
+            تمام!لدينا خياران من iPhone أو سلسلة Samsung S.يمكنك الذهاب مع أي منهما.كلاهما أكثر من الهاتف الذكي المتميز من العلامات التجارية المعنية.
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">🗣️ Customer <span class="turn-num">(Turn 5)</span></div>
+            لقد جربت Samsung ، لكنها تفتقر إلى تأثير تحول الرأس.
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">💼 Seller <span class="turn-num">(Turn 6)</span></div>
+            حسنًا ، ستكون أجهزة iPhone Apple هي الخيار الجيد لك.
+        </div>
+
+        <div class="section-title">🤖 Generated Response</div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            إذا كنت تبحث عن هاتف فاخر يلفت الأنظار، فإن Samsung Galaxy S8 باللون Midnight Black هو خيار ممتاز بفضل تصميمه الأنيق وشاشته اللامتناهية. هل ترغب في معرفة المزيد عن ميزاته الأخرى أو إتمام الشراء؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            بالطبع! يتميز Samsung Galaxy S8 بكاميرا خلفية بدقة 12 ميجابكسل لالتقاط صور مذهلة، ومعالج Exynos 8895 يضمن أداءً سلسًا وقويًا. هل ترغب في إتمام الشراء الآن؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            بطارية Samsung Galaxy S8 بسعة 3000 مللي أمبير تدوم ليوم كامل مع استخدام معتدل. الكاميرا الخلفية بدقة 12 ميجابكسل تتميز بفتحة عدسة f/1.7 لصور رائعة في الإضاءة المنخفضة. هل ترغب في إتمام الشراء الآن؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            بالنسبة لـ Samsung Galaxy S8، يدعم الشحن السريع مما يتيح شحن البطارية بسرعة. يأتي الهاتف بضمان لمدة عام يغطي العيوب التصنيعية. هل ترغب في إتمام عملية الشراء والاستمتاع بتجربة فاخرة؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            بالنسبة لـ Samsung Galaxy S8، يدعم الشحن السريع ويتيح شحن 50% خلال 30 دقيقة تقريبًا. البطارية بسعة 3000 مللي أمبير. هل تود المضي قدمًا في الشراء والاستفادة من هذا الجهاز المتميز؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            رائع! يمكنك الحصول على Samsung Galaxy S8 بسعر 700$ بلون "Midnight Black". يتميز بشاشة Super AMOLED فائقة الوضوح. هل تفضل شحنه إلى عنوانك أم تود استلامه من المتجر؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            بالطبع، سنقوم بشحن Samsung Galaxy S8 إلى عنوانك مباشرة. سيتم التواصل معك لتأكيد تفاصيل الشحن والإرسال. هل هناك تفاصيل إضافية تود مشاركتها حول العنوان لضمان وصول سريع؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            شكرًا لتأكيدك! سيتم تجهيز الطلب لشحن Samsung Galaxy S8 إلى عنوانك. سيتم التواصل معك قريبًا لتأكيد تفاصيل الشحن. هل هناك وقت محدد تفضل فيه استلام الجهاز؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            شكرًا لتأكيدك! سيتم تجهيز Samsung Galaxy S8 للشحن إلى عنوانك. سنرسل لك تفاصيل الشحن قريبًا. هل ترغب في إضافة أي ملحقات مثل حافظة أو واقي شاشة؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            بالطبع، يمكننا إضافة حافظة وواقي شاشة لجهاز Samsung Galaxy S8. سنقوم بتضمينها في طلبك. هل تود استلامها مع الجهاز في نفس الشحنة؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            بالطبع، سنقوم بتضمين الحافظة وواقي الشاشة مع Samsung Galaxy S8 في نفس الشحنة. هل تفضل الدفع عند الاستلام أم ترغب في استخدام طريقة دفع أخرى؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            تم تأكيد خيار الدفع عند الاستلام. سيتم شحن Samsung Galaxy S8 باللون الأسود الليلي مع الحافظة وواقي الشاشة. يمكنني مساعدتك بشيء آخر قبل إتمام الطلب؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            تم تأكيد اختيارك لـ Samsung Galaxy S8 باللون الأسود الليلي مع الحافظة وواقي الشاشة. سعر الجهاز 700$. هل هناك أي تفاصيل إضافية تود معرفتها قبل إتمام الشراء؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            يمكنك إتمام عملية الشراء فورًا عبر الدفع عند الاستلام. سيتم تجهيز الشحنة مع جميع الملحقات المطلوبة. هل ترغب في تأكيد العنوان المخصص للتوصيل؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            تم تأكيد العنوان المخصص للتوصيل، وسيتم شحن Samsung Galaxy S8 مع الحافظة وواقي الشاشة قريباً. هل تود إضافة أي ملحقات أخرى قبل إتمام الشراء؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            تم تجهيز شحنتك لـ Samsung Galaxy S8 وسنقوم بشحنها بأسرع وقت ممكن لضمان وصولها سريعًا. يرجى تأكيد رغبتك في إشعارك بموعد التوصيل المحدد؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            سنقوم بإبلاغك بموعد التوصيل بمجرد تأكيده من شركة الشحن. هل ترغب في إضافة Samsung Galaxy J3 (2017) باللون الأبيض إلى طلبك الحالي؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            تمت إضافة Samsung Galaxy J3 (2017) باللون الأبيض إلى طلبك الحالي. هذا الهاتف يأتي بشاشة 5 بوصات وكاميرا خلفية بدقة 13 ميجابكسل. هل تود متابعة عملية الدفع الآن؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            تمت إضافة Samsung Galaxy J3 (2017) باللون الأبيض إلى سلة الشراء الخاصة بك. السعر هو 220$. يمكنك الآن متابعة عملية الدفع لإتمام الشراء. هل تفضل الدفع عبر البطاقة الائتمانية أو التحويل البنكي؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            تم تأكيد طلب Samsung Galaxy J3 (2017) باللون الأبيض بسعر 220$. يمكنك الآن متابعة الدفع باستخدام البطاقة الائتمانية. هل تحتاج إلى مساعدة إضافية أثناء عملية الدفع؟
+        </div>
+
+    </div>
+
+    <div class="conversation-pair">
+        <h3>Conversation 4</h3>
+        
+        <div class="section-title">📝 Synthesized Initial Message</div>
+        <div class="message synthesized">
+            مرحبا صباح الخير، أود شراء كاميرا نيكون لائقة.
+        </div>
+        
+        <div class="section-title">👤 Human Conversation (First 3 turns)</div>
+
+        <div class="message human-turn">
+            <div class="speaker">🗣️ Customer <span class="turn-num">(Turn 1)</span></div>
+            مرحبا صباح الخير.
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">💼 Seller <span class="turn-num">(Turn 2)</span></div>
+            مرحبًا ، كيف يمكنني مساعدتك؟
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">🗣️ Customer <span class="turn-num">(Turn 3)</span></div>
+            أود شراء كاميرا لائقة.
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">💼 Seller <span class="turn-num">(Turn 4)</span></div>
+            نعم ، لدينا مجموعة متنوعة من الكاميرات من مختلف الشركات المصنعة.أي واحد تريد التسوق منا؟
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">🗣️ Customer <span class="turn-num">(Turn 5)</span></div>
+            يجب أن تكون كاميرا نيكون.
+        </div>
+
+        <div class="message human-turn">
+            <div class="speaker">💼 Seller <span class="turn-num">(Turn 6)</span></div>
+            بالتأكيد!لدينا مجموعة متنوعة من الكاميرا وفقًا لتفضيلاتك.هل ستخبرني من فضلك أن أعرف ميزانيتك؟
+        </div>
+
+        <div class="section-title">🤖 Generated Response</div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            صباح الخير! لدينا كاميرا رائعة من نيكون وهي Nikon Coolpix 7600، تتميز بجودة صور ممتازة وسهولة في الاستخدام. هل ترغب في معرفة المزيد عن ميزاتها الرئيسية أو السعر لإتمام الشراء؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            أنا آسف، لكن لا يمكنني توفير معلومات حول مواصفات كاميرا Nikon Coolpix 7600. ومع ذلك، يمكنني مساعدتك في اختيار أحد منتجات Agfa المتاحة لدينا، مثل agfa ephoto 1280. هل ترغب في معرفة المزيد عنها؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            أنا آسف لعدم توفر تفاصيل حول Nikon Coolpix 7600، لكن يمكنني مساعدتك في اختيار كاميرا Agfa ephoto. على سبيل المثال، Agfa ephoto 1280 توفر جودة تصوير جيدة. هل ترغب في معرفة المزيد عن هذه الكاميرا أو إتمام الشراء؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            كاميرا Agfa ephoto 1280 تتميز بدقة تصوير تبلغ 1 ميجابكسل، مع عدسة ثابتة توفر وضوحًا جيدًا للصور الفوتوغرافية. هل ترغب في متابعة عملية الشراء أو تحتاج لمزيد من المعلومات؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            جميع كاميرات Agfa ephoto لدينا تأتي مع ضمان لمدة عام يشمل عيوب الصناعة. كما نقدم خدمة ما بعد البيع التي تشمل الدعم الفني والصيانة. هل ترغب في المضي قدمًا في الشراء؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            رائع! يمكنك اختيار Agfa ephoto 1280 للحصول على جودة تصوير جيدة بدقة 1 ميجابكسل. السعر هو 179$. هل تود أن أتابع معك لإتمام عملية الشراء؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            رائع! سأقوم بإتمام عملية الشراء لكاميرا Agfa ephoto 1280 بسعر 179$. هل تفضل الدفع ببطاقة الائتمان أم طرق دفع أخرى؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            رائع، سأقوم بإعداد عملية الشراء لكاميرا Agfa ephoto 1280 بسعر 179$. يرجى تقديم تفاصيل بطاقة الائتمان لإتمام الصفقة. هل تود إضافة ملحقات أو خدمات إضافية مع الشراء؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            بالطبع، يمكننا إضافة بطاقة الذاكرة كملحق إضافي للكاميرا. هل تود أن أضيفها الآن لإتمام الصفقة؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            بالطبع، يمكننا إضافة بطاقة الذاكرة مع كاميرا Agfa ephoto 1280. هل تود متابعة إتمام الصفقة الآن لتأكيد الطلب؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            تم إضافة بطاقة الذاكرة إلى كاميرا Agfa ephoto 1280. يمكنك الآن متابعة الدفع ببطاقة الائتمان لإتمام الشراء. هل ترغب في تأكيد الطلب الآن؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            شكرًا لتأكيد الطلب. لقد تم إضافة بطاقة الذاكرة إلى كاميرا Agfa ephoto 1280 بنجاح. هل ترغب بإتمام الدفع الآن لتأكيد الشراء؟ إذا كان لديك أي أسئلة أخرى، لا تتردد في طرحها.
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            شكرًا لتأكيد الدفع! لقد اخترت كاميرا Agfa ephoto 1280. هل تود معرفة المزيد عن ميزات الكاميرا قبل إتمام عملية الشراء؟ إذا كنت جاهزًا، يمكنك الآن متابعة الدفع لتأكيد الطلب.
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            تم تأكيد الطلب لكاميرا Agfa ephoto 1280 بسعر 179$. هل ترغب في اختيار خدمة الشحن السريع لإتمام عملية الشراء؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: تقديم عرض)</span></div>
+            تم تأكيد اختيار خدمة الشحن السريع لكاميرا Agfa ephoto 1280. ستتلقى إشعارًا بالتسليم قريبًا. هل تود أن تصلك تفاصيل التتبع عبر البريد الإلكتروني؟
+        </div>
+
+        <div class="message generated-turn">
+            <div class="speaker">🤖 Bot Response <span class="turn-num">(Action: إتمام الصفقة)</span></div>
+            تهانينا على إتمام الصفقة بنجاح! لقد قمت بشراء المنتج: agfa agfa ephoto 1280 بسعر 179$. شكرًا لاختيارك لنا ونتمنى لك تجربة رائعة مع المنتج. إذا كان لديك أي استفسارات، لا تتردد في التواصل معنا!
+        </div>
+
+    </div>
+
+    <p style="text-align: center; color: #999; margin-top: 40px;">
+        Showing first 5 conversation pairs. Full dataset in JSON file.
+    </p>
+</body>
+</html>

@@ -1,0 +1,332 @@
+
+================================================================================
+--- Page 1 ---
+================================================================================
+Seller Agent
+Evaluation
+Framework
+Module-Level & Pipeline-Level Metrics
+================================================================================
+--- Page 2 ---
+================================================================================
+Task:
+Extract slot-values from buyer messages.
+Evaluation:
+- Slot-value extraction accuracy (compared
+to manually expected behavior)
+1. Text
+Metrics:
+Understanding
+- Exact match accuracy
+- Slot-wise F1 score
+- Error analysis on missed/mislabeled
+Agent –
+slots
+Evaluation Proposed method:
+- Code base evaluation where we generate a
+set of slot-value objects and from these
+objects we generate sentences and run
+these sentences through our module to
+compare results
+================================================================================
+--- Page 3 ---
+================================================================================
+Task:
+Extract characteristics from buyer-
+supplied image.
+Evaluation:
+- Classification accuracy (compared to
+2. Image
+known product entry)
+Analysis Agent –
+Metrics:
+- Accuracy and F1-score of device
+characteristics vs. annotated images
+Evaluation
+Proposed method:
+- use part of the dataset that we have for
+testing and evaluation and this would be a
+different section that the one used for
+training
+================================================================================
+--- Page 4 ---
+================================================================================
+Task:
+Return correct/relevant products from the DB.
+Evaluation:
+- Relevance of returned products to the buyer query
+- Product recall within ground truth set
+- Correctness of the generated queries
+3. Product
+Metrics:
+- Precision@k / Recall@k
+Matching Agent - Human-rated relevance (1–5)
+- DB hit ratio (any result returned)
+– Evaluation
+Proposed methods:
+- Pick objects from the database and form these get the
+slot-value objects and run the slot-value objects
+through our module to compare the results
+- Run all the SQL queries generated and measure if all
+of them and syntactically correct and that the module is
+not using features (columns) that we don’t actually
+have by automatically getting the columns used and
+compare them to our exiting columns
+================================================================================
+--- Page 5 ---
+================================================================================
+Task:
+Track tone, preferences, buyer traits across
+turns.
+Evaluation:
+- Code tests to evaluate persona summaries
+4. History
+after multi-turn dialogues
+- Compare tracked persona with user profile
+(if known)
+Tracker (Seller)
+Metrics:
+– Evaluation - Consistency rating (1–5)
+- Correct attribute preservation over N turns
+Proposed method:
+- use a tool that captures all of the logs of the
+conversation and measure the history tracker
+results with that tool
+================================================================================
+--- Page 6 ---
+================================================================================
+Task:
+Choose correct action (offer / ask /
+persuade).
+Evaluation:
+- Match predicted action against gold plan or
+human judgment
+5. Dialogue
+- Track usefulness of chosen actions
+Planning Agent Metrics:
+- Action classification accuracy
+- Human helpfulness score (1–5)
+– Evaluation - Task success progression
+Proposed method:
+- define a set of the possible decisions that
+we want our agent to be able to take and for
+each decision generate a number of message
+that are related to that decision and run
+these messages through our agent and
+compare the results with the expected ones.
+================================================================================
+--- Page 7 ---
+================================================================================
+Task:
+Generate the Arabic seller utterance.
+Evaluation:
+6. Response - Score evaluation criteria (fluency,
+politeness, helpfulness)
+Generator
+Metrics:
+- BLEU-4
+- Fluency (1–5)
+Agent –
+- Consistency with plan (1–5)
+- Persuasiveness (1–5)
+Evaluation
+Proposed method:
+- BLEU can be done using code
+- for the other criteria, experiment with an
+LLM judge and human evaluation to check
+over the evaluation of the LLM judge to
+double check.
+================================================================================
+--- Page 8 ---
+================================================================================
+Task Success Rate
+Evaluation:
+- Was a product successfully matched and agreed upon?
+- is a valid offer accepted?
+- was the problem solved?
+- Were we able to reach a consensus? And in the minimum number of steps?
+Metrics:
+- % of dialogues that complete the negotiation successfully
+- Conversion score which is the number of turns that take a consensus.
+Proposed method:
+- conversion score: This score is taken by first running the agent on several starter messages and
+then at the end find the ones where we were able to resolve with the minimum number of
+steps and then measure how many of our conversations were able to get to that minimum
+================================================================================
+--- Page 9 ---
+================================================================================
+Dialogue Quality
+Evaluation:
+- Overall coherence
+- Tone and personality
+- Effectiveness of negotiation
+- Redundancy or irrelevance
+Metrics:
+- % of redundant messages
+- % of the messages that were helping advance the conversation
+Proposed method:
+- experiment with LLM as a judge where a human would go over the evaluation of the
+LLM and double check its thinking and evaluation
+================================================================================
+--- Page 10 ---
+================================================================================
+Dialogue Quality
+• In the paper, in addition to the blew score and cross-Entropy loss, we evaluated using
+human evaluation
+• The metrics were:
+– Fluency: Were the generated responses understandable from a language
+perspective?
+– Consistency: Was the model's response consistent with the negotiation context?
+– Model Persuasion: Were the model's responses persuasive?
+• I added to these metrics the following criteria:
+– Specificity: Did the model include concrete and relevant details such as product
+features, specifications, or pricing?
+– Engagement: Did the model demonstrate sustained interest in continuing the
+conversation and avoid giving minimal or abrupt responses?
+– Task completion: Did the dialogue result in a clear outcome such as agreement
+on a purchase or decision?
+================================================================================
+--- Page 11 ---
+================================================================================
+Initial results
+• Conversion score:
+- the shortest number of iterations was 4 iterations to reach a consensus
+and in the 10 runs that I did, 50% were resolving in 4 conversations and
+the rest was taking longer
+• Percentage of dialogue completion: 7 out of 10 completed. The rest of
+them kept iteration and reached the initial maximum that I set which is
+10 iterations
+• Dialogue quality: 30% of the messages were redundant by either saying
+the same thing as the previous message or asking something that was
+not advancing the conversation
+================================================================================
+--- Page 12 ---
+================================================================================
+Criterion Evaluation Comment
+The seller’s response sometimes disregards
+that last statement of the customer and
+Relevance 4/5
+repeats the same idea as a previous
+Initial results
+statement
+There were some small grammar mistakes
+Fluency 4/5 and incorrect use of some Arabic words in the
+conversation
+The seller was only stating what is available
+• I asked Claude Sonnet 4.5
+Persuasiveness 3/5 and what is not without using any persuasion
+to evaluate the 10 to convince the customer of some product
+conversations that I did
+and score them: The seller was always using the products that
+It got from the database, and it was showing
+Specificity 5/5
+these products to the customer and only
+using the specific information that we gave.
+The seller was always engaging the customer
+in more questions and continuing the
+Engagement 4/5 conversation by suggesting new stuff and
+showing more but at some point, this was
+repetitive.
+70% of the conversations were completed
+and some of the ones that were completed
+Task Completion 4/5 took more turns that they should have with
+unnecessary iterations that did not advance
+the conversatoin
+================================================================================
+--- Page 13 ---
+================================================================================
+• Fixing bugs
+This week’s
+• Retrained the Existing CNN
+• Comparing the CNN to some existing
+progress LLM models
+• Doing more research for the Dialogue
+planning agent
+================================================================================
+--- Page 14 ---
+================================================================================
+Multimodal image analysis
+Model name Color Prediction Brand Prediction
+CNN 84% 75%
+Florence-2 95% 85%
+GPT 4 Turbo 95% 88%
+================================================================================
+--- Page 15 ---
+================================================================================
+Dialogue planning agent
+Action Name Description / Use Case Preconditions or Trigger
+Ask a clarifying question (e.g. “What
+When some slot-values are missing or
+ASK_CLARIFY color do you prefer?” / “What’s your
+ambiguous
+maximum budget?”)
+Propose a product from DB (with When there is a good match to buyer
+MAKE_OFFER
+price and attributes) constraints
+Offer a slightly altered deal (e.g.
+When buyer rejects or asks for better
+COUNTER_OFFER higher price or slightly different
+deal
+color)
+Provide justification, highlight Useful when buyer hesitates or rejects
+PERSUADE
+benefits, or use rhetorical arguments offers
+Accept buyer offer as-is (confirm If buyer’s proposal is acceptable within
+ACCEPT_BUYER
+deal) margin
+Politely refuse or indicate no match
+REJECT When constraints cannot be satisfied
+possible
+When further conversation is unlikely
+TERMINATE End negotiation (no deal)
+to succeed
+================================================================================
+--- Page 16 ---
+================================================================================
+Added the image
+analysis agent to
+the pipeline
+This
+Watched the
+week’s
+recommended
+agentic AI course
+progress
+Expanded
+evaluation for some
+of the agents
+================================================================================
+--- Page 17 ---
+================================================================================
+Image analysis
+Last week we evaluated three models for the Image analysis agent and decided to go with the
+Florence-2 open source model
+I added this agent into the pipeline
+Current implementation: we now parse the customer’s message to check if it contains a URL
+if we find a URL, we go to that link, download the image and feed it to our model
+We get the result of the type, color and brand of the picture (ex: laptop, black, hp) and we enter
+that into the buyer message that will be sent to the customer
+================================================================================
+--- Page 18 ---
+================================================================================
+Agentic AI course
+Watched the Agentic AI 6 hour course given by
+DeepLearning.AI
+They mostly focused on the main design patters of
+Agentic AI and some evaluation tips
+This helped me verify that the decision that I made
+before were in line with this course’s teachings
+================================================================================
+--- Page 19 ---
+================================================================================
+Expanding the Agents Evaluation
+• The last time, we have agreed on
+evaluation strategies for the agents that
+we have and designed proof of concept
+evaluation scripts with some example
+• I expanded the examples for the
+sentence understanding agent from 20 to
+200: 98% accurate
+• Also expanded the examples for the
+partial DB query generator from 10 to
+200: 92% accurate

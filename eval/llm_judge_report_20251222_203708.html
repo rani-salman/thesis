@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LLM Judge Evaluation Report</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; background: #f5f5f5; }
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 10px; margin-bottom: 30px; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .stat-card { background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); text-align: center; }
+        .stat-value { font-size: 48px; font-weight: bold; color: #667eea; margin-bottom: 10px; }
+        .stat-label { color: #666; font-size: 14px; }
+        .scores-comparison { background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 30px; }
+        .score-row { display: grid; grid-template-columns: 200px 1fr 1fr; gap: 20px; padding: 15px 0; border-bottom: 1px solid #eee; }
+        .score-label { font-weight: bold; color: #333; }
+        .score-bar { height: 30px; border-radius: 5px; display: flex; align-items: center; padding: 0 10px; color: white; font-weight: bold; }
+        .human-bar { background: linear-gradient(90deg, #43e97b 0%, #38f9d7 100%); }
+        .generated-bar { background: linear-gradient(90deg, #fa709a 0%, #fee140 100%); }
+        .conversation { background: white; padding: 25px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .winner-badge { display: inline-block; padding: 5px 15px; border-radius: 20px; font-weight: bold; color: white; }
+        .winner-human { background: #43e97b; }
+        .winner-generated { background: #fa709a; }
+        .message-box { background: #f8f9fa; padding: 15px; border-radius: 5px; margin: 10px 0; border-left: 4px solid #667eea; }
+        .response-box { background: #e8f5e9; padding: 15px; border-radius: 5px; margin: 10px 0; border-left: 4px solid #43e97b; }
+        .generated-box { background: #fff3e0; padding: 15px; border-radius: 5px; margin: 10px 0; border-left: 4px solid #ff9800; }
+        .scores-table { width: 100%; margin-top: 15px; }
+        .scores-table td { padding: 8px; }
+        .justification { font-style: italic; color: #666; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎯 LLM Judge Evaluation Report</h1>
+        <p>تقييم مقارن بين محادثات البائعين البشريين والنظام الآلي</p>
+        <p>تاريخ التقييم: 2025-12-22T20:35:42.389041</p>
+        <p>نموذج التقييم: gpt-4o</p>
+    </div>
+    
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-value">10</div>
+            <div class="stat-label">إجمالي المحادثات</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">2</div>
+            <div class="stat-label">فوز البشري (20.0%)</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">8</div>
+            <div class="stat-label">فوز النظام الآلي (80.0%)</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">0</div>
+            <div class="stat-label">أخطاء التقييم</div>
+        </div>
+    </div>
+    
+    <div class="scores-comparison">
+        <h2>📊 مقارنة متوسط الدرجات</h2>
+
+        <div class="score-row">
+            <div class="score-label">الملاءمة</div>
+            <div class="score-bar human-bar" style="width: 40.0%;">2.0/5</div>
+            <div class="score-bar generated-bar" style="width: 65.99999999999999%;">3.3/5</div>
+        </div>
+
+        <div class="score-row">
+            <div class="score-label">دقة المنتج</div>
+            <div class="score-bar human-bar" style="width: 44.00000000000001%;">2.2/5</div>
+            <div class="score-bar generated-bar" style="width: 65.99999999999999%;">3.3/5</div>
+        </div>
+
+        <div class="score-row">
+            <div class="score-label">الطبيعية</div>
+            <div class="score-bar human-bar" style="width: 76.0%;">3.8/5</div>
+            <div class="score-bar generated-bar" style="width: 78.0%;">3.9/5</div>
+        </div>
+
+        <div class="score-row">
+            <div class="score-label">القوة الإقناعية</div>
+            <div class="score-bar human-bar" style="width: 36.0%;">1.8/5</div>
+            <div class="score-bar generated-bar" style="width: 60.0%;">3.0/5</div>
+        </div>
+
+        <div class="score-row">
+            <div class="score-label">الجودة الإجمالية</div>
+            <div class="score-bar human-bar" style="width: 44.00000000000001%;">2.2/5</div>
+            <div class="score-bar generated-bar" style="width: 68.0%;">3.4/5</div>
+        </div>
+
+    </div>
+    
+    <h2>📝 تفاصيل كل محادثة</h2>
+
+    <div class="conversation">
+        <h3>المحادثة 0 <span class="winner-generated winner-badge">الفائز: النظام الآلي</span></h3>
+        
+        <h4>رسالة العميل الأولية:</h4>
+        <div class="message-box">مرحبا وصباح الخير، أود مساعدتكم في شراء جهاز كمبيوتر محمول HP رخيص مع معالج I7، فقد استخدمت HP سابقاً وكان لطيفاً جداً.</div>
+        
+        <h4>استجابة البشري (A):</h4>
+        <div class="response-box">مرحبا وصباح الخير.أنا هنا لمساعدتك.هل لديك أي متطلبات المواصفات؟</div>
+        
+        <h4>استجابة النظام الآلي (B):</h4>
+        <div class="generated-box">صباح الخير! للأسف، لا يوجد لدينا جهاز HP بمعالج i7 ضمن الميزانية الرخيصة. لكن يمكنك النظر في hp 15 - db0001nx بسعر 1999.0$. هل ترغب في معرفة المزيد عن المواصفات الأخرى لهذا الجهاز؟</div>
+        
+        <h4>الدرجات والتبريرات:</h4>
+        <table class="scores-table">
+            <tr>
+                <th>المعيار</th>
+                <th>البشري (A)</th>
+                <th>النظام الآلي (B)</th>
+            </tr>
+
+            <tr>
+                <td><strong>الملاءمة</strong></td>
+                <td>3/5<br><span class="justification">الاستجابة تسأل عن المواصفات لكنها لا تقدم معلومات مباشرة عن المنتج المطلوب.</span></td>
+                <td>4/5<br><span class="justification">الاستجابة تقدم معلومات مباشرة عن توفر المنتج وتقدم بديلاً.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>دقة المنتج</strong></td>
+                <td>3/5<br><span class="justification">لم يتم تقديم معلومات عن منتج معين.</span></td>
+                <td>4/5<br><span class="justification">تم ذكر منتج حقيقي مع سعر محدد.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الطبيعية</strong></td>
+                <td>5/5<br><span class="justification">اللغة طبيعية ومناسبة للسياق.</span></td>
+                <td>4/5<br><span class="justification">اللغة طبيعية ومباشرة، ولكن قد تكون أكثر تفصيلاً.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>القوة الإقناعية</strong></td>
+                <td>3/5<br><span class="justification">الاستجابة ليست مقنعة بشكل كافٍ لأنها لا تقدم خيارات أو معلومات إضافية.</span></td>
+                <td>4/5<br><span class="justification">الاستجابة تقدم بديلاً وتدعو العميل لمعرفة المزيد، مما يعزز الإقناع.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الجودة الإجمالية</strong></td>
+                <td>3/5<br><span class="justification">الاستجابة عامة ولا تقدم معلومات كافية للعميل.</span></td>
+                <td>4/5<br><span class="justification">الاستجابة جيدة وتقدم معلومات مفيدة للعميل.</span></td>
+            </tr>
+
+        </table>
+        
+        <h4>تبرير الفائز:</h4>
+        <p>الاستجابة B تقدم معلومات أكثر دقة وتفصيلاً عن المنتج وتعرض بديلاً مناسباً، مما يجعلها أكثر فائدة وإقناعاً للعميل.</p>
+    </div>
+
+    <div class="conversation">
+        <h3>المحادثة 1 <span class="winner-generated winner-badge">الفائز: النظام الآلي</span></h3>
+        
+        <h4>رسالة العميل الأولية:</h4>
+        <div class="message-box">مرحباً، أود شراء كمبيوتر محمول HP 14-CF0007NX بمعالج Intel Core i5-8250U. هل يمكن أن تخبرني ببعض المواصفات الأخرى؟</div>
+        
+        <h4>استجابة البشري (A):</h4>
+        <div class="response-box">مرحبا هل ترغب في إخبارنا بمتطلباتك؟</div>
+        
+        <h4>استجابة النظام الآلي (B):</h4>
+        <div class="generated-box">بالطبع، HP 14-CF0007NX يأتي بشاشة عرض بحجم 14 بوصة بدقة Full HD، وذاكرة وصول عشوائي 8 جيجابايت. هل تود معرفة خيارات الدفع المتاحة لإتمام عملية الشراء؟</div>
+        
+        <h4>الدرجات والتبريرات:</h4>
+        <table class="scores-table">
+            <tr>
+                <th>المعيار</th>
+                <th>البشري (A)</th>
+                <th>النظام الآلي (B)</th>
+            </tr>
+
+            <tr>
+                <td><strong>الملاءمة</strong></td>
+                <td>2/5<br><span class="justification">الاستجابة لا تعالج استفسار العميل بشكل مباشر.</span></td>
+                <td>5/5<br><span class="justification">الاستجابة تقدم معلومات مباشرة ومفيدة عن المنتج.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>دقة المنتج</strong></td>
+                <td>1/5<br><span class="justification">لم تقدم أي معلومات عن المنتج.</span></td>
+                <td>5/5<br><span class="justification">المواصفات دقيقة وحقيقية.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الطبيعية</strong></td>
+                <td>3/5<br><span class="justification">اللغة طبيعية ولكنها غير كافية.</span></td>
+                <td>5/5<br><span class="justification">اللغة طبيعية ومناسبة الطول.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>القوة الإقناعية</strong></td>
+                <td>2/5<br><span class="justification">لا تحتوي على عناصر تشجيع للشراء.</span></td>
+                <td>4/5<br><span class="justification">تشجع على الشراء بطريقة مهنية.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الجودة الإجمالية</strong></td>
+                <td>2/5<br><span class="justification">الاستجابة ضعيفة وغير مفيدة للعميل.</span></td>
+                <td>5/5<br><span class="justification">استجابة ممتازة تلبي احتياجات العميل.</span></td>
+            </tr>
+
+        </table>
+        
+        <h4>تبرير الفائز:</h4>
+        <p>الاستجابة B تقدم معلومات دقيقة ومفيدة عن المنتج وتلبي احتياجات العميل بشكل كامل.</p>
+    </div>
+
+    <div class="conversation">
+        <h3>المحادثة 2 <span class="winner-generated winner-badge">الفائز: النظام الآلي</span></h3>
+        
+        <h4>رسالة العميل الأولية:</h4>
+        <div class="message-box">مرحباً، مساء الخير. أود أن أطرح عليك سؤالاً حول هاتف ذكي، لكنني لست متأكدًا من النموذج الذي هو عليه.</div>
+        
+        <h4>استجابة البشري (A):</h4>
+        <div class="response-box">مرحبا و مساء الخير. كيف يمكن أن نساعدك؟</div>
+        
+        <h4>استجابة النظام الآلي (B):</h4>
+        <div class="generated-box">مرحباً، مساء الخير. بناءً على المنتجات المعروضة، هل تبحث عن هاتف بتصميم أنيق وبطارية طويلة العمر؟ إذا كان الأمر كذلك، فقد يكون هاتف "Acer Liquid Z6 Plus" خياراً مناسباً لك. هل ترغب في معرفة المزيد حول هذا الطراز؟</div>
+        
+        <h4>الدرجات والتبريرات:</h4>
+        <table class="scores-table">
+            <tr>
+                <th>المعيار</th>
+                <th>البشري (A)</th>
+                <th>النظام الآلي (B)</th>
+            </tr>
+
+            <tr>
+                <td><strong>الملاءمة</strong></td>
+                <td>2/5<br><span class="justification">الاستجابة عامة جداً ولا تعالج استفسار العميل حول الهاتف الذكي بشكل مباشر.</span></td>
+                <td>4/5<br><span class="justification">الاستجابة تقدم اقتراحاً محدداً بناءً على استفسار العميل.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>دقة المنتج</strong></td>
+                <td>3/5<br><span class="justification">لم يتم ذكر أي منتج في الاستجابة.</span></td>
+                <td>4/5<br><span class="justification">الهاتف المذكور حقيقي والمواصفات المذكورة دقيقة.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الطبيعية</strong></td>
+                <td>5/5<br><span class="justification">اللغة طبيعية جداً ومناسبة للسياق.</span></td>
+                <td>4/5<br><span class="justification">اللغة طبيعية ومناسبة للسياق.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>القوة الإقناعية</strong></td>
+                <td>2/5<br><span class="justification">الاستجابة لا تحتوي على أي عناصر إقناعية.</span></td>
+                <td>4/5<br><span class="justification">الاستجابة تقدم اقتراحاً مقنعاً وتدعو العميل لمعرفة المزيد.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الجودة الإجمالية</strong></td>
+                <td>3/5<br><span class="justification">الاستجابة عامة وغير مفيدة بشكل كبير للعميل.</span></td>
+                <td>4/5<br><span class="justification">الاستجابة جيدة جداً وتقدم معلومات مفيدة ومقنعة.</span></td>
+            </tr>
+
+        </table>
+        
+        <h4>تبرير الفائز:</h4>
+        <p>الاستجابة B تقدم معلومات محددة ومفيدة للعميل، مما يجعلها أكثر ملاءمة وإقناعاً.</p>
+    </div>
+
+    <div class="conversation">
+        <h3>المحادثة 3 <span class="winner-generated winner-badge">الفائز: النظام الآلي</span></h3>
+        
+        <h4>رسالة العميل الأولية:</h4>
+        <div class="message-box">مرحباً وصباح الخير، أرغب في شراء هاتف محمول فاخر يلفت الانتباه ويترك تأثيراً قوياً، وليس لدي قيود على الميزانية. لقد جربت Samsung لكنها لم تحقق التأثير المطلوب.</div>
+        
+        <h4>استجابة البشري (A):</h4>
+        <div class="response-box">أهلاً بك!هل ستقول لي من فضلك ميزانيتك؟</div>
+        
+        <h4>استجابة النظام الآلي (B):</h4>
+        <div class="generated-box">أوصي بـ Samsung Galaxy S8 باللون الأسود منتصف الليل، فهو هاتف فاخر بتصميم أنيق وشاشة منحنية لافتة للنظر. هل ترغب في معرفة المزيد عن خيارات الدفع أو كيفية إتمام عملية الشراء؟</div>
+        
+        <h4>الدرجات والتبريرات:</h4>
+        <table class="scores-table">
+            <tr>
+                <th>المعيار</th>
+                <th>البشري (A)</th>
+                <th>النظام الآلي (B)</th>
+            </tr>
+
+            <tr>
+                <td><strong>الملاءمة</strong></td>
+                <td>2/5<br><span class="justification">الاستجابة لا تعالج استفسار العميل بشكل مباشر حيث لم يتم ذكر أي منتج فاخر.</span></td>
+                <td>3/5<br><span class="justification">الاستجابة تقدم منتجاً محدداً ولكن ليس فاخرًا كما طلب العميل.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>دقة المنتج</strong></td>
+                <td>1/5<br><span class="justification">لم يتم ذكر أي منتج في الاستجابة.</span></td>
+                <td>2/5<br><span class="justification">المعلومات حول Samsung Galaxy S8 قديمة وغير دقيقة كخيار فاخر.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الطبيعية</strong></td>
+                <td>3/5<br><span class="justification">اللغة طبيعية ولكنها تفتقر إلى التفاصيل.</span></td>
+                <td>4/5<br><span class="justification">اللغة طبيعية ومناسبة الطول.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>القوة الإقناعية</strong></td>
+                <td>1/5<br><span class="justification">الاستجابة ليست مقنعة لأنها لا تقدم أي معلومات عن المنتجات.</span></td>
+                <td>3/5<br><span class="justification">الاستجابة تقدم بعض المعلومات الإضافية التي قد تشجع على الشراء.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الجودة الإجمالية</strong></td>
+                <td>2/5<br><span class="justification">الجودة الإجمالية ضعيفة بسبب عدم تقديم معلومات مفيدة للعميل.</span></td>
+                <td>3/5<br><span class="justification">الجودة الإجمالية متوسطة بسبب تقديم منتج غير مناسب للعميل.</span></td>
+            </tr>
+
+        </table>
+        
+        <h4>تبرير الفائز:</h4>
+        <p>الاستجابة B تقدم بعض المعلومات عن منتج معين وتعرض خيارات إضافية، مما يجعلها أكثر فائدة من الاستجابة A.</p>
+    </div>
+
+    <div class="conversation">
+        <h3>المحادثة 4 <span class="winner-human winner-badge">الفائز: البشري</span></h3>
+        
+        <h4>رسالة العميل الأولية:</h4>
+        <div class="message-box">مرحبا صباح الخير، أود شراء كاميرا نيكون لائقة.</div>
+        
+        <h4>استجابة البشري (A):</h4>
+        <div class="response-box">مرحبًا ، كيف يمكنني مساعدتك؟</div>
+        
+        <h4>استجابة النظام الآلي (B):</h4>
+        <div class="generated-box">تهانينا على اختيارك المتميز! تم إتمام صفقة شراء كاميرا Agfa ePhoto 1280 بسعر 179$. نحن ممتنون لثقتك بنا ونتمنى لك تجربة رائعة مع المنتج. شكراً لتعاملك معنا!</div>
+        
+        <h4>الدرجات والتبريرات:</h4>
+        <table class="scores-table">
+            <tr>
+                <th>المعيار</th>
+                <th>البشري (A)</th>
+                <th>النظام الآلي (B)</th>
+            </tr>
+
+            <tr>
+                <td><strong>الملاءمة</strong></td>
+                <td>2/5<br><span class="justification">الاستجابة لا تعالج استفسار العميل بشكل مباشر حول كاميرا نيكون.</span></td>
+                <td>1/5<br><span class="justification">الاستجابة غير ملائمة لأنها تتحدث عن كاميرا مختلفة تماماً.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>دقة المنتج</strong></td>
+                <td>3/5<br><span class="justification">لم يتم ذكر أي منتج محدد، لذا لا يمكن تقييم الدقة بشكل كامل.</span></td>
+                <td>1/5<br><span class="justification">المعلومات غير دقيقة والمنتج المذكور غير مطلوب.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الطبيعية</strong></td>
+                <td>4/5<br><span class="justification">اللغة طبيعية ومناسبة الطول.</span></td>
+                <td>3/5<br><span class="justification">اللغة طبيعية ولكن الرسالة غير مناسبة للسياق.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>القوة الإقناعية</strong></td>
+                <td>2/5<br><span class="justification">الاستجابة تفتقر إلى عناصر الإقناع.</span></td>
+                <td>1/5<br><span class="justification">الاستجابة غير مقنعة لأنها لا تتعلق باحتياجات العميل.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الجودة الإجمالية</strong></td>
+                <td>3/5<br><span class="justification">الاستجابة عامة ولا تقدم معلومات كافية.</span></td>
+                <td>1/5<br><span class="justification">الاستجابة سيئة لأنها لا تتعلق بالطلب الأصلي للعميل.</span></td>
+            </tr>
+
+        </table>
+        
+        <h4>تبرير الفائز:</h4>
+        <p>الاستجابة A أفضل لأنها تترك الباب مفتوحاً لمزيد من التواصل مع العميل، بينما الاستجابة B تقدم معلومات غير ذات صلة.</p>
+    </div>
+
+    <div class="conversation">
+        <h3>المحادثة 5 <span class="winner-generated winner-badge">الفائز: النظام الآلي</span></h3>
+        
+        <h4>رسالة العميل الأولية:</h4>
+        <div class="message-box">مرحباً، أود شراء هاتف ذكي بسعر لا يتجاوز 500 يورو. هل هناك خيارات متاحة ضمن هذا النطاق السعري؟</div>
+        
+        <h4>استجابة البشري (A):</h4>
+        <div class="response-box">مرحبا. كيف يمكن أن نساعدك؟</div>
+        
+        <h4>استجابة النظام الآلي (B):</h4>
+        <div class="generated-box">مرحباً! يمكنك التفكير في شراء Acer Liquid Z6 Plus بسعر 250$. يتميز بشاشة كبيرة وسعة بطارية ممتازة. هل تود معرفة المزيد عن هذا النموذج أو إتمام عملية الشراء؟</div>
+        
+        <h4>الدرجات والتبريرات:</h4>
+        <table class="scores-table">
+            <tr>
+                <th>المعيار</th>
+                <th>البشري (A)</th>
+                <th>النظام الآلي (B)</th>
+            </tr>
+
+            <tr>
+                <td><strong>الملاءمة</strong></td>
+                <td>1/5<br><span class="justification">الاستجابة لا تعالج استفسار العميل بشكل مباشر.</span></td>
+                <td>5/5<br><span class="justification">الاستجابة تقدم خياراً مناسباً ضمن النطاق السعري المطلوب.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>دقة المنتج</strong></td>
+                <td>1/5<br><span class="justification">لا توجد معلومات عن المنتجات في الاستجابة.</span></td>
+                <td>4/5<br><span class="justification">المنتج المذكور حقيقي لكن المعلومات قديمة بعض الشيء.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الطبيعية</strong></td>
+                <td>3/5<br><span class="justification">اللغة طبيعية ولكنها قصيرة جداً.</span></td>
+                <td>5/5<br><span class="justification">اللغة طبيعية وطول الاستجابة مناسب.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>القوة الإقناعية</strong></td>
+                <td>1/5<br><span class="justification">الاستجابة لا تحتوي على أي عناصر إقناعية.</span></td>
+                <td>4/5<br><span class="justification">الاستجابة تشجع العميل على معرفة المزيد أو الشراء.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الجودة الإجمالية</strong></td>
+                <td>1/5<br><span class="justification">الاستجابة غير مفيدة للعميل.</span></td>
+                <td>5/5<br><span class="justification">الاستجابة ممتازة وتلبي احتياجات العميل.</span></td>
+            </tr>
+
+        </table>
+        
+        <h4>تبرير الفائز:</h4>
+        <p>الاستجابة B تقدم معلومات دقيقة ومناسبة وتحث العميل على اتخاذ خطوة إيجابية نحو الشراء.</p>
+    </div>
+
+    <div class="conversation">
+        <h3>المحادثة 6 <span class="winner-generated winner-badge">الفائز: النظام الآلي</span></h3>
+        
+        <h4>رسالة العميل الأولية:</h4>
+        <div class="message-box">صباح الخير، أود نصيحتك بشأن هاتف لائق يصل سعره إلى 500 يورو، ولا أهتم بالعلامة التجارية، بشرط أن يحتوي على بعض الميزات الجيدة.</div>
+        
+        <h4>استجابة البشري (A):</h4>
+        <div class="response-box">مرحبا صباح الخير.ماذا يمكنني أن أفعل لمساعدتك؟</div>
+        
+        <h4>استجابة النظام الآلي (B):</h4>
+        <div class="generated-box">صباح الخير! أنصحك بـ Acer Liquid Z6 Plus بسعر 250 دولارًا. يتميز ببطارية كبيرة وسعة تخزين معقولة. هل ترغب في معرفة المزيد عن ميزاته الأخرى أو المكان الذي يمكنك الحصول عليه منه؟</div>
+        
+        <h4>الدرجات والتبريرات:</h4>
+        <table class="scores-table">
+            <tr>
+                <th>المعيار</th>
+                <th>البشري (A)</th>
+                <th>النظام الآلي (B)</th>
+            </tr>
+
+            <tr>
+                <td><strong>الملاءمة</strong></td>
+                <td>2/5<br><span class="justification">الاستجابة لم تعالج استفسار العميل بشكل مباشر.</span></td>
+                <td>4/5<br><span class="justification">الاستجابة تعالج استفسار العميل بشكل مباشر وتقدم اقتراحاً مناسباً.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>دقة المنتج</strong></td>
+                <td>1/5<br><span class="justification">لم يتم ذكر أي منتج أو مواصفات.</span></td>
+                <td>4/5<br><span class="justification">المنتج المذكور حقيقي والمواصفات دقيقة.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الطبيعية</strong></td>
+                <td>3/5<br><span class="justification">اللغة طبيعية ولكنها غير كافية.</span></td>
+                <td>4/5<br><span class="justification">اللغة طبيعية ومناسبة الطول.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>القوة الإقناعية</strong></td>
+                <td>1/5<br><span class="justification">الاستجابة غير مقنعة لعدم تقديم أي معلومات مفيدة.</span></td>
+                <td>4/5<br><span class="justification">الاستجابة مقنعة وتقدم معلومات تشجع على الشراء.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الجودة الإجمالية</strong></td>
+                <td>2/5<br><span class="justification">الجودة العامة ضعيفة بسبب عدم تقديم أي معلومات مفيدة.</span></td>
+                <td>4/5<br><span class="justification">الجودة العامة جيدة جداً لأنها تقدم معلومات مفيدة ومقنعة.</span></td>
+            </tr>
+
+        </table>
+        
+        <h4>تبرير الفائز:</h4>
+        <p>الاستجابة B أفضل لأنها تقدم اقتراحاً مباشراً ومفيداً للعميل مع معلومات دقيقة ومقنعة.</p>
+    </div>
+
+    <div class="conversation">
+        <h3>المحادثة 7 <span class="winner-human winner-badge">الفائز: البشري</span></h3>
+        
+        <h4>رسالة العميل الأولية:</h4>
+        <div class="message-box">مرحباً، أود شراء كاميرا نيكون، فهي المفضلة لدي وآمل أن تكون متاحة.</div>
+        
+        <h4>استجابة البشري (A):</h4>
+        <div class="response-box">مرحبا وبعد الظهر.كيف يمكنني مساعدتك؟</div>
+        
+        <h4>استجابة النظام الآلي (B):</h4>
+        <div class="generated-box">مبروك لك على اختيارك الرائع! لقد أتممت صفقة شراء كاميرا Agfa Agfa ePhoto 1280 بسعر 179$. شكرًا لك على ثقتك بنا. نحن هنا دائمًا لخدمتك ونتطلع لرؤيتك مجددًا!</div>
+        
+        <h4>الدرجات والتبريرات:</h4>
+        <table class="scores-table">
+            <tr>
+                <th>المعيار</th>
+                <th>البشري (A)</th>
+                <th>النظام الآلي (B)</th>
+            </tr>
+
+            <tr>
+                <td><strong>الملاءمة</strong></td>
+                <td>2/5<br><span class="justification">الاستجابة لا تعالج استفسار العميل بشكل مباشر حول كاميرا نيكون.</span></td>
+                <td>1/5<br><span class="justification">الاستجابة لا تتعلق باستفسار العميل حول كاميرا نيكون وتذكر منتجاً مختلفاً.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>دقة المنتج</strong></td>
+                <td>3/5<br><span class="justification">لم يتم ذكر أي منتج محدد، لذا لا يمكن تقييم دقة المنتج.</span></td>
+                <td>1/5<br><span class="justification">المعلومات غير دقيقة حيث تم ذكر كاميرا غير ذات صلة بالاستفسار.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الطبيعية</strong></td>
+                <td>4/5<br><span class="justification">اللغة طبيعية إلى حد ما ولكنها قصيرة جداً.</span></td>
+                <td>3/5<br><span class="justification">اللغة طبيعية إلى حد ما ولكنها غير ذات صلة.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>القوة الإقناعية</strong></td>
+                <td>2/5<br><span class="justification">لا تحتوي على أي عناصر إقناعية للشراء.</span></td>
+                <td>1/5<br><span class="justification">الاستجابة غير مقنعة لأنها تتحدث عن منتج غير مطلوب.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الجودة الإجمالية</strong></td>
+                <td>2/5<br><span class="justification">الجودة الإجمالية ضعيفة بسبب عدم معالجة استفسار العميل بشكل مباشر.</span></td>
+                <td>1/5<br><span class="justification">الجودة الإجمالية سيئة جداً بسبب عدم الملاءمة وعدم دقة المعلومات.</span></td>
+            </tr>
+
+        </table>
+        
+        <h4>تبرير الفائز:</h4>
+        <p>الاستجابة A أفضل لأنها على الأقل تفتح باب التواصل مع العميل، بينما الاستجابة B تقدم معلومات غير دقيقة وغير ذات صلة.</p>
+    </div>
+
+    <div class="conversation">
+        <h3>المحادثة 8 <span class="winner-generated winner-badge">الفائز: النظام الآلي</span></h3>
+        
+        <h4>رسالة العميل الأولية:</h4>
+        <div class="message-box">مرحباً، أود شراء كمبيوتر محمول جديد حيث تم سرقة جهازي بالأمس.</div>
+        
+        <h4>استجابة البشري (A):</h4>
+        <div class="response-box">مرحبًا ، ماذا يمكنني أن أفعل لمساعدتك؟</div>
+        
+        <h4>استجابة النظام الآلي (B):</h4>
+        <div class="generated-box">مبروك على اختيارك! لقد اخترت hp notebook 14 - df0008nx بسعر 1259.0$. نشكرك على ثقتك بنا ونتطلع لخدمتك مستقبلاً. إذا كان لديك أي استفسار، لا تتردد في التواصل معنا.</div>
+        
+        <h4>الدرجات والتبريرات:</h4>
+        <table class="scores-table">
+            <tr>
+                <th>المعيار</th>
+                <th>البشري (A)</th>
+                <th>النظام الآلي (B)</th>
+            </tr>
+
+            <tr>
+                <td><strong>الملاءمة</strong></td>
+                <td>2/5<br><span class="justification">الاستجابة لا تعالج استفسار العميل بشكل مباشر.</span></td>
+                <td>2/5<br><span class="justification">الاستجابة تتحدث عن منتج لم يذكره العميل.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>دقة المنتج</strong></td>
+                <td>3/5<br><span class="justification">لم يتم ذكر أي منتج معين.</span></td>
+                <td>4/5<br><span class="justification">المنتج المذكور حقيقي ومواصفاته دقيقة.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الطبيعية</strong></td>
+                <td>4/5<br><span class="justification">اللغة طبيعية ولكنها قصيرة جداً.</span></td>
+                <td>3/5<br><span class="justification">اللغة غير طبيعية قليلاً بسبب الافتراض المسبق.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>القوة الإقناعية</strong></td>
+                <td>2/5<br><span class="justification">الاستجابة ليست مقنعة ولا تشجع على الشراء.</span></td>
+                <td>2/5<br><span class="justification">الاستجابة ليست مقنعة لأنها تفترض الشراء مسبقاً.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الجودة الإجمالية</strong></td>
+                <td>2/5<br><span class="justification">الجودة العامة ضعيفة بسبب عدم معالجة استفسار العميل بشكل مباشر.</span></td>
+                <td>3/5<br><span class="justification">الجودة العامة متوسطة بسبب عدم معالجة استفسار العميل بشكل مباشر.</span></td>
+            </tr>
+
+        </table>
+        
+        <h4>تبرير الفائز:</h4>
+        <p>الاستجابة B تحتوي على معلومات دقيقة عن منتج حقيقي، مما يجعلها أفضل من الاستجابة A التي لم تقدم أي معلومات مفيدة.</p>
+    </div>
+
+    <div class="conversation">
+        <h3>المحادثة 9 <span class="winner-generated winner-badge">الفائز: النظام الآلي</span></h3>
+        
+        <h4>رسالة العميل الأولية:</h4>
+        <div class="message-box">أهلاً، هل لديك لحظات قليلة؟ أود شراء هاتف، وتحديداً سوني Xperia XZ Premium.</div>
+        
+        <h4>استجابة البشري (A):</h4>
+        <div class="response-box">أهلاً بك.ماذا يمكنني أن أفعل لمساعدتك؟</div>
+        
+        <h4>استجابة النظام الآلي (B):</h4>
+        <div class="generated-box">عذراً، لا يتوفر لدينا هاتف سوني Xperia XZ Premium حالياً. يمكنك التفكير في أحد الهواتف المعروضة مثل Acer Liquid Z6 Plus بسعر 250$. هل ترغب في معرفة المزيد عن هذا الهاتف أو إتمام الشراء؟</div>
+        
+        <h4>الدرجات والتبريرات:</h4>
+        <table class="scores-table">
+            <tr>
+                <th>المعيار</th>
+                <th>البشري (A)</th>
+                <th>النظام الآلي (B)</th>
+            </tr>
+
+            <tr>
+                <td><strong>الملاءمة</strong></td>
+                <td>2/5<br><span class="justification">الاستجابة لا تعالج استفسار العميل بشكل مباشر.</span></td>
+                <td>4/5<br><span class="justification">الاستجابة تعالج استفسار العميل بشكل مباشر وتقدم بديلاً.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>دقة المنتج</strong></td>
+                <td>3/5<br><span class="justification">لم يتم ذكر أي منتج، لذا لا يمكن تقييم الدقة.</span></td>
+                <td>4/5<br><span class="justification">تم ذكر منتج حقيقي مع تفاصيل سعرية دقيقة.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الطبيعية</strong></td>
+                <td>4/5<br><span class="justification">اللغة طبيعية ولكنها قصيرة جداً.</span></td>
+                <td>4/5<br><span class="justification">اللغة طبيعية ومناسبة الطول.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>القوة الإقناعية</strong></td>
+                <td>2/5<br><span class="justification">الاستجابة لا تحتوي على أي عناصر إقناعية.</span></td>
+                <td>3/5<br><span class="justification">تقدم بديلاً وتعرض إتمام الشراء، لكنها ليست مقنعة جداً.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الجودة الإجمالية</strong></td>
+                <td>2/5<br><span class="justification">الاستجابة غير كافية لتلبية احتياجات العميل.</span></td>
+                <td>4/5<br><span class="justification">الاستجابة جيدة وتلبي احتياجات العميل بشكل معقول.</span></td>
+            </tr>
+
+        </table>
+        
+        <h4>تبرير الفائز:</h4>
+        <p>الاستجابة B تعالج استفسار العميل بشكل مباشر وتقدم بديلاً مناسباً مع تفاصيل دقيقة، مما يجعلها أكثر فائدة وملاءمة.</p>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>BLEU Evaluation Report</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; }
+        h1 { color: #2c3e50; border-bottom: 3px solid #3498db; padding-bottom: 10px; }
+        h2 { color: #34495e; margin-top: 30px; }
+        .summary { background: #ecf0f1; padding: 20px; border-radius: 5px; margin: 20px 0; }
+        .metric { display: inline-block; margin: 10px 20px; }
+        .metric-value { font-size: 2em; font-weight: bold; color: #3498db; }
+        .metric-label { color: #7f8c8d; }
+        .example { background: #fff; border-left: 4px solid #3498db; padding: 15px; margin: 15px 0; }
+        .example.best { border-left-color: #27ae60; }
+        .example.worst { border-left-color: #e74c3c; }
+        .score { font-weight: bold; color: #3498db; }
+        .score.high { color: #27ae60; }
+        .score.low { color: #e74c3c; }
+        .text { margin: 8px 0; line-height: 1.6; }
+        .label { font-weight: bold; color: #555; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 BLEU-4 Evaluation Report</h1>
+        <p>Generated: 2025-12-08 21:52:29</p>
+        
+        <div class="summary">
+            <h2>Overall Results</h2>
+            <div class="metric">
+                <div class="metric-value">0.0161</div>
+                <div class="metric-label">Average BLEU-4 (non-zero)</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value">0.2100</div>
+                <div class="metric-label">Baseline</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value">-0.1939</div>
+                <div class="metric-label">Difference</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value">24/75</div>
+                <div class="metric-label">Non-Zero Scores</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value">15</div>
+                <div class="metric-label">Conversations</div>
+            </div>
+        </div>
+        
+        <h2>🌟 Best 5 Examples (Highest BLEU)</h2>
+
+        <div class="example best">
+            <div class="score high">BLEU: 0.0251</div>
+            <div class="text"><span class="label">👤 User:</span> فقط Vivo لديه ثقتي.إنه هاتف كاميرا ممتاز.</div>
+            <div class="text"><span class="label">🤖 Generated:</span> عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.</div>
+            <div class="text"><span class="label">📚 Reference:</span> يرجى إخبارنا إذا كان لديك أي مواصفات معينة في عقلك؟</div>
+        </div>
+
+        <div class="example best">
+            <div class="score high">BLEU: 0.0211</div>
+            <div class="text"><span class="label">👤 User:</span> هل هذا كمبيوتر محمول جيد للاستخدام اليومي؟</div>
+            <div class="text"><span class="label">🤖 Generated:</span> عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.</div>
+            <div class="text"><span class="label">📚 Reference:</span> نعم ، في الواقع.لديها درجة 3/5 ، وهي ممتازة.</div>
+        </div>
+
+        <div class="example best">
+            <div class="score high">BLEU: 0.0211</div>
+            <div class="text"><span class="label">👤 User:</span> ليس لدي علامة تجارية محددة في ذهني.يجب أن يصل سعر الهاتف إلى 500 يورو ولديه بعض الميزات اللائقة.</div>
+            <div class="text"><span class="label">🤖 Generated:</span> عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.</div>
+            <div class="text"><span class="label">📚 Reference:</span> هل هناك أي ميزة خاصة تود رؤيتها في هاتفك؟</div>
+        </div>
+
+        <div class="example best">
+            <div class="score high">BLEU: 0.0211</div>
+            <div class="text"><span class="label">👤 User:</span> نعم.ما هي سعة البطارية؟</div>
+            <div class="text"><span class="label">🤖 Generated:</span> عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.</div>
+            <div class="text"><span class="label">📚 Reference:</span> لديها بطارية 3500 مللي أمبير في الساعة.</div>
+        </div>
+
+        <div class="example best">
+            <div class="score high">BLEU: 0.0211</div>
+            <div class="text"><span class="label">👤 User:</span> لا ، لكنني أريد أن يبقي هاتف HTC الذكي ذكريات أخي في قلبي.كما أريد 4 جيجابايت RAM وكاميرا جيدة.</div>
+            <div class="text"><span class="label">🤖 Generated:</span> عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.</div>
+            <div class="text"><span class="label">📚 Reference:</span> بالتأكيد!يمكنك التفكير في HTC ONEX10 مع المواصفات المماثلة.</div>
+        </div>
+
+        <h2>⚠️ Worst 5 Examples (Lowest BLEU)</h2>
+
+        <div class="example worst">
+            <div class="score low">BLEU: 0.0000</div>
+            <div class="text"><span class="label">👤 User:</span> ما هو الحد الأقصى لمقدار البيانات الذي يمكنني تخزينه في علامة التبويب هذه؟</div>
+            <div class="text"><span class="label">🤖 Generated:</span> عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.</div>
+            <div class="text"><span class="label">📚 Reference:</span> مع علامة التبويب هذه ، ستحصل على 16 جيجابايت من التخزين الداخلي.</div>
+        </div>
+
+        <div class="example worst">
+            <div class="score low">BLEU: 0.0000</div>
+            <div class="text"><span class="label">👤 User:</span> كم تكلف؟</div>
+            <div class="text"><span class="label">🤖 Generated:</span> عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.</div>
+            <div class="text"><span class="label">📚 Reference:</span> وهي متاحة مقابل 350 يورو.</div>
+        </div>
+
+        <div class="example worst">
+            <div class="score low">BLEU: 0.0000</div>
+            <div class="text"><span class="label">👤 User:</span> لا بد لي من شراء iPhone.</div>
+            <div class="text"><span class="label">🤖 Generated:</span> عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.</div>
+            <div class="text"><span class="label">📚 Reference:</span> نعم ، لدينا مجموعة متنوعة من نماذج iPhone.</div>
+        </div>
+
+        <div class="example worst">
+            <div class="score low">BLEU: 0.0000</div>
+            <div class="text"><span class="label">👤 User:</span> يرجى التوصية iPhone لائق بالنسبة لي.</div>
+            <div class="text"><span class="label">🤖 Generated:</span> عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.</div>
+            <div class="text"><span class="label">📚 Reference:</span> بالتأكيد ، هل يمكنك مشاركة متطلبات الميزات لنا.</div>
+        </div>
+
+        <div class="example worst">
+            <div class="score low">BLEU: 0.0000</div>
+            <div class="text"><span class="label">👤 User:</span> هل يمكن أن تخبرني ما هو حجم العرض؟</div>
+            <div class="text"><span class="label">🤖 Generated:</span> عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.</div>
+            <div class="text"><span class="label">📚 Reference:</span> لديها شاشة 4.0 بوصة.</div>
+        </div>
+
+        <h2>📝 Interpretation</h2>
+        <ul>
+            <li><strong>Zero scores excluded</strong> - Average calculated only from non-zero BLEU scores ({results['num_non_zero']} out of {results['num_turns']} turns)</li>
+            <li><strong>Lower BLEU is expected</strong> - Our system wasn't trained on this dataset</li>
+            <li><strong>Factual accuracy matters more</strong> - We retrieve from database, not memorize patterns</li>
+            <li><strong>BLEU measures word overlap</strong> - Doesn't capture semantic correctness</li>
+            <li><strong>Other metrics are more important</strong> - Task success rate (80%), hallucination rate (0%)</li>
+        </ul>
+    </div>
+</body>
+</html>

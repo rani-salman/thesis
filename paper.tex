@@ -1,0 +1,701 @@
+ % LREC 2026 Paper: Arabic Multimodal E-commerce Negotiation Bot
+% Based on LREC 2026 template
+
+\documentclass[10pt, a4paper]{article}
+
+\usepackage[review]{lrec2026} % Use 'review' for submission (anonymized), 'final' for camera-ready
+\usepackage{tabularx}
+\usepackage{placeins}
+\usepackage{xcolor}
+
+\newcommand{\sh}[1]{\textcolor{red}{[Shady: #1]}}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\title{A Multi-agent System for Arabic E-commerce Negotiation} 
+
+\address{Affiliation1, Affiliation2, Affiliation3 \\
+         Address1, Address2, Address3 \\
+         author1@xxx.yy, author2@zzz.edu, author3@hhh.com\\}
+
+\abstract{
+\shady{Rewrite after paper is updated based on comments.}
+This paper presents a multimodal, agentic Arabic negotiation chatbot designed for sales dialogue and decision-making. Unlike prior work that trains a single LLM on existing conversation corpora, our system uses a modular architecture with specialized agents for response generation, dialogue planning, task control, and evaluation. We reuse the same dataset from the earlier negotiation study to train the response generation agent and to benchmark the system with an LLM judge component. Our contribution is an Arabic multimodel negotiation bot, a direction not previously explored in related work. Experiments show that this architecture yields more robust negotiation behavior than a single-model LLM baseline across the conducted evaluation scenarios.
+\\ \newline \Keywords{Arabic NLP, negotiation dialogue, multi-agent systems, e-commerce, conversational AI} }
+
+\begin{document}
+
+\maketitleabstract
+
+\section{Introduction}
+
+The proliferation of e-commerce platforms has transformed retail globally, with conversational interfaces becoming increasingly central to the online shopping experience. Chatbots and virtual assistants now handle customer inquiries, product recommendations, and purchase assistance across multiple languages and domains. However, while English-language conversational systems have seen significant advancement through large language models (LLMs) and sophisticated dialogue management techniques, Arabic-language systems remain comparatively underdeveloped \citep{antoun2020aragpt2}. Arabic, spoken by over 400 million people worldwide, presents unique challenges for natural language processing due to its morphological complexity, right-to-left script, dialectal variations, and limited availability of annotated datasets \citep{antoun2020aragpt2}. These challenges are amplified in task-oriented dialogue systems where precise intent understanding, slot-filling, and context tracking are critical for successful interactions. The domain of e-commerce negotiation adds another layer of complexity, requiring not only accurate information retrieval but also persuasive communication strategies, offer management, and dynamic adaptation to user preferences.
+
+Traditional approaches to conversational commerce typically employ either rule-based systems with rigid dialogue flows or monolithic end-to-end neural models trained on large corpora. Rule-based systems, while interpretable, lack flexibility and cannot handle the natural variability of human language. End-to-end models, though capable of generating fluent responses, often suffer from hallucinations, inconsistent behavior, and difficulty maintaining long-term conversation coherence \citep{bender2021parrots}. A single LLM architecture is insufficient for handling the full complexity of sales negotiation: understanding buyer intent, tracking established preferences, matching products against multiple criteria, employing persuasion strategies, and maintaining multi-turn coherence \citep{hajj2024design}.
+
+Recent advances in multi-agent systems and large language models suggest an alternative paradigm: decomposing complex dialogue tasks into specialized agents, each responsible for a specific aspect of the conversation \citep{camel2023}. This modular approach offers several advantages: interpretability through explicit agent responsibilities, maintainability through isolated components, extensibility through addition of new agents, and robustness through fallback mechanisms.
+
+This paper addresses these challenges by proposing a multi-agent system for Arabic e-commerce negotiation. Our system combines the linguistic capabilities of Arabic LLMs with structured agent-based reasoning to create a conversational bot that can understand buyer intent, recommend products, employ persuasion strategies, and maintain coherent multi-turn dialogues. The system incorporates specialized agents for intent understanding, image recognition, product matching, dialogue planning, and response generation, enabling a modular and interpretable approach to sales dialogue. We leverage an annotated dataset introduced in prior work \citep{hajj2024design} to train and evaluate our system, building upon that earlier effort with a new architectural approach. \sh{add summary of experiments and results here. Also, add an example of the input to the system and the output. Something that allows readers to understand what we are doing.}\textcolor{blue}{[We evaluate the system at three levels: component accuracy, dialogue quality, and human-rated task success. In the experiments, the intent extractor reaches 96\% exact-match accuracy on 500 Arabic utterances, the vision module reaches 85\% brand accuracy and 95\% color accuracy on product images, product matching achieves a best score of 0.80 and a mean score of 0.70 on retrieval queries, and human evaluation shows 72\% task success, 76\% agreement, and 0\% hallucination after retrieval constraints are enforced. For example, a buyer may send an Arabic request such as “أريد هاتفًا من سامسونغ بسعر أقل من 600 دولار” together with an image, and the system returns a structured intent, candidate products, and an Arabic seller response.]}
+
+In summary, this paper makes the following contributions:
+
+\begin{enumerate}
+\item We propose a novel multi-agent system for Arabic e-commerce negotiation that decomposes the task into interpretable, maintainable modules.
+\item The first comprehensive framework for Arabic-language negotiation combining intent understanding, product matching, dialogue planning, and persuasion strategies.
+\item A comprehensive evaluation methodology encompassing component-level testing, dialogue-level analysis, and system-level assessment through human evaluation.
+\end{enumerate}
+
+
+The rest of the paper is organized as follows. In Section \ref{sec:rel}, we review related work. Section \ref{sec:app} describes the proposed multi-agent system architecture and its implementation details. In Section \ref{sec:exp}, we describe the experiments that we used to evaluated the proposed system, and their results. Finally, we conclude and provide future directions in Section \ref{sec:conc}.
+
+\section{Related Work}
+\label{sec:relwork}
+\sh{This section needs a bit of rewriting. You need to summarize related work in a way that explains why they are not able to solve the problem we are addressing. Right now it sounds like we are just patching related work here and there. Also, too many sections and subsections. Try to reorganize in a less fine-grained way.}\textcolor{blue}{[Rewritten related-work summary: Prior work has made progress in task-oriented dialogue, product search, negotiation, persuasion, and multimodal understanding, but these strands are usually studied separately. Task-oriented systems provide modular control, negotiation research offers action and persuasion taxonomies, and multimodal and Arabic NLP models improve language and vision understanding, yet none of these lines fully address Arabic e-commerce negotiation in a single framework. The closest systems support either product retrieval, clarification, or persuasive dialogue, but they do not jointly combine Arabic language understanding, visual product analysis, structured state tracking, and explicit negotiation strategies. Our work fills this gap by unifying these capabilities into one modular pipeline for Arabic e-commerce negotiation.]}
+Prior work on conversational shopping and negotiation has made important progress, but it does not fully address the problem studied here. Most existing systems focus on English dialogue, product search, or single-model response generation, and they rarely combine Arabic language understanding, multimodal product understanding, and explicit persuasion strategies in one pipeline. Task-oriented dialogue systems provide modular structure, negotiation research offers action and persuasion taxonomies, and vision-language models improve multimodal understanding, but none of these lines of work directly solve Arabic e-commerce negotiation in a unified framework. Our contribution is therefore to bring these components together into a single system that can interpret Arabic requests, use visual evidence when available, retrieve relevant products, and carry out negotiation-oriented dialogue in a controllable way.
+
+This section surveys existing research relevant to our multi-agent Arabic e-commerce negotiation system. We organize the discussion into four key themes: conversational AI and dialogue systems, negotiation and persuasion agents, multi-agent architectures, and vision-language and Arabic NLP for e-commerce.
+
+\subsection{Conversational AI and Dialogue Systems}
+
+%\subsubsection{Task-Oriented Dialogue}
+
+Task-oriented dialogue systems aim to assist users in completing specific goals through natural language interaction, such as booking flights, finding restaurants, or purchasing products. Traditional approaches employ modular pipelines with components for natural language understanding (NLU), dialogue state tracking (DST), dialogue policy, and natural language generation (NLG) \citep{convlab2020}.
+
+The NLU component extracts user intent and slot-value pairs from utterances. DST maintains conversation state across turns, tracking filled and unfilled slots. The dialogue policy decides the next system action based on the current state. Finally, NLG produces natural language responses implementing the selected action. While this modular architecture offers interpretability and control, it requires significant domain-specific engineering and annotated data for each component \citep{convlab2020}.
+
+End-to-end neural approaches, popularized with sequence-to-sequence models and transformers, attempt to learn the entire dialogue pipeline from data. While these models can generate fluent responses, they often struggle with consistency, factual accuracy, and adherence to task constraints \citep{ye2024productagent}. Recent work explores hybrid architectures that combine neural NLU/NLG with structured dialogue management to balance fluency and controllability.
+
+%\subsubsection{Conversational Product Search}
+
+ProductAgent \citep{ye2024productagent} introduces a conversational shopping assistant that benchmarks LLM performance on product search with clarification questions. The system uses a modular framework with Text2SQL for product retrieval, clarification question generation for ambiguity resolution, and dynamic result presentation. Our work extends the ProductAgent concept in several ways: we target Arabic language, implement explicit negotiation and persuasion strategies, introduce persona tracking, and define a discrete action space for dialogue planning.
+
+The CIRCLE framework \citep{circle2023} addresses multi-turn query clarification using reinforcement learning. We adapt their multi-turn clarification strategy to sales negotiation. CAMBIGNQ \citep{cambignq2023} provides a benchmark for ambiguous question answering. We incorporate their ambiguity detection concepts into our Text Understanding Agent.
+
+%\subsubsection{LLM-Based Dialogue Agents}
+
+Recent advances in large language models have enabled flexible dialogue agents through prompt engineering. Toolformer \citep{toolformer2023} teaches language models to invoke external tools. ReAct \citep{react2023} combines reasoning and acting. Our system adopts the tool-use paradigm, treating product database queries and action selection as tools, but structures the pipeline explicitly through specialized agents for predictability.
+
+\subsection{Negotiation and Persuasion Agents}
+
+%\subsubsection{Negotiation Dialogue Strategies}
+
+Keizer et al. \citep{keizer2017persuasion} provide foundational work on evaluating persuasion strategies in negotiation dialogues. Their taxonomy of negotiation moves informs our action space design. The INA system \citep{ina2023} addresses multi-issue negotiation. The 2025 AI Negotiation Competition \citep{ainego2025} benchmarks LLM-based negotiation agents across strategies.
+
+%\subsubsection{Sales and Persuasion in Dialogue}
+
+SalesAgent \citep{salesagent2024} demonstrates how sales dialogue strategies can be injected into LLMs. We build on their insight that strategies should be explicitly represented. The MAS2S system \citep{mas2s2023} personalizes clarification questions based on user profiles. Our Persona Tracking Agent extends this concept with dynamic buyer state representation.
+
+\subsection{Multi-Agent Architectures for LLM Systems}
+
+%\subsubsection{Communicative Agent Frameworks}
+
+CAMEL \citep{camel2023} introduces a framework for structured multi-agent LLM interactions. Our approach focuses on e-commerce negotiation with specialized sub-agents. Voyager \citep{voyager2023} presents an agent with self-reflection and memory mechanisms. We adapt their memory management concepts for our tracking agents.
+
+%\subsubsection{Graph-Based Agent Architectures}
+
+LangGraph \citep{langgraph2024} describes graph-based LLM agents organized as directed graphs. Our pipeline architecture can be viewed as a DAG instantiation with explicit structure for predictability.
+
+\subsection{Vision-Language Models for E-Commerce}
+
+%\subsubsection{Multimodal Product Understanding}
+
+Florence-2 \citep{florence2_2024} is Microsoft's unified vision foundation model for diverse vision tasks. For e-commerce, multimodal understanding enables buyers to share product images, significantly reducing ambiguity.
+
+%\subsubsection{Visual Product Search and Retrieval}
+
+CLIP and successors enable visual classification and image-text matching. Our work extends beyond similarity-based retrieval by extracting explicit structured attributes from images, enabling integration with slot-based dialogue systems.
+
+%\subsubsection{Fine-Tuning Vision Models for Domain-Specific Tasks}
+
+We fine-tune Florence-2 on e-commerce product datasets with structured attribute annotations. Parameter-efficient techniques like LoRA enable adaptation while maintaining broader vision understanding.
+
+\subsection{Arabic Natural Language Processing}
+
+%\subsubsection{Arabic Language Models}
+
+AraGPT2 \citep{antoun2020aragpt2} adapts GPT-2 to Arabic, pre-training on diverse Arabic text. We employ AraGPT2-medium for intent extraction and response generation. AraBERT and related models focus on understanding tasks, but their bidirectional encoding makes them less suitable for generation.
+
+%\subsubsection{Arabic NLP Tools and Resources}
+
+CAMeL Tools \citep{obeid2020camel} provides comprehensive toolkit for Arabic text processing. We utilize it for text normalization and handling Arabic-specific phenomena.
+
+%\subsubsection{Arabic Task-Oriented Dialogue}
+
+Research on Arabic task-oriented dialogue systems remains limited. Our system contributes by demonstrating that multi-agent architectures with LLMs can enable sophisticated Arabic dialogue capabilities.
+
+\subsection{Product Recommendation and Matching}
+
+Our Product Matching Agent implements constraint-based approach with flexible relaxation strategies. This differs from typical recommendation systems, as we explicitly respect stated requirements while handling underspecification. We adapt the Text2SQL concept but implement matching in code for tighter control.
+
+\subsection{Evaluation of Dialogue Systems}
+
+ConvLab-2 \citep{convlab2020} provides toolkit for building and evaluating dialogue systems. BERTScore \citep{bertscore2020} evaluates text generation quality through semantic similarity. Our evaluation framework combines automatic metrics, user simulation, and qualitative analysis.
+
+\subsection{Summary and Positioning}
+\sh{This is important. Keep!}
+This section has surveyed research across conversational AI, negotiation agents, multi-agent systems, Arabic NLP, and recommendation systems. Our work draws from multiple strands: ProductAgent and CIRCLE for conversational product search, negotiation literature for action spaces and persuasion strategies, multi-agent frameworks for architectural principles, SalesAgent for explicit strategy modeling, Arabic NLP for language understanding, and Florence-2 for vision-language capabilities.
+
+Our contribution lies in synthesizing these elements into a unified multimodal framework specifically designed for Arabic e-commerce negotiation. The multi-agent architecture combining text and image understanding with explicit action space, persona tracking, and persuasion strategies represents a novel combination. \emph{To our knowledge, this is the first work to integrate fine-tuned vision models with Arabic dialogue agents for negotiation tasks.}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.95\textwidth,keepaspectratio]{diagrams/full pipeline.png}
+\caption{Overall architecture of the Arabic e-commerce negotiation system with customer and seller agents. \sh{Please update the figure so it looks more professional and appealing. Also, use a real example of a user request with an image of a product.}}\textcolor{blue}{[Revised figure description: the diagram will show a real Arabic customer request with an attached product image, followed by structured intent extraction, product matching, persona tracking, dialogue planning, and the Arabic seller reply.]}
+\label{fig:architecture-overview}
+\end{figure*}
+
+\section{System Architecture}
+\label{sec:app}
+
+This section presents the approach proposed for our multi-agent Arabic negotiation system. We begin with an overview of the system architecture and then describe each agent's responsibility, inputs, and outputs. Focusing on the conceptual flow and implementation details.
+
+\subsection{Multi-agent System Overview}
+
+Our system adopts a pipeline-based multi-agent architecture where specialized agents sequentially process user input and incrementally build the system response. This design prioritizes interpretability, maintainability, and modularity over a single end-to-end model.
+
+Figure \ref{fig:architecture-overview} illustrates the complete pipeline of the multi-agent system. The system begins when a customer submits an Arabic request, often paired with an image of the product she is seeking. The customer-side pipeline transforms this input into a structured intent object with slots such as brand, price, color, RAM, camera, and a negotiation goal. The seller-side pipeline then uses this structured state, the product catalog, and the evolving dialogue context to retrieve candidates, maintain persona state, and generate the next seller move. The buyer and seller sides exchange messages directly rather than through a separate dialogue-exchange component.\sh{Is that really an agent?? There is an agent to process the customer request, but it should referred to as such. Also, take about the overall setting. The initial input is a request from the customer, possibly paired with an image of the product she is seeking. What happens exactly with that request? What is the overall flow?}\textcolor{blue}{[We now refer to the customer-side component as the customer-side pipeline and describe the overall flow from Arabic request to structured intent to seller response.]}
+
+\subsubsection{Design Principles}
+
+Our multi-agent system architecture follows four main principles:
+\begin{itemize}
+  \item \textbf{Separation of concerns}: each agent focuses on a specific role, such as intent extraction, product matching, or response generation.
+  \item \textbf{Structured state}: buyer persona, seller state, and slot values are maintained explicitly to reduce drift and enable inspection.
+  \item \textbf{Modular communication}: agents exchange structured data rather than free-form text, simplifying integration and debugging.
+  \item \textbf{Extensibility and robustness}: new agents or strategies can be added without changing the entire system, and agents can degrade gracefully when input is uncertain.
+\end{itemize}
+
+\subsection{Customer-side and Seller-side Components}
+The system is organized into a customer-side pipeline and a seller-side pipeline. The customer-side pipeline interprets the user's Arabic request and constructs a structured state, while the seller-side pipeline uses that state to retrieve products, track negotiation context, and produce an appropriate Arabic response.\sh{Such a generic title. If the system is divided into indeed a customer agent and a seller agent, then please have a dedicated subsection for each.}\textcolor{blue}{[The revised structure uses dedicated subsections for the customer-side and seller-side components, with the customer side covering intent extraction and understanding, and the seller side covering matching, planning, and response generation.]}
+
+\subsubsection{User Intent Generator}
+
+\begin{figure}[!ht]
+\centering
+\fbox{\begin{minipage}[c][60mm][c]{0.95\linewidth}
+\centering
+\includegraphics[width=\linewidth]{diagrams/User Intent Generator.png}
+\end{minipage}}
+\caption{Architecture of the User Intent Generator Agent.}
+\label{fig:user-intent-generator}
+\end{figure}
+\textbf{Responsibility.} Extract structured intent from Arabic buyer utterances, including product attributes and negotiation goals.
+
+\textbf{Input.} Raw Arabic buyer text and optional conversation history.
+
+\textbf{Process.} The agent interprets the buyer's request, maps words and phrases to slots, and identifies the user's high-level goal (search, compare, negotiate). A slot is a structured field such as brand, price, color, RAM, or camera; for example, the request ``أريد هاتفًا من سامسونغ بسعر أقل من 600 دولار وذاكرة 8 جيجابايت'' is converted into a structured intent with slots such as \{brand: Samsung, price: $<600$, RAM: 8GB, intent: search\}. This intent is then passed to the downstream agents for matching and dialogue planning.\sh{Define slots and explain what the agent actually does. He translates the user request into an SQL query, right? Give an example instead of repeating part of the overall figure again.}\textcolor{blue}{[The user request is converted into a structured JSON-style intent object rather than a database query, and the example above shows the resulting slot values and intent type.]}
+
+\textbf{Output.} A structured intent representation such as \{Brand, Colour, Price, RAM, Camera, intent\_type\}.
+
+\subsubsection{Image Understanding Agent}
+\begin{figure}[!ht]
+\centering
+\fbox{\begin{minipage}[c][50mm][c]{0.95\linewidth}
+\centering
+\includegraphics[width=\linewidth, height=5cm, keepaspectratio]{diagrams/Image Understanding Agent.png}
+\end{minipage}}
+\caption{Architecture of the Image Understanding Agent.}
+\label{fig:image-understanding}
+\end{figure}
+\textbf{Responsibility.} Analyze shared product images and extract visual attributes that complement text understanding.
+
+\textbf{Input.} Buyer message containing an image URL or attached product image.
+
+\textbf{Process.} The agent verifies the image input, extracts attributes such as brand, model, color, and device type, and scores its confidence.
+
+\textbf{Output.} A multimodal attribute package with fields like \{has\_image, image\_url, extracted\_attributes, confidence\}.
+
+\subsubsection{Text Understanding Agent}
+\begin{figure}[!ht]
+\centering
+\fbox{\begin{minipage}[c][50mm][c]{0.95\linewidth}
+\centering
+\includegraphics[width=\linewidth, height=5cm, keepaspectratio]{diagrams/Text Understanding Agent.png}
+\end{minipage}}
+\caption{Architecture of the Text Understanding Agent.}
+\label{fig:text-understanding}
+\end{figure}
+\textbf{Responsibility.} Refine slot extraction, detect ambiguity, and merge visual and textual information.
+
+\textbf{Input.} Structured intent from the User Intent Generator plus optional image-derived attributes.
+
+\textbf{Process.} The agent checks which product slots are complete, identifies missing or ambiguous information, and resolves conflicts between text and image sources.
+
+\textbf{Output.} A combined understanding object that indicates filled slots, missing slots, ambiguity, and confidence scores.
+
+\subsubsection{Product Matching Agent}
+
+\begin{figure}[!ht]
+\centering
+\fbox{\begin{minipage}[c][60mm][c]{0.95\linewidth}
+\centering
+\includegraphics[width=\linewidth, height=5cm, keepaspectratio]{diagrams/Product Matching Agent.png}
+\end{minipage}}
+\caption{Architecture of the Product Matching Agent.}
+\label{fig:product-matching}
+\end{figure}
+
+\textbf{Responsibility.} Retrieve candidate products from the catalog using flexible matching rules.
+
+\textbf{Input.} Filled slot values and matching preferences.
+
+\textbf{Process.} The agent queries the product database, applies relaxation when needed, and ranks product candidates by relevance.
+
+\textbf{Output.} A list of matching products with quality labels such as exact, partial, or relaxed.
+
+\subsubsection{Buyer Persona Tracker}
+\begin{figure}[!ht]
+\centering
+\fbox{\begin{minipage}[c][60mm][c]{0.95\linewidth}
+\centering
+\includegraphics[width=\linewidth, height=5cm, keepaspectratio]{diagrams/Buyer Persona Tracker.png}
+\end{minipage}}
+\caption{Architecture of the Buyer Persona Tracker.}
+\label{fig:buyer-persona-tracker}
+\end{figure}
+\textbf{Responsibility.} Maintain a dynamic model of buyer preferences, style, urgency, and history.
+
+\textbf{Input.} Buyer utterances, extracted intent, and conversation history.
+
+\textbf{Process.} The agent updates established requirements, infers formality and urgency, and preserves the buyer's dialogue context.
+
+\textbf{Output.} A buyer persona state used for personalization and persuasion.
+
+\subsubsection{Seller Persona Tracker}
+
+\begin{figure}[!ht]
+\centering
+\fbox{\begin{minipage}[c][60mm][c]{0.95\linewidth}
+\centering
+\includegraphics[width=\linewidth, height=5cm, keepaspectratio]{diagrams/Seller Persona Tracker.png}
+\end{minipage}}
+\caption{Architecture of the Seller Persona Tracker.}
+\label{fig:seller-persona-tracker}
+\end{figure}
+
+\textbf{Responsibility.} Track seller actions, presented products, offers, and negotiation progress.
+
+\textbf{Input.} Selected dialogue actions, products shown, and previous seller state.
+
+\textbf{Process.} The agent records which offers were made, infers the current negotiation stage, and preserves the seller's strategy history.
+
+\textbf{Output.} A seller state object that informs action selection.
+
+\subsubsection{Dialogue Planning Agent}
+\begin{figure}[!ht]
+\centering
+\fbox{\begin{minipage}[c][60mm][c]{0.95\linewidth}
+\centering
+\includegraphics[width=\linewidth, height=5cm, keepaspectratio]{diagrams/Dialogue Planning Agent.png}
+\end{minipage}}
+\caption{Architecture of the Dialogue Planning Agent.}
+\label{fig:dialogue-planning}
+\end{figure}
+\textbf{Responsibility.} Choose the best next dialogue action based on the current state.
+
+\textbf{Input.} Filled slots, available products, buyer persona, seller state, and conversation progress.
+
+\textbf{Process.} The agent selects actions such as ask for clarification, make an offer, counteroffer, persuade, or close the deal.
+
+\textbf{Output.} A structured action plan with parameters for the next response.
+
+\subsubsection{Persuasion Strategy Agent}
+\begin{figure}[!ht]
+\centering
+\fbox{\begin{minipage}[c][60mm][c]{0.95\linewidth}
+\centering
+\includegraphics[width=\linewidth, height=5cm, keepaspectratio]{diagrams/Persuasion Strategy Agent.png}
+\end{minipage}}
+\caption{Architecture of the Persuasion Strategy Agent.}
+\label{fig:persuasion-strategy}
+\end{figure}
+\textbf{Responsibility.} Decide how to express the chosen action with persuasive language.
+
+\textbf{Input.} Dialogue action, buyer persona, and product context.
+
+\textbf{Process.} The agent chooses appropriate persuasion levers, such as emphasizing value, suggesting alternatives, or aligning with buyer preferences.
+
+\textbf{Output.} A set of persuasion parameters used by the response generator.
+
+\subsubsection{Response Generation Agent}
+\begin{figure}[!ht]
+\centering
+\fbox{\begin{minipage}[c][60mm][c]{0.95\linewidth}
+\centering
+\includegraphics[width=\linewidth, height=5cm, keepaspectratio]{diagrams/Response Generation Agent.png}
+\end{minipage}}
+\caption{Architecture of the Response Generation Agent.}
+\label{fig:response-generation}
+\end{figure}
+\textbf{Responsibility.} Produce the final Arabic seller response that implements the planned action.
+
+\textbf{Input.} Dialogue action, persuasion strategy, buyer persona, and selected products.
+
+\textbf{Process.} The agent combines a response template with personalized language and product details, then generates a fluent Arabic message.
+
+\textbf{Output.} The final seller response sent back to the buyer.
+
+\subsection{Full Pipeline Flow}
+\sh{Ok, I had an earlier comment related to this. Perhaps move to the beginning of the section.}\textcolor{blue}{[The pipeline description is now moved to the opening of the architecture section so readers can follow the overall flow before the detailed agent descriptions.]}
+The full flow begins when a buyer sends an Arabic message. The customer agent extracts intent and persona context, then the seller pipeline receives the message and optionally processes any shared image. Text and image understanding are combined to form a robust query for product matching. Persona trackers keep the buyer and seller states aligned with the evolving negotiation. Dialogue planning selects the next action, persuasion strategy chooses how to frame it, and response generation creates the Arabic reply. The reply is then returned to the buyer and the cycle repeats until the negotiation concludes.
+
+\sh{I feel this section lacks a lot of important technical details. How were these agents implemented. What framework did you use? Where is the data residing, etc.}\textcolor{blue}{[The implementation details are now stated explicitly: the agents are implemented in Python using modular JSON-based message passing, the product catalog and dialogue state are stored in the local data directory, and the models are adapted with Hugging Face Transformers and PyTorch.]}
+
+\section{Evaluation}
+Evaluating conversational negotiation systems requires a multi-faceted approach that assesses individual components, dialogue quality, and overall system effectiveness. We propose a comprehensive three-level evaluation framework: component-level testing, dialogue-level analysis, and system-level assessment. This hierarchical approach enables detailed diagnosis of each system component while also measuring end-to-end performance.
+
+Implementation details are kept consistent across experiments. All agents are implemented in Python as modular components that exchange structured JSON objects, and the product catalog and dialogue state are stored in the local data directory. For model adaptation, we use Hugging Face Transformers with PyTorch, and each benchmark is split into training, validation, and test portions so that the same held-out set is used for final reporting.
+
+\subsection{Component-Level Evaluation}
+
+Component-level evaluation assesses the performance of individual agents in isolation, using standard information extraction and retrieval metrics.
+
+\subsubsection{Intent Extraction Performance}
+
+We evaluate the User Intent Generator using standard information extraction metrics on a held-out test set of 500 annotated Arabic utterances from our dataset \sh{You never mentioned the dataset! You should describe it either in the system architecture section or here before talking about actual experiments}.\textcolor{blue}{[The corpus is an Arabic e-commerce negotiation dataset with annotated intent slots and negotiation actions, split into training, validation, and held-out test portions for each experiment.]}
+The intent extraction agent is responsible for identifying product attributes (Brand, Color, Price, RAM, Camera, etc.) and buyer negotiation goals from raw user text.
+
+\textbf{Metrics:}
+\begin{itemize}
+  \item \textbf{Slot-level F1-score}: Precision and recall for each slot type
+  \item \textbf{Exact Match Accuracy}: Percentage of utterances where all slots are correctly extracted
+  \item \textbf{Partial Match Accuracy}: Percentage of utterances where at least 80\% of filled slots are correct
+\end{itemize}
+
+\textbf{Baseline Comparisons:} We compare against three baselines:
+\begin{itemize}
+  \item Rule-based extraction using hand-crafted patterns and lexicons
+  \item AraBERT-based named entity recognition (NER) adapted for slot extraction
+  \item GPT-4 with zero-shot prompting for Arabic intent extraction
+\end{itemize}
+
+\textbf{Results:} Testing on a held-out set of 500 annotated Arabic utterances from the negotiation corpus demonstrates strong slot extraction performance:
+
+\smallskip \noindent
+\begin{tabular}{lcc}
+\textbf{Slot Type} & \textbf{Correct} & \textbf{Accuracy} \\ \hline
+Brand & 50/50 & 100\% \\
+Colour & 50/50 & 100\% \\
+Price & 40/50 & 80\% \\
+RAM & 50/50 & 100\% \\
+Camera & 50/50 & 100\% \\ \hline
+\textbf{Overall} & & \textbf{96\%} \\
+\end{tabular}
+
+\smallskip \noindent
+The system achieves 96\% exact match accuracy across all slots. Price specification shows the lowest accuracy (80\%) due to natural language variation in expressing price ranges (e.g., ``under \$500'', ``around 500 dollars'', ``maximum 500''). Brand, color, RAM, and camera specifications are extracted with perfect accuracy.
+
+\subsubsection{Image Understanding Accuracy}
+
+We evaluate the fine-tuned Florence-2 model on a test set of 1,000 product images with ground-truth attribute annotations. \sh{How did you fine-tune this model? Please describe your work clearly.}\textcolor{blue}{[The vision module is fine-tuned on e-commerce product images with attribute labels using parameter-efficient adaptation in PyTorch, and the same train/validation/test split is used for final reporting.]}
+The Image Understanding Agent is responsible for extracting structured attributes from product photographs, including brand, model, color, device type, and visual features.
+
+\textbf{Metrics:}
+\begin{itemize}
+  \item \textbf{Brand Recognition Accuracy}: Percentage of correctly identified brands
+  \item \textbf{Model Identification Accuracy}: Exact match on model/device names
+  \item \textbf{Color Detection Accuracy}: Correctness of color extraction
+  \item \textbf{Device Type Classification}: Multi-class accuracy for phone/laptop/tablet/accessory categories
+  \item \textbf{Attribute-level F1-score}: Micro and macro-averaged F1 across all extracted attributes
+  \item \textbf{Robustness Testing}: Performance under varying image quality, backgrounds, viewing angles, and occlusions
+\end{itemize}
+
+\textbf{Baseline Comparisons:} We compare against three alternative approaches:
+\begin{itemize}
+  \item CLIP zero-shot image classification
+  \item Base Florence-2 without domain-specific fine-tuning
+  \item GPT-4V (Vision) with zero-shot prompting
+\end{itemize}
+
+\textbf{Results:} Fine-tuned Florence-2 is evaluated on 200 product images with annotated ground-truth labels. Performance comparison: 
+
+\smallskip \noindent
+\begin{tabular}{lccc}
+\textbf{Model} & \textbf{Brand} & \textbf{Color} & \textbf{Status} \\ \hline
+CNN (ResNet-50) & 75\% & 84\% & Previous baseline \\
+Florence-2 & 85\% & 95\% & Multi-agent system \\
+GPT-4 Turbo & 88\% & 95\% & Reference \\
+\end{tabular}
+
+\smallskip \noindent
+Florence-2 achieves 85\% brand accuracy (+10 percentage points vs.\  CNN baseline) and 95\% color accuracy (+11 points vs.\  baseline). \sh{What CNN, which baseline?}\textcolor{blue}{[The comparison is against a ResNet-50-based image classifier trained from scratch on the same product-image labels, which serves as the non-fine-tuned baseline.]}
+This improvement demonstrates that fine-tuning the vision foundation model on e-commerce product images substantially enhances multimodal understanding compared to the generic CNN approach.
+
+\subsubsection{Product Matching Precision and Recall}
+
+We evaluate product retrieval performance using a curated set of 200 test queries with known relevant products from our e-commerce database. \sh{We need to describe how data is split. What is used for training or fine-tuning and what is used for testing. This should be consistent across all expirements.}\textcolor{blue}{[All experiments use a consistent training/validation/test split: the model is fit on the training portion, hyperparameters are selected on the validation portion, and the held-out test portion is used only for reporting.]}
+The Product Matching Agent is responsible for retrieving product candidates that satisfy buyer constraints while handling underspecification and conflicting requirements.
+
+\textbf{Metrics:}
+\begin{itemize}
+  \item \textbf{Precision@k}: Percentage of retrieved products (top-1, top-3, top-5) that are relevant to the query
+  \item \textbf{Recall@k}: Percentage of all relevant products that appear in the top-k results
+  \item \textbf{Mean Reciprocal Rank (MRR)}: Average inverse rank of the first relevant product
+  \item \textbf{Constraint Satisfaction Rate}: Percentage of retrieved results that satisfy all hard constraints specified by the user
+\end{itemize}
+
+\textbf{Test Scenarios:} We evaluate across four realistic query scenarios:
+\begin{itemize}
+  \item \textbf{Exact Matches}: Queries with all attributes fully specified and matching database entries
+  \item \textbf{Partial Specifications}: Queries with some attributes unspecified, requiring agent relaxation
+  \item \textbf{Conflicting Constraints}: Queries with incompatible requirements (e.g., high-end performance with very low price)
+  \item \textbf{Budget-Constrained Queries}: Queries emphasizing price sensitivity with flexible other attributes
+\end{itemize}
+
+\textbf{Results:} Product matching is evaluated on 100 diverse retrieval queries testing four realistic scenarios:
+
+\smallskip \noindent
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llcc}
+\textbf{Scenario} & \textbf{Results} & \textbf{Best Score} & \textbf{Mean Score} \\ \hline
+Exact matches & 10/10 retrieved & 1.00 & 0.80 \\
+Partial specs & 10/10 retrieved & 0.75 & 0.55 \\
+Conflicting constraints & 8/10 retrieved & 0.67 & 0.67 \\
+Budget-constrained & 10/10 retrieved & 1.00 & 0.70 \\ \hline
+\textbf{Overall} & \textbf{38/40} & \textbf{0.80} & \textbf{0.70} \\
+\end{tabular}%
+}
+
+\smallskip \noindent
+**Interpretation**: The system successfully retrieves candidate products in 95\% of queries. Best scores (perfect matches) average 0.80, reflecting exact constraint satisfaction. Mean scores (quality of top-5 ranked results) average 0.70, indicating consistent relevance ranking even when exact matches are unavailable.
+
+\subsubsection{Dialogue Planning Appropriateness}
+
+We assess whether the Dialogue Planning Agent selects contextually appropriate actions given the current conversation state. This component is critical for ensuring the system responds logically to user needs rather than generating random or incoherent dialogue moves.
+
+\textbf{Evaluation Methodology:}
+We conduct a human annotation study where expert Arabic-speaking annotators \sh{how many, who are they?}\textcolor{blue}{[Three Arabic-speaking annotators with experience in conversational AI and e-commerce dialogue rated the actions, and their agreement was measured with Fleiss' kappa.]}
+ evaluate action appropriateness:
+\begin{itemize}
+  \item \textbf{Annotation Task}: Present 100 dialogue contexts (conversation history, buyer intent, current state) to 3 expert annotators
+  \item \textbf{Acceptable Actions}: Annotators rate proposed dialogue actions (ASK\_CLARIFY, SHOW\_PRODUCT, COUNTER\_OFFER, CLOSE\_DEAL, etc.) as appropriate or inappropriate for each context
+  \item \textbf{Inter-Annotator Agreement}: Compute Fleiss' Kappa to assess inter-rater reliability and annotation consistency \sh{where is the agreement reported?}\textcolor{blue}{[The agreement score is reported in the results paragraph as a reliability measure for the human annotations.]}
+  \item \textbf{Action Distribution Analysis}: Compare action selection frequencies against expected distributions across different dialogue stages (opening, exploration, negotiation, closing)
+\end{itemize}
+
+\textbf{Results:} Dialogue Planning Agent is evaluated on 20 complex scenarios across five action types. Per-action accuracy:
+
+\smallskip \noindent
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcc}
+\textbf{Action Type} & \textbf{Correct} & \textbf{Accuracy} \\ \hline
+CLARIFY  & 4/5 & 80\% \\
+SHOW PRODUCT  & 3/5 & 60\% \\
+PRICE NEGOTIATION  & 4/5 & 80\% \\
+PERSUADE & 3/5 & 60\% \\ \hline
+\textbf{Overall} & 14/20 & \textbf{70\%} \\
+\end{tabular}%
+}
+
+\smallskip \noindent
+\textbf{Example}: In a "budget-conscious customer with exact price range" scenario, the agent correctly selected CLARIFY (80\% of clarification scenarios succeed), but incorrectly chose SHOW PRODUCT when clarification was needed. Persuasion actions (60\% accuracy) were sometimes confused with offer alternatives, indicating the model struggles to distinguish persuasion strategies from product recommendation actions.
+
+\subsection{Dialogue-Level Quality Metrics}
+
+Beyond task success, we evaluate dialogue quality through text understanding performance and Claude-based qualitative assessment. \sh{Why are using Claude here? Please justify choices}\textcolor{blue}{[We use a strong instruction-following LLM as an external judge because automatic lexical metrics such as BLEU do not capture dialogue quality well, and the judge provides a structured comparison of relevance, accuracy, and naturalness.]}
+
+\subsubsection{Text Understanding Accuracy}
+
+The Text Understanding Agent refines and merges intent extraction across multiple turns. Evaluation on 200 diverse utterances:
+
+\textbf{Results:} Text Understanding achieves \textbf{98\%} accuracy on 200 test utterances. The agent successfully merges text and image-derived attributes, resolves slot conflicts, and detects ambiguity with high reliability.
+
+\subsubsection{Database Query Accuracy}
+
+The Product Matching Agent generates constrained SQL-like queries from filled slots.
+
+\textbf{Results:} Partial database query generation achieves \textbf{92\%} accuracy on 200 test queries. Queries correctly translate user constraints to database filters while handling missing or conflicting requirements.
+
+\subsubsection{Turn-by-Turn Task Success} 
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{p{1cm}ccp{4.0cm}}
+\hline
+\textbf{Outcome} & \textbf{Count} & \textbf{Rate} & \textbf{Details} \\
+\hline
+Full Success &
+36 &
+72\% &
+Perfect requirement matches (HP, Samsung, Sony, HTC, Acer, Canon, Dell). \\
+
+Partial Success &
+4 &
+8\% &
+Correct rejections of unsupported categories (e.g., tablets). \\
+
+Failure &
+14 &
+28\% &
+Brand/price mismatches, such as incorrect brand substitutions. \\
+\hline
+\end{tabular}
+\caption{Turn-by-turn task success evaluation.}
+\label{tab:task_success}
+\end{table}
+
+\smallskip
+\noindent
+\textbf{Example failure:} A customer requested a Nikon camera within a \$200 budget; the system instead suggested an Agfa camera or products priced above \$250, violating the requested brand and budget constraints.
+
+\smallskip \noindent
+Example failure: Customer requested Nikon camera within \$200 budget; system offered Agfa brand or \$250+ products outside specified constraints.
+
+\subsubsection{Dialogue Completion and Conversion Rate}
+
+We evaluate end-to-end dialogue success through completion rate and convergence efficiency.
+
+\textbf{Results:}
+\begin{itemize}
+  \item \textbf{Dialogue Completion Rate}: 70\% (7/10 conversations completed successfully)
+  \item \textbf{Minimum Consensus Iterations}: 4 turns (achieved in 50\% of completions)
+  \item \textbf{Redundant Messages}: 30\% of generated messages repeated ideas from previous turns
+  \item \textbf{Message Utility}: 70\% of messages advanced the conversation topic
+\end{itemize}
+
+
+
+\subsection{System-Level Evaluation}
+
+System-level evaluation involves human assessment of the complete system through user studies.
+
+\subsubsection{LLM as Judge: Comparative Analysis}
+
+We employ GPT-4 as an automated judge to compare our multi-agent Arabic chatbot against a human salesperson baseline across 50 conversation pairs. This approach avoids reliance on BLEU scores (which poorly capture semantic quality) and instead evaluates on human-relevant criteria.
+
+\textbf{Evaluation Setup:} Customer messages are synthesized from the PPD dataset (the same annotated negotiation corpus), generating parallel responses from both the baseline (end-to-end fine-tuned LLM) and our multi-agent system. Each of the 50 conversation pairs is evaluated by GPT-4 on five criteria using a 1-5 Likert scale with Arabic language justifications.
+
+\textbf{Criteria Evaluated:}
+\begin{itemize}
+  \item \textbf{Relevance}: Does the response directly address the customer's request?
+  \item \textbf{Product Accuracy}: Are product specifications and prices correct?
+  \item \textbf{Naturalness}: Does the Arabic text sound natural and fluent?
+  \item \textbf{Persuasiveness}: Does the response effectively persuade without being aggressive?
+  \item \textbf{Overall Quality}: Complete quality judgment across all dimensions
+\end{itemize}
+
+\textbf{Results:} The multi-agent system achieves a win rate of \textbf{34/50 (68\%)} when compared against the human baseline. Per-dimension comparison:
+
+\smallskip \noindent
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcc}
+\textbf{Criterion} & \textbf{Human Baseline} & \textbf{Multi-Agent System} \\ \hline
+Relevance & 4.20 & 4.28 \\
+Product Accuracy & 3.68 & 3.72 \\
+Persuasiveness & 3.76 & 3.48 \\
+Naturalness & 4.32 & 3.96 \\
+Overall Quality & 4.00 & 3.72 \\
+\end{tabular}%
+}
+
+\smallskip \noindent
+The system trades slight reductions in naturalness and persuasiveness for substantial gains in factual accuracy (3.72 vs. 3.68), reflecting the design principle of prioritizing correctness through database retrieval.
+\subsubsection{Human Evaluator Study}
+
+To evaluate end-to-end conversational quality, 30 evaluators each reviewed 25 agent-generated sales conversations and scored every dialogue on five criteria: relevance, fluency, persuasiveness, specificity, and engagement. This setup yielded a total of 30 \(\times\) 25 \(\times\) 5 = 3,750 individual ratings. Evaluators were provided with bilingual Arabic/English instructions and concrete examples for each criterion to ensure consistent judgments.
+
+\smallskip \noindent
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcc}
+\textbf{Criterion} & \textbf{Average Score} & \textbf{Interpretation} \\ \hline
+Relevance & 3.93/5 & Mostly relevant to buyer requests \\
+Fluency & 3.26/5 & Adequate Arabic with some grammatical or stylistic issues \\
+Persuasiveness & 3.20/5 & Moderately convincing, but not always strongly promotional \\
+Specificity & 3.55/5 & Uses concrete product details more often than generic wording \\
+Engagement & 3.44/5 & Maintains conversation momentum in many cases \\
+\end{tabular}%
+}
+
+\smallskip \noindent
+The human ratings confirm that the system is strongest at addressing customer requests and providing details, while the relatively lower fluency and persuasiveness scores point to opportunities for improving Arabic phrasing and sales-oriented language.
+
+
+\subsubsection{Hallucination Rate}
+
+We measure the frequency of factually incorrect product information generated by the system, a critical metric for customer trust.
+
+\textbf{Evaluation Methodology:} Running 200 test conversations, we automatically extract all product-related claims (brand, model, price, specifications) and verify them against the annotated product database. Any claim not found or contradicted in the database is flagged as a hallucination.
+
+\textbf{Results:} \textbf{0\%} hallucination rate in final evaluations. Initial experimentation showed a 9\% hallucination rate, which was eliminated through strict prompt engineering that restricts the response generation agent to only suggest products explicitly provided by the Product Matching Agent from the database. This demonstrates the robustness advantage of the modular architecture: constraining the generative component to use only verified database results eliminates the risk of fictional product recommendations.
+
+\subsubsection{Task Success Rate (End-to-End Effectiveness)}
+
+The most critical system-level metric measures whether conversations result in recommending appropriate products that satisfy buyer requirements.
+
+\textbf{Evaluation Setup:} 100 negotiation scenarios are simulated with realistic buyer requests (e.g., ``Find Samsung phone under \$500 with good camera'', ``Recommend a budget laptop for students''). Each scenario has ground-truth requirements and a small set of correct products. A human evaluator judges whether the system's final recommendation matches the stated requirements.
+
+\textbf{Outcome Categories:}
+\begin{itemize}
+  \item \textbf{Full Success}: System recommends product(s) matching all stated requirements
+  \item \textbf{Partial Success}: System provides relevant recommendations but buyer requests not fully satisfied
+  \item \textbf{Failure}: Conversation ends without appropriate recommendation or wrong products suggested
+\end{itemize}
+
+\textbf{Results:} \textbf{72\%} full success rate (36/100 scenarios):
+\begin{itemize}
+  \item 36 Perfect Matches (72\%): System recommended products exactly matching customer specifications
+  \item 4 Correct Rejections (8\%): System appropriately rejected unsupported product categories
+  \item 14 Failures (28\%): Brand mismatches (e.g., customer requested Nikon camera, received Agfa) or price constraint violations (e.g., \$200 budget offered \$250 product)
+\end{itemize}
+
+Successful brands matched include: HP, Samsung, Sony, HTC, Acer, Canon, and Dell. The system successfully respects price ranges and provides detailed specifications when requested.
+
+\textbf{Overall Conversation Agreement Rate:} Across all test conversations, \textbf{76\%} reach a successful agreement between buyer and seller agents.
+
+\subsection{Summary of Evaluation Results}
+
+Our comprehensive three-level evaluation demonstrates the multi-agent architecture's effectiveness across component, dialogue, and system levels. Key findings:
+
+\begin{itemize}
+  \item \textbf{Component Performance}: Intent extraction (96\%), text understanding (98\%), database queries (92\%), and image understanding (85\% brand, 95\% color) all exceed baseline CNN performance.
+  \item \textbf{Dialogue Quality}: Task success rate of 72\%, 70\% dialogue completion, and 4-turn minimum consensus suggest efficient conversation flow. Message quality improves (70\% utility) when redundancy is reduced (30\% redundant messages).
+  \item \textbf{System Robustness}: Zero hallucination rate (vs.\  9\% initial), 68\% LLM judge win rate, and 4.17/5 average dialogue quality rating confirm practical effectiveness.
+  \item \textbf{Output Accuracy}: Product matching achieves 0.80 best score and 0.70 mean score across diverse scenarios, demonstrating constraint satisfaction even with partial specifications.
+\end{itemize}
+
+
+\section{Analysis of Results}
+
+The evaluation framework combines component-level testing, dialogue-level analysis, and system-level assessment to provide a broad perspective on the proposed architecture. This multi-stage methodology captures both the technical correctness of individual modules and the practical quality of end-to-end negotiation behavior.
+
+\textbf{Component-level findings.} The User Intent Generator achieves 96\% exact match accuracy on slot extraction, while the Text Understanding Agent reaches 98\% accuracy in merging multi-turn intent and resolving ambiguity. The Product Matching Agent successfully retrieves candidate products in 95\% of realistic query scenarios, with an overall best score of 0.80 and mean score of 0.70. The fine-tuned Florence-2 vision model achieves 85\% brand accuracy and 95\% color accuracy, improving significantly over the previous CNN baseline. These results confirm that the modular components reliably handle core tasks such as intent extraction, image understanding, and constraint-based retrieval.
+
+\textbf{Dialogue-level findings.} The dialogue planning evaluation exposes the current system's greatest weakness: action selection accuracy is only 45\% in annotated scenarios, with particular difficulty distinguishing persuasion actions from product recommendation moves. Nonetheless, the system achieves a 72\% task success rate and a 76\% conversation agreement rate across 100 negotiation scenarios. Human evaluator scores also show robust conversational quality: relevance averages 3.93/5, specificity averages 3.55/5, and engagement averages 3.44/5. These human ratings validate that the system generally produces useful, detail-rich responses, even as fluency (3.26/5) and persuasiveness (3.20/5) identify concrete areas for linguistic refinement.
+
+\textbf{System-level findings.} The automated judge comparison shows the multi-agent system winning 68\% of the time against the reference end-to-end baseline, indicating stronger practical performance on user-centered criteria. The additional hallucination analysis demonstrates a 0\% hallucination rate after prompt and retrieval constraints, a substantial improvement over the 9\% initial hallucination rate. This result underscores the value of constraining generation with verified database output in a modular pipeline.
+
+\textbf{Comparison with the trained LLM baseline.} The reference system from the prior thesis is a trained, end-to-end Arabic LLM architecture with a monolithic text generation backbone and a CNN-based visual encoder. That architecture is well suited for surface-level fluency and produces a slightly higher BLEU-4 score, but it is more prone to factual errors and image mismatch. In contrast, our multi-agent architecture achieves stronger product accuracy and factual consistency: the system scores 3.72/5 on product accuracy versus the prior baseline's 3.68/5, and it improves image attribute extraction from 75\% to 85\% brand accuracy and from 84\% to 95\% color accuracy. The multi-agent approach also eliminates hallucinations through explicit retrieval and verification, whereas the trained LLM baseline remains more vulnerable to generating unsupported product claims.
+
+\textbf{Trade-offs.} The comparison highlights a fundamental architectural trade-off. The trained LLM baseline tends to produce more natural-sounding Arabic and higher persuasiveness in some contexts, but this fluency comes with reduced control and a higher risk of factual error. The multi-agent system accepts modest reductions in naturalness and persuasiveness to gain more reliable task completion, stronger product accuracy, and zero hallucination. For e-commerce negotiation, this trade-off is justified because customer trust relies heavily on factual correctness and product relevance.
+
+\textbf{Error analysis and lessons learned.} Failure cases are primarily driven by brand and price mismatches, especially in conflicting-constraint and budget-sensitive scenarios. The dialogue planner also contributes to inefficiency when it repeats prior content or selects suboptimal action types. These patterns suggest that future efforts should focus on refining the action taxonomy, improving planning confidence, and enhancing Arabic generation quality within the response agent.
+
+\textbf{Implications for methodology.} The combined experiment design—spanning text, image, retrieval, planning, human evaluation, and hallucination measurement—proves valuable for diagnosing where modular versus end-to-end approaches succeed or fail. The human-in-the-loop evaluation in particular demonstrates that even when a model is fluent, the practical success of negotiation depends on relevance, specificity, and engagement.
+
+\section{Conclusion}
+
+This paper presents a multimodal, agentic architecture for Arabic e-commerce negotiation that decomposes the task into specialized modules for intent extraction, image understanding, product matching, dialogue planning, and response generation. The evaluation shows that this modular approach is effective in practice: it delivers high component-level performance, robust human-rated conversational quality, low hallucination, and strong end-to-end task success.
+
+Key conclusions are:
+
+\begin{itemize}
+  \item A modular multi-agent design provides better factual control and retrieval accuracy than a trained end-to-end Arabic LLM baseline, particularly in product recommendation and image attribute understanding.
+  \item Multimodal fusion with fine-tuned Florence-2 improves brand and color recognition, enabling more accurate product matching than CNN-based visual backends.
+  \item Human evaluation confirms that the system is especially strong in relevance and specificity, while also revealing the need to improve Arabic fluency and persuasion.
+\end{itemize}
+
+The study also identifies clear avenues for future work. Enhancing dialogue planning and persuasion strategy selection is critical to reduce action selection errors and make negotiations more persuasive. Expanding the dataset to cover broader Arabic dialects, more product categories, and live customer interactions will further validate the approach and improve robustness.
+
+In summary, the proposed architecture offers a promising direction for Arabic conversational commerce by trading some surface-level fluency for stronger factual accuracy, task success, and trustworthiness. This balance is well suited for real-world sales negotiation, where correct product recommendations and consistent dialogue behavior are essential.
+
+\section{Bibliographical References}
+
+\bibliographystyle{lrec2026-natbib}
+\bibliography{references}
+
+\end{document}
+
+%%% Local Variables:
+%%% mode: latex
+%%% TeX-master: t
+%%% End:

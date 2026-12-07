@@ -1,0 +1,82 @@
+\documentclass[a4paper, 13pt]{article}
+\usepackage[top=2cm, bottom=3cm, left = 2.5cm, right = 2.5cm]{geometry} 
+\geometry{a4paper} 
+\usepackage[utf8]{inputenc}
+\usepackage{textcomp}
+\usepackage{graphicx} 
+\usepackage{amsmath,amssymb,amsfonts,enumitem}  
+\usepackage{bm}  
+\usepackage[pdftex,bookmarks,colorlinks,breaklinks]{hyperref}  
+\hypersetup{linkcolor=blue,citecolor=black,filecolor=black,urlcolor=black} 
+\usepackage{memhfixc} 
+\usepackage{pdfsync}  
+%\usepackage{fancyhdr}
+%\pagestyle{fancy}
+\usepackage{subcaption}
+\bibliographystyle{ieeetr}
+\title{Thesis Proposal}
+\author{Sumaya Hariri}
+\date{September 5, 2024}
+
+\begin{document}
+\maketitle
+
+\section{Abstract} 
+Deep learning, a subset of machine learning characterized by neural networks with multiple layers, has shown remarkable success in various image-related tasks, including object recognition and classification. When combined with image processing techniques, deep learning provides powerful tools for addressing challenge in food health and nutrition.
+This thesis focuses on estimating calories from food images due to it's importance in various aspects. Our study utilizes a dataset with two main components: food images annotated with recipe names and a database containing nutritional information for various Lebanese dishes. The goal is to develop a system that can analyze a food image and accurately estimate its nutritional content, focusing primarily on calories. This research aims to simplify and enhance calorie counting for individuals and nutritionists, promoting healthier eating habits and better-informed nutritional decisions.
+
+
+\section{Background and Objective}
+With the modern eating habits, and the huge amount of processed food being consumed by each individual, adults and children, staying healthy is extremely difficult, yet it is critical to avoid weight-related health issues. In this context, knowing the amount of calories in food is essential for effective weight management, health monitoring, and overall nutritional awareness. For individuals aiming to lose, gain, or maintain weight, knowing how many calories they consume helps them achieve their goals. It also aids in managing health conditions such as diabetes and heart disease, by reducing calorie intake from unhealthy food. Additionally, tracking calorie intake aids in portion control, preventing overconsumption and promoting healthier food choices by highlighting the caloric difference between nutrient-dense and calorie-dense foods. Moreover, in the educational context, nutritional studies on school children emphasize the importance of dietary monitoring in fighting childhood obesity and adapting healthy eating habits from a young age. These studies often reveal how excessive caloric intake from unhealthy foods can negatively impact children's health and academic performance, underlining the need for nutritional education that includes managing calorie consumption. 
+
+Counting calories is not that simple because it requires knowing the portion size in grams and knowing every ingredient in the meal, which causes people to easily give up on tracking their calories. It's also challenging for nutritionists to accurately determine calorie intake based only on a patient's memory of what they ate in the past 24 hours. People often forget details or may feel uncomfortable disclosing the exact foods and portions they consumed. To ease this process, we will investigate various deep learning models that might potentially estimate calories from a food image without knowing the food item beforehand. To the best of our knowledge, this problem has been explored by many researchers, however, it has not yet been addressed in the Lebanese context, as no studies have specifically focused on estimating calories from images of Lebanese cuisine.
+
+Our approach will consist of breaking the problem into two main tasks with a separate model for each task as follows: 
+\begin{enumerate}
+    \item A food item detection model that classifies the food in the image from a list of Lebanese foods.
+    \item A second model that estimates the size of the food in the image in grams.
+\end{enumerate}
+Given the outputs of these two models we can use our dataset that contains nutritional information about various Lebanese foods to output the calories and nutritional information based on the food item and the portion size.
+To achieve the first task, we will experiment with neural networks used for face recognition such as Siamese network, which has shown significant potential in recognizing and differentiating between various objects and classes.
+
+For the second task, estimating the size of the food in grams, we will explore different computer vision techniques, including Convolutional Neural Networks (CNNs) and depth estimation models. These models can be adapted to estimate the portion size by analyzing the image's content, considering factors such as the perspective, size of the plate, and the typical presentation of dishes.
+
+By integrating the results of both models, we aim to develop a practical tool that can be used not only by individuals for personal health management but also by nutritionists and healthcare professionals in Lebanon. This tool will assist in making more informed dietary recommendations, ultimately contributing to the prevention and management of weight-related health issues within the Lebanese population.
+
+\section{Related Work}
+This problem has received significant attention from researchers due to its crucial role in our daily lives, particularly in the context of health and wellness. Numerous studies have explored various methods to accurately estimate calories from food images and manage dietary intake, highlighting the ongoing importance of this challenge in both academic and practical applications.
+
+Authors in~\cite{mobilenet}, use deep learning and the MobileNet architecture. They created a training dataset that includes 85 different types of food items without specifying the country or cuisine from which these food items originate. They adopted the MobileNet architecture as the backbone for both food recognition and calorie estimation tasks, leveraging its efficiency and suitability for mobile systems. The performance evaluation highlighted the model's accuracy in identifying various food items and estimating their calorie content. However, the limitations include the need for further model refinement and the incorporation of larger and more diverse datasets to enhance performance.
+
+In~\cite{ref2}, authors proposed an advanced RGB-D feature fusion network for food nutrition assessment, utilizing the Nutrition5k dataset to demonstrate its effectiveness. The network architecture, based on ResNet-101~\cite{resnet101}, employed RGB-D image pairs as input and incorporated modules such as the Multiscale Fusion Module and the CBAM~\cite{cbam} module to enhance performance. A key step involved pre-training the model on the extensive Food2k dataset, which provided better initialization parameters and improved the nutrition estimation model's accuracy. Despite showing improved performance over existing methods, the study acknowledged several limitations, including challenges in dataset annotation accuracy, food stacking and difficulty in observing certain ingredients. 
+
+Authors in~\cite{ref3} developed an Android-based mobile application for estimating food calories, focusing on Thai cuisine. The system employs various methods, including Mask R-CNN for food image segmentation, and machine learning models such as Linear Regression, Support Vector Regression, K-Nearest Neighbors, and Deep Neural Network (DNN) for food calorie prediction. The study acknowledges several limitations, including difficulties in estimating calories from complex food compositions, challenges posed by images taken from high angles, and a general accuracy limitation, with overall prediction accuracy noted at 50\% in one instance. The system's effectiveness is further constrained by the specificity of the dataset to Thai cuisine, and the impact of food composition and volume on the accuracy of the predictions.
+
+In document~\cite{ref4}, the authors address the problem through a series of systematic steps and approaches. They selected the ECUSTFD (East China University of Science and Technology Food Dataset), which includes 2,978 images of 19 different food varieties, each with top and side views, along with annotations for mass, volume, and conditions under which the images were taken. The authors employ CNN, Random Forest, and SVM for image recognition, achieving an accuracy of 92\% with the CNN model. They also explore various image representations, including Averaged RGB, Gray Scale, and BW 0.7 and BW 0.5, finding that the RGB representation produced the best results. 
+
+Caloriemeter~\cite{ref5} begins with food recognition, utilizing a multi-class classification method combined with adaboost-based feature selection to identify different types of food. This is followed by 3D volume estimation to accurately measure the volume of food items, then, calorie estimation is performed using mathematical formulas. However, the system faces limitations, including its current restriction to fruits and some uncooked foods, potential inaccuracies in food recognition and segmentation, and the reliance on a coin for size determination, which can introduce errors.
+
+In~\cite{ref6}, the authors proposed a method that uses two input images: a top and a side view of a food item, with a coin included as a calibration object for scale. A Faster R-CNN model~\cite{rcnn} is employed to detect food items by generating bounding boxes. Following detection, the GrabCut algorithm~\cite{grabcut} is applied for image segmentation, effectively removing the background from the detected food items. The segmented images are then utilized to estimate the volume and mass of the food items, which are subsequently used to calculate the calories. The paper mentions that the accuracy of detection and volume estimation still needs improvement. It also highlights that the drainage method used for volume estimation may not be accurate enough.
+
+In~\cite{im2calories}, the authors introduced the Im2Calories system designed to estimate calorie content in food dishes. They began by training a GoogLeNet model on the Food101 multi-labeled dataset~\cite{food101}. To localize and segment food items, they employed the DeepLab system~\cite{deeplab} for semantic image segmentation. By combining the segmentation mask with voxel representation, they estimated the volume of each food item and then calculated the calorie content based on the calorific density of the food. However, the authors encountered challenges due to the lack of sufficient calorie-annotated training data, which limited the extensive evaluation of their approach. Additionally, differences in texture properties and colors between the Food101 dataset images and real food images posed further difficulties.
+
+\section{Timeline}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|l|c|}
+\hline
+\textbf{Task} & \textbf{Estimated Time} \\ \hline
+Literature Review & September \\ \hline
+Corpus and Dataset collection & September-October \\ \hline
+Models development & November \\ \hline
+Comprehensive Exam & December \\ \hline
+Models refinement & December-January \\ \hline
+Thesis Writing & January-February \\ \hline
+Thesis Defense & March \\ \hline
+\end{tabular}
+\caption{Preliminary plan to be followed in this thesis}
+\end{table}
+
+\bibliography{references}  
+\end{document}

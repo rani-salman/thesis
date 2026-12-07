@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LLM Judge Evaluation Report</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; background: #f5f5f5; }
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 10px; margin-bottom: 30px; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .stat-card { background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); text-align: center; }
+        .stat-value { font-size: 48px; font-weight: bold; color: #667eea; margin-bottom: 10px; }
+        .stat-label { color: #666; font-size: 14px; }
+        .scores-comparison { background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 30px; }
+        .score-row { display: grid; grid-template-columns: 200px 1fr 1fr; gap: 20px; padding: 15px 0; border-bottom: 1px solid #eee; }
+        .score-label { font-weight: bold; color: #333; }
+        .score-bar { height: 30px; border-radius: 5px; display: flex; align-items: center; padding: 0 10px; color: white; font-weight: bold; }
+        .human-bar { background: linear-gradient(90deg, #43e97b 0%, #38f9d7 100%); }
+        .generated-bar { background: linear-gradient(90deg, #fa709a 0%, #fee140 100%); }
+        .conversation { background: white; padding: 25px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .winner-badge { display: inline-block; padding: 5px 15px; border-radius: 20px; font-weight: bold; color: white; }
+        .winner-human { background: #43e97b; }
+        .winner-generated { background: #fa709a; }
+        .message-box { background: #f8f9fa; padding: 15px; border-radius: 5px; margin: 10px 0; border-left: 4px solid #667eea; }
+        .response-box { background: #e8f5e9; padding: 15px; border-radius: 5px; margin: 10px 0; border-left: 4px solid #43e97b; }
+        .generated-box { background: #fff3e0; padding: 15px; border-radius: 5px; margin: 10px 0; border-left: 4px solid #ff9800; }
+        .scores-table { width: 100%; margin-top: 15px; }
+        .scores-table td { padding: 8px; }
+        .justification { font-style: italic; color: #666; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎯 LLM Judge Evaluation Report</h1>
+        <p>تقييم مقارن بين محادثات البائعين البشريين والنظام الآلي</p>
+        <p>تاريخ التقييم: 2026-01-04T14:45:27.955003</p>
+        <p>نموذج التقييم: gpt-4o</p>
+    </div>
+    
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-value">1</div>
+            <div class="stat-label">إجمالي المحادثات</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">0</div>
+            <div class="stat-label">فوز البشري (0.0%)</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">1</div>
+            <div class="stat-label">فوز النظام الآلي (100.0%)</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">0</div>
+            <div class="stat-label">أخطاء التقييم</div>
+        </div>
+    </div>
+    
+    <div class="scores-comparison">
+        <h2>📊 مقارنة متوسط الدرجات</h2>
+
+        <div class="score-row">
+            <div class="score-label">الملاءمة</div>
+            <div class="score-bar human-bar" style="width: 80.0%;">4.0/5</div>
+            <div class="score-bar generated-bar" style="width: 100.0%;">5.0/5</div>
+        </div>
+
+        <div class="score-row">
+            <div class="score-label">دقة المنتج</div>
+            <div class="score-bar human-bar" style="width: 80.0%;">4.0/5</div>
+            <div class="score-bar generated-bar" style="width: 100.0%;">5.0/5</div>
+        </div>
+
+        <div class="score-row">
+            <div class="score-label">الطبيعية</div>
+            <div class="score-bar human-bar" style="width: 80.0%;">4.0/5</div>
+            <div class="score-bar generated-bar" style="width: 100.0%;">5.0/5</div>
+        </div>
+
+        <div class="score-row">
+            <div class="score-label">القوة الإقناعية</div>
+            <div class="score-bar human-bar" style="width: 60.0%;">3.0/5</div>
+            <div class="score-bar generated-bar" style="width: 80.0%;">4.0/5</div>
+        </div>
+
+        <div class="score-row">
+            <div class="score-label">كفاءة المحادثة</div>
+            <div class="score-bar human-bar" style="width: 60.0%;">3.0/5</div>
+            <div class="score-bar generated-bar" style="width: 80.0%;">4.0/5</div>
+        </div>
+
+        <div class="score-row">
+            <div class="score-label">الجودة الإجمالية</div>
+            <div class="score-bar human-bar" style="width: 80.0%;">4.0/5</div>
+            <div class="score-bar generated-bar" style="width: 100.0%;">5.0/5</div>
+        </div>
+
+    </div>
+    
+    <h2>📝 تفاصيل كل محادثة</h2>
+
+    <div class="conversation">
+        <h3>المحادثة 0 <span class="winner-generated winner-badge">الفائز: النظام الآلي</span></h3>
+        
+        <div style="background: #e3f2fd; padding: 15px; border-radius: 5px; margin: 15px 0;">
+            <h4>📊 إحصائيات المحادثة:</h4>
+            <p>👤 البشري: 38 دورة - ✅ تم الإتمام</p>
+            <p>🤖 النظام: 20 دورة - ❌ لم يتم الإتمام</p>
+        </div>
+        
+        <h4>رسالة العميل الأولية:</h4>
+        <div class="message-box">مرحبا وصباح الخير، أريد شراء كمبيوتر محمول HP رخيص مع وحدة معالجة I7، فقد استخدمت HP سابقًا وكان لطيفًا جدًا.</div>
+        
+        <h4>المحادثة البشرية (A) - عينة:</h4>
+        <div class="response-box">👤 العميل (دور 1):
+مرحبا وصباح الخير.هل يمكن أن تساعدني في شراء جهاز كمبيوتر محمول؟
+
+💼 البائع (دور 2):
+مرحبا وصباح الخير.أنا هنا لمساعدتك.هل لديك أي متطلبات المواصفات؟
+
+👤 العميل (دور 3):
+أبحث عن وحدة المعالجة المركزية I7 رخيصة.
+
+💼 البائع (دور 4):
+هل لديك أي تفضيلات العلامة التجارية؟
+
+👤 العميل (دور 5):
+لقد استخدمت جهاز كمبيوتر محمول HP في وقت سابق.كان لطيفا جدا.
+
+💼 البائع (دور 6):
+كم أنت على استعداد لقضاء؟
+
+👤 العميل (دور 7):
+أنا مجرد مستخدم عادي.لن أقضي أكثر من 2400.
+
+💼 البائع (دور 8):
+لدي كمبيوتر...</div>
+        
+        <h4>المحادثة الآلية (B) - عينة:</h4>
+        <div class="generated-box">👤 العميل (دور 1):
+مرحبا وصباح الخير، أريد شراء كمبيوتر محمول HP رخيص مع وحدة معالجة I7، فقد استخدمت HP سابقًا وكان لطيفًا جدًا.
+
+🤖 البائع (دور 1):
+صباح الخير! أنصحك بالنظر في hp 15 - db0001nx، فهو يقدم أداء جيد بسعر معقول، لكن لا يحتوي على معالج i7. هل تود معرفة المزيد عن الخيارات المتاحة بمعالج i7؟
+
+👤 العميل (دور 2):
+صباح النور! شكراً على الاقتراح. هل يمكنك تزويدي بمزيد من المعلومات عن مواصفات البطارية والكاميرا والمعالج في هذا النموذج؟
+
+🤖 البائع (دور 2):
+بالنسبة لجهاز hp 15 - db0001nx، يحتوي ع...</div>
+        
+        <h4>الدرجات والتبريرات:</h4>
+        <table class="scores-table">
+            <tr>
+                <th>المعيار</th>
+                <th>البشري (A)</th>
+                <th>النظام الآلي (B)</th>
+            </tr>
+
+            <tr>
+                <td><strong>الملاءمة</strong></td>
+                <td>4/5<br><span class="justification">المحادثة تعالج استفسارات العميل بشكل جيد لكنها تتضمن بعض النقاط الغير واضحة.</span></td>
+                <td>5/5<br><span class="justification">المحادثة تعالج استفسارات العميل بشكل مباشر ومناسب جداً.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>دقة المنتج</strong></td>
+                <td>4/5<br><span class="justification">المنتجات والمواصفات المقدمة دقيقة لكنها تفتقر لبعض التفاصيل.</span></td>
+                <td>5/5<br><span class="justification">المنتجات والمواصفات المقدمة دقيقة وواضحة.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الطبيعية</strong></td>
+                <td>4/5<br><span class="justification">اللغة طبيعية إلى حد كبير لكن هناك بعض التكرار.</span></td>
+                <td>5/5<br><span class="justification">اللغة طبيعية جداً وتدفق المحادثة سلس.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>القوة الإقناعية</strong></td>
+                <td>3/5<br><span class="justification">المحادثة مقنعة إلى حد ما لكنها تفتقر إلى بعض الحماس.</span></td>
+                <td>4/5<br><span class="justification">المحادثة مقنعة بشكل جيد ومهنية.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>كفاءة المحادثة</strong></td>
+                <td>3/5<br><span class="justification">المحادثة طويلة نسبياً ولم يتم إتمام صفقة الهاتف.</span></td>
+                <td>4/5<br><span class="justification">المحادثة فعالة وتم إتمام الصفقة بعدد مناسب من الأدوار.</span></td>
+            </tr>
+
+            <tr>
+                <td><strong>الجودة الإجمالية</strong></td>
+                <td>4/5<br><span class="justification">الجودة الإجمالية جيدة لكن يمكن تحسين بعض الجوانب.</span></td>
+                <td>5/5<br><span class="justification">الجودة الإجمالية ممتازة وتلبي جميع المعايير بشكل جيد.</span></td>
+            </tr>
+
+        </table>
+        
+        <h4>تبرير الفائز:</h4>
+        <p>المحادثة B كانت أكثر فعالية في معالجة استفسارات العميل بشكل مباشر، مع دقة عالية في المعلومات وتدفق محادثة سلس، مما يجعلها أفضل إجمالياً.</p>
+    </div>
+
+</body>
+</html>

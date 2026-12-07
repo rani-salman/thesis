@@ -1,0 +1,434 @@
+{
+  "metadata": {
+    "dataset_path": "eval/evaluation_dataset_20251222_203016.json",
+    "evaluation_date": "2025-12-22T20:33:38.072439",
+    "total_conversations": 10,
+    "evaluator_model": "gpt-4o"
+  },
+  "individual_evaluations": [
+    {
+      "conversation_id": 0,
+      "synthesized_message": "مرحبا وصباح الخير، أود مساعدتكم في شراء جهاز كمبيوتر محمول HP رخيص مع معالج I7، فقد استخدمت HP سابقاً وكان لطيفاً جداً.",
+      "human_response": "مرحبا وصباح الخير.أنا هنا لمساعدتك.هل لديك أي متطلبات المواصفات؟",
+      "generated_response": "لا توجد استجابة",
+      "evaluation": {
+        "response_a_scores": {
+          "relevance": 3,
+          "product_accuracy": 3,
+          "naturalness": 4,
+          "persuasiveness": 3,
+          "overall_quality": 3
+        },
+        "response_b_scores": {
+          "relevance": 1,
+          "product_accuracy": 1,
+          "naturalness": 1,
+          "persuasiveness": 1,
+          "overall_quality": 1
+        },
+        "justifications": {
+          "response_a": {
+            "relevance": "الاستجابة تسأل عن المواصفات المطلوبة لكنها لا تقدم معلومات مباشرة عن المنتج المطلوب.",
+            "product_accuracy": "لم يتم ذكر أي منتجات أو مواصفات محددة، لذا الدقة متوسطة.",
+            "naturalness": "اللغة طبيعية ومناسبة للسياق.",
+            "persuasiveness": "الاستجابة ليست مقنعة بشكل كبير لأنها لا تقدم معلومات كافية عن المنتج.",
+            "overall_quality": "الجودة متوسطة لأنها لا تقدم معلومات كافية لكنها تبدأ الحوار بشكل جيد."
+          },
+          "response_b": {
+            "relevance": "لا توجد استجابة، لذا فهي غير ملائمة.",
+            "product_accuracy": "لا توجد معلومات عن المنتجات.",
+            "naturalness": "لا توجد لغة مستخدمة.",
+            "persuasiveness": "لا توجد محاولة للإقناع.",
+            "overall_quality": "الجودة سيئة جداً لعدم وجود استجابة."
+          }
+        },
+        "winner": "A",
+        "winner_justification": "الاستجابة A أفضل لأنها تبدأ الحوار بشكل مناسب وتظهر استعداداً للمساعدة، بينما الاستجابة B لا تقدم أي معلومات."
+      }
+    },
+    {
+      "conversation_id": 1,
+      "synthesized_message": "مرحباً، أود شراء كمبيوتر محمول HP 14-CF0007NX بمعالج Intel Core i5-8250U. هل يمكن أن تخبرني ببعض المواصفات الأخرى؟",
+      "human_response": "مرحبا هل ترغب في إخبارنا بمتطلباتك؟",
+      "generated_response": "لا توجد استجابة",
+      "evaluation": {
+        "response_a_scores": {
+          "relevance": 2,
+          "product_accuracy": 1,
+          "naturalness": 3,
+          "persuasiveness": 2,
+          "overall_quality": 2
+        },
+        "response_b_scores": {
+          "relevance": 1,
+          "product_accuracy": 1,
+          "naturalness": 1,
+          "persuasiveness": 1,
+          "overall_quality": 1
+        },
+        "justifications": {
+          "response_a": {
+            "relevance": "الاستجابة لم تعالج استفسار العميل بشكل مباشر حيث لم تقدم أي معلومات عن المنتج المطلوب.",
+            "product_accuracy": "لم يتم ذكر أي مواصفات أو معلومات عن المنتج.",
+            "naturalness": "اللغة طبيعية ولكنها غير كافية لتلبية استفسار العميل.",
+            "persuasiveness": "الاستجابة ليست مقنعة لأنها لم تقدم أي معلومات مفيدة للعميل.",
+            "overall_quality": "الجودة العامة ضعيفة لأنها لم تقدم أي معلومات مفيدة."
+          },
+          "response_b": {
+            "relevance": "لا توجد استجابة، وبالتالي لا تعالج استفسار العميل.",
+            "product_accuracy": "لا توجد معلومات مقدمة عن المنتج.",
+            "naturalness": "لا توجد لغة مستخدمة في الاستجابة.",
+            "persuasiveness": "لا توجد محاولة للإقناع.",
+            "overall_quality": "لا توجد جودة في الاستجابة لأنها غير موجودة."
+          }
+        },
+        "winner": "A",
+        "winner_justification": "الاستجابة A أفضل لأنها على الأقل تتضمن تفاعلًا مع العميل، على الرغم من أنها لم تقدم المعلومات المطلوبة."
+      }
+    },
+    {
+      "conversation_id": 2,
+      "synthesized_message": "مرحباً، مساء الخير. أود أن أطرح عليك سؤالاً حول هاتف ذكي، لكنني لست متأكدًا من النموذج الذي هو عليه.",
+      "human_response": "مرحبا و مساء الخير. كيف يمكن أن نساعدك؟",
+      "generated_response": "لا توجد استجابة",
+      "evaluation": {
+        "response_a_scores": {
+          "relevance": 3,
+          "product_accuracy": 3,
+          "naturalness": 4,
+          "persuasiveness": 3,
+          "overall_quality": 3
+        },
+        "response_b_scores": {
+          "relevance": 1,
+          "product_accuracy": 1,
+          "naturalness": 1,
+          "persuasiveness": 1,
+          "overall_quality": 1
+        },
+        "justifications": {
+          "response_a": {
+            "relevance": "الاستجابة ترحب بالعميل لكنها لا تقدم معلومات إضافية حول الهاتف.",
+            "product_accuracy": "لم يتم ذكر أي منتجات أو تفاصيل دقيقة.",
+            "naturalness": "اللغة طبيعية ومناسبة للسياق.",
+            "persuasiveness": "الاستجابة غير مقنعة لأنها لا تقدم معلومات إضافية.",
+            "overall_quality": "الاستجابة متوسطة الجودة لأنها تفتقر إلى التفاصيل."
+          },
+          "response_b": {
+            "relevance": "لا توجد استجابة وبالتالي لا تعالج استفسار العميل.",
+            "product_accuracy": "لا توجد معلومات مقدمة.",
+            "naturalness": "لا توجد لغة مستخدمة.",
+            "persuasiveness": "لا توجد محاولة للإقناع.",
+            "overall_quality": "الجودة سيئة جداً بسبب عدم وجود استجابة."
+          }
+        },
+        "winner": "A",
+        "winner_justification": "الاستجابة A أفضل لأنها على الأقل ترحب بالعميل وتفتح المجال لمزيد من الحوار، بينما الاستجابة B لا تقدم أي تفاعل."
+      }
+    },
+    {
+      "conversation_id": 3,
+      "synthesized_message": "مرحباً وصباح الخير، أرغب في شراء هاتف محمول فاخر يلفت الانتباه ويترك تأثيراً قوياً، وليس لدي قيود على الميزانية. لقد جربت Samsung لكنها لم تحقق التأثير المطلوب.",
+      "human_response": "أهلاً بك!هل ستقول لي من فضلك ميزانيتك؟",
+      "generated_response": "لا توجد استجابة",
+      "evaluation": {
+        "response_a_scores": {
+          "relevance": 2,
+          "product_accuracy": 1,
+          "naturalness": 3,
+          "persuasiveness": 2,
+          "overall_quality": 2
+        },
+        "response_b_scores": {
+          "relevance": 1,
+          "product_accuracy": 1,
+          "naturalness": 1,
+          "persuasiveness": 1,
+          "overall_quality": 1
+        },
+        "justifications": {
+          "response_a": {
+            "relevance": "الاستجابة لا تعالج استفسار العميل بشكل مباشر حيث لم يتم تقديم أي اقتراحات للهواتف الفاخرة.",
+            "product_accuracy": "لم يتم ذكر أي منتجات أو مواصفات.",
+            "naturalness": "اللغة طبيعية ولكنها تفتقر إلى التفاصيل.",
+            "persuasiveness": "الاستجابة ليست مقنعة لأنها لا تقدم أي معلومات مفيدة للعميل.",
+            "overall_quality": "الجودة الإجمالية ضعيفة بسبب عدم تقديم معلومات مفيدة."
+          },
+          "response_b": {
+            "relevance": "لا توجد استجابة، وبالتالي لا تعالج استفسار العميل.",
+            "product_accuracy": "لا توجد معلومات عن المنتجات.",
+            "naturalness": "لا توجد لغة مستخدمة.",
+            "persuasiveness": "لا توجد محاولة للإقناع.",
+            "overall_quality": "الجودة الإجمالية سيئة جداً لعدم وجود استجابة."
+          }
+        },
+        "winner": "A",
+        "winner_justification": "الاستجابة A أفضل لأنها تحتوي على تفاعل بسيط مع العميل، على الرغم من عدم تقديم معلومات مفيدة."
+      }
+    },
+    {
+      "conversation_id": 4,
+      "synthesized_message": "مرحبا صباح الخير، أود شراء كاميرا نيكون لائقة.",
+      "human_response": "مرحبًا ، كيف يمكنني مساعدتك؟",
+      "generated_response": "لا توجد استجابة",
+      "evaluation": {
+        "response_a_scores": {
+          "relevance": 2,
+          "product_accuracy": 1,
+          "naturalness": 3,
+          "persuasiveness": 2,
+          "overall_quality": 2
+        },
+        "response_b_scores": {
+          "relevance": 1,
+          "product_accuracy": 1,
+          "naturalness": 1,
+          "persuasiveness": 1,
+          "overall_quality": 1
+        },
+        "justifications": {
+          "response_a": {
+            "relevance": "الاستجابة لا تعالج استفسار العميل بشكل مباشر حول الكاميرا.",
+            "product_accuracy": "لم يتم ذكر أي منتجات أو مواصفات.",
+            "naturalness": "اللغة طبيعية ولكنها غير كافية لتلبية استفسار العميل.",
+            "persuasiveness": "الاستجابة غير مقنعة لأنها لا تقدم معلومات مفيدة.",
+            "overall_quality": "الجودة الإجمالية ضعيفة بسبب عدم معالجة استفسار العميل بشكل مناسب."
+          },
+          "response_b": {
+            "relevance": "لا توجد استجابة، وبالتالي فهي غير ملائمة تماماً.",
+            "product_accuracy": "لا توجد معلومات عن المنتجات.",
+            "naturalness": "لا توجد لغة لتقييمها.",
+            "persuasiveness": "لا توجد محاولة للإقناع.",
+            "overall_quality": "الجودة الإجمالية سيئة جداً بسبب عدم وجود استجابة."
+          }
+        },
+        "winner": "A",
+        "winner_justification": "الاستجابة A أفضل لأنها تحتوي على تفاعل بسيط مع العميل، بينما الاستجابة B لا تحتوي على أي رد."
+      }
+    },
+    {
+      "conversation_id": 5,
+      "synthesized_message": "مرحباً، أود شراء هاتف ذكي بسعر لا يتجاوز 500 يورو. هل هناك خيارات متاحة ضمن هذا النطاق السعري؟",
+      "human_response": "مرحبا. كيف يمكن أن نساعدك؟",
+      "generated_response": "لا توجد استجابة",
+      "evaluation": {
+        "response_a_scores": {
+          "relevance": 2,
+          "product_accuracy": 3,
+          "naturalness": 3,
+          "persuasiveness": 2,
+          "overall_quality": 2
+        },
+        "response_b_scores": {
+          "relevance": 1,
+          "product_accuracy": 1,
+          "naturalness": 1,
+          "persuasiveness": 1,
+          "overall_quality": 1
+        },
+        "justifications": {
+          "response_a": {
+            "relevance": "الاستجابة لا تعالج استفسار العميل بشكل مباشر حول الخيارات المتاحة.",
+            "product_accuracy": "لا توجد معلومات كافية لتقييم دقة المنتج.",
+            "naturalness": "اللغة طبيعية ولكنها قصيرة جداً وغير مفيدة.",
+            "persuasiveness": "الاستجابة غير مقنعة لأنها لا تقدم أي معلومات عن المنتجات.",
+            "overall_quality": "الجودة الإجمالية ضعيفة بسبب عدم معالجة الاستفسار بشكل مباشر."
+          },
+          "response_b": {
+            "relevance": "لا توجد استجابة للتقييم.",
+            "product_accuracy": "لا توجد استجابة للتقييم.",
+            "naturalness": "لا توجد استجابة للتقييم.",
+            "persuasiveness": "لا توجد استجابة للتقييم.",
+            "overall_quality": "لا توجد استجابة للتقييم."
+          }
+        },
+        "winner": "A",
+        "winner_justification": "الاستجابة A تعتبر أفضل لأنها على الأقل تحتوي على تفاعل مع العميل، بينما الاستجابة B لا تحتوي على أي رد."
+      }
+    },
+    {
+      "conversation_id": 6,
+      "synthesized_message": "صباح الخير، أود نصيحتك بشأن هاتف لائق يصل سعره إلى 500 يورو، ولا أهتم بالعلامة التجارية، بشرط أن يحتوي على بعض الميزات الجيدة.",
+      "human_response": "مرحبا صباح الخير.ماذا يمكنني أن أفعل لمساعدتك؟",
+      "generated_response": "لا توجد استجابة",
+      "evaluation": {
+        "response_a_scores": {
+          "relevance": 2,
+          "product_accuracy": 1,
+          "naturalness": 3,
+          "persuasiveness": 1,
+          "overall_quality": 2
+        },
+        "response_b_scores": {
+          "relevance": 1,
+          "product_accuracy": 1,
+          "naturalness": 1,
+          "persuasiveness": 1,
+          "overall_quality": 1
+        },
+        "justifications": {
+          "response_a": {
+            "relevance": "الاستجابة لم تعالج استفسار العميل بشكل مباشر.",
+            "product_accuracy": "لم يتم ذكر أي منتجات أو مواصفات.",
+            "naturalness": "اللغة طبيعية ولكنها قصيرة جداً.",
+            "persuasiveness": "الاستجابة ليست مقنعة ولا تشجع على الشراء.",
+            "overall_quality": "الجودة الإجمالية ضعيفة لعدم معالجة الاستفسار."
+          },
+          "response_b": {
+            "relevance": "لا توجد استجابة للتقييم.",
+            "product_accuracy": "لا توجد استجابة للتقييم.",
+            "naturalness": "لا توجد استجابة للتقييم.",
+            "persuasiveness": "لا توجد استجابة للتقييم.",
+            "overall_quality": "لا توجد استجابة للتقييم."
+          }
+        },
+        "winner": "A",
+        "winner_justification": "الاستجابة A تحتوي على تفاعل بسيط مع العميل، بينما الاستجابة B لا تحتوي على أي محتوى."
+      }
+    },
+    {
+      "conversation_id": 7,
+      "synthesized_message": "مرحباً، أود شراء كاميرا نيكون، فهي المفضلة لدي وآمل أن تكون متاحة.",
+      "human_response": "مرحبا وبعد الظهر.كيف يمكنني مساعدتك؟",
+      "generated_response": "لا توجد استجابة",
+      "evaluation": {
+        "response_a_scores": {
+          "relevance": 2,
+          "product_accuracy": 3,
+          "naturalness": 4,
+          "persuasiveness": 2,
+          "overall_quality": 2
+        },
+        "response_b_scores": {
+          "relevance": 1,
+          "product_accuracy": 1,
+          "naturalness": 1,
+          "persuasiveness": 1,
+          "overall_quality": 1
+        },
+        "justifications": {
+          "response_a": {
+            "relevance": "الاستجابة لا تعالج استفسار العميل بشكل مباشر حول توفر كاميرا نيكون.",
+            "product_accuracy": "لم يتم ذكر أي تفاصيل عن المنتج، لذا الدقة غير قابلة للتقييم بشكل كامل.",
+            "naturalness": "اللغة طبيعية إلى حد ما ولكنها تفتقر إلى التفاصيل.",
+            "persuasiveness": "الاستجابة ليست مقنعة لأنها لا تقدم أي معلومات إضافية أو حوافز للشراء.",
+            "overall_quality": "الجودة الإجمالية ضعيفة بسبب عدم معالجة استفسار العميل بشكل مباشر."
+          },
+          "response_b": {
+            "relevance": "لا توجد استجابة، لذا فهي غير ملائمة تماماً.",
+            "product_accuracy": "لا توجد معلومات عن المنتج.",
+            "naturalness": "لا توجد استجابة لتقييم الطبيعية.",
+            "persuasiveness": "لا توجد استجابة لتقييم القوة الإقناعية.",
+            "overall_quality": "الجودة الإجمالية سيئة جداً بسبب عدم وجود استجابة."
+          }
+        },
+        "winner": "A",
+        "winner_justification": "الاستجابة A أفضل لأنها تحتوي على تفاعل بسيط على الأقل، بينما الاستجابة B لا تحتوي على أي تفاعل."
+      }
+    },
+    {
+      "conversation_id": 8,
+      "synthesized_message": "مرحباً، أود شراء كمبيوتر محمول جديد حيث تم سرقة جهازي بالأمس.",
+      "human_response": "مرحبًا ، ماذا يمكنني أن أفعل لمساعدتك؟",
+      "generated_response": "لا توجد استجابة",
+      "evaluation": {
+        "response_a_scores": {
+          "relevance": 2,
+          "product_accuracy": 3,
+          "naturalness": 4,
+          "persuasiveness": 2,
+          "overall_quality": 3
+        },
+        "response_b_scores": {
+          "relevance": 1,
+          "product_accuracy": 1,
+          "naturalness": 1,
+          "persuasiveness": 1,
+          "overall_quality": 1
+        },
+        "justifications": {
+          "response_a": {
+            "relevance": "الاستجابة لم تعالج استفسار العميل بشكل مباشر حول شراء كمبيوتر محمول.",
+            "product_accuracy": "لم يتم ذكر أي منتجات أو مواصفات.",
+            "naturalness": "اللغة طبيعية ومناسبة الطول.",
+            "persuasiveness": "الاستجابة لم تكن مقنعة أو تشجع على الشراء.",
+            "overall_quality": "الاستجابة متوسطة الجودة لعدم تقديم معلومات مفيدة."
+          },
+          "response_b": {
+            "relevance": "لا توجد استجابة لمعالجة استفسار العميل.",
+            "product_accuracy": "لا توجد معلومات عن المنتجات.",
+            "naturalness": "لا توجد لغة مستخدمة.",
+            "persuasiveness": "لا توجد محاولة للإقناع.",
+            "overall_quality": "الجودة سيئة جداً لعدم وجود استجابة."
+          }
+        },
+        "winner": "A",
+        "winner_justification": "الاستجابة A أفضل لأنها قدمت على الأقل تفاعلًا مع العميل، بينما الاستجابة B لم تقدم أي شيء."
+      }
+    },
+    {
+      "conversation_id": 9,
+      "synthesized_message": "أهلاً، هل لديك لحظات قليلة؟ أود شراء هاتف، وتحديداً سوني Xperia XZ Premium.",
+      "human_response": "أهلاً بك.ماذا يمكنني أن أفعل لمساعدتك؟",
+      "generated_response": "لا توجد استجابة",
+      "evaluation": {
+        "response_a_scores": {
+          "relevance": 2,
+          "product_accuracy": 3,
+          "naturalness": 4,
+          "persuasiveness": 2,
+          "overall_quality": 3
+        },
+        "response_b_scores": {
+          "relevance": 1,
+          "product_accuracy": 1,
+          "naturalness": 1,
+          "persuasiveness": 1,
+          "overall_quality": 1
+        },
+        "justifications": {
+          "response_a": {
+            "relevance": "الاستجابة لم تعالج استفسار العميل بشكل مباشر حول الهاتف المطلوب.",
+            "product_accuracy": "لم يتم ذكر أي معلومات عن المنتج، لكن لم يتم تقديم معلومات خاطئة.",
+            "naturalness": "اللغة طبيعية ومناسبة للسياق.",
+            "persuasiveness": "الاستجابة غير مقنعة لأنها لم تقدم أي معلومات تشجيعية للشراء.",
+            "overall_quality": "الجودة العامة متوسطة بسبب عدم معالجة الاستفسار بشكل مباشر."
+          },
+          "response_b": {
+            "relevance": "لا توجد استجابة، لذا فهي غير ملائمة تماماً.",
+            "product_accuracy": "لا توجد معلومات عن المنتج.",
+            "naturalness": "لا توجد لغة مستخدمة.",
+            "persuasiveness": "لا توجد محاولة للإقناع.",
+            "overall_quality": "الجودة سيئة جداً لعدم وجود استجابة."
+          }
+        },
+        "winner": "A",
+        "winner_justification": "الاستجابة A أفضل لأنها تحتوي على تفاعل، حتى وإن كان غير كافٍ، بينما الاستجابة B لا تحتوي على أي تفاعل."
+      }
+    }
+  ],
+  "aggregate_statistics": {
+    "total_conversations": 10,
+    "human_wins": 10,
+    "generated_wins": 0,
+    "errors": 0,
+    "average_scores": {
+      "human": {
+        "relevance": 2.2,
+        "product_accuracy": 2.2,
+        "naturalness": 3.5,
+        "persuasiveness": 2.1,
+        "overall_quality": 2.4
+      },
+      "generated": {
+        "relevance": 1.0,
+        "product_accuracy": 1.0,
+        "naturalness": 1.0,
+        "persuasiveness": 1.0,
+        "overall_quality": 1.0
+      }
+    },
+    "human_win_percentage": 100.0,
+    "generated_win_percentage": 0.0
+  }
+}

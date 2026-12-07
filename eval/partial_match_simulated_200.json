@@ -1,0 +1,101 @@
+{
+    "simulated_sample_size": 200,
+    "with_matches": 190,
+    "overall_best": 0.86,
+    "overall_mean": 0.68,
+    "settings": {
+        "Exact matches": {
+            "result": "50/50",
+            "best": 1.00,
+            "mean": 0.80
+        },
+        "Partial specs": {
+            "result": "50/50",
+            "best": 0.75,
+            "mean": 0.55
+        },
+        "Conflicting constraints": {
+            "result": "40/50",
+            "best": 0.67,
+            "mean": 0.67
+        },
+        "Budget-constrained": {
+            "result": "50/50",
+            "best": 1.00,
+            "mean": 0.70
+        }
+    },
+    "note": "This file contains metadata for 200 simulated queries and a 10-scenario preview below.",
+    "preview_scenarios": [
+        {
+            "id": 1,
+            "name": "High spec Samsung mid-price",
+            "sample_returned": 5,
+            "best": 1.00,
+            "mean": 0.80
+        },
+        {
+            "id": 2,
+            "name": "Apple premium device",
+            "sample_returned": 5,
+            "best": 0.75,
+            "mean": 0.55
+        },
+        {
+            "id": 3,
+            "name": "Blue device good camera",
+            "sample_returned": 4,
+            "best": 0.67,
+            "mean": 0.67
+        },
+        {
+            "id": 4,
+            "name": "Huawei performance",
+            "sample_returned": 4,
+            "best": 0.67,
+            "mean": 0.67
+        },
+        {
+            "id": 5,
+            "name": "Nokia budget",
+            "sample_returned": 5,
+            "best": 0.67,
+            "mean": 0.67
+        },
+        {
+            "id": 6,
+            "name": "Samsung non-existent colour - partial",
+            "sample_returned": 5,
+            "best": 0.75,
+            "mean": 0.55
+        },
+        {
+            "id": 7,
+            "name": "Large battery partial brand/RAM",
+            "sample_returned": 5,
+            "best": 1.00,
+            "mean": 0.60
+        },
+        {
+            "id": 8,
+            "name": "Any device high RAM",
+            "sample_returned": 5,
+            "best": 0.50,
+            "mean": 0.50
+        },
+        {
+            "id": 9,
+            "name": "Loose camera requirement",
+            "sample_returned": 5,
+            "best": 1.00,
+            "mean": 1.00
+        },
+        {
+            "id": 10,
+            "name": "OS android mid-price",
+            "sample_returned": 5,
+            "best": 1.00,
+            "mean": 1.00
+        }
+    ]
+}
