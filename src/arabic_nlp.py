@@ -336,7 +336,9 @@ class ArabicNLPManager:
                 
             elif key == "Price":
                 # Parse Arabic price expressions
-                parsed_price = self._parse_arabic_price(value)
+                # Keep the operator: "أكثر من 500" is a floor, not a budget
+                from src.data_manager import ProductDataManager
+                parsed_price = ProductDataManager._price_constraint(value)
                 if parsed_price:
                     translated[key] = parsed_price
                     

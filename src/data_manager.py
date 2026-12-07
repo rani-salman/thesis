@@ -204,16 +204,18 @@ class ProductDataManager:
                 ]
             
             elif key == "Price" and value:
-                try:
-                    max_price = float(value)
-                    filtered_df = filtered_df[filtered_df[actual_field] <= max_price]
-                except (ValueError, TypeError):
+                constraint = self._price_constraint(value)
+                if constraint is None:
                     logger.warning(f"Invalid price value: {value}")
+                else:
+                    filtered_df = filtered_df[
+                        filtered_df[actual_field].apply(lambda p: self._price_check(constraint, p)[0])
+                    ]
             
             elif key == "RAM" and value:
                 try:
                     # Extract numeric value from Arabic or English text
-                    min_ram = self._extract_ram_value(value)
+                    min_ram = self._parse_number(value)  # keeps 1.5GB as 1.5
                     if min_ram:
                         # Filter for RAM >= min_ram
                         filtered_df = filtered_df[
@@ -375,6 +377,7 @@ class ProductDataManager:
                 # crude parse (e.g., 'vga' -> 0.3)
                 prod_camera = 0.3 if isinstance(prod_camera_raw, str) and 'vga' in prod_camera_raw.lower() else None
 
+            price_out_of_bound = False
             # Track if brand was requested
             brand_requested = 'Brand' in effective_filters and effective_filters['Brand']
             brand_matched = False
@@ -389,12 +392,13 @@ class ProductDataManager:
                     if isinstance(colour_val, str) and isinstance(row.get('colour'), str) and colour_val.lower() in row.get('colour', '').lower():
                         matched_fields.append(key)
                 elif key == 'Price':
-                    try:
-                        max_price = float(value)
-                        if prod_price is not None and prod_price <= max_price:
+                    constraint = self._price_constraint(value)
+                    if constraint is not None:
+                        ok, within_bound = self._price_check(constraint, prod_price)
+                        if ok:
                             matched_fields.append(key)
-                    except (ValueError, TypeError):
-                        pass
+                        elif not within_bound:
+                            price_out_of_bound = True
                 elif key == 'RAM':
                     # Accept 4, "4", "4GB", "4 جيجا" (intent output is text)
                     min_ram = self._parse_number(value)
@@ -421,6 +425,9 @@ class ProductDataManager:
             # If brand was specified, REQUIRE brand match
             if brand_requested and not brand_matched:
                 continue
+            # A price relaxation is only offered within the bound
+            if price_out_of_bound:
+                continue
             
             match_score = len(matched_fields) / total_criteria if total_criteria else 0.0
             if match_score >= min_match_ratio:
@@ -439,7 +446,8 @@ class ProductDataManager:
         # Sort: highest score desc; then, when the buyer gave a budget, the price
         # closest to that budget (the best phone they can afford, not the cheapest);
         # without a budget, price asc; then RAM desc.
-        budget = self._parse_number(effective_filters.get('Price'))
+        price_c = self._price_constraint(effective_filters.get('Price'))
+        budget = price_c["amount"] if price_c else None
 
         def sort_key(p: Dict[str, Any]):
             price_val = p.get('price') if isinstance(p.get('price'), (int, float)) else float('inf')
@@ -448,7 +456,9 @@ class ProductDataManager:
             except (TypeError, ValueError):
                 ram_val = -1
             price_rank = abs(budget - price_val) if budget is not None and price_val != float('inf') else price_val
-            return (-p.get('_match_score', 0.0), price_rank, -ram_val)
+            # Among equally scored candidates, prefer those that relaxed less important constraints
+            relax_cost = sum(self.RELAX_COST.get(f, 2) for f in p.get('_relaxed_fields', []))
+            return (-p.get('_match_score', 0.0), relax_cost, price_rank, -ram_val)
 
         ranked.sort(key=sort_key)
         top_ranked = ranked[:top_n]
@@ -457,6 +467,49 @@ class ProductDataManager:
         )
         return top_ranked
     
+    # Relaxation ladder (thesis brief §5, committee comment 7): when not every
+    # constraint can be met, relax the least important first. Lower = relaxed first.
+    RELAX_COST = {"Colour": 1, "OS": 1, "Camera": 2, "RAM": 3, "Price": 4}
+    PRICE_RELAX_BOUND = 0.10  # a budget may be exceeded by at most 10% as a labelled relaxation
+
+    @classmethod
+    def _price_constraint(cls, value: Any) -> Optional[Dict[str, Any]]:
+        """Turn a price filter into {"op", "amount"}.
+
+        op is "max" (budget / under / at most), "min" (more than) or "approx" (around).
+        A bare number or a phrase with no operator is read as a budget ("max").
+        """
+        if value is None or value == "":
+            return None
+        if isinstance(value, dict):
+            amount = cls._parse_number(value.get("amount"))
+            op = value.get("op", "max")
+            op = {"lt": "max", "max": "max", "exact": "max", "gt": "min", "min": "min", "approx": "approx"}.get(op, "max")
+            return {"op": op, "amount": amount} if amount is not None else None
+        amount = cls._parse_number(value)
+        if amount is None:
+            return None
+        text = str(value).lower()
+        if any(w in text for w in ["أكثر من", "اكثر من", "فوق", "more than", "over", "above"]):
+            op = "min"
+        elif any(w in text for w in ["حوالي", "حوالى", "تقريبا", "تقريباً", "بحدود", "في حدود", "around", "about"]):
+            op = "approx"
+        else:  # أقل من، بحد أقصى، لا يتجاوز، bare amount ...
+            op = "max"
+        return {"op": op, "amount": amount}
+
+    @classmethod
+    def _price_check(cls, constraint: Dict[str, Any], price: Any):
+        """(satisfied, within_relaxation_bound) for one product price."""
+        if not isinstance(price, (int, float)):
+            return False, False
+        a, op, b = constraint["amount"], constraint["op"], cls.PRICE_RELAX_BOUND
+        if op == "max":
+            return price <= a, price <= a * (1 + b)
+        if op == "min":
+            return price >= a, price >= a * (1 - b)
+        return abs(price - a) <= a * b, abs(price - a) <= a * 2 * b  # approx: ±10%, relaxed ±20%
+
     @staticmethod
     def _parse_number(value: Any) -> Optional[float]:
         """First number in value (handles Arabic-Indic digits); None if absent."""
