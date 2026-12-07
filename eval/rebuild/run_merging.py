@@ -1,0 +1,58 @@
+"""Run the Persona Tracker merging set once (200 cases).
+
+Each case is a fresh conversation. Every buyer turn goes through the same steps as
+EnhancedArabicEcommerceChatbot.process_message: extract_intent, update_buyer_persona,
+extract_slots, then current_slots = {established, intent, slots}. The final
+current_slots are compared with the ground truth on Brand, Colour, Price, RAM.
+The pipeline has no input for image attributes (image_understanding is hard-coded to
+no image), so image steps reach it as their text only. This is reported per case type.
+python -m eval.rebuild.run_merging
+"""
+import json
+import subprocess
+from datetime import datetime, timezone
+
+from eval.rebuild.common import ROOT, OUT_DIR, require_openai
+from eval.rebuild.scoring import slot_correct
+from src.arabic_nlp import ArabicNLPManager
+from src.enhanced_chatbot_pipeline import PersonaTracker
+from config.settings import MODEL_CONFIG
+
+SLOTS = ["Brand", "Colour", "Price", "RAM"]
+
+
+def run_case(nlp, case):
+    tracker = PersonaTracker()
+    current = {}
+    for s in case["steps"]:
+        text = s["text"]
+        intent = nlp.extract_intent(text)
+        persona = tracker.update_buyer_persona(case["id"], {k: v for k, v in intent.items() if isinstance(v, str)}, text)
+        slots = nlp.extract_slots(text)
+        current = {**persona.get("established_requirements", {}), **intent, **slots}
+    return current
+
+
+def main(out_name="merging_run1.json"):
+    data = json.load(open(OUT_DIR / "merging_200.json", encoding="utf-8"))
+    nlp = ArabicNLPManager()
+    require_openai(nlp.openai_client)
+    rows = []
+    for c in data["cases"]:
+        final = run_case(nlp, c)
+        ok = {k: bool(slot_correct(k, v, final.get(k))) for k, v in c["ground_truth"].items()}
+        rows.append({"id": c["id"], "type": c["type"], "final": final, "correct": ok, "exact": all(ok.values())})
+    summary = {t: f"{sum(r['exact'] for r in rows if r['type'] == t)}/{sum(r['type'] == t for r in rows)}"
+               for t in ["slot_change", "slot_addition", "text_image_conflict", "mixed"]}
+    summary["overall_exact"] = f"{sum(r['exact'] for r in rows)}/{len(rows)}"
+    summary["per_slot"] = {k: f"{sum(r['correct'].get(k, False) for r in rows)}/{len(rows)}" for k in SLOTS}
+    commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    json.dump({"run_at": datetime.now(timezone.utc).isoformat(), "code_commit": commit,
+               "model": MODEL_CONFIG["openai_model"], "summary": summary, "rows": rows},
+              open(ROOT / "eval/rebuild/results" / out_name, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    print(json.dumps(summary, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    import sys
+    main(*sys.argv[1:2])

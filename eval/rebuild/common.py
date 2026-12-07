@@ -79,3 +79,13 @@ def write(name, obj):
     with path.open("w", encoding="utf-8") as f:
         json.dump(obj, f, ensure_ascii=False, indent=2)
     return path
+
+
+def require_openai(client):
+    """Fail loudly instead of letting the agents fall back to rules on a network error."""
+    if client is None:
+        raise SystemExit("OPENAI_API_KEY not set: refusing to run the rule-based fallback")
+    try:
+        client.models.list()
+    except Exception as e:  # noqa: BLE001
+        raise SystemExit(f"Cannot reach the OpenAI API ({e}); not running, results would come from the fallback")
