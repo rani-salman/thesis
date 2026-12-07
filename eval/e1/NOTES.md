@@ -13,7 +13,8 @@ k, and the token count of the C context").
 | k (candidates given to the Response Generation Agent and to baseline B) | 3 |
 | Catalog in C | phones + laptops, 2,723 lines, one JSON object per line |
 | C context, all plan fields (brand, model, colour, price, ram, p_camera, battery, released, discount) | 117,079 tokens (o200k) — over the ~80k limit |
-| C context, matching fields only (brand, model, colour, price, ram, p_camera) — **used** | 85,784 tokens (o200k); 85,924 prompt tokens per first turn as billed |
+| C context, matching fields only, whole catalog | 85,784 tokens (o200k) |
+| C catalog actually used | set by `E1_C_CATALOG` (recorded in every C output as `c_catalog`); see below |
 | Stopping rule | buyer accepts, buyer leaves, or 10 buyer turns |
 | Code | every system runs from tag `e1-frozen`; `eval/e1/run.py` refuses otherwise and writes the tag and commit into each output |
 
@@ -40,3 +41,14 @@ Arabic colour/brand forms ("الأسود", "سوداء", "رمادياً") were 
 never matched end to end; the response prompts had no catalog specs, so spec answers were invented;
 a re-matched but identical product list was shown again; the clarifying question asked for things
 already given. All fixed before tagging; component results in `eval/rebuild/RESULTS.md` predate them.
+
+## Baseline C's catalog (decision pending with the author, 2026-12-08)
+The author asked not to put the full catalog in C's context. Options built into `systems.py`:
+- `scenario_brands` (default): every phone/laptop of the brands named in the 300 scenario specs, fixed before
+  any system runs — 2,172 products, 68,323 tokens. Neutral: it includes the correct products and same-brand
+  distractors, and does not depend on any system's output.
+- `mas_mentioned`: only the products the MAS named in its own E1 conversations. This pre-filters C's catalog
+  with the MAS's retrieval, so C is no longer an independent single-prompt baseline; if used, it must be
+  stated in the paper as such.
+- `full`: all 2,723 products, 85,784 tokens.
+Whichever is used must be stated in the paper.

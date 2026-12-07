@@ -43,6 +43,7 @@ def run_scenario(system, scenario, state):
     return {"system": system, "scenario_id": scenario["id"], "scenario": scenario, "code": state,
             "model": MODEL, "temperature": TEMPERATURE, "k": K, "max_buyer_turns": MAX_BUYER_TURNS,
             "mas_model_config": MODEL_CONFIG if system == "mas" else None,
+            "c_catalog": __import__("eval.e1.systems", fromlist=["C_CATALOG"]).C_CATALOG if system == "c" else None,
             "run_at": datetime.now(timezone.utc).isoformat(), "outcome": outcome, "turns": turns}
 
 

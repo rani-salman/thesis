@@ -14,13 +14,43 @@ C_FIELDS_FULL = ["brand", "model", "colour", "price", "ram", "p_camera", "batter
 C_FIELDS_MATCH = ["brand", "model", "colour", "price", "ram", "p_camera"]  # used because the full set is ~117k tokens
 
 
-def catalog_context(fields=C_FIELDS_MATCH):
-    lines = []
-    for dev in ("phone", "laptop"):
-        for p in products(dev):
-            lines.append(json.dumps({k: p.get(k) for k in fields if p.get(k) not in (None, "")},
-                                    ensure_ascii=False, separators=(",", ":")))
-    return "\n".join(lines)
+import os
+
+# Which catalog C gets in context (eval/e1/NOTES.md):
+#   full            all 2,723 phones and laptops (85.8k tokens with matching fields)
+#   scenario_brands every product of the brands named in the scenario specs, fixed before any run (68.3k tokens)
+#   mas_mentioned   only the products named in the MAS's own E1 conversations (needs runs/mas first)
+C_CATALOG = os.getenv("E1_C_CATALOG", "scenario_brands")
+
+
+def c_rows(mode=None):
+    mode = mode or C_CATALOG
+    rows = [p for dev in ("phone", "laptop") for p in products(dev)]
+    if mode == "full":
+        return rows
+    if mode == "scenario_brands":
+        from eval.e1.config import load_set
+        brands = {(s["device_type"], s["requirements"].get("Brand"))
+                  for n in ("task_success_100", "hallucination_200") for s in load_set(n)["scenarios"]
+                  if s["requirements"].get("Brand")}
+        return [p for p in rows if (p["_id"].split(":")[0], str(p.get("brand", "")).lower()) in brands]
+    if mode == "mas_mentioned":
+        from eval.e1.catalog import find_by_model
+        from eval.e1.config import RUNS_DIR
+        keep = set()
+        for f in (RUNS_DIR / "_metrics" / "claims" / "mas").glob("*.json"):
+            for msg in json.load(open(f, encoding="utf-8")):
+                for c in msg:
+                    keep |= {p["_id"] for p in find_by_model(c.get("model"), c.get("brand"))}
+        if not keep:
+            raise SystemExit("mas_mentioned needs the MAS runs and their claim extraction first")
+        return [p for p in rows if p["_id"] in keep]
+    raise ValueError(mode)
+
+
+def catalog_context(fields=C_FIELDS_MATCH, mode=None):
+    return "\n".join(json.dumps({k: p.get(k) for k in fields if p.get(k) not in (None, "")},
+                                ensure_ascii=False, separators=(",", ":")) for p in c_rows(mode))
 
 
 def _history(transcript):
@@ -34,7 +64,7 @@ class SinglePromptSeller:
             import hashlib
             self.prompt = load_prompt("seller_c.txt").format(catalog=catalog_context())
             # saved as a reference: the prompt is rebuilt exactly from the file and the catalog
-            client.redact[self.prompt] = ("<prompts/seller_c.txt with catalog_context(C_FIELDS_MATCH); sha256="
+            client.redact[self.prompt] = (f"<prompts/seller_c.txt with catalog_context(C_FIELDS_MATCH, {C_CATALOG!r}); sha256="
                                           + hashlib.sha256(self.prompt.encode()).hexdigest() + ">")
         else:
             self.prompt = load_prompt(f"seller_{system}.txt")
