@@ -1,0 +1,3218 @@
+{
+  "seed": 20261307,
+  "catalogue": "data/phone_db_processed.json (filtered, see SPEC.md)",
+  "n": 200,
+  "queries": [
+    {
+      "id": "pm_001",
+      "setting": "budget",
+      "filters": {
+        "Brand": "sony",
+        "Colour": "black",
+        "Price": 266,
+        "Camera": "احترافية"
+      },
+      "target": {
+        "brand": "sony",
+        "model": "xperia z1s",
+        "price": 260
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_002",
+      "setting": "partial",
+      "filters": {
+        "Price": 50,
+        "RAM": 1.0,
+        "Camera": "متوسطة"
+      },
+      "target": {
+        "brand": "lg",
+        "model": "tribute",
+        "price": 50
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_003",
+      "setting": "budget",
+      "filters": {
+        "Brand": "samsung",
+        "Price": 96,
+        "RAM": 1.0,
+        "Camera": "متوسطة"
+      },
+      "target": {
+        "brand": "samsung",
+        "model": "galaxy j1 nxt",
+        "price": 90
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_004",
+      "setting": "partial",
+      "filters": {
+        "Colour": "black",
+        "Price": 270,
+        "RAM": 2.0
+      },
+      "target": {
+        "brand": "htc",
+        "model": "one",
+        "price": 270
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_005",
+      "setting": "partial",
+      "filters": {
+        "Brand": "lg",
+        "Colour": "black",
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "lg",
+        "model": "x screen",
+        "price": 180
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_006",
+      "setting": "conflicting",
+      "filters": {
+        "Brand": "zte",
+        "Colour": "silver",
+        "Price": 110,
+        "RAM": 46.0,
+        "Camera": "احترافية"
+      },
+      "target": {
+        "brand": "zte",
+        "model": "nubia z11",
+        "price": 450
+      },
+      "note": "price ceiling = 10th pct of zte prices; item RAM >= 90th pct of brand"
+    },
+    {
+      "id": "pm_007",
+      "setting": "conflicting",
+      "filters": {
+        "Brand": "asus",
+        "Colour": "black",
+        "Price": 130,
+        "RAM": 24.0,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "asus",
+        "model": "zenfone 2 ze551ml",
+        "price": 370
+      },
+      "note": "price ceiling = 10th pct of asus prices; item RAM >= 90th pct of brand"
+    },
+    {
+      "id": "pm_008",
+      "setting": "partial",
+      "filters": {
+        "Brand": "asus",
+        "Colour": "black",
+        "RAM": 2.0
+      },
+      "target": {
+        "brand": "asus",
+        "model": "zenfone 2 laser ze500 kg",
+        "price": 200
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_009",
+      "setting": "exact",
+      "filters": {
+        "Brand": "samsung",
+        "Colour": "black",
+        "Price": 110,
+        "RAM": 1.0,
+        "Camera": "جيدة"
+      },
+      "target": {
+        "brand": "samsung",
+        "model": "i927 captivate glide",
+        "price": 110
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_010",
+      "setting": "budget",
+      "filters": {
+        "Brand": "zte",
+        "Price": 83,
+        "Camera": "متوسطة"
+      },
+      "target": {
+        "brand": "zte",
+        "model": "speed",
+        "price": 80
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_011",
+      "setting": "budget",
+      "filters": {
+        "Brand": "asus",
+        "Colour": "black",
+        "Price": 152,
+        "RAM": 1.0,
+        "Camera": "متوسطة"
+      },
+      "target": {
+        "brand": "asus",
+        "model": "memo pad 8 me181c",
+        "price": 150
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_012",
+      "setting": "exact",
+      "filters": {
+        "Brand": "panasonic",
+        "Colour": "gold",
+        "Price": 110,
+        "RAM": 2.0,
+        "Camera": "جيدة"
+      },
+      "target": {
+        "brand": "panasonic",
+        "model": "p66",
+        "price": 110
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_013",
+      "setting": "partial",
+      "filters": {
+        "Colour": "gray",
+        "RAM": 2.0,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "asus",
+        "model": "zenfone 2 laser ze600kl",
+        "price": 360
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_014",
+      "setting": "conflicting",
+      "filters": {
+        "Brand": "huawei",
+        "Colour": "black",
+        "Price": 130,
+        "RAM": 3.0,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "huawei",
+        "model": "honor 6",
+        "price": 290
+      },
+      "note": "price ceiling = 10th pct of huawei prices; item RAM >= 90th pct of brand"
+    },
+    {
+      "id": "pm_015",
+      "setting": "exact",
+      "filters": {
+        "Brand": "samsung",
+        "Colour": "white",
+        "Price": 370,
+        "RAM": 3.0,
+        "Camera": "جيدة"
+      },
+      "target": {
+        "brand": "samsung",
+        "model": "galaxy tab s 10.5",
+        "price": 370
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_016",
+      "setting": "partial",
+      "filters": {
+        "Colour": "black",
+        "Price": 320,
+        "RAM": 1.0
+      },
+      "target": {
+        "brand": "nokia",
+        "model": "lumia 822",
+        "price": 320
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_017",
+      "setting": "budget",
+      "filters": {
+        "Brand": "meizu",
+        "Price": 198
+      },
+      "target": {
+        "brand": "meizu",
+        "model": "u20",
+        "price": 190
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_018",
+      "setting": "budget",
+      "filters": {
+        "Brand": "zte",
+        "Colour": "black",
+        "Price": 122,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "zte",
+        "model": "max xl",
+        "price": 120
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_019",
+      "setting": "partial",
+      "filters": {
+        "Brand": "acer",
+        "Colour": "gray",
+        "Price": 380
+      },
+      "target": {
+        "brand": "acer",
+        "model": "iconia tab a701",
+        "price": 380
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_020",
+      "setting": "partial",
+      "filters": {
+        "Brand": "oppo",
+        "Colour": "black",
+        "RAM": 1.0
+      },
+      "target": {
+        "brand": "oppo",
+        "model": "neo 5",
+        "price": 140
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_021",
+      "setting": "budget",
+      "filters": {
+        "Brand": "lenovo",
+        "Price": 225,
+        "RAM": 1.0
+      },
+      "target": {
+        "brand": "lenovo",
+        "model": "s856",
+        "price": 210
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_022",
+      "setting": "partial",
+      "filters": {
+        "Price": 160,
+        "RAM": 2.0,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "xiaomi",
+        "model": "redmi note 2",
+        "price": 160
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_023",
+      "setting": "budget",
+      "filters": {
+        "Brand": "asus",
+        "Price": 221
+      },
+      "target": {
+        "brand": "asus",
+        "model": "fonepad 7 fe375cl",
+        "price": 220
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_024",
+      "setting": "exact",
+      "filters": {
+        "Brand": "acer",
+        "Colour": "white",
+        "Price": 130,
+        "RAM": 1.0,
+        "Camera": "متوسطة"
+      },
+      "target": {
+        "brand": "acer",
+        "model": "iconia a1 - 830",
+        "price": 130
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_025",
+      "setting": "exact",
+      "filters": {
+        "Brand": "nokia",
+        "Colour": "black",
+        "Price": 320,
+        "RAM": 1.0,
+        "Camera": "جيدة"
+      },
+      "target": {
+        "brand": "nokia",
+        "model": "lumia 822",
+        "price": 320
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_026",
+      "setting": "partial",
+      "filters": {
+        "Brand": "huawei",
+        "Price": 290,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "huawei",
+        "model": "honor 6",
+        "price": 290
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_027",
+      "setting": "conflicting",
+      "filters": {
+        "Brand": "sony",
+        "Colour": "black",
+        "Price": 170,
+        "RAM": 3.0,
+        "Camera": "جيدة"
+      },
+      "target": {
+        "brand": "sony",
+        "model": "xperia z4 tablet wifi",
+        "price": 400
+      },
+      "note": "price ceiling = 10th pct of sony prices; item RAM >= 90th pct of brand"
+    },
+    {
+      "id": "pm_028",
+      "setting": "conflicting",
+      "filters": {
+        "Brand": "sony",
+        "Colour": "black",
+        "Price": 170,
+        "RAM": 3.0,
+        "Camera": "احترافية"
+      },
+      "target": {
+        "brand": "sony",
+        "model": "xperia z3 dual",
+        "price": 400
+      },
+      "note": "price ceiling = 10th pct of sony prices; item RAM >= 90th pct of brand"
+    },
+    {
+      "id": "pm_029",
+      "setting": "partial",
+      "filters": {
+        "Brand": "alcatel",
+        "RAM": 1.0,
+        "Camera": "متوسطة"
+      },
+      "target": {
+        "brand": "alcatel",
+        "model": "pop astro",
+        "price": 130
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_030",
+      "setting": "exact",
+      "filters": {
+        "Brand": "asus",
+        "Colour": "black",
+        "Price": 150,
+        "RAM": 1.0,
+        "Camera": "متوسطة"
+      },
+      "target": {
+        "brand": "asus",
+        "model": "memo pad 8 me181c",
+        "price": 150
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_031",
+      "setting": "budget",
+      "filters": {
+        "Price": 225,
+        "RAM": 1.0,
+        "Camera": "جيدة"
+      },
+      "target": {
+        "brand": "sony",
+        "model": "xperia m2 aqua",
+        "price": 200
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_032",
+      "setting": "exact",
+      "filters": {
+        "Brand": "meizu",
+        "Colour": "white",
+        "Price": 170,
+        "RAM": 2.0,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "meizu",
+        "model": "m1 metal",
+        "price": 170
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_033",
+      "setting": "partial",
+      "filters": {
+        "Brand": "blackberry",
+        "Price": 590,
+        "RAM": 2.0
+      },
+      "target": {
+        "brand": "blackberry",
+        "model": "porsche design p'9983",
+        "price": 590
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_034",
+      "setting": "partial",
+      "filters": {
+        "Colour": "black",
+        "Price": 430,
+        "Camera": "احترافية"
+      },
+      "target": {
+        "brand": "lenovo",
+        "model": "vibe z2 pro",
+        "price": 430
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_035",
+      "setting": "partial",
+      "filters": {
+        "Brand": "asus",
+        "Price": 150,
+        "RAM": 1.0
+      },
+      "target": {
+        "brand": "asus",
+        "model": "memo pad 8 me181c",
+        "price": 150
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_036",
+      "setting": "exact",
+      "filters": {
+        "Brand": "lg",
+        "Colour": "black",
+        "Price": 260,
+        "RAM": 1.0,
+        "Camera": "متوسطة"
+      },
+      "target": {
+        "brand": "lg",
+        "model": "g pad 10.1",
+        "price": 260
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_037",
+      "setting": "budget",
+      "filters": {
+        "Brand": "asus",
+        "Price": 333,
+        "RAM": 3.0
+      },
+      "target": {
+        "brand": "asus",
+        "model": "pegasus 2 plus",
+        "price": 300
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_038",
+      "setting": "budget",
+      "filters": {
+        "Brand": "htc",
+        "Price": 256
+      },
+      "target": {
+        "brand": "htc",
+        "model": "desire 400 dual sim",
+        "price": 240
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_039",
+      "setting": "budget",
+      "filters": {
+        "Price": 191,
+        "RAM": 2.0,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "xiaomi",
+        "model": "redmi note 3 ( mediatek )",
+        "price": 180
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_040",
+      "setting": "conflicting",
+      "filters": {
+        "Brand": "asus",
+        "Colour": "silver",
+        "Price": 130,
+        "RAM": 4.0,
+        "Camera": "جيدة"
+      },
+      "target": {
+        "brand": "asus",
+        "model": "zenpad 3s 10 z500kl",
+        "price": 450
+      },
+      "note": "price ceiling = 10th pct of asus prices; item RAM >= 90th pct of brand"
+    },
+    {
+      "id": "pm_041",
+      "setting": "partial",
+      "filters": {
+        "Brand": "htc",
+        "Colour": "black",
+        "Price": 160
+      },
+      "target": {
+        "brand": "htc",
+        "model": "velocity 4 g vodafone",
+        "price": 160
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_042",
+      "setting": "budget",
+      "filters": {
+        "Price": 282,
+        "RAM": 1.0
+      },
+      "target": {
+        "brand": "htc",
+        "model": "one mini 2",
+        "price": 250
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_043",
+      "setting": "budget",
+      "filters": {
+        "Price": 368,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "htc",
+        "model": "one ( e8 ) cdma",
+        "price": 350
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_044",
+      "setting": "budget",
+      "filters": {
+        "Brand": "vivo",
+        "Colour": "gold",
+        "Price": 464,
+        "RAM": 4.0,
+        "Camera": "احترافية"
+      },
+      "target": {
+        "brand": "vivo",
+        "model": "v5 plus",
+        "price": 450
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_045",
+      "setting": "budget",
+      "filters": {
+        "Colour": "black",
+        "Price": 285,
+        "Camera": "متوسطة"
+      },
+      "target": {
+        "brand": "lg",
+        "model": "g pad 10.1 lte",
+        "price": 270
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_046",
+      "setting": "partial",
+      "filters": {
+        "Colour": "black",
+        "RAM": 1.0,
+        "Camera": "متوسطة"
+      },
+      "target": {
+        "brand": "acer",
+        "model": "iconia tab a101",
+        "price": 260
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_047",
+      "setting": "conflicting",
+      "filters": {
+        "Brand": "sony",
+        "Colour": "white",
+        "Price": 170,
+        "RAM": 3.0,
+        "Camera": "احترافية"
+      },
+      "target": {
+        "brand": "sony",
+        "model": "xperia x performance",
+        "price": 420
+      },
+      "note": "price ceiling = 10th pct of sony prices; item RAM >= 90th pct of brand"
+    },
+    {
+      "id": "pm_048",
+      "setting": "budget",
+      "filters": {
+        "Price": 769,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "apple",
+        "model": "ipad pro 9.7",
+        "price": 690
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_049",
+      "setting": "conflicting",
+      "filters": {
+        "Brand": "htc",
+        "Colour": "blue",
+        "Price": 160,
+        "RAM": 3.0,
+        "Camera": "احترافية"
+      },
+      "target": {
+        "brand": "htc",
+        "model": "butterfly 3",
+        "price": 300
+      },
+      "note": "price ceiling = 10th pct of htc prices; item RAM >= 90th pct of brand"
+    },
+    {
+      "id": "pm_050",
+      "setting": "partial",
+      "filters": {
+        "Brand": "lg",
+        "Colour": "white",
+        "Price": 110
+      },
+      "target": {
+        "brand": "lg",
+        "model": "k7",
+        "price": 110
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_051",
+      "setting": "exact",
+      "filters": {
+        "Brand": "xiaomi",
+        "Colour": "silver",
+        "Price": 170,
+        "RAM": 2.0,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "xiaomi",
+        "model": "redmi note 4 ( mediatek )",
+        "price": 170
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_052",
+      "setting": "partial",
+      "filters": {
+        "Brand": "zte",
+        "RAM": 1.0,
+        "Camera": "جيدة"
+      },
+      "target": {
+        "brand": "zte",
+        "model": "blade l5 plus",
+        "price": 90
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_053",
+      "setting": "conflicting",
+      "filters": {
+        "Brand": "huawei",
+        "Colour": "gold",
+        "Price": 130,
+        "RAM": 3.0,
+        "Camera": "احترافية"
+      },
+      "target": {
+        "brand": "huawei",
+        "model": "nova plus",
+        "price": 420
+      },
+      "note": "price ceiling = 10th pct of huawei prices; item RAM >= 90th pct of brand"
+    },
+    {
+      "id": "pm_054",
+      "setting": "conflicting",
+      "filters": {
+        "Brand": "lg",
+        "Colour": "black",
+        "Price": 110,
+        "RAM": 2.0,
+        "Camera": "جيدة"
+      },
+      "target": {
+        "brand": "lg",
+        "model": "optimus g e970",
+        "price": 250
+      },
+      "note": "price ceiling = 10th pct of lg prices; item RAM >= 90th pct of brand"
+    },
+    {
+      "id": "pm_055",
+      "setting": "exact",
+      "filters": {
+        "Brand": "motorola",
+        "Colour": "black",
+        "Price": 130,
+        "RAM": 2.0,
+        "Camera": "جيدة"
+      },
+      "target": {
+        "brand": "motorola",
+        "model": "moto e4 ( usa )",
+        "price": 130
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_056",
+      "setting": "budget",
+      "filters": {
+        "Price": 312,
+        "Camera": "متوسطة"
+      },
+      "target": {
+        "brand": "samsung",
+        "model": "galaxy note 8.0 wi - fi",
+        "price": 280
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_057",
+      "setting": "budget",
+      "filters": {
+        "Price": 186
+      },
+      "target": {
+        "brand": "panasonic",
+        "model": "eluga ray max",
+        "price": 170
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_058",
+      "setting": "exact",
+      "filters": {
+        "Brand": "huawei",
+        "Colour": "silver",
+        "Price": 250,
+        "RAM": 3.0,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "huawei",
+        "model": "y7 prime",
+        "price": 250
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_059",
+      "setting": "budget",
+      "filters": {
+        "Brand": "panasonic",
+        "Colour": "black",
+        "Price": 156,
+        "RAM": 1.0
+      },
+      "target": {
+        "brand": "panasonic",
+        "model": "eluga s",
+        "price": 150
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_060",
+      "setting": "conflicting",
+      "filters": {
+        "Brand": "samsung",
+        "Colour": "gold",
+        "Price": 150,
+        "RAM": 3.0,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "samsung",
+        "model": "galaxy on7 ( 2016 )",
+        "price": 260
+      },
+      "note": "price ceiling = 10th pct of samsung prices; item RAM >= 90th pct of brand"
+    },
+    {
+      "id": "pm_061",
+      "setting": "exact",
+      "filters": {
+        "Brand": "zte",
+        "Colour": "silver",
+        "Price": 250,
+        "RAM": 2.0,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "zte",
+        "model": "grand s ii s291",
+        "price": 250
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_062",
+      "setting": "conflicting",
+      "filters": {
+        "Brand": "samsung",
+        "Colour": "black",
+        "Price": 150,
+        "RAM": 3.0,
+        "Camera": "جيدة"
+      },
+      "target": {
+        "brand": "samsung",
+        "model": "galaxy note pro 12.2",
+        "price": 540
+      },
+      "note": "price ceiling = 10th pct of samsung prices; item RAM >= 90th pct of brand"
+    },
+    {
+      "id": "pm_063",
+      "setting": "partial",
+      "filters": {
+        "Brand": "samsung",
+        "Price": 300,
+        "RAM": 1.5
+      },
+      "target": {
+        "brand": "samsung",
+        "model": "i9300i galaxy s3 neo",
+        "price": 300
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_064",
+      "setting": "budget",
+      "filters": {
+        "Price": 279
+      },
+      "target": {
+        "brand": "samsung",
+        "model": "galaxy core lte",
+        "price": 260
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_065",
+      "setting": "exact",
+      "filters": {
+        "Brand": "huawei",
+        "Colour": "gray",
+        "Price": 220,
+        "RAM": 2.0,
+        "Camera": "متوسطة"
+      },
+      "target": {
+        "brand": "huawei",
+        "model": "mediapad t3 8.0",
+        "price": 220
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_066",
+      "setting": "conflicting",
+      "filters": {
+        "Brand": "samsung",
+        "Colour": "white",
+        "Price": 150,
+        "RAM": 3.0,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "samsung",
+        "model": "galaxy a9 ( 2016 )",
+        "price": 460
+      },
+      "note": "price ceiling = 10th pct of samsung prices; item RAM >= 90th pct of brand"
+    },
+    {
+      "id": "pm_067",
+      "setting": "partial",
+      "filters": {
+        "Brand": "samsung",
+        "Price": 270,
+        "Camera": "عادية"
+      },
+      "target": {
+        "brand": "samsung",
+        "model": "galaxy tab 4 8.0",
+        "price": 270
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_068",
+      "setting": "conflicting",
+      "filters": {
+        "Brand": "lg",
+        "Colour": "white",
+        "Price": 110,
+        "RAM": 2.0,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "lg",
+        "model": "x5",
+        "price": 160
+      },
+      "note": "price ceiling = 10th pct of lg prices; item RAM >= 90th pct of brand"
+    },
+    {
+      "id": "pm_069",
+      "setting": "budget",
+      "filters": {
+        "Brand": "lg",
+        "Price": 310,
+        "Camera": "متوسطة"
+      },
+      "target": {
+        "brand": "lg",
+        "model": "l90 dual d410",
+        "price": 290
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_070",
+      "setting": "budget",
+      "filters": {
+        "Brand": "samsung",
+        "Colour": "blue",
+        "Price": 772,
+        "RAM": 4.0,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "samsung",
+        "model": "galaxy note7 ( usa )",
+        "price": 760
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_071",
+      "setting": "exact",
+      "filters": {
+        "Brand": "sony",
+        "Colour": "black",
+        "Price": 180,
+        "RAM": 1.0,
+        "Camera": "جيدة"
+      },
+      "target": {
+        "brand": "sony",
+        "model": "xperia m2 dual",
+        "price": 180
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_072",
+      "setting": "exact",
+      "filters": {
+        "Brand": "lenovo",
+        "Colour": "white",
+        "Price": 270,
+        "RAM": 2.0,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "lenovo",
+        "model": "vibe x2",
+        "price": 270
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_073",
+      "setting": "partial",
+      "filters": {
+        "Brand": "samsung",
+        "Colour": "black",
+        "Camera": "احترافية"
+      },
+      "target": {
+        "brand": "samsung",
+        "model": "galaxy camera 2 gc200",
+        "price": 330
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_074",
+      "setting": "partial",
+      "filters": {
+        "Brand": "htc",
+        "Colour": "black",
+        "RAM": 1.0
+      },
+      "target": {
+        "brand": "htc",
+        "model": "vivid",
+        "price": 160
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_075",
+      "setting": "partial",
+      "filters": {
+        "Price": 130,
+        "RAM": 2.0,
+        "Camera": "جيدة"
+      },
+      "target": {
+        "brand": "asus",
+        "model": "zenfone 5 a500cg",
+        "price": 130
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_076",
+      "setting": "exact",
+      "filters": {
+        "Brand": "motorola",
+        "Colour": "black",
+        "Price": 140,
+        "RAM": 12.0,
+        "Camera": "جيدة"
+      },
+      "target": {
+        "brand": "motorola",
+        "model": "moto g4 play",
+        "price": 140
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_077",
+      "setting": "partial",
+      "filters": {
+        "Colour": "black",
+        "Price": 290,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "huawei",
+        "model": "honor 6",
+        "price": 290
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_078",
+      "setting": "partial",
+      "filters": {
+        "Brand": "samsung",
+        "Colour": "white",
+        "Camera": "جيدة"
+      },
+      "target": {
+        "brand": "samsung",
+        "model": "galaxy mega 6.3 i9200",
+        "price": 300
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_079",
+      "setting": "exact",
+      "filters": {
+        "Brand": "lg",
+        "Colour": "black",
+        "Price": 100,
+        "RAM": 1.0,
+        "Camera": "متوسطة"
+      },
+      "target": {
+        "brand": "lg",
+        "model": "k3 ( 2017 )",
+        "price": 100
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_080",
+      "setting": "partial",
+      "filters": {
+        "Brand": "blackberry",
+        "Price": 600,
+        "RAM": 3.0
+      },
+      "target": {
+        "brand": "blackberry",
+        "model": "keyone",
+        "price": 600
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_081",
+      "setting": "exact",
+      "filters": {
+        "Brand": "alcatel",
+        "Colour": "blue",
+        "Price": 120,
+        "RAM": 1.0,
+        "Camera": "متوسطة"
+      },
+      "target": {
+        "brand": "alcatel",
+        "model": "pop s3",
+        "price": 120
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_082",
+      "setting": "conflicting",
+      "filters": {
+        "Brand": "samsung",
+        "Colour": "gold",
+        "Price": 150,
+        "RAM": 3.0,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "samsung",
+        "model": "galaxy on7 ( 2016 )",
+        "price": 260
+      },
+      "note": "price ceiling = 10th pct of samsung prices; item RAM >= 90th pct of brand"
+    },
+    {
+      "id": "pm_083",
+      "setting": "partial",
+      "filters": {
+        "Brand": "samsung",
+        "Colour": "gray",
+        "RAM": 2.0
+      },
+      "target": {
+        "brand": "samsung",
+        "model": "galaxy xcover 4",
+        "price": 240
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_084",
+      "setting": "exact",
+      "filters": {
+        "Brand": "asus",
+        "Colour": "black",
+        "Price": 150,
+        "RAM": 2.0,
+        "Camera": "جيدة"
+      },
+      "target": {
+        "brand": "asus",
+        "model": "zenfone go zb551kl",
+        "price": 150
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_085",
+      "setting": "exact",
+      "filters": {
+        "Brand": "nokia",
+        "Colour": "black",
+        "Price": 140,
+        "RAM": 1.0,
+        "Camera": "جيدة"
+      },
+      "target": {
+        "brand": "nokia",
+        "model": "n9",
+        "price": 140
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_086",
+      "setting": "exact",
+      "filters": {
+        "Brand": "htc",
+        "Colour": "gray",
+        "Price": 190,
+        "RAM": 1.0,
+        "Camera": "جيدة"
+      },
+      "target": {
+        "brand": "htc",
+        "model": "one x at&t",
+        "price": 190
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_087",
+      "setting": "exact",
+      "filters": {
+        "Brand": "oppo",
+        "Colour": "white",
+        "Price": 290,
+        "RAM": 1.0,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "oppo",
+        "model": "r1s",
+        "price": 290
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_088",
+      "setting": "partial",
+      "filters": {
+        "Brand": "lg",
+        "Colour": "black",
+        "Price": 120
+      },
+      "target": {
+        "brand": "lg",
+        "model": "optimus q2 lu6500",
+        "price": 120
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_089",
+      "setting": "exact",
+      "filters": {
+        "Brand": "samsung",
+        "Colour": "white",
+        "Price": 280,
+        "RAM": 1.5,
+        "Camera": "عادية"
+      },
+      "target": {
+        "brand": "samsung",
+        "model": "galaxy tab 4 7.0 lte",
+        "price": 280
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_090",
+      "setting": "exact",
+      "filters": {
+        "Brand": "lenovo",
+        "Colour": "black",
+        "Price": 480,
+        "RAM": 4.0,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "lenovo",
+        "model": "yoga tab 3 pro",
+        "price": 480
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_091",
+      "setting": "conflicting",
+      "filters": {
+        "Brand": "asus",
+        "Colour": "black",
+        "Price": 130,
+        "RAM": 24.0,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "asus",
+        "model": "zenfone 2 ze551ml",
+        "price": 370
+      },
+      "note": "price ceiling = 10th pct of asus prices; item RAM >= 90th pct of brand"
+    },
+    {
+      "id": "pm_092",
+      "setting": "exact",
+      "filters": {
+        "Brand": "alcatel",
+        "Colour": "black",
+        "Price": 270,
+        "RAM": 1.0,
+        "Camera": "جيدة"
+      },
+      "target": {
+        "brand": "alcatel",
+        "model": "one touch idol ultra",
+        "price": 270
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_093",
+      "setting": "exact",
+      "filters": {
+        "Brand": "samsung",
+        "Colour": "white",
+        "Price": 280,
+        "RAM": 1.5,
+        "Camera": "عادية"
+      },
+      "target": {
+        "brand": "samsung",
+        "model": "galaxy tab 4 10.1 ( 2015 )",
+        "price": 280
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_094",
+      "setting": "conflicting",
+      "filters": {
+        "Brand": "huawei",
+        "Colour": "black",
+        "Price": 130,
+        "RAM": 3.0,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "huawei",
+        "model": "p8 lite ( 2017 )",
+        "price": 200
+      },
+      "note": "price ceiling = 10th pct of huawei prices; item RAM >= 90th pct of brand"
+    },
+    {
+      "id": "pm_095",
+      "setting": "partial",
+      "filters": {
+        "Brand": "samsung",
+        "Colour": "blue",
+        "Camera": "متوسطة"
+      },
+      "target": {
+        "brand": "samsung",
+        "model": "galaxy win pro g3812",
+        "price": 170
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_096",
+      "setting": "partial",
+      "filters": {
+        "Brand": "sony",
+        "Colour": "silver",
+        "Camera": "متوسطة"
+      },
+      "target": {
+        "brand": "sony",
+        "model": "tablet p 3 g",
+        "price": 180
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_097",
+      "setting": "exact",
+      "filters": {
+        "Brand": "motorola",
+        "Colour": "black",
+        "Price": 190,
+        "RAM": 1.0,
+        "Camera": "متوسطة"
+      },
+      "target": {
+        "brand": "motorola",
+        "model": "atrix 4 g",
+        "price": 190
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_098",
+      "setting": "exact",
+      "filters": {
+        "Brand": "asus",
+        "Colour": "black",
+        "Price": 150,
+        "RAM": 2.0,
+        "Camera": "جيدة"
+      },
+      "target": {
+        "brand": "asus",
+        "model": "zenfone go zb551kl",
+        "price": 150
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_099",
+      "setting": "budget",
+      "filters": {
+        "Price": 337,
+        "RAM": 1.0
+      },
+      "target": {
+        "brand": "motorola",
+        "model": "xoom mz604",
+        "price": 310
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_100",
+      "setting": "exact",
+      "filters": {
+        "Brand": "lenovo",
+        "Colour": "black",
+        "Price": 140,
+        "RAM": 1.0,
+        "Camera": "جيدة"
+      },
+      "target": {
+        "brand": "lenovo",
+        "model": "a859",
+        "price": 140
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_101",
+      "setting": "budget",
+      "filters": {
+        "Brand": "xiaomi",
+        "Price": 286,
+        "RAM": 3.0,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "xiaomi",
+        "model": "redmi 3 pro",
+        "price": 250
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_102",
+      "setting": "conflicting",
+      "filters": {
+        "Brand": "samsung",
+        "Colour": "black",
+        "Price": 150,
+        "RAM": 4.0,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "samsung",
+        "model": "galaxy s7",
+        "price": 500
+      },
+      "note": "price ceiling = 10th pct of samsung prices; item RAM >= 90th pct of brand"
+    },
+    {
+      "id": "pm_103",
+      "setting": "conflicting",
+      "filters": {
+        "Brand": "samsung",
+        "Colour": "blue",
+        "Price": 150,
+        "RAM": 3.0,
+        "Camera": "احترافية"
+      },
+      "target": {
+        "brand": "samsung",
+        "model": "galaxy a8 ( 2016 )",
+        "price": 560
+      },
+      "note": "price ceiling = 10th pct of samsung prices; item RAM >= 90th pct of brand"
+    },
+    {
+      "id": "pm_104",
+      "setting": "budget",
+      "filters": {
+        "Price": 815,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "asus",
+        "model": "padfone infinity 2",
+        "price": 730
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_105",
+      "setting": "conflicting",
+      "filters": {
+        "Brand": "motorola",
+        "Colour": "black",
+        "Price": 130,
+        "RAM": 3.0,
+        "Camera": "احترافية"
+      },
+      "target": {
+        "brand": "motorola",
+        "model": "moto x style",
+        "price": 260
+      },
+      "note": "price ceiling = 10th pct of motorola prices; item RAM >= 90th pct of brand"
+    },
+    {
+      "id": "pm_106",
+      "setting": "conflicting",
+      "filters": {
+        "Brand": "htc",
+        "Colour": "gray",
+        "Price": 160,
+        "RAM": 3.0,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "htc",
+        "model": "10 lifestyle",
+        "price": 420
+      },
+      "note": "price ceiling = 10th pct of htc prices; item RAM >= 90th pct of brand"
+    },
+    {
+      "id": "pm_107",
+      "setting": "partial",
+      "filters": {
+        "Brand": "samsung",
+        "Colour": "blue",
+        "RAM": 1.5
+      },
+      "target": {
+        "brand": "samsung",
+        "model": "galaxy express 2",
+        "price": 210
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_108",
+      "setting": "exact",
+      "filters": {
+        "Brand": "sony",
+        "Colour": "black",
+        "Price": 370,
+        "RAM": 3.0,
+        "Camera": "احترافية"
+      },
+      "target": {
+        "brand": "sony",
+        "model": "xperia z3v",
+        "price": 370
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_109",
+      "setting": "budget",
+      "filters": {
+        "Brand": "sony",
+        "Price": 410,
+        "RAM": 3.0
+      },
+      "target": {
+        "brand": "sony",
+        "model": "xperia z3 dual",
+        "price": 400
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_110",
+      "setting": "partial",
+      "filters": {
+        "Colour": "silver",
+        "Price": 390,
+        "RAM": 2.0
+      },
+      "target": {
+        "brand": "apple",
+        "model": "ipad 9.7",
+        "price": 390
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_111",
+      "setting": "conflicting",
+      "filters": {
+        "Brand": "lg",
+        "Colour": "black",
+        "Price": 110,
+        "RAM": 2.0,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "lg",
+        "model": "optimus gj e975w",
+        "price": 270
+      },
+      "note": "price ceiling = 10th pct of lg prices; item RAM >= 90th pct of brand"
+    },
+    {
+      "id": "pm_112",
+      "setting": "exact",
+      "filters": {
+        "Brand": "sony",
+        "Colour": "black",
+        "Price": 300,
+        "RAM": 2.0,
+        "Camera": "احترافية"
+      },
+      "target": {
+        "brand": "sony",
+        "model": "xperia z3 compact",
+        "price": 300
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_113",
+      "setting": "conflicting",
+      "filters": {
+        "Brand": "samsung",
+        "Colour": "white",
+        "Price": 150,
+        "RAM": 3.0,
+        "Camera": "احترافية"
+      },
+      "target": {
+        "brand": "samsung",
+        "model": "galaxy note 4 ( usa )",
+        "price": 550
+      },
+      "note": "price ceiling = 10th pct of samsung prices; item RAM >= 90th pct of brand"
+    },
+    {
+      "id": "pm_114",
+      "setting": "budget",
+      "filters": {
+        "Brand": "lg",
+        "Price": 185,
+        "RAM": 2.0
+      },
+      "target": {
+        "brand": "lg",
+        "model": "x screen",
+        "price": 180
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_115",
+      "setting": "conflicting",
+      "filters": {
+        "Brand": "lenovo",
+        "Colour": "gold",
+        "Price": 100,
+        "RAM": 34.0,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "lenovo",
+        "model": "p2",
+        "price": 240
+      },
+      "note": "price ceiling = 10th pct of lenovo prices; item RAM >= 90th pct of brand"
+    },
+    {
+      "id": "pm_116",
+      "setting": "budget",
+      "filters": {
+        "Colour": "silver",
+        "Price": 275,
+        "RAM": 2.0
+      },
+      "target": {
+        "brand": "htc",
+        "model": "one s9",
+        "price": 270
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_117",
+      "setting": "budget",
+      "filters": {
+        "Price": 561,
+        "RAM": 1.5,
+        "Camera": "عادية"
+      },
+      "target": {
+        "brand": "samsung",
+        "model": "galaxy tab active",
+        "price": 500
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_118",
+      "setting": "conflicting",
+      "filters": {
+        "Brand": "acer",
+        "Colour": "black",
+        "Price": 110,
+        "RAM": 2.0,
+        "Camera": "جيدة"
+      },
+      "target": {
+        "brand": "acer",
+        "model": "liquid e700",
+        "price": 200
+      },
+      "note": "price ceiling = 10th pct of acer prices; item RAM >= 90th pct of brand"
+    },
+    {
+      "id": "pm_119",
+      "setting": "conflicting",
+      "filters": {
+        "Brand": "htc",
+        "Colour": "black",
+        "Price": 160,
+        "RAM": 3.0,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "htc",
+        "model": "desire 10 lifestyle",
+        "price": 260
+      },
+      "note": "price ceiling = 10th pct of htc prices; item RAM >= 90th pct of brand"
+    },
+    {
+      "id": "pm_120",
+      "setting": "conflicting",
+      "filters": {
+        "Brand": "panasonic",
+        "Colour": "gold",
+        "Price": 110,
+        "RAM": 3.0,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "panasonic",
+        "model": "eluga pulse x",
+        "price": 160
+      },
+      "note": "price ceiling = 10th pct of panasonic prices; item RAM >= 90th pct of brand"
+    },
+    {
+      "id": "pm_121",
+      "setting": "budget",
+      "filters": {
+        "Brand": "asus",
+        "Colour": "black",
+        "Price": 522,
+        "RAM": 4.0,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "asus",
+        "model": "zenfone zoom zx551ml",
+        "price": 500
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_122",
+      "setting": "budget",
+      "filters": {
+        "Brand": "lenovo",
+        "Price": 260,
+        "RAM": 2.0
+      },
+      "target": {
+        "brand": "lenovo",
+        "model": "p70",
+        "price": 240
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_123",
+      "setting": "budget",
+      "filters": {
+        "Colour": "blue",
+        "Price": 90,
+        "Camera": "متوسطة"
+      },
+      "target": {
+        "brand": "lg",
+        "model": "tribute 2",
+        "price": 90
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_124",
+      "setting": "exact",
+      "filters": {
+        "Brand": "acer",
+        "Colour": "white",
+        "Price": 130,
+        "RAM": 1.0,
+        "Camera": "متوسطة"
+      },
+      "target": {
+        "brand": "acer",
+        "model": "iconia a1 - 830",
+        "price": 130
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_125",
+      "setting": "conflicting",
+      "filters": {
+        "Brand": "lg",
+        "Colour": "black",
+        "Price": 110,
+        "RAM": 3.0,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "lg",
+        "model": "g3 ( cdma )",
+        "price": 300
+      },
+      "note": "price ceiling = 10th pct of lg prices; item RAM >= 90th pct of brand"
+    },
+    {
+      "id": "pm_126",
+      "setting": "partial",
+      "filters": {
+        "Colour": "black",
+        "Price": 320,
+        "RAM": 2.0
+      },
+      "target": {
+        "brand": "samsung",
+        "model": "galaxy note 8.0",
+        "price": 320
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_127",
+      "setting": "conflicting",
+      "filters": {
+        "Brand": "samsung",
+        "Colour": "black",
+        "Price": 150,
+        "RAM": 4.0,
+        "Camera": "احترافية"
+      },
+      "target": {
+        "brand": "samsung",
+        "model": "galaxy note5 duos",
+        "price": 600
+      },
+      "note": "price ceiling = 10th pct of samsung prices; item RAM >= 90th pct of brand"
+    },
+    {
+      "id": "pm_128",
+      "setting": "conflicting",
+      "filters": {
+        "Brand": "htc",
+        "Colour": "white",
+        "Price": 160,
+        "RAM": 3.0,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "htc",
+        "model": "desire 830",
+        "price": 280
+      },
+      "note": "price ceiling = 10th pct of htc prices; item RAM >= 90th pct of brand"
+    },
+    {
+      "id": "pm_129",
+      "setting": "partial",
+      "filters": {
+        "Brand": "panasonic",
+        "Price": 140,
+        "RAM": 1.0
+      },
+      "target": {
+        "brand": "panasonic",
+        "model": "eluga i",
+        "price": 140
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_130",
+      "setting": "budget",
+      "filters": {
+        "Price": 503
+      },
+      "target": {
+        "brand": "asus",
+        "model": "zenfone 3 ze552kl",
+        "price": 450
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_131",
+      "setting": "conflicting",
+      "filters": {
+        "Brand": "sony",
+        "Colour": "black",
+        "Price": 170,
+        "RAM": 3.0,
+        "Camera": "احترافية"
+      },
+      "target": {
+        "brand": "sony",
+        "model": "xperia z2",
+        "price": 260
+      },
+      "note": "price ceiling = 10th pct of sony prices; item RAM >= 90th pct of brand"
+    },
+    {
+      "id": "pm_132",
+      "setting": "budget",
+      "filters": {
+        "Brand": "sony",
+        "Colour": "black",
+        "Price": 207,
+        "RAM": 1.0,
+        "Camera": "متوسطة"
+      },
+      "target": {
+        "brand": "sony",
+        "model": "tablet s",
+        "price": 180
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_133",
+      "setting": "conflicting",
+      "filters": {
+        "Brand": "sony",
+        "Colour": "black",
+        "Price": 170,
+        "RAM": 3.0,
+        "Camera": "جيدة"
+      },
+      "target": {
+        "brand": "sony",
+        "model": "xperia z4 tablet lte",
+        "price": 500
+      },
+      "note": "price ceiling = 10th pct of sony prices; item RAM >= 90th pct of brand"
+    },
+    {
+      "id": "pm_134",
+      "setting": "partial",
+      "filters": {
+        "Brand": "xiaomi",
+        "Colour": "black",
+        "RAM": 1.0
+      },
+      "target": {
+        "brand": "xiaomi",
+        "model": "redmi 2",
+        "price": 130
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_135",
+      "setting": "exact",
+      "filters": {
+        "Brand": "lg",
+        "Colour": "white",
+        "Price": 100,
+        "RAM": 1.0,
+        "Camera": "متوسطة"
+      },
+      "target": {
+        "brand": "lg",
+        "model": "f60",
+        "price": 100
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_136",
+      "setting": "conflicting",
+      "filters": {
+        "Brand": "samsung",
+        "Colour": "blue",
+        "Price": 150,
+        "RAM": 4.0,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "samsung",
+        "model": "galaxy note7",
+        "price": 850
+      },
+      "note": "price ceiling = 10th pct of samsung prices; item RAM >= 90th pct of brand"
+    },
+    {
+      "id": "pm_137",
+      "setting": "budget",
+      "filters": {
+        "Brand": "zte",
+        "Colour": "black",
+        "Price": 263,
+        "Camera": "متوسطة"
+      },
+      "target": {
+        "brand": "zte",
+        "model": "grand x v970",
+        "price": 230
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_138",
+      "setting": "conflicting",
+      "filters": {
+        "Brand": "asus",
+        "Colour": "gray",
+        "Price": 130,
+        "RAM": 234.0,
+        "Camera": "احترافية"
+      },
+      "target": {
+        "brand": "asus",
+        "model": "zenfone 3 max zc553kl",
+        "price": 280
+      },
+      "note": "price ceiling = 10th pct of asus prices; item RAM >= 90th pct of brand"
+    },
+    {
+      "id": "pm_139",
+      "setting": "conflicting",
+      "filters": {
+        "Brand": "asus",
+        "Colour": "silver",
+        "Price": 130,
+        "RAM": 46.0,
+        "Camera": "احترافية"
+      },
+      "target": {
+        "brand": "asus",
+        "model": "zenfone 3 deluxe zs570kl",
+        "price": 690
+      },
+      "note": "price ceiling = 10th pct of asus prices; item RAM >= 90th pct of brand"
+    },
+    {
+      "id": "pm_140",
+      "setting": "partial",
+      "filters": {
+        "Brand": "sony",
+        "Price": 380,
+        "Camera": "جيدة"
+      },
+      "target": {
+        "brand": "sony",
+        "model": "xperia z2 tablet wi - fi",
+        "price": 380
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_141",
+      "setting": "budget",
+      "filters": {
+        "Colour": "silver",
+        "Price": 362,
+        "RAM": 2.0
+      },
+      "target": {
+        "brand": "lg",
+        "model": "g flex",
+        "price": 360
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_142",
+      "setting": "budget",
+      "filters": {
+        "Colour": "white",
+        "Price": 184,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "lg",
+        "model": "k10",
+        "price": 170
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_143",
+      "setting": "exact",
+      "filters": {
+        "Brand": "zte",
+        "Colour": "black",
+        "Price": 180,
+        "RAM": 2.0,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "zte",
+        "model": "nubia z7 mini",
+        "price": 180
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_144",
+      "setting": "conflicting",
+      "filters": {
+        "Brand": "alcatel",
+        "Colour": "gold",
+        "Price": 110,
+        "RAM": 4.0,
+        "Camera": "احترافية"
+      },
+      "target": {
+        "brand": "alcatel",
+        "model": "idol 4s windows",
+        "price": 440
+      },
+      "note": "price ceiling = 10th pct of alcatel prices; item RAM >= 90th pct of brand"
+    },
+    {
+      "id": "pm_145",
+      "setting": "conflicting",
+      "filters": {
+        "Brand": "vivo",
+        "Colour": "silver",
+        "Price": 130,
+        "RAM": 6.0,
+        "Camera": "احترافية"
+      },
+      "target": {
+        "brand": "vivo",
+        "model": "xplay5 elite",
+        "price": 610
+      },
+      "note": "price ceiling = 10th pct of vivo prices; item RAM >= 90th pct of brand"
+    },
+    {
+      "id": "pm_146",
+      "setting": "budget",
+      "filters": {
+        "Colour": "black",
+        "Price": 187,
+        "Camera": "جيدة"
+      },
+      "target": {
+        "brand": "panasonic",
+        "model": "t21",
+        "price": 170
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_147",
+      "setting": "exact",
+      "filters": {
+        "Brand": "asus",
+        "Colour": "black",
+        "Price": 150,
+        "RAM": 1.0,
+        "Camera": "متوسطة"
+      },
+      "target": {
+        "brand": "asus",
+        "model": "memo pad 8 me181c",
+        "price": 150
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_148",
+      "setting": "exact",
+      "filters": {
+        "Brand": "sony",
+        "Colour": "black",
+        "Price": 300,
+        "RAM": 3.0,
+        "Camera": "احترافية"
+      },
+      "target": {
+        "brand": "sony",
+        "model": "xperia m5 dual",
+        "price": 300
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_149",
+      "setting": "partial",
+      "filters": {
+        "Brand": "lg",
+        "Colour": "black",
+        "Price": 260
+      },
+      "target": {
+        "brand": "lg",
+        "model": "g pad 10.1",
+        "price": 260
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_150",
+      "setting": "partial",
+      "filters": {
+        "Brand": "lg",
+        "Colour": "black",
+        "RAM": 2.0
+      },
+      "target": {
+        "brand": "lg",
+        "model": "k10 ( 2017 )",
+        "price": 210
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_151",
+      "setting": "exact",
+      "filters": {
+        "Brand": "lenovo",
+        "Colour": "silver",
+        "Price": 140,
+        "RAM": 2.0,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "lenovo",
+        "model": "vibe k5 plus",
+        "price": 140
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_152",
+      "setting": "budget",
+      "filters": {
+        "Price": 293,
+        "RAM": 2.0
+      },
+      "target": {
+        "brand": "lenovo",
+        "model": "tab3 10",
+        "price": 280
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_153",
+      "setting": "budget",
+      "filters": {
+        "Brand": "sony",
+        "Colour": "black",
+        "Price": 182,
+        "RAM": 1.0,
+        "Camera": "متوسطة"
+      },
+      "target": {
+        "brand": "sony",
+        "model": "tablet s",
+        "price": 180
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_154",
+      "setting": "partial",
+      "filters": {
+        "Colour": "black",
+        "Price": 60,
+        "RAM": 1.0
+      },
+      "target": {
+        "brand": "lenovo",
+        "model": "a1000",
+        "price": 60
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_155",
+      "setting": "conflicting",
+      "filters": {
+        "Brand": "samsung",
+        "Colour": "black",
+        "Price": 150,
+        "RAM": 3.0,
+        "Camera": "جيدة"
+      },
+      "target": {
+        "brand": "samsung",
+        "model": "galaxy note 10.1 ( 2014 edition )",
+        "price": 370
+      },
+      "note": "price ceiling = 10th pct of samsung prices; item RAM >= 90th pct of brand"
+    },
+    {
+      "id": "pm_156",
+      "setting": "exact",
+      "filters": {
+        "Brand": "meizu",
+        "Colour": "gray",
+        "Price": 300,
+        "RAM": 34.0,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "meizu",
+        "model": "mx6",
+        "price": 300
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_157",
+      "setting": "conflicting",
+      "filters": {
+        "Brand": "lenovo",
+        "Colour": "white",
+        "Price": 100,
+        "RAM": 12.0,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "lenovo",
+        "model": "s90 sisley",
+        "price": 260
+      },
+      "note": "price ceiling = 10th pct of lenovo prices; item RAM >= 90th pct of brand"
+    },
+    {
+      "id": "pm_158",
+      "setting": "partial",
+      "filters": {
+        "Colour": "white",
+        "Price": 190,
+        "Camera": "جيدة"
+      },
+      "target": {
+        "brand": "xiaomi",
+        "model": "mi 1s",
+        "price": 190
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_159",
+      "setting": "partial",
+      "filters": {
+        "Colour": "white",
+        "RAM": 3.0,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "vivo",
+        "model": "x5max platinum edition",
+        "price": 440
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_160",
+      "setting": "conflicting",
+      "filters": {
+        "Brand": "lg",
+        "Colour": "white",
+        "Price": 110,
+        "RAM": 2.0,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "lg",
+        "model": "g3 a",
+        "price": 360
+      },
+      "note": "price ceiling = 10th pct of lg prices; item RAM >= 90th pct of brand"
+    },
+    {
+      "id": "pm_161",
+      "setting": "exact",
+      "filters": {
+        "Brand": "acer",
+        "Colour": "black",
+        "Price": 180,
+        "RAM": 1.0,
+        "Camera": "جيدة"
+      },
+      "target": {
+        "brand": "acer",
+        "model": "liquid c1",
+        "price": 180
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_162",
+      "setting": "partial",
+      "filters": {
+        "Brand": "asus",
+        "Colour": "black",
+        "Price": 170
+      },
+      "target": {
+        "brand": "asus",
+        "model": "zenfone max zc550kl",
+        "price": 170
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_163",
+      "setting": "conflicting",
+      "filters": {
+        "Brand": "zte",
+        "Colour": "silver",
+        "Price": 110,
+        "RAM": 4.0,
+        "Camera": "احترافية"
+      },
+      "target": {
+        "brand": "zte",
+        "model": "nubia z11 max",
+        "price": 360
+      },
+      "note": "price ceiling = 10th pct of zte prices; item RAM >= 90th pct of brand"
+    },
+    {
+      "id": "pm_164",
+      "setting": "budget",
+      "filters": {
+        "Brand": "sony",
+        "Colour": "black",
+        "Price": 325,
+        "RAM": 1.0
+      },
+      "target": {
+        "brand": "sony",
+        "model": "xperia acro hd so-03d",
+        "price": 290
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_165",
+      "setting": "partial",
+      "filters": {
+        "Brand": "zte",
+        "Price": 250,
+        "RAM": 3.0
+      },
+      "target": {
+        "brand": "zte",
+        "model": "nubia z11 mini",
+        "price": 250
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_166",
+      "setting": "partial",
+      "filters": {
+        "Brand": "samsung",
+        "Price": 160,
+        "Camera": "جيدة"
+      },
+      "target": {
+        "brand": "samsung",
+        "model": "galaxy s ii lte i727r",
+        "price": 160
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_167",
+      "setting": "exact",
+      "filters": {
+        "Brand": "huawei",
+        "Colour": "black",
+        "Price": 150,
+        "RAM": 1.0,
+        "Camera": "متوسطة"
+      },
+      "target": {
+        "brand": "huawei",
+        "model": "g610s",
+        "price": 150
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_168",
+      "setting": "exact",
+      "filters": {
+        "Brand": "samsung",
+        "Colour": "white",
+        "Price": 260,
+        "RAM": 2.0,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "samsung",
+        "model": "galaxy a5",
+        "price": 260
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_169",
+      "setting": "partial",
+      "filters": {
+        "Colour": "silver",
+        "RAM": 1.0,
+        "Camera": "جيدة"
+      },
+      "target": {
+        "brand": "lenovo",
+        "model": "s856",
+        "price": 210
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_170",
+      "setting": "budget",
+      "filters": {
+        "Brand": "lenovo",
+        "Price": 373,
+        "RAM": 2.0,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "lenovo",
+        "model": "vibe x2 pro",
+        "price": 330
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_171",
+      "setting": "exact",
+      "filters": {
+        "Brand": "huawei",
+        "Colour": "black",
+        "Price": 170,
+        "RAM": 2.0,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "huawei",
+        "model": "p8lite",
+        "price": 170
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_172",
+      "setting": "budget",
+      "filters": {
+        "Brand": "lg",
+        "Colour": "black",
+        "Price": 107,
+        "RAM": 1.0
+      },
+      "target": {
+        "brand": "lg",
+        "model": "k3 ( 2017 )",
+        "price": 100
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_173",
+      "setting": "partial",
+      "filters": {
+        "Colour": "white",
+        "Price": 210,
+        "RAM": 1.0
+      },
+      "target": {
+        "brand": "samsung",
+        "model": "i9105 galaxy s ii plus",
+        "price": 210
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_174",
+      "setting": "budget",
+      "filters": {
+        "Brand": "panasonic",
+        "Colour": "black",
+        "Price": 121,
+        "Camera": "متوسطة"
+      },
+      "target": {
+        "brand": "panasonic",
+        "model": "t11",
+        "price": 120
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_175",
+      "setting": "budget",
+      "filters": {
+        "Brand": "meizu",
+        "Price": 426,
+        "RAM": 3.0,
+        "Camera": "احترافية"
+      },
+      "target": {
+        "brand": "meizu",
+        "model": "pro 5",
+        "price": 390
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_176",
+      "setting": "partial",
+      "filters": {
+        "Brand": "motorola",
+        "Price": 230,
+        "RAM": 1.0
+      },
+      "target": {
+        "brand": "motorola",
+        "model": "razr maxx",
+        "price": 230
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_177",
+      "setting": "conflicting",
+      "filters": {
+        "Brand": "apple",
+        "Colour": "gray",
+        "Price": 300,
+        "RAM": 2.0,
+        "Camera": "جيدة"
+      },
+      "target": {
+        "brand": "apple",
+        "model": "ipad air 2",
+        "price": 440
+      },
+      "note": "price ceiling = 10th pct of apple prices; item RAM >= 90th pct of brand"
+    },
+    {
+      "id": "pm_178",
+      "setting": "exact",
+      "filters": {
+        "Brand": "samsung",
+        "Colour": "blue",
+        "Price": 170,
+        "RAM": 1.5,
+        "Camera": "متوسطة"
+      },
+      "target": {
+        "brand": "samsung",
+        "model": "galaxy win pro g3812",
+        "price": 170
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_179",
+      "setting": "conflicting",
+      "filters": {
+        "Brand": "sony",
+        "Colour": "black",
+        "Price": 170,
+        "RAM": 3.0,
+        "Camera": "جيدة"
+      },
+      "target": {
+        "brand": "sony",
+        "model": "xperia z2 tablet lte",
+        "price": 350
+      },
+      "note": "price ceiling = 10th pct of sony prices; item RAM >= 90th pct of brand"
+    },
+    {
+      "id": "pm_180",
+      "setting": "conflicting",
+      "filters": {
+        "Brand": "asus",
+        "Colour": "black",
+        "Price": 130,
+        "RAM": 4.0,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "asus",
+        "model": "zenfone zoom zx551ml",
+        "price": 500
+      },
+      "note": "price ceiling = 10th pct of asus prices; item RAM >= 90th pct of brand"
+    },
+    {
+      "id": "pm_181",
+      "setting": "partial",
+      "filters": {
+        "Colour": "white",
+        "RAM": 1.0,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "lenovo",
+        "model": "golden warrior note 8",
+        "price": 160
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_182",
+      "setting": "exact",
+      "filters": {
+        "Brand": "huawei",
+        "Colour": "white",
+        "Price": 200,
+        "RAM": 2.0,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "huawei",
+        "model": "honor 4x",
+        "price": 200
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_183",
+      "setting": "conflicting",
+      "filters": {
+        "Brand": "lg",
+        "Colour": "black",
+        "Price": 110,
+        "RAM": 2.0,
+        "Camera": "متوسطة"
+      },
+      "target": {
+        "brand": "lg",
+        "model": "g pad iii 10.1 fhd",
+        "price": 340
+      },
+      "note": "price ceiling = 10th pct of lg prices; item RAM >= 90th pct of brand"
+    },
+    {
+      "id": "pm_184",
+      "setting": "conflicting",
+      "filters": {
+        "Brand": "lenovo",
+        "Colour": "silver",
+        "Price": 100,
+        "RAM": 34.0,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "lenovo",
+        "model": "k5 note",
+        "price": 190
+      },
+      "note": "price ceiling = 10th pct of lenovo prices; item RAM >= 90th pct of brand"
+    },
+    {
+      "id": "pm_185",
+      "setting": "conflicting",
+      "filters": {
+        "Brand": "xiaomi",
+        "Colour": "black",
+        "Price": 110,
+        "RAM": 4.0,
+        "Camera": "احترافية"
+      },
+      "target": {
+        "brand": "xiaomi",
+        "model": "mi note 2",
+        "price": 610
+      },
+      "note": "price ceiling = 10th pct of xiaomi prices; item RAM >= 90th pct of brand"
+    },
+    {
+      "id": "pm_186",
+      "setting": "budget",
+      "filters": {
+        "Price": 217,
+        "RAM": 1.0,
+        "Camera": "جيدة"
+      },
+      "target": {
+        "brand": "htc",
+        "model": "one x at&t",
+        "price": 190
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_187",
+      "setting": "conflicting",
+      "filters": {
+        "Brand": "meizu",
+        "Colour": "black",
+        "Price": 130,
+        "RAM": 4.0,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "meizu",
+        "model": "pro 6s",
+        "price": 430
+      },
+      "note": "price ceiling = 10th pct of meizu prices; item RAM >= 90th pct of brand"
+    },
+    {
+      "id": "pm_188",
+      "setting": "budget",
+      "filters": {
+        "Brand": "lenovo",
+        "Colour": "white",
+        "Price": 183,
+        "RAM": 1.0,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "lenovo",
+        "model": "a916",
+        "price": 160
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_189",
+      "setting": "budget",
+      "filters": {
+        "Brand": "motorola",
+        "Colour": "black",
+        "Price": 286,
+        "RAM": 1.0
+      },
+      "target": {
+        "brand": "motorola",
+        "model": "droid razr hd",
+        "price": 250
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_190",
+      "setting": "exact",
+      "filters": {
+        "Brand": "samsung",
+        "Colour": "white",
+        "Price": 130,
+        "RAM": 1.5,
+        "Camera": "متوسطة"
+      },
+      "target": {
+        "brand": "samsung",
+        "model": "galaxy tab a 7.0 ( 2016 )",
+        "price": 130
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_191",
+      "setting": "exact",
+      "filters": {
+        "Brand": "samsung",
+        "Colour": "black",
+        "Price": 420,
+        "RAM": 3.0,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "samsung",
+        "model": "galaxy note 3",
+        "price": 420
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_192",
+      "setting": "exact",
+      "filters": {
+        "Brand": "zte",
+        "Colour": "black",
+        "Price": 70,
+        "RAM": 1.0,
+        "Camera": "جيدة"
+      },
+      "target": {
+        "brand": "zte",
+        "model": "blade qlux 4 g",
+        "price": 70
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_193",
+      "setting": "partial",
+      "filters": {
+        "Price": 240,
+        "RAM": 2.0,
+        "Camera": "متوسطة"
+      },
+      "target": {
+        "brand": "asus",
+        "model": "memo pad 7 me572c",
+        "price": 240
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_194",
+      "setting": "exact",
+      "filters": {
+        "Brand": "samsung",
+        "Colour": "white",
+        "Price": 190,
+        "RAM": 2.0,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "samsung",
+        "model": "galaxy j5 ( 2016 )",
+        "price": 190
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_195",
+      "setting": "exact",
+      "filters": {
+        "Brand": "asus",
+        "Colour": "gray",
+        "Price": 340,
+        "RAM": 1.0,
+        "Camera": "جيدة"
+      },
+      "target": {
+        "brand": "asus",
+        "model": "transformer pad infinity 700",
+        "price": 340
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_196",
+      "setting": "budget",
+      "filters": {
+        "Colour": "black",
+        "Price": 213,
+        "RAM": 1.0,
+        "Camera": "جيدة"
+      },
+      "target": {
+        "brand": "lg",
+        "model": "intuition vs950",
+        "price": 190
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_197",
+      "setting": "conflicting",
+      "filters": {
+        "Brand": "asus",
+        "Colour": "gray",
+        "Price": 130,
+        "RAM": 234.0,
+        "Camera": "احترافية"
+      },
+      "target": {
+        "brand": "asus",
+        "model": "zenfone 3 max zc553kl",
+        "price": 280
+      },
+      "note": "price ceiling = 10th pct of asus prices; item RAM >= 90th pct of brand"
+    },
+    {
+      "id": "pm_198",
+      "setting": "conflicting",
+      "filters": {
+        "Brand": "zte",
+        "Colour": "silver",
+        "Price": 110,
+        "RAM": 3.0,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "zte",
+        "model": "nubia n1",
+        "price": 230
+      },
+      "note": "price ceiling = 10th pct of zte prices; item RAM >= 90th pct of brand"
+    },
+    {
+      "id": "pm_199",
+      "setting": "exact",
+      "filters": {
+        "Brand": "oppo",
+        "Colour": "gold",
+        "Price": 330,
+        "RAM": 4.0,
+        "Camera": "ممتازة"
+      },
+      "target": {
+        "brand": "oppo",
+        "model": "a77",
+        "price": 330
+      },
+      "note": ""
+    },
+    {
+      "id": "pm_200",
+      "setting": "partial",
+      "filters": {
+        "Brand": "lg",
+        "Colour": "black",
+        "Camera": "عادية"
+      },
+      "target": {
+        "brand": "lg",
+        "model": "g pad 7.0",
+        "price": 160
+      },
+      "note": ""
+    }
+  ]
+}

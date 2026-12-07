@@ -35,8 +35,8 @@ def pct(values, q):
     return v[min(len(v) - 1, int(q * len(v)))]
 
 
-def main():
-    rng = random.Random(SEED)
+def main(seed=SEED, name="product_matching_200.json"):
+    rng = random.Random(seed)
     phones = load_phones()
     by_brand = defaultdict(list)
     for p in phones:
@@ -73,11 +73,16 @@ def main():
             "target": {"brand": p["brand"], "model": p["model"], "price": p["price"]},
             "note": note,
         })
-    path = write("product_matching_200.json", {
-        "seed": SEED, "catalogue": "data/phone_db_processed.json (filtered, see SPEC.md)",
+    path = write(name, {
+        "seed": seed, "catalogue": "data/phone_db_processed.json (filtered, see SPEC.md)",
         "n": len(queries), "queries": queries})
     print(path, len(queries))
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    if sys.argv[1:] == ["heldout"]:
+        # Held-out set B, frozen before any change to the matcher; used only for final reporting.
+        main(SEED + 100, "product_matching_heldout_200.json")
+    else:
+        main()
