@@ -83,4 +83,4 @@ buyer has not stated; when it disagrees with a stated value, it is held as pendi
 turn is classified by `ArabicNLPManager.resolve_image_conflict` (gpt-4o, temperature 0) as image / text / unclear.
 Run5 also fixed the rule-based extractor, which ignored the Arabic brand names in the shared brand mapping
 (e.g. ميزو), and stopped counting the by-design rule-based slot extraction as a "fallback".
-Dev10 history: run2 13/20 before fixes, run3 13/20 (no image input), run4 19/20, run5 20/20.
+Dev10 history: run2 0/20 (empty values overwrote earlier ones), run3 13/20 (no image input), run4 19/20, run5 20/20.
