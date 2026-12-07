@@ -146,7 +146,7 @@ class ArabicNLPManager:
             current_slots = {}
             
         products_summary = "\n".join([
-            f"- {p.get('brand', '').title()} {p.get('model', '').title()} - {p.get('price', '')}$"
+            f"- {str(p.get('brand', '')).title()} {str(p.get('model', '')).title()} - {p.get('price', '')}$"
             for p in products[:3]
         ])
         

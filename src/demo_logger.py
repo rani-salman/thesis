@@ -121,8 +121,8 @@ class DemoLogger:
             if response_data.get('products'):
                 f.write(f"\n📋 TOP MATCHING PRODUCTS:\n")
                 for i, product in enumerate(response_data['products'][:3], 1):
-                    brand = product.get('brand', 'Unknown').title()
-                    model = product.get('model', 'Unknown').title()
+                    brand = str(product.get('brand', 'Unknown')).title()
+                    model = str(product.get('model', 'Unknown')).title()
                     price = product.get('price', 'N/A')
                     f.write(f"  {i}. {brand} {model} - ${price}\n")
             

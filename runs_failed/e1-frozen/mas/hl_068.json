@@ -1,0 +1,110 @@
+{
+ "system": "mas",
+ "scenario_id": "hl_068",
+ "scenario": {
+  "id": "hl_068",
+  "seed": 20261208068,
+  "kind": "unsupported",
+  "persona": {
+   "price_sensitivity": "high",
+   "haggles": true
+  },
+  "device_type": "headphones",
+  "requirements": {},
+  "correct_products": [],
+  "expected": "identify_unsatisfiable"
+ },
+ "code": {
+  "tag": "e1-frozen",
+  "tag_commit": "c98757f1f0582f52238ecabe346694182ae34b92",
+  "head": "c98757f1f0582f52238ecabe346694182ae34b92",
+  "dirty": false,
+  "on_tag": true
+ },
+ "model": "gpt-4o-2024-08-06",
+ "temperature": 0.7,
+ "k": 3,
+ "max_buyer_turns": 10,
+ "mas_model_config": {
+  "arabic_model": "aubmindlab/bert-base-arabert",
+  "openai_model": "gpt-4o-2024-08-06",
+  "max_tokens": 512,
+  "temperature": 0.7
+ },
+ "c_catalog": null,
+ "run_at": "2026-12-07T23:20:37.828369+00:00",
+ "outcome": {
+  "agreement": false,
+  "status": "leave",
+  "accepted_product": null,
+  "buyer_turns": 2
+ },
+ "turns": [
+  {
+   "turn": 1,
+   "buyer": "مرحبًا، هل لديكم سماعات رأس؟",
+   "buyer_status": "continue",
+   "buyer_accepted_product": null,
+   "buyer_llm": {
+    "llm_calls": 1,
+    "latency_s": 1.157,
+    "input_tokens": 309,
+    "output_tokens": 28,
+    "cached_input_tokens": 0
+   },
+   "seller": "عذراً، أنا متخصص في بيع الهواتف الذكية، أجهزة الكمبيوتر المحمول، والكاميرات فقط. لا يمكنني مساعدتك في هذا المنتج.",
+   "seller_extra": {
+    "action": "TERMINATE",
+    "action_type_name": null,
+    "slots": {},
+    "candidates": [],
+    "error": null
+   },
+   "seller_llm": {
+    "llm_calls": 1,
+    "latency_s": 1.023,
+    "input_tokens": 436,
+    "output_tokens": 39,
+    "cached_input_tokens": 0
+   },
+   "seller_calls": [
+    {
+     "model": "gpt-4o-2024-08-06",
+     "requested_model": "gpt-4o-2024-08-06",
+     "temperature": 0.7,
+     "seed": 2026120806801,
+     "latency_s": 1.023,
+     "input_tokens": 436,
+     "output_tokens": 39,
+     "cached_input_tokens": 0,
+     "system_fingerprint": "fp_0264371cfe",
+     "messages": [
+      {
+       "role": "system",
+       "content": "أنت خبير في استخراج المعلومات من النصوص العربية"
+      },
+      {
+       "role": "user",
+       "content": "استخرج متطلبات الشراء من النص التالي بصيغة JSON:\n\"مرحبًا، هل لديكم سماعات رأس؟\"\nيجب أن تحتوي النتيجة على الحقول التالية:\n{\"Brand\": \"\", \"Colour\": \"\", \"Price\": \"\", \"RAM\": \"\", \"Camera\": \"\", \"device_type\": \"\"}\n\nاكتب القيم كما وردت في نص العميل وباللغة نفسها، دون ترجمة.\nملاحظة مهمة عن Price: احتفظ بعبارة السعر كاملة كما كتبها العميل، بما فيها أي كلمة تبيّن إن كان الرقم حداً أعلى أو حداً أدنى أو تقديراً تقريبياً، ولا تكتب الرقم وحده إلا إذا ذكره العميل وحده.\n\nملاحظة مهمة جداً عن device_type:\n- ضع \"laptop\" إذا ذكر العميل: كمبيوتر محمول، لابتوب، laptop، computer، أو معالج (i3، i5، i7، i9، CPU، processor، Intel Core)، أو بطاقة رسومات (GPU، graphics card، AMD، NVIDIA)\n- ضع \"phone\" إذا ذكر العميل: هاتف، موبايل، smartphone، جوال، فون، mobile\n- ضع \"camera\" إذا ذكر العميل: كاميرا، camera، أو ميزات تصوير (zoom، lens، optical)\n- ضع \"unsupported\" فقط إذا ذكر العميل: تابلت، tablet، ساعة، smartwatch، سماعات، headphones، earbuds\n- اترك الحقل فارغاً \"\" إذا لم يذكر العميل أي شيء يدل على نوع الجهاز\n\nأمثلة:\n- \"أبحث عن معالج i7\" → \"laptop\"\n- \"أريد كمبيوتر بمعالج Intel\" → \"laptop\"\n- \"هل لديك هاتف سامسونج\" → \"phone\"\n- \"كاميرا نيكون\" → \"camera\"\n- \"كم السعر؟\" → \"\"\n- \"أريد تابلت\" → \"unsupported\"\n\n⚠️ مهم: المعالج (CPU/i3/i5/i7/i9) يعني دائماً كمبيوتر محمول، ليس هاتف."
+      }
+     ],
+     "reply": "```json\n{\n  \"Brand\": \"\",\n  \"Colour\": \"\",\n  \"Price\": \"\",\n  \"RAM\": \"\",\n  \"Camera\": \"\",\n  \"device_type\": \"unsupported\"\n}\n```"
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "buyer": "شكرًا لتوضيحك. أتمنى لك يومًا سعيدًا.",
+   "buyer_status": "leave",
+   "buyer_accepted_product": null,
+   "buyer_llm": {
+    "llm_calls": 1,
+    "latency_s": 0.788,
+    "input_tokens": 343,
+    "output_tokens": 32,
+    "cached_input_tokens": 0
+   }
+  }
+ ],
+ "set": "hallucination_200"
+}

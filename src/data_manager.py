@@ -268,11 +268,11 @@ class ProductDataManager:
     
     def get_product_summary(self, product: Dict[str, Any]) -> str:
         """Generate a summary string for a product"""
-        brand = product.get('brand', 'Unknown').title()
-        model = product.get('model', 'Unknown').title()
+        brand = str(product.get('brand', 'Unknown')).title()
+        model = str(product.get('model', 'Unknown')).title()
         price = product.get('price', 'N/A')
         ram = product.get('ram', 'N/A')
-        colour = product.get('colour', 'N/A').title()
+        colour = str(product.get('colour', 'N/A')).title()
         
         summary = f"{brand} {model}"
         summary += f" - {price}$ "

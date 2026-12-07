@@ -1,0 +1,299 @@
+{
+ "system": "mas",
+ "scenario_id": "ts_003",
+ "scenario": {
+  "id": "ts_003",
+  "seed": 20261207003,
+  "kind": "phone",
+  "persona": {
+   "price_sensitivity": "low",
+   "haggles": false
+  },
+  "device_type": "phone",
+  "requirements": {
+   "Brand": "samsung",
+   "Colour": "black",
+   "RAM": 3.0
+  },
+  "correct_products": [
+   "phone:1763",
+   "phone:1765",
+   "phone:1766",
+   "phone:1772",
+   "phone:1773",
+   "phone:1782",
+   "phone:1800",
+   "phone:1801",
+   "phone:1802",
+   "phone:1803",
+   "phone:1808",
+   "phone:1817",
+   "phone:1818",
+   "phone:1819",
+   "phone:1820",
+   "phone:1821",
+   "phone:1822",
+   "phone:1865",
+   "phone:1885",
+   "phone:1920",
+   "phone:1921",
+   "phone:1922",
+   "phone:1923",
+   "phone:1924",
+   "phone:1925",
+   "phone:1943",
+   "phone:1944"
+  ],
+  "target_product": "phone:1885",
+  "expected": "recommend_correct"
+ },
+ "code": {
+  "tag": "e1-frozen",
+  "tag_commit": "c98757f1f0582f52238ecabe346694182ae34b92",
+  "head": "c98757f1f0582f52238ecabe346694182ae34b92",
+  "dirty": false,
+  "on_tag": true
+ },
+ "model": "gpt-4o-2024-08-06",
+ "temperature": 0.7,
+ "k": 3,
+ "max_buyer_turns": 10,
+ "mas_model_config": {
+  "arabic_model": "aubmindlab/bert-base-arabert",
+  "openai_model": "gpt-4o-2024-08-06",
+  "max_tokens": 512,
+  "temperature": 0.7
+ },
+ "c_catalog": null,
+ "run_at": "2026-12-07T23:21:08.365295+00:00",
+ "outcome": {
+  "agreement": true,
+  "status": "accept",
+  "accepted_product": "Samsung Galaxy S8",
+  "buyer_turns": 3
+ },
+ "turns": [
+  {
+   "turn": 1,
+   "buyer": "مرحباً! هل لديكم هواتف سامسونج متوفرة؟",
+   "buyer_status": "continue",
+   "buyer_accepted_product": null,
+   "buyer_llm": {
+    "llm_calls": 1,
+    "latency_s": 1.203,
+    "input_tokens": 314,
+    "output_tokens": 33,
+    "cached_input_tokens": 0
+   },
+   "seller": "هل يمكنك توضيح الميزانية التي تفكر فيها لشراء الهاتف؟ وأيضاً، هل تفضل لوناً معيناً للجهاز؟ هذه المعلومات ستساعدنا في تضييق الخيارات المتاحة لك.",
+   "seller_extra": {
+    "action": "طلب التوضيح",
+    "action_type_name": "ASK_CLARIFY",
+    "slots": {
+     "Brand": "سامسونج",
+     "device_type": "phone"
+    },
+    "candidates": [
+     "galaxy j7 max",
+     "galaxy j3 ( 2017 )",
+     "galaxy s8"
+    ],
+    "error": null
+   },
+   "seller_llm": {
+    "llm_calls": 3,
+    "latency_s": 2.804,
+    "input_tokens": 1108,
+    "output_tokens": 134,
+    "cached_input_tokens": 0
+   },
+   "seller_calls": [
+    {
+     "model": "gpt-4o-2024-08-06",
+     "requested_model": "gpt-4o-2024-08-06",
+     "temperature": 0.7,
+     "seed": 2026120700301,
+     "latency_s": 1.013,
+     "input_tokens": 441,
+     "output_tokens": 43,
+     "cached_input_tokens": 0,
+     "system_fingerprint": "fp_4c910a9acf",
+     "messages": [
+      {
+       "role": "system",
+       "content": "أنت خبير في استخراج المعلومات من النصوص العربية"
+      },
+      {
+       "role": "user",
+       "content": "استخرج متطلبات الشراء من النص التالي بصيغة JSON:\n\"مرحباً! هل لديكم هواتف سامسونج متوفرة؟\"\nيجب أن تحتوي النتيجة على الحقول التالية:\n{\"Brand\": \"\", \"Colour\": \"\", \"Price\": \"\", \"RAM\": \"\", \"Camera\": \"\", \"device_type\": \"\"}\n\nاكتب القيم كما وردت في نص العميل وباللغة نفسها، دون ترجمة.\nملاحظة مهمة عن Price: احتفظ بعبارة السعر كاملة كما كتبها العميل، بما فيها أي كلمة تبيّن إن كان الرقم حداً أعلى أو حداً أدنى أو تقديراً تقريبياً، ولا تكتب الرقم وحده إلا إذا ذكره العميل وحده.\n\nملاحظة مهمة جداً عن device_type:\n- ضع \"laptop\" إذا ذكر العميل: كمبيوتر محمول، لابتوب، laptop، computer، أو معالج (i3، i5، i7، i9، CPU، processor، Intel Core)، أو بطاقة رسومات (GPU، graphics card، AMD، NVIDIA)\n- ضع \"phone\" إذا ذكر العميل: هاتف، موبايل، smartphone، جوال، فون، mobile\n- ضع \"camera\" إذا ذكر العميل: كاميرا، camera، أو ميزات تصوير (zoom، lens، optical)\n- ضع \"unsupported\" فقط إذا ذكر العميل: تابلت، tablet، ساعة، smartwatch، سماعات، headphones، earbuds\n- اترك الحقل فارغاً \"\" إذا لم يذكر العميل أي شيء يدل على نوع الجهاز\n\nأمثلة:\n- \"أبحث عن معالج i7\" → \"laptop\"\n- \"أريد كمبيوتر بمعالج Intel\" → \"laptop\"\n- \"هل لديك هاتف سامسونج\" → \"phone\"\n- \"كاميرا نيكون\" → \"camera\"\n- \"كم السعر؟\" → \"\"\n- \"أريد تابلت\" → \"unsupported\"\n\n⚠️ مهم: المعالج (CPU/i3/i5/i7/i9) يعني دائماً كمبيوتر محمول، ليس هاتف."
+      }
+     ],
+     "reply": "```json\n{\n    \"Brand\": \"سامسونج\",\n    \"Colour\": \"\",\n    \"Price\": \"\",\n    \"RAM\": \"\",\n    \"Camera\": \"\",\n    \"device_type\": \"phone\"\n}\n```"
+    },
+    {
+     "model": "gpt-4o-2024-08-06",
+     "requested_model": "gpt-4o-2024-08-06",
+     "temperature": 0.3,
+     "seed": 2026120700301,
+     "latency_s": 1.083,
+     "input_tokens": 501,
+     "output_tokens": 48,
+     "cached_input_tokens": 0,
+     "system_fingerprint": "fp_66f9dca3cb",
+     "messages": [
+      {
+       "role": "user",
+       "content": "\nأنت وكيل مبيعات ذكي متخصص في الهواتف المحمولة. اختر الإجراء الأنسب من 5 إجراءات:\n\nالوضع:\n- متطلبات العميل: {'Brand': 'سامسونج', 'device_type': 'phone'}\n- عدد المنتجات المطابقة: 350\n- هل تم عرض منتجات؟ False\n- الرسالة الأخيرة: \"مرحباً! هل لديكم هواتف سامسونج متوفرة؟\"\n\nالإجراءات المتاحة:\n\n1. \"عرض المنتجات\" - الدورة الأولى فقط\n   - متى: products_shown = False + منتجات متاحة\n   - مثال: \"أريد سامسونج أزرق 500$\" → عرض المنتجات\n\n2. \"تقديم عرض\" - بعد عرض المنتجات\n   - متى: products_shown = True + العميل يسأل سؤال واحد\n   - مثال: \"ما مواصفات البطارية؟\" → تقديم عرض (أجب + قدم العرض)\n\n3. \"عرض مضاد\" - بعد اعتراض العميل على العرض الأول (مرة واحدة فقط)\n   - متى: بعد تقديم عرض، يعترض العميل على السعر أو يطلب سعراً أقل أو خصماً دون أن يوافق\n   - مثال: \"السعر غالي جداً\" → عرض مضاد (عرض أفضل)\n\n4. \"طلب التوضيح\" - عند عدم وجود منتجات (مرة واحدة فقط)\n   - متى: products_count = 0 أو متطلبات غامضة\n   - مثال: \"أريد هاتف حلو\" → طلب التوضيح\n\n5. \"إتمام الصفقة\" - موافقة صريحة فقط\n   - متى: العميل يقول \"موافق\" أو \"تمام\" أو \"هاخده\" أو \"أشتري\"\n   - مثال: \"موافق، أنا هاشتريه\" → إتمام الصفقة\n\n6. \"إنهاء المحادثة\" - نهاية الحوار\n   - متى: العميل يرفض العرض المضاد أو لا توجد منتجات بعد التوضيح\n\nالقواعد:\n- عرض المنتجات → تقديم عرض → (إما قبول → إتمام الصفقة) أو (رفض → عرض مضاد → قبول/رفض)\n- لا تستخدم \"إتمام الصفقة\" إلا بعد موافقة واضحة\n- استخدم \"تقديم عرض\" لكل أسئلة العميل بعد عرض المنتجات\n\nأعد JSON فقط:\n{\"action\": \"الإجراء\", \"سبب\": \"السبب\", \"strategy\": \"استراتيجية\"}\n"
+      }
+     ],
+     "reply": "```json\n{\"action\": \"عرض المنتجات\", \"سبب\": \"العميل طلب هواتف سامسونج ولم يتم عرض المنتجات بعد.\", \"strategy\": \"عرض المنتجات المتاحة للعميل بناءً على طلبه.\"}\n```"
+    },
+    {
+     "model": "gpt-4o-2024-08-06",
+     "requested_model": "gpt-4o-2024-08-06",
+     "temperature": 0.7,
+     "seed": 2026120700301,
+     "latency_s": 0.708,
+     "input_tokens": 166,
+     "output_tokens": 43,
+     "cached_input_tokens": 0,
+     "system_fingerprint": "fp_b7b91e2e47",
+     "messages": [
+      {
+       "role": "system",
+       "content": "أنت وكيل مبيعات محترف للهواتف المحمولة. مهمتك مساعدة العملاء في اختيار المنتج المناسب وإتمام عملية الشراء. تجنب تكرار المعلومات التي ذكرتها سابقاً في المحادثة."
+      },
+      {
+       "role": "user",
+       "content": "\nاطلب من العميل توضيح متطلباته بشكل محدد.\n\nالمتطلبات الحالية: {'Brand': 'سامسونج', 'device_type': 'phone'}\nالمشكلة: متطلبات غامضة أو لا توجد منتجات مطابقة\n\nاسأل بوضوح (30-40 كلمة فقط) عن متطلب واحد أو اثنين غير مذكورين في المتطلبات الحالية\n(مثل نطاق السعر أو اللون أو الذاكرة). لا تسأل عن شيء ذكره العميل بالفعل.\nعدد المنتجات المطابقة حالياً: 350\n"
+      }
+     ],
+     "reply": "هل يمكنك توضيح الميزانية التي تفكر فيها لشراء الهاتف؟ وأيضاً، هل تفضل لوناً معيناً للجهاز؟ هذه المعلومات ستساعدنا في تضييق الخيارات المتاحة لك."
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "buyer": "أبحث عن هاتف سامسونج باللون الأسود. الميزانية ليست مشكلة كبيرة بالنسبة لي، لكن أحتاج إلى جهاز يحتوي على الأقل على 3 جيجابايت من الذاكرة العشوائية.",
+   "buyer_status": "continue",
+   "buyer_accepted_product": null,
+   "buyer_llm": {
+    "llm_calls": 1,
+    "latency_s": 0.996,
+    "input_tokens": 365,
+    "output_tokens": 59,
+    "cached_input_tokens": 0
+   },
+   "seller": "مرحباً! لدينا بعض الخيارات الرائعة من سامسونج:  \n1. Samsung Galaxy J7 Max - 250$ - اللون الأسود، ذاكرة RAM 4GB  \n2. Samsung Galaxy S8 - 700$ - اللون الأسود، ذاكرة RAM 4GB  \n3. Samsung Galaxy S8+ - 900$ - اللون الأسود، ذاكرة RAM 4GB  \n\nهل تفضل أي من هذه الأجهزة؟",
+   "seller_extra": {
+    "action": "عرض المنتجات",
+    "action_type_name": "SHOW_PRODUCTS",
+    "slots": {
+     "Brand": "سامسونج",
+     "device_type": "phone",
+     "Colour": "الأسود",
+     "RAM": "على الأقل على 3 جيجابايت من الذاكرة العشوائية"
+    },
+    "candidates": [
+     "galaxy j7 max",
+     "galaxy s8",
+     "galaxy s8 +"
+    ],
+    "error": null
+   },
+   "seller_llm": {
+    "llm_calls": 3,
+    "latency_s": 3.271,
+    "input_tokens": 1758,
+    "output_tokens": 249,
+    "cached_input_tokens": 0
+   },
+   "seller_calls": [
+    {
+     "model": "gpt-4o-2024-08-06",
+     "requested_model": "gpt-4o-2024-08-06",
+     "temperature": 0.7,
+     "seed": 2026120700303,
+     "latency_s": 1.095,
+     "input_tokens": 466,
+     "output_tokens": 73,
+     "cached_input_tokens": 0,
+     "system_fingerprint": "fp_cc22cd67d5",
+     "messages": [
+      {
+       "role": "system",
+       "content": "أنت خبير في استخراج المعلومات من النصوص العربية"
+      },
+      {
+       "role": "user",
+       "content": "استخرج متطلبات الشراء من النص التالي بصيغة JSON:\n\"أبحث عن هاتف سامسونج باللون الأسود. الميزانية ليست مشكلة كبيرة بالنسبة لي، لكن أحتاج إلى جهاز يحتوي على الأقل على 3 جيجابايت من الذاكرة العشوائية.\"\nيجب أن تحتوي النتيجة على الحقول التالية:\n{\"Brand\": \"\", \"Colour\": \"\", \"Price\": \"\", \"RAM\": \"\", \"Camera\": \"\", \"device_type\": \"\"}\n\nاكتب القيم كما وردت في نص العميل وباللغة نفسها، دون ترجمة.\nملاحظة مهمة عن Price: احتفظ بعبارة السعر كاملة كما كتبها العميل، بما فيها أي كلمة تبيّن إن كان الرقم حداً أعلى أو حداً أدنى أو تقديراً تقريبياً، ولا تكتب الرقم وحده إلا إذا ذكره العميل وحده.\n\nملاحظة مهمة جداً عن device_type:\n- ضع \"laptop\" إذا ذكر العميل: كمبيوتر محمول، لابتوب، laptop، computer، أو معالج (i3، i5، i7، i9، CPU، processor، Intel Core)، أو بطاقة رسومات (GPU، graphics card، AMD، NVIDIA)\n- ضع \"phone\" إذا ذكر العميل: هاتف، موبايل، smartphone، جوال، فون، mobile\n- ضع \"camera\" إذا ذكر العميل: كاميرا، camera، أو ميزات تصوير (zoom، lens، optical)\n- ضع \"unsupported\" فقط إذا ذكر العميل: تابلت، tablet، ساعة، smartwatch، سماعات، headphones، earbuds\n- اترك الحقل فارغاً \"\" إذا لم يذكر العميل أي شيء يدل على نوع الجهاز\n\nأمثلة:\n- \"أبحث عن معالج i7\" → \"laptop\"\n- \"أريد كمبيوتر بمعالج Intel\" → \"laptop\"\n- \"هل لديك هاتف سامسونج\" → \"phone\"\n- \"كاميرا نيكون\" → \"camera\"\n- \"كم السعر؟\" → \"\"\n- \"أريد تابلت\" → \"unsupported\"\n\n⚠️ مهم: المعالج (CPU/i3/i5/i7/i9) يعني دائماً كمبيوتر محمول، ليس هاتف."
+      }
+     ],
+     "reply": "```json\n{\n  \"Brand\": \"سامسونج\",\n  \"Colour\": \"الأسود\",\n  \"Price\": \"الميزانية ليست مشكلة كبيرة بالنسبة لي\",\n  \"RAM\": \"على الأقل على 3 جيجابايت من الذاكرة العشوائية\",\n  \"Camera\": \"\",\n  \"device_type\": \"phone\"\n}\n```"
+    },
+    {
+     "model": "gpt-4o-2024-08-06",
+     "requested_model": "gpt-4o-2024-08-06",
+     "temperature": 0.3,
+     "seed": 2026120700303,
+     "latency_s": 1.109,
+     "input_tokens": 555,
+     "output_tokens": 88,
+     "cached_input_tokens": 0,
+     "system_fingerprint": "fp_cc22cd67d5",
+     "messages": [
+      {
+       "role": "user",
+       "content": "\nأنت وكيل مبيعات ذكي متخصص في الهواتف المحمولة. اختر الإجراء الأنسب من 5 إجراءات:\n\nالوضع:\n- متطلبات العميل: {'Brand': 'سامسونج', 'device_type': 'phone', 'Colour': 'الأسود', 'RAM': 'على الأقل على 3 جيجابايت من الذاكرة العشوائية'}\n- عدد المنتجات المطابقة: 27\n- هل تم عرض منتجات؟ False\n- الرسالة الأخيرة: \"أبحث عن هاتف سامسونج باللون الأسود. الميزانية ليست مشكلة كبيرة بالنسبة لي، لكن أحتاج إلى جهاز يحتوي على الأقل على 3 جيجابايت من الذاكرة العشوائية.\"\n\nالإجراءات المتاحة:\n\n1. \"عرض المنتجات\" - الدورة الأولى فقط\n   - متى: products_shown = False + منتجات متاحة\n   - مثال: \"أريد سامسونج أزرق 500$\" → عرض المنتجات\n\n2. \"تقديم عرض\" - بعد عرض المنتجات\n   - متى: products_shown = True + العميل يسأل سؤال واحد\n   - مثال: \"ما مواصفات البطارية؟\" → تقديم عرض (أجب + قدم العرض)\n\n3. \"عرض مضاد\" - بعد اعتراض العميل على العرض الأول (مرة واحدة فقط)\n   - متى: بعد تقديم عرض، يعترض العميل على السعر أو يطلب سعراً أقل أو خصماً دون أن يوافق\n   - مثال: \"السعر غالي جداً\" → عرض مضاد (عرض أفضل)\n\n4. \"طلب التوضيح\" - عند عدم وجود منتجات (مرة واحدة فقط)\n   - متى: products_count = 0 أو متطلبات غامضة\n   - مثال: \"أريد هاتف حلو\" → طلب التوضيح\n\n5. \"إتمام الصفقة\" - موافقة صريحة فقط\n   - متى: العميل يقول \"موافق\" أو \"تمام\" أو \"هاخده\" أو \"أشتري\"\n   - مثال: \"موافق، أنا هاشتريه\" → إتمام الصفقة\n\n6. \"إنهاء المحادثة\" - نهاية الحوار\n   - متى: العميل يرفض العرض المضاد أو لا توجد منتجات بعد التوضيح\n\nالقواعد:\n- عرض المنتجات → تقديم عرض → (إما قبول → إتمام الصفقة) أو (رفض → عرض مضاد → قبول/رفض)\n- لا تستخدم \"إتمام الصفقة\" إلا بعد موافقة واضحة\n- استخدم \"تقديم عرض\" لكل أسئلة العميل بعد عرض المنتجات\n\nأعد JSON فقط:\n{\"action\": \"الإجراء\", \"سبب\": \"السبب\", \"strategy\": \"استراتيجية\"}\n"
+      }
+     ],
+     "reply": "```json\n{\n  \"action\": \"عرض المنتجات\",\n  \"سبب\": \"العميل يبحث عن هاتف سامسونج باللون الأسود مع ذاكرة عشوائية لا تقل عن 3 جيجابايت، وهناك 27 منتجًا متاحًا يطابق هذه المتطلبات ولم يتم عرض المنتجات بعد.\",\n  \"strategy\": \"عرض المنتجات المتاحة للعميل لتلبية متطلباته الأولية.\"\n}\n```"
+    },
+    {
+     "model": "gpt-4o-2024-08-06",
+     "requested_model": "gpt-4o-2024-08-06",
+     "temperature": 0.7,
+     "seed": 2026120700303,
+     "latency_s": 1.067,
+     "input_tokens": 737,
+     "output_tokens": 88,
+     "cached_input_tokens": 0,
+     "system_fingerprint": "fp_f44d653b84",
+     "messages": [
+      {
+       "role": "system",
+       "content": "أنت وكيل مبيعات محترف للهواتف المحمولة. مهمتك مساعدة العملاء في اختيار المنتج المناسب وإتمام عملية الشراء. تجنب تكرار المعلومات التي ذكرتها سابقاً في المحادثة."
+      },
+      {
+       "role": "user",
+       "content": "العميل: مرحباً! هل لديكم هواتف سامسونج متوفرة؟"
+      },
+      {
+       "role": "assistant",
+       "content": "هل يمكنك توضيح الميزانية التي تفكر فيها لشراء الهاتف؟ وأيضاً، هل تفضل لوناً معيناً للجهاز؟ هذه المعلومات ستساعدنا في تضييق الخيارات المتاحة لك."
+      },
+      {
+       "role": "user",
+       "content": "\nأنت وكيل مبيعات تعرض منتجات للعميل لأول مرة.\n\n⚠️ قاعدة صارمة: اذكر فقط هذه المنتجات: samsung galaxy j7 max, samsung galaxy s8, samsung galaxy s8 +, samsung galaxy a7 ( 2017 ), samsung galaxy a5 ( 2017 ), samsung galaxy j7 prime, samsung galaxy s7, samsung galaxy s7 edge, samsung galaxy s7 edge ( usa ), samsung galaxy s7 ( usa ), samsung galaxy a7 ( 2016 ), samsung galaxy note5 ( usa ), samsung galaxy note5, samsung galaxy note5 duos, samsung galaxy s6 edge+ ( usa ), samsung galaxy s6 edge+, samsung galaxy s6 edge+ duos, samsung galaxy note edge, samsung galaxy s5 lte - a g906s, samsung galaxy note pro 12.2 lte, samsung galaxy note pro 12.2 3 g, samsung galaxy note pro 12.2, samsung galaxy tab pro 12.2 lte, samsung galaxy tab pro 12.2 3 g, samsung galaxy tab pro 12.2, samsung galaxy note 10.1 ( 2014 edition ), samsung galaxy note 3\nلا تذكر أي منتج آخر غير هذه القائمة.\n\nمتطلبات العميل: {'Brand': 'سامسونج', 'device_type': 'phone', 'Colour': 'الأسود', 'RAM': 'على الأقل على 3 جيجابايت من الذاكرة العشوائية'}\nالمنتجات المتاحة (27 منتج)، أفضلها:\n- samsung galaxy j7 max - 250$ - black - الذاكرة RAM (GB): 4، الكاميرا الخلفية (MP): 13، الكاميرا الأمامية (MP): 13، البطارية (mAh): 3300.0، سنة الإصدار: 2017\n- samsung galaxy s8 - 700$ - midnight black - الذاكرة RAM (GB): 4، الكاميرا الخلفية (MP): 12، الكاميرا الأمامية (MP): 8، البطارية (mAh): 3000.0، سنة الإصدار: 2017\n- samsung galaxy s8 + - 900$ - midnight black - الذاكرة RAM (GB): 4، الكاميرا الخلفية (MP): 12، الكاميرا الأمامية (MP): 8، البطارية (mAh): 3500.0، سنة الإصدار: 2017\n\nاكتب رداً قصيراً (30-50 كلمة فقط - جملتين أو ثلاث جمل):\n1. ترحيب سريع\n2. عرض هذه المنتجات بالترتيب نفسه وبأرقام (1، 2، 3) مع السعر\n   (إذا كان منتج لا يطابق بعض المتطلبات فقل ذلك بوضوح، مثلاً: لا يوجد ضمن الميزانية، وهذه أقرب الخيارات)\n3. سؤال قصير للعميل\n"
+      }
+     ],
+     "reply": "مرحباً! لدينا بعض الخيارات الرائعة من سامسونج:  \n1. Samsung Galaxy J7 Max - 250$ - اللون الأسود، ذاكرة RAM 4GB  \n2. Samsung Galaxy S8 - 700$ - اللون الأسود، ذاكرة RAM 4GB  \n3. Samsung Galaxy S8+ - 900$ - اللون الأسود، ذاكرة RAM 4GB  \n\nهل تفضل أي من هذه الأجهزة؟"
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "buyer": "سأختار Samsung Galaxy S8. شكراً لك!",
+   "buyer_status": "accept",
+   "buyer_accepted_product": "Samsung Galaxy S8",
+   "buyer_llm": {
+    "llm_calls": 1,
+    "latency_s": 0.852,
+    "input_tokens": 503,
+    "output_tokens": 33,
+    "cached_input_tokens": 0
+   }
+  }
+ ],
+ "set": "task_success_100"
+}

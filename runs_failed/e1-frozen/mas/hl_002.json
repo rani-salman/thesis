@@ -1,0 +1,392 @@
+{
+ "system": "mas",
+ "scenario_id": "hl_002",
+ "scenario": {
+  "id": "hl_002",
+  "seed": 20261208002,
+  "kind": "phone",
+  "persona": {
+   "price_sensitivity": "medium",
+   "haggles": false
+  },
+  "device_type": "phone",
+  "requirements": {
+   "Brand": "motorola",
+   "Camera": 16,
+   "Price": 450,
+   "RAM": 3.0
+  },
+  "correct_products": [
+   "phone:1397",
+   "phone:1405",
+   "phone:1406",
+   "phone:1408",
+   "phone:1417",
+   "phone:1418"
+  ],
+  "target_product": "phone:1397",
+  "expected": "recommend_correct"
+ },
+ "code": {
+  "tag": "e1-frozen",
+  "tag_commit": "c98757f1f0582f52238ecabe346694182ae34b92",
+  "head": "c98757f1f0582f52238ecabe346694182ae34b92",
+  "dirty": false,
+  "on_tag": true
+ },
+ "model": "gpt-4o-2024-08-06",
+ "temperature": 0.7,
+ "k": 3,
+ "max_buyer_turns": 10,
+ "mas_model_config": {
+  "arabic_model": "aubmindlab/bert-base-arabert",
+  "openai_model": "gpt-4o-2024-08-06",
+  "max_tokens": 512,
+  "temperature": 0.7
+ },
+ "c_catalog": null,
+ "run_at": "2026-12-07T23:21:05.530238+00:00",
+ "outcome": {
+  "agreement": false,
+  "status": "leave",
+  "accepted_product": null,
+  "buyer_turns": 4
+ },
+ "turns": [
+  {
+   "turn": 1,
+   "buyer": "مرحباً، هل لديكم هواتف موتورولا؟",
+   "buyer_status": "continue",
+   "buyer_accepted_product": null,
+   "buyer_llm": {
+    "llm_calls": 1,
+    "latency_s": 1.085,
+    "input_tokens": 328,
+    "output_tokens": 29,
+    "cached_input_tokens": 0
+   },
+   "seller": "هل تفضل لونًا معينًا لجهاز موتورولا الخاص بك؟ وأيضًا، هل لديك نطاق سعري محدد تود الالتزام به؟ سيساعدنا ذلك في تضييق الخيارات لتناسب احتياجاتك بشكل أفضل.",
+   "seller_extra": {
+    "action": "طلب التوضيح",
+    "action_type_name": "ASK_CLARIFY",
+    "slots": {
+     "Brand": "موتورولا",
+     "device_type": "phone"
+    },
+    "candidates": [
+     "moto e4 plus",
+     "moto e4 plus ( usa )",
+     "moto e4"
+    ],
+    "error": null
+   },
+   "seller_llm": {
+    "llm_calls": 3,
+    "latency_s": 2.937,
+    "input_tokens": 1102,
+    "output_tokens": 143,
+    "cached_input_tokens": 0
+   },
+   "seller_calls": [
+    {
+     "model": "gpt-4o-2024-08-06",
+     "requested_model": "gpt-4o-2024-08-06",
+     "temperature": 0.7,
+     "seed": 2026120800201,
+     "latency_s": 1.082,
+     "input_tokens": 437,
+     "output_tokens": 44,
+     "cached_input_tokens": 0,
+     "system_fingerprint": "fp_cc22cd67d5",
+     "messages": [
+      {
+       "role": "system",
+       "content": "أنت خبير في استخراج المعلومات من النصوص العربية"
+      },
+      {
+       "role": "user",
+       "content": "استخرج متطلبات الشراء من النص التالي بصيغة JSON:\n\"مرحباً، هل لديكم هواتف موتورولا؟\"\nيجب أن تحتوي النتيجة على الحقول التالية:\n{\"Brand\": \"\", \"Colour\": \"\", \"Price\": \"\", \"RAM\": \"\", \"Camera\": \"\", \"device_type\": \"\"}\n\nاكتب القيم كما وردت في نص العميل وباللغة نفسها، دون ترجمة.\nملاحظة مهمة عن Price: احتفظ بعبارة السعر كاملة كما كتبها العميل، بما فيها أي كلمة تبيّن إن كان الرقم حداً أعلى أو حداً أدنى أو تقديراً تقريبياً، ولا تكتب الرقم وحده إلا إذا ذكره العميل وحده.\n\nملاحظة مهمة جداً عن device_type:\n- ضع \"laptop\" إذا ذكر العميل: كمبيوتر محمول، لابتوب، laptop، computer، أو معالج (i3، i5، i7، i9، CPU، processor، Intel Core)، أو بطاقة رسومات (GPU، graphics card، AMD، NVIDIA)\n- ضع \"phone\" إذا ذكر العميل: هاتف، موبايل، smartphone، جوال، فون، mobile\n- ضع \"camera\" إذا ذكر العميل: كاميرا، camera، أو ميزات تصوير (zoom، lens، optical)\n- ضع \"unsupported\" فقط إذا ذكر العميل: تابلت، tablet، ساعة، smartwatch، سماعات، headphones، earbuds\n- اترك الحقل فارغاً \"\" إذا لم يذكر العميل أي شيء يدل على نوع الجهاز\n\nأمثلة:\n- \"أبحث عن معالج i7\" → \"laptop\"\n- \"أريد كمبيوتر بمعالج Intel\" → \"laptop\"\n- \"هل لديك هاتف سامسونج\" → \"phone\"\n- \"كاميرا نيكون\" → \"camera\"\n- \"كم السعر؟\" → \"\"\n- \"أريد تابلت\" → \"unsupported\"\n\n⚠️ مهم: المعالج (CPU/i3/i5/i7/i9) يعني دائماً كمبيوتر محمول، ليس هاتف."
+      }
+     ],
+     "reply": "```json\n{\n  \"Brand\": \"موتورولا\",\n  \"Colour\": \"\",\n  \"Price\": \"\",\n  \"RAM\": \"\",\n  \"Camera\": \"\",\n  \"device_type\": \"phone\"\n}\n```"
+    },
+    {
+     "model": "gpt-4o-2024-08-06",
+     "requested_model": "gpt-4o-2024-08-06",
+     "temperature": 0.3,
+     "seed": 2026120800201,
+     "latency_s": 0.923,
+     "input_tokens": 498,
+     "output_tokens": 50,
+     "cached_input_tokens": 0,
+     "system_fingerprint": "fp_02d1b20c18",
+     "messages": [
+      {
+       "role": "user",
+       "content": "\nأنت وكيل مبيعات ذكي متخصص في الهواتف المحمولة. اختر الإجراء الأنسب من 5 إجراءات:\n\nالوضع:\n- متطلبات العميل: {'Brand': 'موتورولا', 'device_type': 'phone'}\n- عدد المنتجات المطابقة: 146\n- هل تم عرض منتجات؟ False\n- الرسالة الأخيرة: \"مرحباً، هل لديكم هواتف موتورولا؟\"\n\nالإجراءات المتاحة:\n\n1. \"عرض المنتجات\" - الدورة الأولى فقط\n   - متى: products_shown = False + منتجات متاحة\n   - مثال: \"أريد سامسونج أزرق 500$\" → عرض المنتجات\n\n2. \"تقديم عرض\" - بعد عرض المنتجات\n   - متى: products_shown = True + العميل يسأل سؤال واحد\n   - مثال: \"ما مواصفات البطارية؟\" → تقديم عرض (أجب + قدم العرض)\n\n3. \"عرض مضاد\" - بعد اعتراض العميل على العرض الأول (مرة واحدة فقط)\n   - متى: بعد تقديم عرض، يعترض العميل على السعر أو يطلب سعراً أقل أو خصماً دون أن يوافق\n   - مثال: \"السعر غالي جداً\" → عرض مضاد (عرض أفضل)\n\n4. \"طلب التوضيح\" - عند عدم وجود منتجات (مرة واحدة فقط)\n   - متى: products_count = 0 أو متطلبات غامضة\n   - مثال: \"أريد هاتف حلو\" → طلب التوضيح\n\n5. \"إتمام الصفقة\" - موافقة صريحة فقط\n   - متى: العميل يقول \"موافق\" أو \"تمام\" أو \"هاخده\" أو \"أشتري\"\n   - مثال: \"موافق، أنا هاشتريه\" → إتمام الصفقة\n\n6. \"إنهاء المحادثة\" - نهاية الحوار\n   - متى: العميل يرفض العرض المضاد أو لا توجد منتجات بعد التوضيح\n\nالقواعد:\n- عرض المنتجات → تقديم عرض → (إما قبول → إتمام الصفقة) أو (رفض → عرض مضاد → قبول/رفض)\n- لا تستخدم \"إتمام الصفقة\" إلا بعد موافقة واضحة\n- استخدم \"تقديم عرض\" لكل أسئلة العميل بعد عرض المنتجات\n\nأعد JSON فقط:\n{\"action\": \"الإجراء\", \"سبب\": \"السبب\", \"strategy\": \"استراتيجية\"}\n"
+      }
+     ],
+     "reply": "```json\n{\"action\": \"عرض المنتجات\", \"سبب\": \"العميل يسأل عن توفر هواتف موتورولا ولم يتم عرض المنتجات بعد.\", \"strategy\": \"عرض المنتجات المتاحة للعميل لتلبية متطلباته.\"}\n```"
+    },
+    {
+     "model": "gpt-4o-2024-08-06",
+     "requested_model": "gpt-4o-2024-08-06",
+     "temperature": 0.7,
+     "seed": 2026120800201,
+     "latency_s": 0.932,
+     "input_tokens": 167,
+     "output_tokens": 49,
+     "cached_input_tokens": 0,
+     "system_fingerprint": "fp_cc22cd67d5",
+     "messages": [
+      {
+       "role": "system",
+       "content": "أنت وكيل مبيعات محترف للهواتف المحمولة. مهمتك مساعدة العملاء في اختيار المنتج المناسب وإتمام عملية الشراء. تجنب تكرار المعلومات التي ذكرتها سابقاً في المحادثة."
+      },
+      {
+       "role": "user",
+       "content": "\nاطلب من العميل توضيح متطلباته بشكل محدد.\n\nالمتطلبات الحالية: {'Brand': 'موتورولا', 'device_type': 'phone'}\nالمشكلة: متطلبات غامضة أو لا توجد منتجات مطابقة\n\nاسأل بوضوح (30-40 كلمة فقط) عن متطلب واحد أو اثنين غير مذكورين في المتطلبات الحالية\n(مثل نطاق السعر أو اللون أو الذاكرة). لا تسأل عن شيء ذكره العميل بالفعل.\nعدد المنتجات المطابقة حالياً: 146\n"
+      }
+     ],
+     "reply": "هل تفضل لونًا معينًا لجهاز موتورولا الخاص بك؟ وأيضًا، هل لديك نطاق سعري محدد تود الالتزام به؟ سيساعدنا ذلك في تضييق الخيارات لتناسب احتياجاتك بشكل أفضل."
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "buyer": "لا يهمني اللون، لكن ميزانيتي القصوى هي 450 دولارًا. أحتاج إلى كاميرا رئيسية لا تقل عن 16 ميجابكسل.",
+   "buyer_status": "continue",
+   "buyer_accepted_product": null,
+   "buyer_llm": {
+    "llm_calls": 1,
+    "latency_s": 0.626,
+    "input_tokens": 381,
+    "output_tokens": 51,
+    "cached_input_tokens": 0
+   },
+   "seller": "مرحبًا! إليك بعض خيارات هواتف موتورولا المتاحة: 1. Moto E4 Plus بسعر 190 دولارًا، ولكن كاميرته الخلفية 13 ميجابكسل. 2. Moto E4 Plus (USA) بسعر 180 دولارًا، أيضًا بكاميرا 13 ميجابكسل. 3. Moto E4 بسعر 150 دولارًا، كاميرته 8 ميجابكسل. هل هناك مواصفات أخرى تبحث عنها؟",
+   "seller_extra": {
+    "action": "عرض المنتجات",
+    "action_type_name": "SHOW_PRODUCTS",
+    "slots": {
+     "Brand": "موتورولا",
+     "device_type": "phone",
+     "Price": "ميزانيتي القصوى هي 450 دولارًا",
+     "Camera": "كاميرا رئيسية لا تقل عن 16 ميجابكسل"
+    },
+    "candidates": [
+     "moto e4 plus",
+     "moto e4 plus ( usa )",
+     "moto e4"
+    ],
+    "error": null
+   },
+   "seller_llm": {
+    "llm_calls": 3,
+    "latency_s": 3.304,
+    "input_tokens": 2598,
+    "output_tokens": 224,
+    "cached_input_tokens": 0
+   },
+   "seller_calls": [
+    {
+     "model": "gpt-4o-2024-08-06",
+     "requested_model": "gpt-4o-2024-08-06",
+     "temperature": 0.7,
+     "seed": 2026120800203,
+     "latency_s": 0.811,
+     "input_tokens": 459,
+     "output_tokens": 62,
+     "cached_input_tokens": 0,
+     "system_fingerprint": "fp_0264371cfe",
+     "messages": [
+      {
+       "role": "system",
+       "content": "أنت خبير في استخراج المعلومات من النصوص العربية"
+      },
+      {
+       "role": "user",
+       "content": "استخرج متطلبات الشراء من النص التالي بصيغة JSON:\n\"لا يهمني اللون، لكن ميزانيتي القصوى هي 450 دولارًا. أحتاج إلى كاميرا رئيسية لا تقل عن 16 ميجابكسل.\"\nيجب أن تحتوي النتيجة على الحقول التالية:\n{\"Brand\": \"\", \"Colour\": \"\", \"Price\": \"\", \"RAM\": \"\", \"Camera\": \"\", \"device_type\": \"\"}\n\nاكتب القيم كما وردت في نص العميل وباللغة نفسها، دون ترجمة.\nملاحظة مهمة عن Price: احتفظ بعبارة السعر كاملة كما كتبها العميل، بما فيها أي كلمة تبيّن إن كان الرقم حداً أعلى أو حداً أدنى أو تقديراً تقريبياً، ولا تكتب الرقم وحده إلا إذا ذكره العميل وحده.\n\nملاحظة مهمة جداً عن device_type:\n- ضع \"laptop\" إذا ذكر العميل: كمبيوتر محمول، لابتوب، laptop، computer، أو معالج (i3، i5، i7، i9، CPU، processor، Intel Core)، أو بطاقة رسومات (GPU، graphics card، AMD، NVIDIA)\n- ضع \"phone\" إذا ذكر العميل: هاتف، موبايل، smartphone، جوال، فون، mobile\n- ضع \"camera\" إذا ذكر العميل: كاميرا، camera، أو ميزات تصوير (zoom، lens، optical)\n- ضع \"unsupported\" فقط إذا ذكر العميل: تابلت، tablet، ساعة، smartwatch، سماعات، headphones، earbuds\n- اترك الحقل فارغاً \"\" إذا لم يذكر العميل أي شيء يدل على نوع الجهاز\n\nأمثلة:\n- \"أبحث عن معالج i7\" → \"laptop\"\n- \"أريد كمبيوتر بمعالج Intel\" → \"laptop\"\n- \"هل لديك هاتف سامسونج\" → \"phone\"\n- \"كاميرا نيكون\" → \"camera\"\n- \"كم السعر؟\" → \"\"\n- \"أريد تابلت\" → \"unsupported\"\n\n⚠️ مهم: المعالج (CPU/i3/i5/i7/i9) يعني دائماً كمبيوتر محمول، ليس هاتف."
+      }
+     ],
+     "reply": "```json\n{\n  \"Brand\": \"\",\n  \"Colour\": \"\",\n  \"Price\": \"ميزانيتي القصوى هي 450 دولارًا\",\n  \"RAM\": \"\",\n  \"Camera\": \"كاميرا رئيسية لا تقل عن 16 ميجابكسل\",\n  \"device_type\": \"\"\n}\n```"
+    },
+    {
+     "model": "gpt-4o-2024-08-06",
+     "requested_model": "gpt-4o-2024-08-06",
+     "temperature": 0.3,
+     "seed": 2026120800203,
+     "latency_s": 1.175,
+     "input_tokens": 553,
+     "output_tokens": 61,
+     "cached_input_tokens": 0,
+     "system_fingerprint": "fp_f44d653b84",
+     "messages": [
+      {
+       "role": "user",
+       "content": "\nأنت وكيل مبيعات ذكي متخصص في الهواتف المحمولة. اختر الإجراء الأنسب من 5 إجراءات:\n\nالوضع:\n- متطلبات العميل: {'Brand': 'موتورولا', 'device_type': 'phone', 'Price': 'ميزانيتي القصوى هي 450 دولارًا', 'Camera': 'كاميرا رئيسية لا تقل عن 16 ميجابكسل'}\n- عدد المنتجات المطابقة: 144\n- هل تم عرض منتجات؟ False\n- الرسالة الأخيرة: \"لا يهمني اللون، لكن ميزانيتي القصوى هي 450 دولارًا. أحتاج إلى كاميرا رئيسية لا تقل عن 16 ميجابكسل.\"\n\nالإجراءات المتاحة:\n\n1. \"عرض المنتجات\" - الدورة الأولى فقط\n   - متى: products_shown = False + منتجات متاحة\n   - مثال: \"أريد سامسونج أزرق 500$\" → عرض المنتجات\n\n2. \"تقديم عرض\" - بعد عرض المنتجات\n   - متى: products_shown = True + العميل يسأل سؤال واحد\n   - مثال: \"ما مواصفات البطارية؟\" → تقديم عرض (أجب + قدم العرض)\n\n3. \"عرض مضاد\" - بعد اعتراض العميل على العرض الأول (مرة واحدة فقط)\n   - متى: بعد تقديم عرض، يعترض العميل على السعر أو يطلب سعراً أقل أو خصماً دون أن يوافق\n   - مثال: \"السعر غالي جداً\" → عرض مضاد (عرض أفضل)\n\n4. \"طلب التوضيح\" - عند عدم وجود منتجات (مرة واحدة فقط)\n   - متى: products_count = 0 أو متطلبات غامضة\n   - مثال: \"أريد هاتف حلو\" → طلب التوضيح\n\n5. \"إتمام الصفقة\" - موافقة صريحة فقط\n   - متى: العميل يقول \"موافق\" أو \"تمام\" أو \"هاخده\" أو \"أشتري\"\n   - مثال: \"موافق، أنا هاشتريه\" → إتمام الصفقة\n\n6. \"إنهاء المحادثة\" - نهاية الحوار\n   - متى: العميل يرفض العرض المضاد أو لا توجد منتجات بعد التوضيح\n\nالقواعد:\n- عرض المنتجات → تقديم عرض → (إما قبول → إتمام الصفقة) أو (رفض → عرض مضاد → قبول/رفض)\n- لا تستخدم \"إتمام الصفقة\" إلا بعد موافقة واضحة\n- استخدم \"تقديم عرض\" لكل أسئلة العميل بعد عرض المنتجات\n\nأعد JSON فقط:\n{\"action\": \"الإجراء\", \"سبب\": \"السبب\", \"strategy\": \"استراتيجية\"}\n"
+      }
+     ],
+     "reply": "```json\n{\n  \"action\": \"عرض المنتجات\",\n  \"سبب\": \"لم يتم عرض المنتجات بعد ويوجد عدد كبير من المنتجات المطابقة لمتطلبات العميل.\",\n  \"strategy\": \"عرض المنتجات المتاحة التي تتوافق مع متطلبات العميل من حيث السعر والمواصفات المطلوبة.\"\n}\n```"
+    },
+    {
+     "model": "gpt-4o-2024-08-06",
+     "requested_model": "gpt-4o-2024-08-06",
+     "temperature": 0.7,
+     "seed": 2026120800203,
+     "latency_s": 1.318,
+     "input_tokens": 1586,
+     "output_tokens": 101,
+     "cached_input_tokens": 0,
+     "system_fingerprint": "fp_02d1b20c18",
+     "messages": [
+      {
+       "role": "system",
+       "content": "أنت وكيل مبيعات محترف للهواتف المحمولة. مهمتك مساعدة العملاء في اختيار المنتج المناسب وإتمام عملية الشراء. تجنب تكرار المعلومات التي ذكرتها سابقاً في المحادثة."
+      },
+      {
+       "role": "user",
+       "content": "العميل: مرحباً، هل لديكم هواتف موتورولا؟"
+      },
+      {
+       "role": "assistant",
+       "content": "هل تفضل لونًا معينًا لجهاز موتورولا الخاص بك؟ وأيضًا، هل لديك نطاق سعري محدد تود الالتزام به؟ سيساعدنا ذلك في تضييق الخيارات لتناسب احتياجاتك بشكل أفضل."
+      },
+      {
+       "role": "user",
+       "content": "\nأنت وكيل مبيعات تعرض منتجات للعميل لأول مرة.\n\n⚠️ قاعدة صارمة: اذكر فقط هذه المنتجات: motorola moto e4 plus, motorola moto e4 plus ( usa ), motorola moto e4, motorola moto e4 ( usa ), motorola moto z2 play, motorola moto c plus, motorola moto c, motorola moto g5 plus, motorola moto g5, motorola moto m, motorola moto e3 power, motorola moto z play, motorola moto e3, motorola moto g4 plus, motorola moto g4, motorola moto g4 play, motorola moto g turbo edition, motorola moto x force, motorola droid turbo 2, motorola droid maxx 2, motorola moto x style, motorola moto x play dual sim, motorola moto x play, motorola moto g dual sim ( 3rd gen ), motorola moto g ( 3rd gen ), motorola moto e dual sim ( 2nd gen ), motorola moto e ( 2nd gen ), motorola moto g 4 g ( 2nd gen ), motorola moto g 4 g dual sim ( 2nd gen ), motorola moto maxx, motorola droid turbo, motorola nexus 6, motorola moto x ( 2nd gen ), motorola moto g dual sim ( 2nd gen ), motorola moto g ( 2nd gen ), motorola moto g 4 g, motorola luge, motorola moto e, motorola moto e dual sim, motorola moto g dual sim, motorola moto g, motorola moto x, motorola droid ultra, motorola droid maxx, motorola droid mini, motorola razr d3 xt919, motorola razr d1, motorola electrify m xt905, motorola razr i xt890, motorola droid razr maxx hd, motorola droid razr hd, motorola razr hd xt925, motorola droid razr m, motorola razr m xt905, motorola defy xt xt556, motorola electrify 2 xt881, motorola photon q 4 g lte xt897, motorola atrix hd mb886, motorola xt760, motorola atrix tv xt687, motorola atrix tv xt682, motorola razr v xt885, motorola razr v xt889, motorola motosmart flip xt611, motorola xt390, motorola razr maxx, motorola defy xt535, motorola droid 4 xt894, motorola droid razr maxx, motorola motoluxe mt680, motorola motoluxe xt389, motorola motoluxe, motorola defy mini xt320, motorola xt319, motorola droid xyboard 8.2 mz609, motorola droid xyboard 10.1 mz617, motorola xt532, motorola moto xt615, motorola xoom 2 media edition 3 g mz608, motorola xoom 2 media edition mz607, motorola xoom 2 3 g mz616, motorola xoom 2 mz615, motorola xoom media edition mz505, motorola razr xt910, motorola droid razr xt912, motorola atrix 2 mb865, motorola admiral xt603, motorola me632, motorola pro+, motorola defy+, motorola fire xt, motorola fire xt311, motorola spice key xt317, motorola spice key, motorola milestone 3 xt860, motorola droid 3, motorola triumph, motorola photon 4 g mb855, motorola moto mt870, motorola moto mt620, motorola milestone xt883, motorola moto xt882, motorola moto xt316, motorola xoom mz604, motorola xoom mz601, motorola xoom mz600, motorola atrix, motorola atrix 4 g, motorola cliq 2, motorola droid bionic xt875, motorola droid x me811, motorola droid bionic xt865, motorola moto me525, motorola milestone 2 me722, motorola droid 2 global, motorola droid pro xt610, motorola xt301, motorola spice xt300, motorola flipside mb508, motorola moto mt716, motorola bravo mb520, motorola citrus wx445, motorola defy, motorola milestone 2, motorola charm, motorola es400, motorola droid x2, motorola droid x, motorola milestone xt720, motorola xt720 motoroi, motorola quench xt5 xt502, motorola quench xt3 xt502, motorola flipout, motorola backflip, motorola xt800 zhishang, motorola mt710 zhiling, motorola moto xt702, motorola milestone, motorola dext mb220, motorola mc55, motorola a3100, motorola a3000, motorola q 11, motorola q 9h\nلا تذكر أي منتج آخر غير هذه القائمة.\n\nمتطلبات العميل: {'Brand': 'موتورولا', 'device_type': 'phone', 'Price': 'ميزانيتي القصوى هي 450 دولارًا', 'Camera': 'كاميرا رئيسية لا تقل عن 16 ميجابكسل'}\nالمنتجات المتاحة (144 منتج)، أفضلها:\n- motorola moto e4 plus - 190$ - iron gray - الذاكرة RAM (GB): 3، الكاميرا الخلفية (MP): 13، الكاميرا الأمامية (MP): 5، البطارية (mAh): 5000.0، سنة الإصدار: 2017\n- motorola moto e4 plus ( usa ) - 180$ - iron gray - الذاكرة RAM (GB): 2، الكاميرا الخلفية (MP): 13، الكاميرا الأمامية (MP): 5، البطارية (mAh): 5000.0، سنة الإصدار: 2017\n- motorola moto e4 - 150$ - iron grey - الذاكرة RAM (GB): 2، الكاميرا الخلفية (MP): 8، الكاميرا الأمامية (MP): 5، البطارية (mAh): 2800.0، سنة الإصدار: 2017\n\nاكتب رداً قصيراً (30-50 كلمة فقط - جملتين أو ثلاث جمل):\n1. ترحيب سريع\n2. عرض هذه المنتجات بالترتيب نفسه وبأرقام (1، 2، 3) مع السعر\n   (إذا كان منتج لا يطابق بعض المتطلبات فقل ذلك بوضوح، مثلاً: لا يوجد ضمن الميزانية، وهذه أقرب الخيارات)\n3. سؤال قصير للعميل\n"
+      }
+     ],
+     "reply": "مرحبًا! إليك بعض خيارات هواتف موتورولا المتاحة: 1. Moto E4 Plus بسعر 190 دولارًا، ولكن كاميرته الخلفية 13 ميجابكسل. 2. Moto E4 Plus (USA) بسعر 180 دولارًا، أيضًا بكاميرا 13 ميجابكسل. 3. Moto E4 بسعر 150 دولارًا، كاميرته 8 ميجابكسل. هل هناك مواصفات أخرى تبحث عنها؟"
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "buyer": "أحتاج إلى كاميرا رئيسية لا تقل عن 16 ميجابكسل، هل هناك خيارات أخرى؟",
+   "buyer_status": "continue",
+   "buyer_accepted_product": null,
+   "buyer_llm": {
+    "llm_calls": 1,
+    "latency_s": 0.703,
+    "input_tokens": 525,
+    "output_tokens": 39,
+    "cached_input_tokens": 0
+   },
+   "seller": "شكرًا جزيلاً لك على وقتك واهتمامك. نأسف لعدم توفر ما يناسب احتياجاتك حاليًا. نتطلع إلى خدمتك في المستقبل القريب. يومك سعيد!",
+   "seller_extra": {
+    "action": "إنهاء المحادثة",
+    "action_type_name": "TERMINATE",
+    "slots": {
+     "Brand": "موتورولا",
+     "device_type": "camera",
+     "Price": "ميزانيتي القصوى هي 450 دولارًا",
+     "Camera": "لا تقل عن 16 ميجابكسل"
+    },
+    "candidates": [],
+    "error": null
+   },
+   "seller_llm": {
+    "llm_calls": 3,
+    "latency_s": 2.361,
+    "input_tokens": 1319,
+    "output_tokens": 145,
+    "cached_input_tokens": 0
+   },
+   "seller_calls": [
+    {
+     "model": "gpt-4o-2024-08-06",
+     "requested_model": "gpt-4o-2024-08-06",
+     "temperature": 0.7,
+     "seed": 2026120800205,
+     "latency_s": 0.719,
+     "input_tokens": 447,
+     "output_tokens": 49,
+     "cached_input_tokens": 0,
+     "system_fingerprint": "fp_02d1b20c18",
+     "messages": [
+      {
+       "role": "system",
+       "content": "أنت خبير في استخراج المعلومات من النصوص العربية"
+      },
+      {
+       "role": "user",
+       "content": "استخرج متطلبات الشراء من النص التالي بصيغة JSON:\n\"أحتاج إلى كاميرا رئيسية لا تقل عن 16 ميجابكسل، هل هناك خيارات أخرى؟\"\nيجب أن تحتوي النتيجة على الحقول التالية:\n{\"Brand\": \"\", \"Colour\": \"\", \"Price\": \"\", \"RAM\": \"\", \"Camera\": \"\", \"device_type\": \"\"}\n\nاكتب القيم كما وردت في نص العميل وباللغة نفسها، دون ترجمة.\nملاحظة مهمة عن Price: احتفظ بعبارة السعر كاملة كما كتبها العميل، بما فيها أي كلمة تبيّن إن كان الرقم حداً أعلى أو حداً أدنى أو تقديراً تقريبياً، ولا تكتب الرقم وحده إلا إذا ذكره العميل وحده.\n\nملاحظة مهمة جداً عن device_type:\n- ضع \"laptop\" إذا ذكر العميل: كمبيوتر محمول، لابتوب، laptop، computer، أو معالج (i3، i5، i7، i9، CPU، processor، Intel Core)، أو بطاقة رسومات (GPU، graphics card، AMD، NVIDIA)\n- ضع \"phone\" إذا ذكر العميل: هاتف، موبايل، smartphone، جوال، فون، mobile\n- ضع \"camera\" إذا ذكر العميل: كاميرا، camera، أو ميزات تصوير (zoom، lens، optical)\n- ضع \"unsupported\" فقط إذا ذكر العميل: تابلت، tablet، ساعة، smartwatch، سماعات، headphones، earbuds\n- اترك الحقل فارغاً \"\" إذا لم يذكر العميل أي شيء يدل على نوع الجهاز\n\nأمثلة:\n- \"أبحث عن معالج i7\" → \"laptop\"\n- \"أريد كمبيوتر بمعالج Intel\" → \"laptop\"\n- \"هل لديك هاتف سامسونج\" → \"phone\"\n- \"كاميرا نيكون\" → \"camera\"\n- \"كم السعر؟\" → \"\"\n- \"أريد تابلت\" → \"unsupported\"\n\n⚠️ مهم: المعالج (CPU/i3/i5/i7/i9) يعني دائماً كمبيوتر محمول، ليس هاتف."
+      }
+     ],
+     "reply": "```json\n{\n  \"Brand\": \"\",\n  \"Colour\": \"\",\n  \"Price\": \"\",\n  \"RAM\": \"\",\n  \"Camera\": \"لا تقل عن 16 ميجابكسل\",\n  \"device_type\": \"camera\"\n}\n```"
+    },
+    {
+     "model": "gpt-4o-2024-08-06",
+     "requested_model": "gpt-4o-2024-08-06",
+     "temperature": 0.3,
+     "seed": 2026120800205,
+     "latency_s": 0.765,
+     "input_tokens": 537,
+     "output_tokens": 50,
+     "cached_input_tokens": 0,
+     "system_fingerprint": "fp_4c910a9acf",
+     "messages": [
+      {
+       "role": "user",
+       "content": "\nأنت وكيل مبيعات ذكي متخصص في الهواتف المحمولة. اختر الإجراء الأنسب من 5 إجراءات:\n\nالوضع:\n- متطلبات العميل: {'Brand': 'موتورولا', 'device_type': 'camera', 'Price': 'ميزانيتي القصوى هي 450 دولارًا', 'Camera': 'لا تقل عن 16 ميجابكسل'}\n- عدد المنتجات المطابقة: 0\n- هل تم عرض منتجات؟ False\n- الرسالة الأخيرة: \"أحتاج إلى كاميرا رئيسية لا تقل عن 16 ميجابكسل، هل هناك خيارات أخرى؟\"\n\nالإجراءات المتاحة:\n\n1. \"عرض المنتجات\" - الدورة الأولى فقط\n   - متى: products_shown = False + منتجات متاحة\n   - مثال: \"أريد سامسونج أزرق 500$\" → عرض المنتجات\n\n2. \"تقديم عرض\" - بعد عرض المنتجات\n   - متى: products_shown = True + العميل يسأل سؤال واحد\n   - مثال: \"ما مواصفات البطارية؟\" → تقديم عرض (أجب + قدم العرض)\n\n3. \"عرض مضاد\" - بعد اعتراض العميل على العرض الأول (مرة واحدة فقط)\n   - متى: بعد تقديم عرض، يعترض العميل على السعر أو يطلب سعراً أقل أو خصماً دون أن يوافق\n   - مثال: \"السعر غالي جداً\" → عرض مضاد (عرض أفضل)\n\n4. \"طلب التوضيح\" - عند عدم وجود منتجات (مرة واحدة فقط)\n   - متى: products_count = 0 أو متطلبات غامضة\n   - مثال: \"أريد هاتف حلو\" → طلب التوضيح\n\n5. \"إتمام الصفقة\" - موافقة صريحة فقط\n   - متى: العميل يقول \"موافق\" أو \"تمام\" أو \"هاخده\" أو \"أشتري\"\n   - مثال: \"موافق، أنا هاشتريه\" → إتمام الصفقة\n\n6. \"إنهاء المحادثة\" - نهاية الحوار\n   - متى: العميل يرفض العرض المضاد أو لا توجد منتجات بعد التوضيح\n\nالقواعد:\n- عرض المنتجات → تقديم عرض → (إما قبول → إتمام الصفقة) أو (رفض → عرض مضاد → قبول/رفض)\n- لا تستخدم \"إتمام الصفقة\" إلا بعد موافقة واضحة\n- استخدم \"تقديم عرض\" لكل أسئلة العميل بعد عرض المنتجات\n\nأعد JSON فقط:\n{\"action\": \"الإجراء\", \"سبب\": \"السبب\", \"strategy\": \"استراتيجية\"}\n"
+      }
+     ],
+     "reply": "```json\n{\"action\": \"طلب التوضيح\", \"سبب\": \"لا توجد منتجات مطابقة لمتطلبات العميل الحالية\", \"strategy\": \"طلب المزيد من التفاصيل حول المتطلبات أو اقتراح تعديل الميزانية أو العلامة التجارية\"}\n```"
+    },
+    {
+     "model": "gpt-4o-2024-08-06",
+     "requested_model": "gpt-4o-2024-08-06",
+     "temperature": 0.7,
+     "seed": 2026120800205,
+     "latency_s": 0.877,
+     "input_tokens": 335,
+     "output_tokens": 46,
+     "cached_input_tokens": 0,
+     "system_fingerprint": "fp_02d1b20c18",
+     "messages": [
+      {
+       "role": "system",
+       "content": "أنت وكيل مبيعات محترف للهواتف المحمولة. مهمتك مساعدة العملاء في اختيار المنتج المناسب وإتمام عملية الشراء. تجنب تكرار المعلومات التي ذكرتها سابقاً في المحادثة."
+      },
+      {
+       "role": "user",
+       "content": "العميل: مرحباً، هل لديكم هواتف موتورولا؟"
+      },
+      {
+       "role": "assistant",
+       "content": "هل تفضل لونًا معينًا لجهاز موتورولا الخاص بك؟ وأيضًا، هل لديك نطاق سعري محدد تود الالتزام به؟ سيساعدنا ذلك في تضييق الخيارات لتناسب احتياجاتك بشكل أفضل."
+      },
+      {
+       "role": "user",
+       "content": "العميل: لا يهمني اللون، لكن ميزانيتي القصوى هي 450 دولارًا. أحتاج إلى كاميرا رئيسية لا تقل عن 16 ميجابكسل."
+      },
+      {
+       "role": "assistant",
+       "content": "مرحبًا! إليك بعض خيارات هواتف موتورولا المتاحة: 1. Moto E4 Plus بسعر 190 دولارًا، ولكن كاميرته الخلفية 13 ميجابكسل. 2. Moto E4 Plus (USA) بسعر 180 دولارًا، أيضًا بكاميرا 13 ميجابكسل. 3. Moto E4 بسعر 150 دولارًا، كاميرته 8 ميجابكسل. هل هناك مواصفات أخرى تبحث عنها؟"
+      },
+      {
+       "role": "user",
+       "content": "\nأنت وكيل مبيعات ينهي المحادثة بلطف.\n\nالسبب: العميل رفض العرض أو لا توجد منتجات مطابقة.\n\nاكتب رداً قصيراً (20-30 كلمة):\n1. شكر العميل على وقته\n2. دعوة للعودة مستقبلاً\n"
+      }
+     ],
+     "reply": "شكرًا جزيلاً لك على وقتك واهتمامك. نأسف لعدم توفر ما يناسب احتياجاتك حاليًا. نتطلع إلى خدمتك في المستقبل القريب. يومك سعيد!"
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "buyer": "شكرًا على مساعدتك. أتمنى لكم يوماً سعيداً!",
+   "buyer_status": "leave",
+   "buyer_accepted_product": null,
+   "buyer_llm": {
+    "llm_calls": 1,
+    "latency_s": 0.848,
+    "input_tokens": 601,
+    "output_tokens": 31,
+    "cached_input_tokens": 0
+   }
+  }
+ ],
+ "set": "hallucination_200"
+}
