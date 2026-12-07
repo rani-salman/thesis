@@ -1,0 +1,24 @@
+Extract the purchase requirements from the following text in JSON format:
+"{buyer_message}"
+The result must contain the following fields:
+{{"Brand": "", "Colour": "", "Price": "", "RAM": "", "Camera": "", "device_type": ""}}
+
+Write the values as they appear in the customer's text and in the same language, without translation.
+Important note about Price: keep the full price phrase as the customer wrote it, including any word that shows whether the number is an upper limit, a lower limit or an approximate estimate, and do not write the number alone unless the customer stated it alone.
+
+Very important note about device_type:
+- Put "laptop" if the customer mentions: laptop computer, laptop, laptop, computer, or a processor (i3, i5, i7, i9, CPU, processor, Intel Core), or a graphics card (GPU, graphics card, AMD, NVIDIA)
+- Put "phone" if the customer mentions: phone, mobile, smartphone, cell phone, phone, mobile
+- Put "camera" if the customer mentions: camera, camera, or photography features (zoom, lens, optical)
+- Put "unsupported" only if the customer mentions: tablet, tablet, watch, smartwatch, headphones, headphones, earbuds
+- Leave the field empty "" if the customer did not mention anything indicating the device type
+
+Examples:
+- "I am looking for an i7 processor" → "laptop"
+- "I want a computer with an Intel processor" → "laptop"
+- "Do you have a Samsung phone" → "phone"
+- "Nikon camera" → "camera"
+- "What is the price?" → ""
+- "I want a tablet" → "unsupported"
+
+⚠️ Important: the processor (CPU/i3/i5/i7/i9) always means a laptop, not a phone.

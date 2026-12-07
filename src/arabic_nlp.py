@@ -39,7 +39,8 @@ class ArabicNLPManager:
         except Exception as e:
             logger.error(f"Error initializing models: {e}")
     
-    def extract_intent(self, buyer_message: str) -> Dict[str, Any]:
+    def extract_intent(self, buyer_message: str, prompt_template: Optional[str] = None,
+                       system_message: Optional[str] = None) -> Dict[str, Any]:
         """
         Extract buyer intent from message using Arabic NLP
         
@@ -49,14 +50,16 @@ class ArabicNLPManager:
         Returns:
             Dictionary with extracted intent slots
         """
-        prompt = ARABIC_PROMPTS["intent_extraction"].format(buyer_message=buyer_message)
+        # prompt_template / system_message: the E5 English-vs-Arabic experiments swap in a literal
+        # translation of the prompt; the defaults are the system's Arabic prompt
+        prompt = (prompt_template or ARABIC_PROMPTS["intent_extraction"]).format(buyer_message=buyer_message)
         
         try:
             if self.openai_client:
                 response = self.openai_client.chat.completions.create(
                     model=MODEL_CONFIG["openai_model"],
                     messages=[
-                        {"role": "system", "content": "أنت خبير في استخراج المعلومات من النصوص العربية"},
+                        {"role": "system", "content": system_message or "أنت خبير في استخراج المعلومات من النصوص العربية"},
                         {"role": "user", "content": prompt}
                     ],
                     max_tokens=MODEL_CONFIG["max_tokens"],

@@ -79,6 +79,9 @@ def slot_correct(slot, gt, pred):
         return _num(pred) == float(gt)
     if slot == "Camera":
         if gt["kind"] == "word":
-            return gt["value"] in str(pred or "")
+            # the Arabic quality word, or its English translation (E5a English set, added 2026-12-07)
+            from eval.e5.surfaces_en import CAMERA_EN
+            squash = lambda t: re.sub(r"[\s\-]+", "", str(t or "").lower())
+            return gt["value"] in str(pred or "") or squash(CAMERA_EN[gt["value"]]) in squash(pred)
         return _num(pred) == float(gt["value"])
     raise ValueError(slot)
