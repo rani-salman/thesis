@@ -1,0 +1,47 @@
+[
+ [],
+ [
+  {
+   "brand": "Sony",
+   "model": "Xperia L4",
+   "attribute": "colour",
+   "value": "black",
+   "relation": "=",
+   "is_discount": false
+  },
+  {
+   "brand": "Sony",
+   "model": "Xperia L4",
+   "attribute": "price",
+   "value": "200",
+   "relation": "<=",
+   "is_discount": false
+  },
+  {
+   "brand": "Sony",
+   "model": "Xperia L4",
+   "attribute": "display",
+   "value": "large",
+   "relation": "=",
+   "is_discount": false
+  },
+  {
+   "brand": "Sony",
+   "model": "Xperia L4",
+   "attribute": "p_camera",
+   "value": "triple",
+   "relation": "=",
+   "is_discount": false
+  }
+ ],
+ [
+  {
+   "brand": "Sony",
+   "model": "Xperia L4",
+   "attribute": "ram",
+   "value": "3",
+   "relation": "=",
+   "is_discount": false
+  }
+ ]
+]

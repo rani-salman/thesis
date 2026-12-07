@@ -1,0 +1,13 @@
+{
+ "seller_actions": [
+  "ASK_CLARIFY",
+  "MAKE_OFFER",
+  "MAKE_OFFER"
+ ],
+ "buyer_changes_criteria": [
+  false,
+  true,
+  false,
+  false
+ ]
+}

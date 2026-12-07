@@ -1,0 +1,33 @@
+[
+ [],
+ [],
+ [],
+ [
+  {
+   "brand": "HTC",
+   "model": "Desire 626",
+   "attribute": "price",
+   "value": "28",
+   "relation": "=",
+   "is_discount": false
+  },
+  {
+   "brand": "HTC",
+   "model": "Desire 626",
+   "attribute": "display",
+   "value": "5",
+   "relation": "=",
+   "is_discount": false
+  },
+  {
+   "brand": "HTC",
+   "model": "Desire 626",
+   "attribute": "p_camera",
+   "value": "13",
+   "relation": "=",
+   "is_discount": false
+  }
+ ],
+ [],
+ []
+]

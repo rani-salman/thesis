@@ -1,0 +1,71 @@
+[
+ [],
+ [
+  {
+   "brand": "Sony",
+   "model": "Xperia L1",
+   "attribute": "price",
+   "value": "200",
+   "relation": "=",
+   "is_discount": false
+  },
+  {
+   "brand": "Sony",
+   "model": "Xperia L1",
+   "attribute": "colour",
+   "value": "أسود",
+   "relation": "=",
+   "is_discount": false
+  },
+  {
+   "brand": "Sony",
+   "model": "Xperia E5",
+   "attribute": "price",
+   "value": "150",
+   "relation": "=",
+   "is_discount": false
+  },
+  {
+   "brand": "Sony",
+   "model": "Xperia E5",
+   "attribute": "colour",
+   "value": "أسود جرافيتي",
+   "relation": "=",
+   "is_discount": false
+  },
+  {
+   "brand": "Sony",
+   "model": "Xperia M4 Aqua",
+   "attribute": "price",
+   "value": "200",
+   "relation": "=",
+   "is_discount": false
+  },
+  {
+   "brand": "Sony",
+   "model": "Xperia M4 Aqua",
+   "attribute": "colour",
+   "value": "أسود",
+   "relation": "=",
+   "is_discount": false
+  }
+ ],
+ [
+  {
+   "brand": "Sony",
+   "model": "Xperia L1",
+   "attribute": "ram",
+   "value": "2",
+   "relation": "=",
+   "is_discount": false
+  },
+  {
+   "brand": "Sony",
+   "model": "Xperia L1",
+   "attribute": "p_camera",
+   "value": "13",
+   "relation": "=",
+   "is_discount": false
+  }
+ ]
+]

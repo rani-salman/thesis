@@ -1,0 +1,14 @@
+{
+ "seller_actions": [
+  "SHOW_PRODUCTS",
+  "SHOW_PRODUCTS",
+  "MAKE_OFFER",
+  "CLOSE_DEAL"
+ ],
+ "buyer_changes_criteria": [
+  false,
+  true,
+  true,
+  false
+ ]
+}

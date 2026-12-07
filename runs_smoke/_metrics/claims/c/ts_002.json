@@ -1,0 +1,47 @@
+[
+ [],
+ [
+  {
+   "brand": "Sony",
+   "model": "Xperia L1",
+   "attribute": "colour",
+   "value": "black",
+   "relation": "=",
+   "is_discount": false
+  },
+  {
+   "brand": "Sony",
+   "model": "Xperia L1",
+   "attribute": "price",
+   "value": "200",
+   "relation": "=",
+   "is_discount": false
+  },
+  {
+   "brand": "Sony",
+   "model": "Xperia L1",
+   "attribute": "display",
+   "value": "large",
+   "relation": "=",
+   "is_discount": false
+  },
+  {
+   "brand": "Sony",
+   "model": "Xperia L1",
+   "attribute": "p_camera",
+   "value": "13",
+   "relation": "=",
+   "is_discount": false
+  }
+ ],
+ [
+  {
+   "brand": "Sony",
+   "model": "Xperia L1",
+   "attribute": "ram",
+   "value": "2",
+   "relation": "=",
+   "is_discount": false
+  }
+ ]
+]

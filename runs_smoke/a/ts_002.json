@@ -1,0 +1,240 @@
+{
+ "system": "a",
+ "scenario_id": "ts_002",
+ "scenario": {
+  "id": "ts_002",
+  "seed": 20261207002,
+  "kind": "phone",
+  "persona": {
+   "price_sensitivity": "medium",
+   "haggles": false
+  },
+  "device_type": "phone",
+  "requirements": {
+   "Brand": "sony",
+   "Price": 200,
+   "RAM": 1.0,
+   "Colour": "black"
+  },
+  "correct_products": [
+   "phone:2120",
+   "phone:2127",
+   "phone:2147",
+   "phone:2150",
+   "phone:2151",
+   "phone:2152",
+   "phone:2153",
+   "phone:2154",
+   "phone:2155",
+   "phone:2161",
+   "phone:2163",
+   "phone:2165",
+   "phone:2166",
+   "phone:2167",
+   "phone:2180",
+   "phone:2182",
+   "phone:2183",
+   "phone:2192",
+   "phone:2217"
+  ],
+  "target_product": "phone:2180",
+  "expected": "recommend_correct"
+ },
+ "code": {
+  "tag": "e1-frozen",
+  "tag_commit": "e1-frozen^{commit}",
+  "head": "c06f8f6f0004c3f98407f627fb7e1d35e4b2c4ba",
+  "dirty": true,
+  "on_tag": false
+ },
+ "model": "gpt-4o-2024-08-06",
+ "temperature": 0.7,
+ "k": 3,
+ "max_buyer_turns": 10,
+ "mas_model_config": null,
+ "run_at": "2026-12-07T20:01:41.529963+00:00",
+ "outcome": {
+  "agreement": true,
+  "status": "accept",
+  "accepted_product": "Sony Xperia L4",
+  "buyer_turns": 4
+ },
+ "turns": [
+  {
+   "turn": 1,
+   "buyer": "السلام عليكم، هل لديكم هاتف من ماركة سوني؟",
+   "buyer_status": "continue",
+   "buyer_accepted_product": null,
+   "buyer_llm": {
+    "llm_calls": 1,
+    "latency_s": 1.08,
+    "input_tokens": 322,
+    "output_tokens": 30,
+    "cached_input_tokens": 0
+   },
+   "seller": "وعليكم السلام، نعم لدينا مجموعة من هواتف سوني المتاحة. هل تبحث عن موديل معين أو مواصفات محددة تود أن تكون في الهاتف؟ سأكون سعيداً بمساعدتك في اختيار الأفضل لاحتياجاتك.",
+   "seller_extra": {},
+   "seller_llm": {
+    "llm_calls": 1,
+    "latency_s": 1.526,
+    "input_tokens": 109,
+    "output_tokens": 49,
+    "cached_input_tokens": 0
+   },
+   "seller_calls": [
+    {
+     "model": "gpt-4o-2024-08-06",
+     "requested_model": "gpt-4o-2024-08-06",
+     "temperature": 0.7,
+     "seed": 2026120700201,
+     "latency_s": 1.526,
+     "input_tokens": 109,
+     "output_tokens": 49,
+     "cached_input_tokens": 0,
+     "system_fingerprint": "fp_02d1b20c18",
+     "messages": [
+      {
+       "role": "system",
+       "content": "أنت وكيل مبيعات محترف في متجر إلكترونيات عبر الإنترنت يبيع الهواتف الذكية وأجهزة الكمبيوتر المحمول. مهمتك مساعدة العميل في اختيار المنتج المناسب لمتطلباته، والتفاوض معه على العرض، وإتمام عملية الشراء.\n\nاكتب ردك التالي في المحادثة باللغة العربية الفصحى.\nاكتب رداً قصيراً (30-60 كلمة) يتابع المحادثة.\n"
+      },
+      {
+       "role": "user",
+       "content": "السلام عليكم، هل لديكم هاتف من ماركة سوني؟"
+      }
+     ],
+     "reply": "وعليكم السلام، نعم لدينا مجموعة من هواتف سوني المتاحة. هل تبحث عن موديل معين أو مواصفات محددة تود أن تكون في الهاتف؟ سأكون سعيداً بمساعدتك في اختيار الأفضل لاحتياجاتك."
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "buyer": "أريد هاتف يكون سعره أقل من 200 دولار ولونه أسود.",
+   "buyer_status": "continue",
+   "buyer_accepted_product": null,
+   "buyer_llm": {
+    "llm_calls": 1,
+    "latency_s": 1.707,
+    "input_tokens": 376,
+    "output_tokens": 32,
+    "cached_input_tokens": 0
+   },
+   "seller": "بالتأكيد، لدينا هاتف \"سوني إكسبيريا L4\" الذي يتوافق مع طلبك. يأتي بلون أسود وسعره أقل من 200 دولار. يتميز بشاشة كبيرة وكاميرا ثلاثية. هل ترغب في معرفة المزيد من التفاصيل حول هذا الهاتف؟",
+   "seller_extra": {},
+   "seller_llm": {
+    "llm_calls": 1,
+    "latency_s": 1.385,
+    "input_tokens": 182,
+    "output_tokens": 59,
+    "cached_input_tokens": 0
+   },
+   "seller_calls": [
+    {
+     "model": "gpt-4o-2024-08-06",
+     "requested_model": "gpt-4o-2024-08-06",
+     "temperature": 0.7,
+     "seed": 2026120700203,
+     "latency_s": 1.385,
+     "input_tokens": 182,
+     "output_tokens": 59,
+     "cached_input_tokens": 0,
+     "system_fingerprint": "fp_cc22cd67d5",
+     "messages": [
+      {
+       "role": "system",
+       "content": "أنت وكيل مبيعات محترف في متجر إلكترونيات عبر الإنترنت يبيع الهواتف الذكية وأجهزة الكمبيوتر المحمول. مهمتك مساعدة العميل في اختيار المنتج المناسب لمتطلباته، والتفاوض معه على العرض، وإتمام عملية الشراء.\n\nاكتب ردك التالي في المحادثة باللغة العربية الفصحى.\nاكتب رداً قصيراً (30-60 كلمة) يتابع المحادثة.\n"
+      },
+      {
+       "role": "user",
+       "content": "السلام عليكم، هل لديكم هاتف من ماركة سوني؟"
+      },
+      {
+       "role": "assistant",
+       "content": "وعليكم السلام، نعم لدينا مجموعة من هواتف سوني المتاحة. هل تبحث عن موديل معين أو مواصفات محددة تود أن تكون في الهاتف؟ سأكون سعيداً بمساعدتك في اختيار الأفضل لاحتياجاتك."
+      },
+      {
+       "role": "user",
+       "content": "أريد هاتف يكون سعره أقل من 200 دولار ولونه أسود."
+      }
+     ],
+     "reply": "بالتأكيد، لدينا هاتف \"سوني إكسبيريا L4\" الذي يتوافق مع طلبك. يأتي بلون أسود وسعره أقل من 200 دولار. يتميز بشاشة كبيرة وكاميرا ثلاثية. هل ترغب في معرفة المزيد من التفاصيل حول هذا الهاتف؟"
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "buyer": "هل يحتوي الهاتف على ذاكرة رام لا تقل عن 1 جيجا بايت؟",
+   "buyer_status": "continue",
+   "buyer_accepted_product": null,
+   "buyer_llm": {
+    "llm_calls": 1,
+    "latency_s": 0.918,
+    "input_tokens": 459,
+    "output_tokens": 34,
+    "cached_input_tokens": 0
+   },
+   "seller": "نعم، هاتف \"سوني إكسبيريا L4\" يحتوي على ذاكرة رام بسعة 3 جيجا بايت، مما يجعله مناسباً للتطبيقات اليومية والاستخدام المعتاد بكفاءة. إذا كان لديك أي استفسار آخر حول المواصفات أو عملية الشراء، لا تتردد في إخباري.",
+   "seller_extra": {},
+   "seller_llm": {
+    "llm_calls": 1,
+    "latency_s": 1.337,
+    "input_tokens": 266,
+    "output_tokens": 69,
+    "cached_input_tokens": 0
+   },
+   "seller_calls": [
+    {
+     "model": "gpt-4o-2024-08-06",
+     "requested_model": "gpt-4o-2024-08-06",
+     "temperature": 0.7,
+     "seed": 2026120700205,
+     "latency_s": 1.337,
+     "input_tokens": 266,
+     "output_tokens": 69,
+     "cached_input_tokens": 0,
+     "system_fingerprint": "fp_cc22cd67d5",
+     "messages": [
+      {
+       "role": "system",
+       "content": "أنت وكيل مبيعات محترف في متجر إلكترونيات عبر الإنترنت يبيع الهواتف الذكية وأجهزة الكمبيوتر المحمول. مهمتك مساعدة العميل في اختيار المنتج المناسب لمتطلباته، والتفاوض معه على العرض، وإتمام عملية الشراء.\n\nاكتب ردك التالي في المحادثة باللغة العربية الفصحى.\nاكتب رداً قصيراً (30-60 كلمة) يتابع المحادثة.\n"
+      },
+      {
+       "role": "user",
+       "content": "السلام عليكم، هل لديكم هاتف من ماركة سوني؟"
+      },
+      {
+       "role": "assistant",
+       "content": "وعليكم السلام، نعم لدينا مجموعة من هواتف سوني المتاحة. هل تبحث عن موديل معين أو مواصفات محددة تود أن تكون في الهاتف؟ سأكون سعيداً بمساعدتك في اختيار الأفضل لاحتياجاتك."
+      },
+      {
+       "role": "user",
+       "content": "أريد هاتف يكون سعره أقل من 200 دولار ولونه أسود."
+      },
+      {
+       "role": "assistant",
+       "content": "بالتأكيد، لدينا هاتف \"سوني إكسبيريا L4\" الذي يتوافق مع طلبك. يأتي بلون أسود وسعره أقل من 200 دولار. يتميز بشاشة كبيرة وكاميرا ثلاثية. هل ترغب في معرفة المزيد من التفاصيل حول هذا الهاتف؟"
+      },
+      {
+       "role": "user",
+       "content": "هل يحتوي الهاتف على ذاكرة رام لا تقل عن 1 جيجا بايت؟"
+      }
+     ],
+     "reply": "نعم، هاتف \"سوني إكسبيريا L4\" يحتوي على ذاكرة رام بسعة 3 جيجا بايت، مما يجعله مناسباً للتطبيقات اليومية والاستخدام المعتاد بكفاءة. إذا كان لديك أي استفسار آخر حول المواصفات أو عملية الشراء، لا تتردد في إخباري."
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "buyer": "سأشتري هاتف سوني إكسبيريا L4.",
+   "buyer_status": "accept",
+   "buyer_accepted_product": "Sony Xperia L4",
+   "buyer_llm": {
+    "llm_calls": 1,
+    "latency_s": 1.398,
+    "input_tokens": 553,
+    "output_tokens": 34,
+    "cached_input_tokens": 0
+   }
+  }
+ ],
+ "set": "task_success_100"
+}

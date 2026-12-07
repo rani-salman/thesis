@@ -1,0 +1,55 @@
+[
+ [],
+ [
+  {
+   "brand": "Lenovo",
+   "model": "Ideapad S145",
+   "attribute": "price",
+   "value": "1299",
+   "relation": "=",
+   "is_discount": false
+  },
+  {
+   "brand": "Lenovo",
+   "model": "Ideapad 330",
+   "attribute": "price",
+   "value": "1379",
+   "relation": "=",
+   "is_discount": false
+  },
+  {
+   "brand": "Lenovo",
+   "model": "Ideapad S130 - 14IGM",
+   "attribute": "price",
+   "value": "1099",
+   "relation": "=",
+   "is_discount": false
+  }
+ ],
+ [
+  {
+   "brand": "Lenovo",
+   "model": "Ideapad S145",
+   "attribute": "display",
+   "value": "15.6",
+   "relation": "=",
+   "is_discount": false
+  },
+  {
+   "brand": "Lenovo",
+   "model": "Ideapad S145",
+   "attribute": "processor",
+   "value": "Intel Celeron 4205U",
+   "relation": "=",
+   "is_discount": false
+  },
+  {
+   "brand": "Lenovo",
+   "model": "Ideapad S145",
+   "attribute": "price",
+   "value": "1299",
+   "relation": "=",
+   "is_discount": false
+  }
+ ]
+]

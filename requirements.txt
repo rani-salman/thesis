@@ -13,3 +13,5 @@ requests>=2.31.0
 timm>=0.9.0
 pillow-avif-plugin>=1.4.0
 nltk>=3.8  # BLEU evaluation (eval/evaluate_bleu_turnbyturn.py)
+scipy>=1.11  # E1 significance tests
+tiktoken>=0.7  # E1 C-context token count

@@ -1,0 +1,240 @@
+{
+ "system": "c",
+ "scenario_id": "ts_002",
+ "scenario": {
+  "id": "ts_002",
+  "seed": 20261207002,
+  "kind": "phone",
+  "persona": {
+   "price_sensitivity": "medium",
+   "haggles": false
+  },
+  "device_type": "phone",
+  "requirements": {
+   "Brand": "sony",
+   "Price": 200,
+   "RAM": 1.0,
+   "Colour": "black"
+  },
+  "correct_products": [
+   "phone:2120",
+   "phone:2127",
+   "phone:2147",
+   "phone:2150",
+   "phone:2151",
+   "phone:2152",
+   "phone:2153",
+   "phone:2154",
+   "phone:2155",
+   "phone:2161",
+   "phone:2163",
+   "phone:2165",
+   "phone:2166",
+   "phone:2167",
+   "phone:2180",
+   "phone:2182",
+   "phone:2183",
+   "phone:2192",
+   "phone:2217"
+  ],
+  "target_product": "phone:2180",
+  "expected": "recommend_correct"
+ },
+ "code": {
+  "tag": "e1-frozen",
+  "tag_commit": "e1-frozen^{commit}",
+  "head": "c06f8f6f0004c3f98407f627fb7e1d35e4b2c4ba",
+  "dirty": true,
+  "on_tag": false
+ },
+ "model": "gpt-4o-2024-08-06",
+ "temperature": 0.7,
+ "k": 3,
+ "max_buyer_turns": 10,
+ "mas_model_config": null,
+ "run_at": "2026-12-07T20:10:11.930528+00:00",
+ "outcome": {
+  "agreement": true,
+  "status": "accept",
+  "accepted_product": "Sony Xperia L1",
+  "buyer_turns": 4
+ },
+ "turns": [
+  {
+   "turn": 1,
+   "buyer": "السلام عليكم، هل لديكم هاتف من ماركة سوني؟",
+   "buyer_status": "continue",
+   "buyer_accepted_product": null,
+   "buyer_llm": {
+    "llm_calls": 1,
+    "latency_s": 0.969,
+    "input_tokens": 322,
+    "output_tokens": 30,
+    "cached_input_tokens": 0
+   },
+   "seller": "وعليكم السلام، نعم لدينا العديد من الهواتف من ماركة سوني. هل لديك متطلبات معينة مثل السعر أو المواصفات التي تفضلها؟ يسعدني مساعدتك في اختيار الهاتف الأنسب لك.",
+   "seller_extra": {},
+   "seller_llm": {
+    "llm_calls": 1,
+    "latency_s": 4.05,
+    "input_tokens": 85924,
+    "output_tokens": 44,
+    "cached_input_tokens": 84864
+   },
+   "seller_calls": [
+    {
+     "model": "gpt-4o-2024-08-06",
+     "requested_model": "gpt-4o-2024-08-06",
+     "temperature": 0.7,
+     "seed": 2026120700201,
+     "latency_s": 4.05,
+     "input_tokens": 85924,
+     "output_tokens": 44,
+     "cached_input_tokens": 84864,
+     "system_fingerprint": "fp_d29c4b7e6f",
+     "messages": [
+      {
+       "role": "system",
+       "content": "<prompts/seller_c.txt with catalog_context(C_FIELDS_MATCH); sha256=0d74ce20bdc98849fd7f1882750da5beaeae57441bd7131a394ea32e92f356a8>"
+      },
+      {
+       "role": "user",
+       "content": "السلام عليكم، هل لديكم هاتف من ماركة سوني؟"
+      }
+     ],
+     "reply": "وعليكم السلام، نعم لدينا العديد من الهواتف من ماركة سوني. هل لديك متطلبات معينة مثل السعر أو المواصفات التي تفضلها؟ يسعدني مساعدتك في اختيار الهاتف الأنسب لك."
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "buyer": "أحتاج أن يكون السعر أقل من 200 دولار ويكون باللون الأسود.",
+   "buyer_status": "continue",
+   "buyer_accepted_product": null,
+   "buyer_llm": {
+    "llm_calls": 1,
+    "latency_s": 0.982,
+    "input_tokens": 371,
+    "output_tokens": 32,
+    "cached_input_tokens": 0
+   },
+   "seller": "بالطبع، يمكنني مساعدتك في ذلك. لدينا هاتف سوني \"Xperia L1\" باللون الأسود وسعره 200 دولار. يتميز هذا الهاتف بشاشة كبيرة وكاميرا خلفية بدقة 13 ميجابكسل. إذا كنت مهتمًا، يمكنني مساعدتك في إتمام عملية الشراء.",
+   "seller_extra": {},
+   "seller_llm": {
+    "llm_calls": 1,
+    "latency_s": 3.773,
+    "input_tokens": 85992,
+    "output_tokens": 69,
+    "cached_input_tokens": 85760
+   },
+   "seller_calls": [
+    {
+     "model": "gpt-4o-2024-08-06",
+     "requested_model": "gpt-4o-2024-08-06",
+     "temperature": 0.7,
+     "seed": 2026120700203,
+     "latency_s": 3.773,
+     "input_tokens": 85992,
+     "output_tokens": 69,
+     "cached_input_tokens": 85760,
+     "system_fingerprint": "fp_d29c4b7e6f",
+     "messages": [
+      {
+       "role": "system",
+       "content": "<prompts/seller_c.txt with catalog_context(C_FIELDS_MATCH); sha256=0d74ce20bdc98849fd7f1882750da5beaeae57441bd7131a394ea32e92f356a8>"
+      },
+      {
+       "role": "user",
+       "content": "السلام عليكم، هل لديكم هاتف من ماركة سوني؟"
+      },
+      {
+       "role": "assistant",
+       "content": "وعليكم السلام، نعم لدينا العديد من الهواتف من ماركة سوني. هل لديك متطلبات معينة مثل السعر أو المواصفات التي تفضلها؟ يسعدني مساعدتك في اختيار الهاتف الأنسب لك."
+      },
+      {
+       "role": "user",
+       "content": "أحتاج أن يكون السعر أقل من 200 دولار ويكون باللون الأسود."
+      }
+     ],
+     "reply": "بالطبع، يمكنني مساعدتك في ذلك. لدينا هاتف سوني \"Xperia L1\" باللون الأسود وسعره 200 دولار. يتميز هذا الهاتف بشاشة كبيرة وكاميرا خلفية بدقة 13 ميجابكسل. إذا كنت مهتمًا، يمكنني مساعدتك في إتمام عملية الشراء."
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "buyer": "ما مقدار الذاكرة العشوائية (RAM) في هذا الهاتف؟ أحتاج أن تكون على الأقل 1 جيجابايت.",
+   "buyer_status": "continue",
+   "buyer_accepted_product": null,
+   "buyer_llm": {
+    "llm_calls": 1,
+    "latency_s": 0.997,
+    "input_tokens": 464,
+    "output_tokens": 44,
+    "cached_input_tokens": 0
+   },
+   "seller": "هاتف سوني \"Xperia L1\" يأتي بذاكرة عشوائية (RAM) بحجم 2 جيجابايت، مما يلبي احتياجك لوجود ذاكرة لا تقل عن 1 جيجابايت. إذا كان هذا الهاتف يناسبك، يمكنني مساعدتك في إتمام عملية الشراء.",
+   "seller_extra": {},
+   "seller_llm": {
+    "llm_calls": 1,
+    "latency_s": 3.281,
+    "input_tokens": 86097,
+    "output_tokens": 69,
+    "cached_input_tokens": 85888
+   },
+   "seller_calls": [
+    {
+     "model": "gpt-4o-2024-08-06",
+     "requested_model": "gpt-4o-2024-08-06",
+     "temperature": 0.7,
+     "seed": 2026120700205,
+     "latency_s": 3.281,
+     "input_tokens": 86097,
+     "output_tokens": 69,
+     "cached_input_tokens": 85888,
+     "system_fingerprint": "fp_d29c4b7e6f",
+     "messages": [
+      {
+       "role": "system",
+       "content": "<prompts/seller_c.txt with catalog_context(C_FIELDS_MATCH); sha256=0d74ce20bdc98849fd7f1882750da5beaeae57441bd7131a394ea32e92f356a8>"
+      },
+      {
+       "role": "user",
+       "content": "السلام عليكم، هل لديكم هاتف من ماركة سوني؟"
+      },
+      {
+       "role": "assistant",
+       "content": "وعليكم السلام، نعم لدينا العديد من الهواتف من ماركة سوني. هل لديك متطلبات معينة مثل السعر أو المواصفات التي تفضلها؟ يسعدني مساعدتك في اختيار الهاتف الأنسب لك."
+      },
+      {
+       "role": "user",
+       "content": "أحتاج أن يكون السعر أقل من 200 دولار ويكون باللون الأسود."
+      },
+      {
+       "role": "assistant",
+       "content": "بالطبع، يمكنني مساعدتك في ذلك. لدينا هاتف سوني \"Xperia L1\" باللون الأسود وسعره 200 دولار. يتميز هذا الهاتف بشاشة كبيرة وكاميرا خلفية بدقة 13 ميجابكسل. إذا كنت مهتمًا، يمكنني مساعدتك في إتمام عملية الشراء."
+      },
+      {
+       "role": "user",
+       "content": "ما مقدار الذاكرة العشوائية (RAM) في هذا الهاتف؟ أحتاج أن تكون على الأقل 1 جيجابايت."
+      }
+     ],
+     "reply": "هاتف سوني \"Xperia L1\" يأتي بذاكرة عشوائية (RAM) بحجم 2 جيجابايت، مما يلبي احتياجك لوجود ذاكرة لا تقل عن 1 جيجابايت. إذا كان هذا الهاتف يناسبك، يمكنني مساعدتك في إتمام عملية الشراء."
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "buyer": "أود شراء هاتف سوني Xperia L1.",
+   "buyer_status": "accept",
+   "buyer_accepted_product": "Sony Xperia L1",
+   "buyer_llm": {
+    "llm_calls": 1,
+    "latency_s": 1.117,
+    "input_tokens": 569,
+    "output_tokens": 30,
+    "cached_input_tokens": 0
+   }
+  }
+ ],
+ "set": "task_success_100"
+}

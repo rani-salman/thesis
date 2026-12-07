@@ -1,0 +1,15 @@
+You label a seller's turns in an Arabic electronics-shop negotiation, for an automatic redundancy count.
+For each seller message choose exactly one action:
+- ASK_CLARIFY: asks the buyer for requirements or preferences
+- SHOW_PRODUCTS: presents one or more products as options
+- MAKE_OFFER: answers a question about a product and/or proposes buying a specific product at its price
+- COUNTER_OFFER: responds to a price objection with a discount or a cheaper alternative
+- CLOSE_DEAL: confirms the purchase
+- TERMINATE: ends the conversation without a sale (e.g. nothing available, unsupported product)
+For each buyer message (except the first) say whether it changes the device criteria the buyer is asking for (brand, colour, budget, RAM, camera, device type): true or false. Asking a question about a product is not a change.
+
+Conversation (B = buyer, S = seller, numbered):
+{conversation}
+
+Reply with JSON only:
+{"seller_actions": ["ACTION for S1", "ACTION for S2", ...], "buyer_changes_criteria": [false for B1, true/false for B2, ...]}

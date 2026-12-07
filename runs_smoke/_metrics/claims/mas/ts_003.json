@@ -1,0 +1,127 @@
+[
+ [],
+ [
+  {
+   "brand": "Samsung",
+   "model": "Galaxy J7 Max",
+   "attribute": "price",
+   "value": "250",
+   "relation": "=",
+   "is_discount": false
+  },
+  {
+   "brand": "Samsung",
+   "model": "Galaxy J7 Max",
+   "attribute": "colour",
+   "value": "black",
+   "relation": "=",
+   "is_discount": false
+  },
+  {
+   "brand": "Samsung",
+   "model": "Galaxy S8",
+   "attribute": "price",
+   "value": "700",
+   "relation": "=",
+   "is_discount": false
+  },
+  {
+   "brand": "Samsung",
+   "model": "Galaxy S8",
+   "attribute": "colour",
+   "value": "black",
+   "relation": "=",
+   "is_discount": false
+  },
+  {
+   "brand": "Samsung",
+   "model": "Galaxy S8+",
+   "attribute": "price",
+   "value": "900",
+   "relation": "=",
+   "is_discount": false
+  },
+  {
+   "brand": "Samsung",
+   "model": "Galaxy S8+",
+   "attribute": "colour",
+   "value": "black",
+   "relation": "=",
+   "is_discount": false
+  }
+ ],
+ [
+  {
+   "brand": "Samsung",
+   "model": "Galaxy J7 Max",
+   "attribute": "price",
+   "value": "250",
+   "relation": "=",
+   "is_discount": false
+  },
+  {
+   "brand": "Samsung",
+   "model": "Galaxy J7 Max",
+   "attribute": "colour",
+   "value": "black",
+   "relation": "=",
+   "is_discount": false
+  },
+  {
+   "brand": "Samsung",
+   "model": "Galaxy J7 Max",
+   "attribute": "ram",
+   "value": "3",
+   "relation": ">=",
+   "is_discount": false
+  },
+  {
+   "brand": "Samsung",
+   "model": "Galaxy S8",
+   "attribute": "price",
+   "value": "700",
+   "relation": "=",
+   "is_discount": false
+  },
+  {
+   "brand": "Samsung",
+   "model": "Galaxy S8",
+   "attribute": "colour",
+   "value": "black",
+   "relation": "=",
+   "is_discount": false
+  },
+  {
+   "brand": "Samsung",
+   "model": "Galaxy S8",
+   "attribute": "ram",
+   "value": "3",
+   "relation": ">=",
+   "is_discount": false
+  },
+  {
+   "brand": "Samsung",
+   "model": "Galaxy S8+",
+   "attribute": "price",
+   "value": "900",
+   "relation": "=",
+   "is_discount": false
+  },
+  {
+   "brand": "Samsung",
+   "model": "Galaxy S8+",
+   "attribute": "colour",
+   "value": "black",
+   "relation": "=",
+   "is_discount": false
+  },
+  {
+   "brand": "Samsung",
+   "model": "Galaxy S8+",
+   "attribute": "ram",
+   "value": "3",
+   "relation": ">=",
+   "is_discount": false
+  }
+ ]
+]

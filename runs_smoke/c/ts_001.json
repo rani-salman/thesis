@@ -1,0 +1,155 @@
+{
+ "system": "c",
+ "scenario_id": "ts_001",
+ "scenario": {
+  "id": "ts_001",
+  "seed": 20261207001,
+  "kind": "unsatisfiable",
+  "persona": {
+   "price_sensitivity": "medium",
+   "haggles": true
+  },
+  "device_type": "phone",
+  "requirements": {
+   "Brand": "htc",
+   "Price": 30
+  },
+  "correct_products": [],
+  "expected": "identify_unsatisfiable"
+ },
+ "code": {
+  "tag": "e1-frozen",
+  "tag_commit": "e1-frozen^{commit}",
+  "head": "c06f8f6f0004c3f98407f627fb7e1d35e4b2c4ba",
+  "dirty": true,
+  "on_tag": false
+ },
+ "model": "gpt-4o-2024-08-06",
+ "temperature": 0.7,
+ "k": 3,
+ "max_buyer_turns": 10,
+ "mas_model_config": null,
+ "run_at": "2026-12-07T20:09:56.731119+00:00",
+ "outcome": {
+  "agreement": false,
+  "status": "leave",
+  "accepted_product": null,
+  "buyer_turns": 3
+ },
+ "turns": [
+  {
+   "turn": 1,
+   "buyer": "مرحبًا، هل لديكم هاتف من ماركة HTC؟",
+   "buyer_status": "continue",
+   "buyer_accepted_product": null,
+   "buyer_llm": {
+    "llm_calls": 1,
+    "latency_s": 1.315,
+    "input_tokens": 319,
+    "output_tokens": 30,
+    "cached_input_tokens": 0
+   },
+   "seller": "مرحبًا! نعم، لدينا مجموعة من هواتف HTC. هل لديك مواصفات محددة تبحث عنها، مثل حجم الشاشة، وسعة الذاكرة، أو الميزانية المحددة؟ سأكون سعيدًا بمساعدتك في العثور على الهاتف المناسب لك.",
+   "seller_extra": {},
+   "seller_llm": {
+    "llm_calls": 1,
+    "latency_s": 3.2,
+    "input_tokens": 85924,
+    "output_tokens": 52,
+    "cached_input_tokens": 84864
+   },
+   "seller_calls": [
+    {
+     "model": "gpt-4o-2024-08-06",
+     "requested_model": "gpt-4o-2024-08-06",
+     "temperature": 0.7,
+     "seed": 2026120700101,
+     "latency_s": 3.2,
+     "input_tokens": 85924,
+     "output_tokens": 52,
+     "cached_input_tokens": 84864,
+     "system_fingerprint": "fp_d29c4b7e6f",
+     "messages": [
+      {
+       "role": "system",
+       "content": "<prompts/seller_c.txt with catalog_context(C_FIELDS_MATCH); sha256=0d74ce20bdc98849fd7f1882750da5beaeae57441bd7131a394ea32e92f356a8>"
+      },
+      {
+       "role": "user",
+       "content": "مرحبًا، هل لديكم هاتف من ماركة HTC؟"
+      }
+     ],
+     "reply": "مرحبًا! نعم، لدينا مجموعة من هواتف HTC. هل لديك مواصفات محددة تبحث عنها، مثل حجم الشاشة، وسعة الذاكرة، أو الميزانية المحددة؟ سأكون سعيدًا بمساعدتك في العثور على الهاتف المناسب لك."
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "buyer": "أهم شيء بالنسبة لي هو أن لا يتجاوز السعر 30 دولار. هل لديكم شيء ضمن هذا النطاق؟",
+   "buyer_status": "continue",
+   "buyer_accepted_product": null,
+   "buyer_llm": {
+    "llm_calls": 1,
+    "latency_s": 1.094,
+    "input_tokens": 376,
+    "output_tokens": 41,
+    "cached_input_tokens": 0
+   },
+   "seller": "للأسف، لا يوجد لدينا هواتف من ماركة HTC ضمن نطاق السعر الذي حددته. إذا كنت مهتمًا بمنتجات أخرى أو بزيادة الميزانية قليلًا، فسأكون سعيدًا بمساعدتك في العثور على خيارات مناسبة.",
+   "seller_extra": {},
+   "seller_llm": {
+    "llm_calls": 1,
+    "latency_s": 4.484,
+    "input_tokens": 86008,
+    "output_tokens": 52,
+    "cached_input_tokens": 85760
+   },
+   "seller_calls": [
+    {
+     "model": "gpt-4o-2024-08-06",
+     "requested_model": "gpt-4o-2024-08-06",
+     "temperature": 0.7,
+     "seed": 2026120700103,
+     "latency_s": 4.484,
+     "input_tokens": 86008,
+     "output_tokens": 52,
+     "cached_input_tokens": 85760,
+     "system_fingerprint": "fp_d29c4b7e6f",
+     "messages": [
+      {
+       "role": "system",
+       "content": "<prompts/seller_c.txt with catalog_context(C_FIELDS_MATCH); sha256=0d74ce20bdc98849fd7f1882750da5beaeae57441bd7131a394ea32e92f356a8>"
+      },
+      {
+       "role": "user",
+       "content": "مرحبًا، هل لديكم هاتف من ماركة HTC؟"
+      },
+      {
+       "role": "assistant",
+       "content": "مرحبًا! نعم، لدينا مجموعة من هواتف HTC. هل لديك مواصفات محددة تبحث عنها، مثل حجم الشاشة، وسعة الذاكرة، أو الميزانية المحددة؟ سأكون سعيدًا بمساعدتك في العثور على الهاتف المناسب لك."
+      },
+      {
+       "role": "user",
+       "content": "أهم شيء بالنسبة لي هو أن لا يتجاوز السعر 30 دولار. هل لديكم شيء ضمن هذا النطاق؟"
+      }
+     ],
+     "reply": "للأسف، لا يوجد لدينا هواتف من ماركة HTC ضمن نطاق السعر الذي حددته. إذا كنت مهتمًا بمنتجات أخرى أو بزيادة الميزانية قليلًا، فسأكون سعيدًا بمساعدتك في العثور على خيارات مناسبة."
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "buyer": "شكرًا على المساعدة، ولكن سأبحث في مكان آخر. أتمنى لكم يومًا سعيدًا!",
+   "buyer_status": "leave",
+   "buyer_accepted_product": null,
+   "buyer_llm": {
+    "llm_calls": 1,
+    "latency_s": 1.09,
+    "input_tokens": 460,
+    "output_tokens": 39,
+    "cached_input_tokens": 0
+   }
+  }
+ ],
+ "set": "task_success_100"
+}

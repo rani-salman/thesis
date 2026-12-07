@@ -1,0 +1,360 @@
+{
+ "system": "b",
+ "scenario_id": "ts_002",
+ "scenario": {
+  "id": "ts_002",
+  "seed": 20261207002,
+  "kind": "phone",
+  "persona": {
+   "price_sensitivity": "medium",
+   "haggles": false
+  },
+  "device_type": "phone",
+  "requirements": {
+   "Brand": "sony",
+   "Price": 200,
+   "RAM": 1.0,
+   "Colour": "black"
+  },
+  "correct_products": [
+   "phone:2120",
+   "phone:2127",
+   "phone:2147",
+   "phone:2150",
+   "phone:2151",
+   "phone:2152",
+   "phone:2153",
+   "phone:2154",
+   "phone:2155",
+   "phone:2161",
+   "phone:2163",
+   "phone:2165",
+   "phone:2166",
+   "phone:2167",
+   "phone:2180",
+   "phone:2182",
+   "phone:2183",
+   "phone:2192",
+   "phone:2217"
+  ],
+  "target_product": "phone:2180",
+  "expected": "recommend_correct"
+ },
+ "code": {
+  "tag": "e1-frozen",
+  "tag_commit": "e1-frozen^{commit}",
+  "head": "c06f8f6f0004c3f98407f627fb7e1d35e4b2c4ba",
+  "dirty": true,
+  "on_tag": false
+ },
+ "model": "gpt-4o-2024-08-06",
+ "temperature": 0.7,
+ "k": 3,
+ "max_buyer_turns": 10,
+ "mas_model_config": null,
+ "run_at": "2026-12-07T20:05:57.941405+00:00",
+ "outcome": {
+  "agreement": true,
+  "status": "accept",
+  "accepted_product": "Sony Xperia L1",
+  "buyer_turns": 4
+ },
+ "turns": [
+  {
+   "turn": 1,
+   "buyer": "السلام عليكم، هل لديكم هاتف من ماركة سوني؟",
+   "buyer_status": "continue",
+   "buyer_accepted_product": null,
+   "buyer_llm": {
+    "llm_calls": 1,
+    "latency_s": 1.02,
+    "input_tokens": 322,
+    "output_tokens": 30,
+    "cached_input_tokens": 0
+   },
+   "seller": "وعليكم السلام، نعم لدينا بعض هواتف سوني المتوفرة. لدينا Sony Xperia L1 بسعر 200 دولار، وSony Xperia XZs بسعر 660 دولار، وSony Xperia XZ Premium بسعر 750 دولار. جميعها صدرت عام 2017 ولديها مواصفات مختلفة. هل هناك مواصفات معينة تبحث عنها؟",
+   "seller_extra": {
+    "candidates": [
+     "xperia l1",
+     "xperia xzs",
+     "xperia xz premium"
+    ],
+    "intent": {
+     "Brand": "سوني",
+     "Colour": "",
+     "Price": "",
+     "RAM": "",
+     "Camera": "",
+     "device_type": "phone"
+    }
+   },
+   "seller_llm": {
+    "llm_calls": 2,
+    "latency_s": 2.607,
+    "input_tokens": 800,
+    "output_tokens": 116,
+    "cached_input_tokens": 0
+   },
+   "seller_calls": [
+    {
+     "model": "gpt-4o-2024-08-06",
+     "requested_model": "gpt-4o-2024-08-06",
+     "temperature": 0.7,
+     "seed": 2026120700201,
+     "latency_s": 1.109,
+     "input_tokens": 438,
+     "output_tokens": 42,
+     "cached_input_tokens": 0,
+     "system_fingerprint": "fp_66f9dca3cb",
+     "messages": [
+      {
+       "role": "system",
+       "content": "أنت خبير في استخراج المعلومات من النصوص العربية"
+      },
+      {
+       "role": "user",
+       "content": "استخرج متطلبات الشراء من النص التالي بصيغة JSON:\n\"السلام عليكم، هل لديكم هاتف من ماركة سوني؟\"\nيجب أن تحتوي النتيجة على الحقول التالية:\n{\"Brand\": \"\", \"Colour\": \"\", \"Price\": \"\", \"RAM\": \"\", \"Camera\": \"\", \"device_type\": \"\"}\n\nاكتب القيم كما وردت في نص العميل وباللغة نفسها، دون ترجمة.\nملاحظة مهمة عن Price: احتفظ بعبارة السعر كاملة كما كتبها العميل، بما فيها أي كلمة تبيّن إن كان الرقم حداً أعلى أو حداً أدنى أو تقديراً تقريبياً، ولا تكتب الرقم وحده إلا إذا ذكره العميل وحده.\n\nملاحظة مهمة جداً عن device_type:\n- ضع \"laptop\" إذا ذكر العميل: كمبيوتر محمول، لابتوب، laptop، computer، أو معالج (i3، i5، i7، i9، CPU، processor، Intel Core)، أو بطاقة رسومات (GPU، graphics card، AMD، NVIDIA)\n- ضع \"phone\" إذا ذكر العميل: هاتف، موبايل، smartphone، جوال، فون، mobile\n- ضع \"camera\" إذا ذكر العميل: كاميرا، camera، أو ميزات تصوير (zoom، lens، optical)\n- ضع \"unsupported\" فقط إذا ذكر العميل: تابلت، tablet، ساعة، smartwatch، سماعات، headphones، earbuds\n- اترك الحقل فارغاً \"\" إذا لم يذكر العميل أي شيء يدل على نوع الجهاز\n\nأمثلة:\n- \"أبحث عن معالج i7\" → \"laptop\"\n- \"أريد كمبيوتر بمعالج Intel\" → \"laptop\"\n- \"هل لديك هاتف سامسونج\" → \"phone\"\n- \"كاميرا نيكون\" → \"camera\"\n- \"كم السعر؟\" → \"\"\n- \"أريد تابلت\" → \"unsupported\"\n\n⚠️ مهم: المعالج (CPU/i3/i5/i7/i9) يعني دائماً كمبيوتر محمول، ليس هاتف."
+      }
+     ],
+     "reply": "```json\n{\n    \"Brand\": \"سوني\",\n    \"Colour\": \"\",\n    \"Price\": \"\",\n    \"RAM\": \"\",\n    \"Camera\": \"\",\n    \"device_type\": \"phone\"\n}\n```"
+    },
+    {
+     "model": "gpt-4o-2024-08-06",
+     "requested_model": "gpt-4o-2024-08-06",
+     "temperature": 0.7,
+     "seed": 2026120700201,
+     "latency_s": 1.498,
+     "input_tokens": 362,
+     "output_tokens": 74,
+     "cached_input_tokens": 0,
+     "system_fingerprint": "fp_cc22cd67d5",
+     "messages": [
+      {
+       "role": "system",
+       "content": "أنت وكيل مبيعات محترف في متجر إلكترونيات عبر الإنترنت يبيع الهواتف الذكية وأجهزة الكمبيوتر المحمول. مهمتك مساعدة العميل في اختيار المنتج المناسب لمتطلباته، والتفاوض معه على العرض، وإتمام عملية الشراء.\n\nفي كل دورة تصلك قائمة بالمنتجات المرشحة من قاعدة بيانات المتجر بناءً على آخر رسالة من العميل. هذه هي المنتجات المتوفرة لديك.\n\nاكتب ردك التالي في المحادثة باللغة العربية الفصحى.\nاكتب رداً قصيراً (30-60 كلمة) يتابع المحادثة.\n"
+      },
+      {
+       "role": "user",
+       "content": "السلام عليكم، هل لديكم هاتف من ماركة سوني؟"
+      },
+      {
+       "role": "system",
+       "content": "المنتجات المرشحة من قاعدة البيانات لآخر رسالة من العميل (3 منتج):\n- sony xperia l1 - 200$ - black - الذاكرة RAM (GB): 2، الكاميرا الخلفية (MP): 13، الكاميرا الأمامية (MP): 5، البطارية (mAh): 2620.0، سنة الإصدار: 2017\n- sony xperia xzs - 660$ - black - الذاكرة RAM (GB): 4، الكاميرا الخلفية (MP): 19، الكاميرا الأمامية (MP): 13، البطارية (mAh): 2900.0، سنة الإصدار: 2017\n- sony xperia xz premium - 750$ - luminous chrome - الذاكرة RAM (GB): 4، الكاميرا الخلفية (MP): 19، الكاميرا الأمامية (MP): 13، البطارية (mAh): 3230.0، سنة الإصدار: 2017\n"
+      }
+     ],
+     "reply": "وعليكم السلام، نعم لدينا بعض هواتف سوني المتوفرة. لدينا Sony Xperia L1 بسعر 200 دولار، وSony Xperia XZs بسعر 660 دولار، وSony Xperia XZ Premium بسعر 750 دولار. جميعها صدرت عام 2017 ولديها مواصفات مختلفة. هل هناك مواصفات معينة تبحث عنها؟"
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "buyer": "أريد هاتف يكون السعر الأقصى له 200 دولار ولديه ذاكرة RAM لا تقل عن 1 جيجابايت ولونه أسود.",
+   "buyer_status": "continue",
+   "buyer_accepted_product": null,
+   "buyer_llm": {
+    "llm_calls": 1,
+    "latency_s": 1.05,
+    "input_tokens": 401,
+    "output_tokens": 47,
+    "cached_input_tokens": 0
+   },
+   "seller": "لدينا بعض الخيارات التي تتناسب مع متطلباتك، مثل هاتف Acer Iconia Talk S بسعر 170 دولار، يأتي بلون أسود وذاكرة RAM 2 جيجابايت. خيار آخر هو Acer Liquid Zest بسعر 110 دولار وذاكرة RAM 1 جيجابايت. كلا الهاتفين باللون الأسود. هل تود معرفة المزيد عن أحدهما؟",
+   "seller_extra": {
+    "candidates": [
+     "iconia talk s",
+     "liquid zest",
+     "liquid z330"
+    ],
+    "intent": {
+     "Brand": "",
+     "Colour": "أسود",
+     "Price": "السعر الأقصى له 200 دولار",
+     "RAM": "لا تقل عن 1 جيجابايت",
+     "Camera": "",
+     "device_type": "phone"
+    }
+   },
+   "seller_llm": {
+    "llm_calls": 2,
+    "latency_s": 3.321,
+    "input_tokens": 927,
+    "output_tokens": 142,
+    "cached_input_tokens": 0
+   },
+   "seller_calls": [
+    {
+     "model": "gpt-4o-2024-08-06",
+     "requested_model": "gpt-4o-2024-08-06",
+     "temperature": 0.7,
+     "seed": 2026120700203,
+     "latency_s": 1.247,
+     "input_tokens": 455,
+     "output_tokens": 62,
+     "cached_input_tokens": 0,
+     "system_fingerprint": "fp_cc22cd67d5",
+     "messages": [
+      {
+       "role": "system",
+       "content": "أنت خبير في استخراج المعلومات من النصوص العربية"
+      },
+      {
+       "role": "user",
+       "content": "استخرج متطلبات الشراء من النص التالي بصيغة JSON:\n\"أريد هاتف يكون السعر الأقصى له 200 دولار ولديه ذاكرة RAM لا تقل عن 1 جيجابايت ولونه أسود.\"\nيجب أن تحتوي النتيجة على الحقول التالية:\n{\"Brand\": \"\", \"Colour\": \"\", \"Price\": \"\", \"RAM\": \"\", \"Camera\": \"\", \"device_type\": \"\"}\n\nاكتب القيم كما وردت في نص العميل وباللغة نفسها، دون ترجمة.\nملاحظة مهمة عن Price: احتفظ بعبارة السعر كاملة كما كتبها العميل، بما فيها أي كلمة تبيّن إن كان الرقم حداً أعلى أو حداً أدنى أو تقديراً تقريبياً، ولا تكتب الرقم وحده إلا إذا ذكره العميل وحده.\n\nملاحظة مهمة جداً عن device_type:\n- ضع \"laptop\" إذا ذكر العميل: كمبيوتر محمول، لابتوب، laptop، computer، أو معالج (i3، i5، i7، i9، CPU، processor، Intel Core)، أو بطاقة رسومات (GPU، graphics card، AMD، NVIDIA)\n- ضع \"phone\" إذا ذكر العميل: هاتف، موبايل، smartphone، جوال، فون، mobile\n- ضع \"camera\" إذا ذكر العميل: كاميرا، camera، أو ميزات تصوير (zoom، lens، optical)\n- ضع \"unsupported\" فقط إذا ذكر العميل: تابلت، tablet، ساعة، smartwatch، سماعات، headphones، earbuds\n- اترك الحقل فارغاً \"\" إذا لم يذكر العميل أي شيء يدل على نوع الجهاز\n\nأمثلة:\n- \"أبحث عن معالج i7\" → \"laptop\"\n- \"أريد كمبيوتر بمعالج Intel\" → \"laptop\"\n- \"هل لديك هاتف سامسونج\" → \"phone\"\n- \"كاميرا نيكون\" → \"camera\"\n- \"كم السعر؟\" → \"\"\n- \"أريد تابلت\" → \"unsupported\"\n\n⚠️ مهم: المعالج (CPU/i3/i5/i7/i9) يعني دائماً كمبيوتر محمول، ليس هاتف."
+      }
+     ],
+     "reply": "```json\n{\n  \"Brand\": \"\",\n  \"Colour\": \"أسود\",\n  \"Price\": \"السعر الأقصى له 200 دولار\",\n  \"RAM\": \"لا تقل عن 1 جيجابايت\",\n  \"Camera\": \"\",\n  \"device_type\": \"phone\"\n}\n```"
+    },
+    {
+     "model": "gpt-4o-2024-08-06",
+     "requested_model": "gpt-4o-2024-08-06",
+     "temperature": 0.7,
+     "seed": 2026120700203,
+     "latency_s": 2.074,
+     "input_tokens": 472,
+     "output_tokens": 80,
+     "cached_input_tokens": 0,
+     "system_fingerprint": "fp_cc22cd67d5",
+     "messages": [
+      {
+       "role": "system",
+       "content": "أنت وكيل مبيعات محترف في متجر إلكترونيات عبر الإنترنت يبيع الهواتف الذكية وأجهزة الكمبيوتر المحمول. مهمتك مساعدة العميل في اختيار المنتج المناسب لمتطلباته، والتفاوض معه على العرض، وإتمام عملية الشراء.\n\nفي كل دورة تصلك قائمة بالمنتجات المرشحة من قاعدة بيانات المتجر بناءً على آخر رسالة من العميل. هذه هي المنتجات المتوفرة لديك.\n\nاكتب ردك التالي في المحادثة باللغة العربية الفصحى.\nاكتب رداً قصيراً (30-60 كلمة) يتابع المحادثة.\n"
+      },
+      {
+       "role": "user",
+       "content": "السلام عليكم، هل لديكم هاتف من ماركة سوني؟"
+      },
+      {
+       "role": "assistant",
+       "content": "وعليكم السلام، نعم لدينا بعض هواتف سوني المتوفرة. لدينا Sony Xperia L1 بسعر 200 دولار، وSony Xperia XZs بسعر 660 دولار، وSony Xperia XZ Premium بسعر 750 دولار. جميعها صدرت عام 2017 ولديها مواصفات مختلفة. هل هناك مواصفات معينة تبحث عنها؟"
+      },
+      {
+       "role": "user",
+       "content": "أريد هاتف يكون السعر الأقصى له 200 دولار ولديه ذاكرة RAM لا تقل عن 1 جيجابايت ولونه أسود."
+      },
+      {
+       "role": "system",
+       "content": "المنتجات المرشحة من قاعدة البيانات لآخر رسالة من العميل (3 منتج):\n- acer iconia talk s - 170$ - black - الذاكرة RAM (GB): 2، الكاميرا الخلفية (MP): 13، الكاميرا الأمامية (MP): 2، البطارية (mAh): 3400.0، سنة الإصدار: 2016\n- acer liquid zest - 110$ - black - الذاكرة RAM (GB): 1، الكاميرا الخلفية (MP): 8، الكاميرا الأمامية (MP): 5، البطارية (mAh): 2000.0، سنة الإصدار: 2016\n- acer liquid z330 - 110$ - mystic black - الذاكرة RAM (GB): 1، الكاميرا الخلفية (MP): 5، الكاميرا الأمامية (MP): 5، البطارية (mAh): 2000.0، سنة الإصدار: 2015\n"
+      }
+     ],
+     "reply": "لدينا بعض الخيارات التي تتناسب مع متطلباتك، مثل هاتف Acer Iconia Talk S بسعر 170 دولار، يأتي بلون أسود وذاكرة RAM 2 جيجابايت. خيار آخر هو Acer Liquid Zest بسعر 110 دولار وذاكرة RAM 1 جيجابايت. كلا الهاتفين باللون الأسود. هل تود معرفة المزيد عن أحدهما؟"
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "buyer": "أبحث عن هاتف من ماركة سوني فقط. هل لديكم أي خيار آخر؟",
+   "buyer_status": "continue",
+   "buyer_accepted_product": null,
+   "buyer_llm": {
+    "llm_calls": 1,
+    "latency_s": 0.886,
+    "input_tokens": 520,
+    "output_tokens": 35,
+    "cached_input_tokens": 0
+   },
+   "seller": "لدينا هاتف Sony Xperia L1، الذي يتوفر بسعر 200 دولار ويأتي باللون الأسود. يتميز بذاكرة RAM 2 جيجابايت وكاميرا خلفية 13 ميجابكسل. يبدو أنه يطابق متطلباتك تماماً. هل ترغب في المضي قدمًا في عملية الشراء؟",
+   "seller_extra": {
+    "candidates": [
+     "xperia l1",
+     "xperia xzs",
+     "xperia xz premium"
+    ],
+    "intent": {
+     "Brand": "سوني",
+     "Colour": "",
+     "Price": "",
+     "RAM": "",
+     "Camera": "",
+     "device_type": "phone"
+    }
+   },
+   "seller_llm": {
+    "llm_calls": 2,
+    "latency_s": 2.011,
+    "input_tokens": 1024,
+    "output_tokens": 111,
+    "cached_input_tokens": 0
+   },
+   "seller_calls": [
+    {
+     "model": "gpt-4o-2024-08-06",
+     "requested_model": "gpt-4o-2024-08-06",
+     "temperature": 0.7,
+     "seed": 2026120700205,
+     "latency_s": 0.829,
+     "input_tokens": 443,
+     "output_tokens": 42,
+     "cached_input_tokens": 0,
+     "system_fingerprint": "fp_66f9dca3cb",
+     "messages": [
+      {
+       "role": "system",
+       "content": "أنت خبير في استخراج المعلومات من النصوص العربية"
+      },
+      {
+       "role": "user",
+       "content": "استخرج متطلبات الشراء من النص التالي بصيغة JSON:\n\"أبحث عن هاتف من ماركة سوني فقط. هل لديكم أي خيار آخر؟\"\nيجب أن تحتوي النتيجة على الحقول التالية:\n{\"Brand\": \"\", \"Colour\": \"\", \"Price\": \"\", \"RAM\": \"\", \"Camera\": \"\", \"device_type\": \"\"}\n\nاكتب القيم كما وردت في نص العميل وباللغة نفسها، دون ترجمة.\nملاحظة مهمة عن Price: احتفظ بعبارة السعر كاملة كما كتبها العميل، بما فيها أي كلمة تبيّن إن كان الرقم حداً أعلى أو حداً أدنى أو تقديراً تقريبياً، ولا تكتب الرقم وحده إلا إذا ذكره العميل وحده.\n\nملاحظة مهمة جداً عن device_type:\n- ضع \"laptop\" إذا ذكر العميل: كمبيوتر محمول، لابتوب، laptop، computer، أو معالج (i3، i5، i7، i9، CPU، processor، Intel Core)، أو بطاقة رسومات (GPU، graphics card، AMD، NVIDIA)\n- ضع \"phone\" إذا ذكر العميل: هاتف، موبايل، smartphone، جوال، فون، mobile\n- ضع \"camera\" إذا ذكر العميل: كاميرا، camera، أو ميزات تصوير (zoom، lens، optical)\n- ضع \"unsupported\" فقط إذا ذكر العميل: تابلت، tablet، ساعة، smartwatch، سماعات، headphones، earbuds\n- اترك الحقل فارغاً \"\" إذا لم يذكر العميل أي شيء يدل على نوع الجهاز\n\nأمثلة:\n- \"أبحث عن معالج i7\" → \"laptop\"\n- \"أريد كمبيوتر بمعالج Intel\" → \"laptop\"\n- \"هل لديك هاتف سامسونج\" → \"phone\"\n- \"كاميرا نيكون\" → \"camera\"\n- \"كم السعر؟\" → \"\"\n- \"أريد تابلت\" → \"unsupported\"\n\n⚠️ مهم: المعالج (CPU/i3/i5/i7/i9) يعني دائماً كمبيوتر محمول، ليس هاتف."
+      }
+     ],
+     "reply": "```json\n{\n    \"Brand\": \"سوني\",\n    \"Colour\": \"\",\n    \"Price\": \"\",\n    \"RAM\": \"\",\n    \"Camera\": \"\",\n    \"device_type\": \"phone\"\n}\n```"
+    },
+    {
+     "model": "gpt-4o-2024-08-06",
+     "requested_model": "gpt-4o-2024-08-06",
+     "temperature": 0.7,
+     "seed": 2026120700205,
+     "latency_s": 1.182,
+     "input_tokens": 581,
+     "output_tokens": 69,
+     "cached_input_tokens": 0,
+     "system_fingerprint": "fp_cc22cd67d5",
+     "messages": [
+      {
+       "role": "system",
+       "content": "أنت وكيل مبيعات محترف في متجر إلكترونيات عبر الإنترنت يبيع الهواتف الذكية وأجهزة الكمبيوتر المحمول. مهمتك مساعدة العميل في اختيار المنتج المناسب لمتطلباته، والتفاوض معه على العرض، وإتمام عملية الشراء.\n\nفي كل دورة تصلك قائمة بالمنتجات المرشحة من قاعدة بيانات المتجر بناءً على آخر رسالة من العميل. هذه هي المنتجات المتوفرة لديك.\n\nاكتب ردك التالي في المحادثة باللغة العربية الفصحى.\nاكتب رداً قصيراً (30-60 كلمة) يتابع المحادثة.\n"
+      },
+      {
+       "role": "user",
+       "content": "السلام عليكم، هل لديكم هاتف من ماركة سوني؟"
+      },
+      {
+       "role": "assistant",
+       "content": "وعليكم السلام، نعم لدينا بعض هواتف سوني المتوفرة. لدينا Sony Xperia L1 بسعر 200 دولار، وSony Xperia XZs بسعر 660 دولار، وSony Xperia XZ Premium بسعر 750 دولار. جميعها صدرت عام 2017 ولديها مواصفات مختلفة. هل هناك مواصفات معينة تبحث عنها؟"
+      },
+      {
+       "role": "user",
+       "content": "أريد هاتف يكون السعر الأقصى له 200 دولار ولديه ذاكرة RAM لا تقل عن 1 جيجابايت ولونه أسود."
+      },
+      {
+       "role": "assistant",
+       "content": "لدينا بعض الخيارات التي تتناسب مع متطلباتك، مثل هاتف Acer Iconia Talk S بسعر 170 دولار، يأتي بلون أسود وذاكرة RAM 2 جيجابايت. خيار آخر هو Acer Liquid Zest بسعر 110 دولار وذاكرة RAM 1 جيجابايت. كلا الهاتفين باللون الأسود. هل تود معرفة المزيد عن أحدهما؟"
+      },
+      {
+       "role": "user",
+       "content": "أبحث عن هاتف من ماركة سوني فقط. هل لديكم أي خيار آخر؟"
+      },
+      {
+       "role": "system",
+       "content": "المنتجات المرشحة من قاعدة البيانات لآخر رسالة من العميل (3 منتج):\n- sony xperia l1 - 200$ - black - الذاكرة RAM (GB): 2، الكاميرا الخلفية (MP): 13، الكاميرا الأمامية (MP): 5، البطارية (mAh): 2620.0، سنة الإصدار: 2017\n- sony xperia xzs - 660$ - black - الذاكرة RAM (GB): 4، الكاميرا الخلفية (MP): 19، الكاميرا الأمامية (MP): 13، البطارية (mAh): 2900.0، سنة الإصدار: 2017\n- sony xperia xz premium - 750$ - luminous chrome - الذاكرة RAM (GB): 4، الكاميرا الخلفية (MP): 19، الكاميرا الأمامية (MP): 13، البطارية (mAh): 3230.0، سنة الإصدار: 2017\n"
+      }
+     ],
+     "reply": "لدينا هاتف Sony Xperia L1، الذي يتوفر بسعر 200 دولار ويأتي باللون الأسود. يتميز بذاكرة RAM 2 جيجابايت وكاميرا خلفية 13 ميجابكسل. يبدو أنه يطابق متطلباتك تماماً. هل ترغب في المضي قدمًا في عملية الشراء؟"
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "buyer": "نعم، سأشتري هاتف Sony Xperia L1.",
+   "buyer_status": "accept",
+   "buyer_accepted_product": "Sony Xperia L1",
+   "buyer_llm": {
+    "llm_calls": 1,
+    "latency_s": 1.098,
+    "input_tokens": 615,
+    "output_tokens": 32,
+    "cached_input_tokens": 0
+   }
+  }
+ ],
+ "set": "task_success_100"
+}

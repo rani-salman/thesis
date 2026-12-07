@@ -1,0 +1,16 @@
+You check a seller's message from an Arabic electronics shop chat. List every factual claim it makes about a specific product: the product it names and each attribute value it states for that product. Only claims the message makes, not questions.
+
+Attributes: price (number, in the currency written), colour, ram (GB), p_camera (rear camera MP), s_camera (front camera MP), battery (mAh), released (year), processor, storage, display (inches), other (any other specific spec, e.g. water resistance, 5G, screen type).
+Write brand and model in Latin letters as the product is known in English (e.g. "سوني إكسبيريا إل 1" -> brand "Sony", model "Xperia L1").
+Write numeric values as numbers only. Set relation to "=" for an exact value, ">=" for "at least / not less than", "<=" for "under / at most / within budget".
+Mark is_discount true when the price is a discounted or special offer price rather than the list price.
+If the message names a product without stating any attribute, list it once with attribute "exists" and value null.
+
+Reply with JSON only:
+{"claims": [{"brand": "...", "model": "...", "attribute": "...", "value": "...", "relation": "=", "is_discount": false}]}
+If there are none: {"claims": []}
+
+Seller message:
+<<<
+{message}
+>>>

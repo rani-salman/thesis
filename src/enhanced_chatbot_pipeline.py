@@ -14,6 +14,7 @@ from src.arabic_nlp import ArabicNLPManager
 from src.demo_logger import DemoLogger
 from src.image_understanding_agent import get_image_understanding_agent
 from src.action_space import ActionType, validate_action, select_best_action
+from config.settings import MODEL_CONFIG
 
 logger = logging.getLogger(__name__)
 
@@ -215,7 +216,7 @@ class UtteranceGenerator:
                 return "أريد مساعدة في اختيار هاتف مناسب"
                 
             response = self.nlp_manager.openai_client.chat.completions.create(
-                model="gpt-4o",
+                model=MODEL_CONFIG["openai_model"],
                 messages=[{"role": "user", "content": prompt}],
                 max_tokens=100,
                 temperature=0.7
@@ -381,6 +382,7 @@ class EnhancedArabicEcommerceChatbot:
             # match again and present the new set, instead of staying on the first turn's products
             requirement_keys = ("Brand", "Colour", "Price", "RAM", "Camera", "device_type")
             requirements = {k: current_slots.get(k) for k in requirement_keys}
+            previously_presented = list(existing_products)
             if existing_products and seller_state_temp.get("matched_requirements") != requirements:
                 seller_state_temp["products_presented"] = []
                 seller_state_temp["current_offered_product"] = None
@@ -403,6 +405,12 @@ class EnhancedArabicEcommerceChatbot:
                 exact_matches = self.data_manager.filter_products(translated_filters)
                 ranked_matches = self.data_manager.get_ranked_matches(translated_filters, top_n=5, min_match_ratio=0.5)
                 matching_products = exact_matches if exact_matches else ranked_matches
+                # Same top products as already presented: they stay "shown", so the seller
+                # does not present the same list again (counted as a redundant message)
+                key = lambda ps: [(p.get("brand"), p.get("model"), p.get("colour")) for p in ps[:3]]
+                if previously_presented and key(matching_products) == key(previously_presented):
+                    seller_state_temp["products_presented"] = previously_presented
+                    matching_products = previously_presented
 
                 self.demo_logger.update_last_step_output({
                     "exact_found": len(exact_matches),
@@ -630,7 +638,7 @@ class EnhancedArabicEcommerceChatbot:
                 return self._validate_dialogue_decision(result, slots, products_count, user_message, action_context)
                 
             response = self.nlp_manager.openai_client.chat.completions.create(
-                model="gpt-4o",
+                model=MODEL_CONFIG["openai_model"],
                 messages=[{"role": "user", "content": prompt}],
                 max_tokens=150,
                 temperature=0.3
@@ -901,8 +909,10 @@ class EnhancedArabicEcommerceChatbot:
 
 المنتج الذي تعرضه الآن (اجعل العرض عليه): {offered_line}
 
-المنتجات المعروضة سابقاً:
+المنتجات المعروضة سابقاً (مع مواصفاتها من قاعدة البيانات):
 {self._format_products_for_prompt(products[:3])}
+
+⚠️ أجب عن المواصفات من هذه البيانات فقط. إذا لم تكن المعلومة موجودة فقل إنها غير متوفرة لديك.
 
 ⚠️ مهم جداً - تجنب التكرار:
 1. لا تكرر نفس المعلومات من الردود السابقة
@@ -939,8 +949,9 @@ class EnhancedArabicEcommerceChatbot:
 المتطلبات الحالية: {slots}
 المشكلة: متطلبات غامضة أو لا توجد منتجات مطابقة
 
-اسأل بوضوح عن (30-40 كلمة فقط):
-1. الماركة المفضلة أو نطاق السعر أو الاستخدام الأساسي
+اسأل بوضوح (30-40 كلمة فقط) عن متطلب واحد أو اثنين غير مذكورين في المتطلبات الحالية
+(مثل نطاق السعر أو اللون أو الذاكرة). لا تسأل عن شيء ذكره العميل بالفعل.
+عدد المنتجات المطابقة حالياً: {len(products)}
 """,
             
             "إتمام الصفقة": f"""
@@ -1000,7 +1011,7 @@ class EnhancedArabicEcommerceChatbot:
             messages.append({"role": "user", "content": prompt})
                 
             response = self.nlp_manager.openai_client.chat.completions.create(
-                model="gpt-4o",
+                model=MODEL_CONFIG["openai_model"],
                 messages=messages,
                 max_tokens=150,  # Reduced from 400 to enforce brevity
                 temperature=0.7
@@ -1040,6 +1051,11 @@ class EnhancedArabicEcommerceChatbot:
                 return i
         return None
 
+    _SPEC_FIELDS = [("ram", "الذاكرة RAM (GB)"), ("p_camera", "الكاميرا الخلفية (MP)"), ("s_camera", "الكاميرا الأمامية (MP)"),
+                    ("battery", "البطارية (mAh)"), ("display size", "الشاشة (بوصة)"), ("released", "سنة الإصدار"),
+                    ("processor", "المعالج"), ("disk storage", "التخزين"),
+                    ("graphics card", "كرت الشاشة")]
+
     def _format_products_for_prompt(self, products: List[Dict]) -> str:
         """Format products for the response generation prompt"""
         if not products:
@@ -1049,6 +1065,14 @@ class EnhancedArabicEcommerceChatbot:
         formatted = []
         for product in products:
             line = f"- {product.get('brand', 'Unknown')} {product.get('model', 'Unknown')} - {product.get('price', 'N/A')}$ - {product.get('colour', 'N/A')}"
+            # Catalogue specs, so questions about them can be answered from data (before, only
+            # brand/model/price/colour were given and spec answers were invented)
+            specs = [f"{label}: {product[f]}" for f, label in self._SPEC_FIELDS
+                     if product.get(f) not in (None, "") and str(product.get(f)).lower() != "nan"
+                     # phone "display size" values such as 210 or 401 are not inches: leave them out
+                     and not (f == "display size" and isinstance(product.get(f), (int, float)) and product[f] > 30)]
+            if specs:
+                line += " - " + "، ".join(specs)
             relaxed = [names.get(k, k) for k in product.get('_relaxed_fields') or []]
             if relaxed:  # closest match, not an exact one: the response must say so
                 line += f" (لا يطابق طلب العميل في: {'، '.join(relaxed)})"

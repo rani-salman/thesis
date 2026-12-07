@@ -1,0 +1,12 @@
+{
+ "seller_actions": [
+  "ASK_CLARIFY",
+  "SHOW_PRODUCTS",
+  "SHOW_PRODUCTS"
+ ],
+ "buyer_changes_criteria": [
+  false,
+  true,
+  false
+ ]
+}

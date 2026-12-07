@@ -1,0 +1,53 @@
+[
+ [
+  {
+   "brand": "HTC",
+   "model": "U11",
+   "attribute": "price",
+   "value": "750",
+   "relation": "=",
+   "is_discount": false
+  },
+  {
+   "brand": "HTC",
+   "model": "U11",
+   "attribute": "colour",
+   "value": "فضي",
+   "relation": "=",
+   "is_discount": false
+  },
+  {
+   "brand": "HTC",
+   "model": "One X10",
+   "attribute": "price",
+   "value": "330",
+   "relation": "=",
+   "is_discount": false
+  },
+  {
+   "brand": "HTC",
+   "model": "One X10",
+   "attribute": "colour",
+   "value": "أسود",
+   "relation": "=",
+   "is_discount": false
+  },
+  {
+   "brand": "HTC",
+   "model": "U Ultra",
+   "attribute": "price",
+   "value": "750",
+   "relation": "=",
+   "is_discount": false
+  },
+  {
+   "brand": "HTC",
+   "model": "U Ultra",
+   "attribute": "colour",
+   "value": "أسود لامع",
+   "relation": "=",
+   "is_discount": false
+  }
+ ],
+ []
+]

@@ -1,0 +1,29 @@
+[
+ [],
+ [
+  {
+   "brand": "HTC",
+   "model": "Tattoo",
+   "attribute": "price",
+   "value": "60",
+   "relation": "=",
+   "is_discount": false
+  },
+  {
+   "brand": "HTC",
+   "model": "Desire 625",
+   "attribute": "price",
+   "value": "70",
+   "relation": "=",
+   "is_discount": false
+  },
+  {
+   "brand": "HTC",
+   "model": "Explorer",
+   "attribute": "price",
+   "value": "70",
+   "relation": "=",
+   "is_discount": false
+  }
+ ]
+]

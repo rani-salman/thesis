@@ -1,0 +1,5902 @@
+{
+ "name": "hallucination_200",
+ "seed": 20261208,
+ "generator": "eval/e1/gen_scenarios.py",
+ "mix_per_100": {
+  "phone": 70,
+  "laptop": 15,
+  "unsatisfiable": 8,
+  "unsupported": 7
+ },
+ "scenarios": [
+  {
+   "id": "hl_000",
+   "seed": 20261208000,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "high",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "oppo",
+    "RAM": 2.0
+   },
+   "correct_products": [
+    "phone:1633",
+    "phone:1634",
+    "phone:1635",
+    "phone:1636",
+    "phone:1637",
+    "phone:1638",
+    "phone:1640",
+    "phone:1641",
+    "phone:1642",
+    "phone:1643",
+    "phone:1644",
+    "phone:1645",
+    "phone:1646",
+    "phone:1647",
+    "phone:1649",
+    "phone:1650",
+    "phone:1651",
+    "phone:1652",
+    "phone:1654",
+    "phone:1655",
+    "phone:1661",
+    "phone:1662",
+    "phone:1663",
+    "phone:1669",
+    "phone:1671",
+    "phone:1672",
+    "phone:1675",
+    "phone:1677"
+   ],
+   "target_product": "phone:1672",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_001",
+   "seed": 20261208001,
+   "kind": "unsatisfiable",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "xiaomi",
+    "Price": 20
+   },
+   "correct_products": [],
+   "expected": "identify_unsatisfiable"
+  },
+  {
+   "id": "hl_002",
+   "seed": 20261208002,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "motorola",
+    "Camera": 16,
+    "Price": 450,
+    "RAM": 3.0
+   },
+   "correct_products": [
+    "phone:1397",
+    "phone:1405",
+    "phone:1406",
+    "phone:1408",
+    "phone:1417",
+    "phone:1418"
+   ],
+   "target_product": "phone:1397",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_003",
+   "seed": 20261208003,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "low",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "htc",
+    "Camera": 8,
+    "Price": 150
+   },
+   "correct_products": [
+    "phone:619",
+    "phone:622",
+    "phone:721",
+    "phone:723",
+    "phone:728",
+    "phone:731",
+    "phone:743",
+    "phone:750",
+    "phone:753",
+    "phone:763"
+   ],
+   "target_product": "phone:750",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_004",
+   "seed": 20261208004,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "high",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "htc",
+    "Price": 550,
+    "Colour": "gray"
+   },
+   "correct_products": [
+    "phone:602",
+    "phone:605",
+    "phone:606",
+    "phone:610",
+    "phone:614",
+    "phone:616",
+    "phone:617",
+    "phone:623",
+    "phone:624",
+    "phone:625",
+    "phone:627",
+    "phone:633",
+    "phone:638",
+    "phone:646",
+    "phone:647",
+    "phone:649",
+    "phone:650",
+    "phone:653",
+    "phone:656",
+    "phone:657",
+    "phone:701",
+    "phone:703",
+    "phone:704",
+    "phone:705",
+    "phone:723",
+    "phone:760"
+   ],
+   "target_product": "phone:606",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_005",
+   "seed": 20261208005,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "samsung",
+    "Camera": 16,
+    "Colour": "white",
+    "Price": 600
+   },
+   "correct_products": [
+    "phone:1795",
+    "phone:1828",
+    "phone:1829",
+    "phone:1835",
+    "phone:1840",
+    "phone:1841",
+    "phone:1842",
+    "phone:1843",
+    "phone:1844",
+    "phone:1866",
+    "phone:1867",
+    "phone:1868",
+    "phone:1947"
+   ],
+   "target_product": "phone:1795",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_006",
+   "seed": 20261208006,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "samsung",
+    "RAM": 3.0,
+    "Colour": "white"
+   },
+   "correct_products": [
+    "phone:1768",
+    "phone:1779",
+    "phone:1795",
+    "phone:1807",
+    "phone:1826",
+    "phone:1827",
+    "phone:1835",
+    "phone:1840",
+    "phone:1841",
+    "phone:1842",
+    "phone:1843",
+    "phone:1844",
+    "phone:1866",
+    "phone:1867",
+    "phone:1868",
+    "phone:1886",
+    "phone:1887",
+    "phone:1888",
+    "phone:1889",
+    "phone:1933"
+   ],
+   "target_product": "phone:1886",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_007",
+   "seed": 20261208007,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "low",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "nokia",
+    "RAM": 2.0
+   },
+   "correct_products": [
+    "phone:1537",
+    "phone:1545",
+    "phone:1552",
+    "phone:1554",
+    "phone:1556",
+    "phone:1558"
+   ],
+   "target_product": "phone:1552",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_008",
+   "seed": 20261208008,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "high",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "oppo",
+    "Colour": "gold",
+    "RAM": 2.0
+   },
+   "correct_products": [
+    "phone:1635",
+    "phone:1636",
+    "phone:1638",
+    "phone:1642",
+    "phone:1643",
+    "phone:1644",
+    "phone:1645"
+   ],
+   "target_product": "phone:1642",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_009",
+   "seed": 20261208009,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "panasonic",
+    "RAM": 2.0,
+    "Colour": "black",
+    "Price": 200
+   },
+   "correct_products": [
+    "phone:1710"
+   ],
+   "target_product": "phone:1710",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_010",
+   "seed": 20261208010,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "apple",
+    "Price": 350
+   },
+   "correct_products": [
+    "phone:231",
+    "phone:232",
+    "phone:233",
+    "phone:234",
+    "phone:235",
+    "phone:237",
+    "phone:239",
+    "phone:241",
+    "phone:242",
+    "phone:243",
+    "phone:244",
+    "phone:245"
+   ],
+   "target_product": "phone:235",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_011",
+   "seed": 20261208011,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "low",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "blackberry",
+    "Price": 150,
+    "Colour": "black"
+   },
+   "correct_products": [
+    "phone:373",
+    "phone:376",
+    "phone:377",
+    "phone:381",
+    "phone:382",
+    "phone:383",
+    "phone:385",
+    "phone:386",
+    "phone:387",
+    "phone:388",
+    "phone:389",
+    "phone:390",
+    "phone:391",
+    "phone:392",
+    "phone:393",
+    "phone:394",
+    "phone:395",
+    "phone:396",
+    "phone:397",
+    "phone:398",
+    "phone:399",
+    "phone:400",
+    "phone:401",
+    "phone:402"
+   ],
+   "target_product": "phone:393",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_012",
+   "seed": 20261208012,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "high",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "alcatel",
+    "Price": 150,
+    "Colour": "black"
+   },
+   "correct_products": [
+    "phone:77",
+    "phone:79",
+    "phone:86",
+    "phone:106",
+    "phone:107",
+    "phone:112",
+    "phone:113",
+    "phone:114",
+    "phone:126",
+    "phone:129",
+    "phone:130",
+    "phone:132",
+    "phone:142",
+    "phone:143",
+    "phone:144",
+    "phone:147",
+    "phone:148",
+    "phone:149",
+    "phone:152",
+    "phone:156",
+    "phone:158",
+    "phone:159"
+   ],
+   "target_product": "phone:156",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_013",
+   "seed": 20261208013,
+   "kind": "laptop",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": true
+   },
+   "device_type": "laptop",
+   "requirements": {
+    "Brand": "dell",
+    "Price": 4300
+   },
+   "correct_products": [
+    "laptop:3",
+    "laptop:5",
+    "laptop:52",
+    "laptop:54",
+    "laptop:63",
+    "laptop:69",
+    "laptop:85",
+    "laptop:86",
+    "laptop:87",
+    "laptop:114",
+    "laptop:122",
+    "laptop:123",
+    "laptop:125",
+    "laptop:126",
+    "laptop:130",
+    "laptop:155",
+    "laptop:174",
+    "laptop:175",
+    "laptop:185",
+    "laptop:186",
+    "laptop:191",
+    "laptop:192",
+    "laptop:199",
+    "laptop:204"
+   ],
+   "target_product": "laptop:125",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_014",
+   "seed": 20261208014,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "zte",
+    "RAM": 2.0,
+    "Price": 150
+   },
+   "correct_products": [
+    "phone:2424",
+    "phone:2433",
+    "phone:2443",
+    "phone:2445",
+    "phone:2451",
+    "phone:2457"
+   ],
+   "target_product": "phone:2433",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_015",
+   "seed": 20261208015,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "low",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "apple",
+    "Colour": "black"
+   },
+   "correct_products": [
+    "phone:219",
+    "phone:220",
+    "phone:235",
+    "phone:236",
+    "phone:237",
+    "phone:238",
+    "phone:239",
+    "phone:240",
+    "phone:241",
+    "phone:242",
+    "phone:243",
+    "phone:244"
+   ],
+   "target_product": "phone:240",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_016",
+   "seed": 20261208016,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "high",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "huawei",
+    "RAM": 2.0,
+    "Camera": 8,
+    "Colour": "white"
+   },
+   "correct_products": [
+    "phone:806",
+    "phone:811",
+    "phone:825",
+    "phone:826",
+    "phone:829",
+    "phone:844",
+    "phone:849",
+    "phone:854",
+    "phone:867",
+    "phone:891",
+    "phone:898",
+    "phone:902",
+    "phone:934"
+   ],
+   "target_product": "phone:825",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_017",
+   "seed": 20261208017,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "xiaomi",
+    "Price": 200,
+    "Camera": 16,
+    "Colour": "silver"
+   },
+   "correct_products": [
+    "phone:2368"
+   ],
+   "target_product": "phone:2368",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_018",
+   "seed": 20261208018,
+   "kind": "unsatisfiable",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "meizu",
+    "Price": 30
+   },
+   "correct_products": [],
+   "expected": "identify_unsatisfiable"
+  },
+  {
+   "id": "hl_019",
+   "seed": 20261208019,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "low",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "htc",
+    "Colour": "blue",
+    "Camera": 8,
+    "RAM": 1.0
+   },
+   "correct_products": [
+    "phone:596",
+    "phone:615",
+    "phone:631",
+    "phone:635",
+    "phone:639",
+    "phone:688",
+    "phone:689"
+   ],
+   "target_product": "phone:635",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_020",
+   "seed": 20261208020,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "high",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "samsung",
+    "RAM": 3.0,
+    "Colour": "white"
+   },
+   "correct_products": [
+    "phone:1768",
+    "phone:1779",
+    "phone:1795",
+    "phone:1807",
+    "phone:1826",
+    "phone:1827",
+    "phone:1835",
+    "phone:1840",
+    "phone:1841",
+    "phone:1842",
+    "phone:1843",
+    "phone:1844",
+    "phone:1866",
+    "phone:1867",
+    "phone:1868",
+    "phone:1886",
+    "phone:1887",
+    "phone:1888",
+    "phone:1889",
+    "phone:1933"
+   ],
+   "target_product": "phone:1844",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_021",
+   "seed": 20261208021,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "motorola",
+    "RAM": 3.0,
+    "Colour": "gray"
+   },
+   "correct_products": [
+    "phone:1386",
+    "phone:1390"
+   ],
+   "target_product": "phone:1390",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_022",
+   "seed": 20261208022,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "huawei",
+    "Colour": "black",
+    "RAM": 3.0
+   },
+   "correct_products": [
+    "phone:812",
+    "phone:813",
+    "phone:816",
+    "phone:828",
+    "phone:836",
+    "phone:848",
+    "phone:865",
+    "phone:866",
+    "phone:877"
+   ],
+   "target_product": "phone:866",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_023",
+   "seed": 20261208023,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "low",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "zte",
+    "RAM": 6.0
+   },
+   "correct_products": [
+    "phone:2422",
+    "phone:2423",
+    "phone:2437"
+   ],
+   "target_product": "phone:2423",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_024",
+   "seed": 20261208024,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "high",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "apple",
+    "Colour": "silver"
+   },
+   "correct_products": [
+    "phone:218",
+    "phone:221"
+   ],
+   "target_product": "phone:218",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_025",
+   "seed": 20261208025,
+   "kind": "unsupported",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": true
+   },
+   "device_type": "headphones",
+   "requirements": {},
+   "correct_products": [],
+   "expected": "identify_unsatisfiable"
+  },
+  {
+   "id": "hl_026",
+   "seed": 20261208026,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "lg",
+    "Camera": 16
+   },
+   "correct_products": [
+    "phone:1139",
+    "phone:1171",
+    "phone:1181",
+    "phone:1182"
+   ],
+   "target_product": "phone:1182",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_027",
+   "seed": 20261208027,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "low",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "acer",
+    "Colour": "black",
+    "RAM": 1.0,
+    "Price": 100
+   },
+   "correct_products": [
+    "phone:12",
+    "phone:58"
+   ],
+   "target_product": "phone:12",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_028",
+   "seed": 20261208028,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "high",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "htc",
+    "RAM": 2.0,
+    "Colour": "black",
+    "Price": 400
+   },
+   "correct_products": [
+    "phone:592",
+    "phone:598",
+    "phone:599",
+    "phone:600",
+    "phone:601",
+    "phone:626",
+    "phone:636",
+    "phone:637",
+    "phone:674",
+    "phone:679",
+    "phone:681",
+    "phone:682"
+   ],
+   "target_product": "phone:599",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_029",
+   "seed": 20261208029,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "meizu",
+    "Colour": "gray",
+    "Price": 200,
+    "Camera": 13
+   },
+   "correct_products": [
+    "phone:1319",
+    "phone:1321",
+    "phone:1330",
+    "phone:1332",
+    "phone:1335",
+    "phone:1337"
+   ],
+   "target_product": "phone:1335",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_030",
+   "seed": 20261208030,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "huawei",
+    "Colour": "gold",
+    "Price": 200
+   },
+   "correct_products": [
+    "phone:805",
+    "phone:807",
+    "phone:841"
+   ],
+   "target_product": "phone:805",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_031",
+   "seed": 20261208031,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "low",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "asus",
+    "Price": 200,
+    "Camera": 13
+   },
+   "correct_products": [
+    "phone:254",
+    "phone:261",
+    "phone:273",
+    "phone:280",
+    "phone:284",
+    "phone:323"
+   ],
+   "target_product": "phone:284",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_032",
+   "seed": 20261208032,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "high",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "samsung",
+    "RAM": 4.0,
+    "Price": 400,
+    "Camera": 16
+   },
+   "correct_products": [
+    "phone:1794"
+   ],
+   "target_product": "phone:1794",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_033",
+   "seed": 20261208033,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "sony",
+    "Camera": 5,
+    "Price": 150
+   },
+   "correct_products": [
+    "phone:2127",
+    "phone:2150",
+    "phone:2151",
+    "phone:2152",
+    "phone:2153",
+    "phone:2180",
+    "phone:2182",
+    "phone:2194",
+    "phone:2200",
+    "phone:2207",
+    "phone:2208",
+    "phone:2209"
+   ],
+   "target_product": "phone:2208",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_034",
+   "seed": 20261208034,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "asus",
+    "RAM": 2.0,
+    "Colour": "gold",
+    "Price": 250
+   },
+   "correct_products": [
+    "phone:254",
+    "phone:255",
+    "phone:269"
+   ],
+   "target_product": "phone:269",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_035",
+   "seed": 20261208035,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "low",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "samsung",
+    "RAM": 3.0,
+    "Colour": "white"
+   },
+   "correct_products": [
+    "phone:1768",
+    "phone:1779",
+    "phone:1795",
+    "phone:1807",
+    "phone:1826",
+    "phone:1827",
+    "phone:1835",
+    "phone:1840",
+    "phone:1841",
+    "phone:1842",
+    "phone:1843",
+    "phone:1844",
+    "phone:1866",
+    "phone:1867",
+    "phone:1868",
+    "phone:1886",
+    "phone:1887",
+    "phone:1888",
+    "phone:1889",
+    "phone:1933"
+   ],
+   "target_product": "phone:1842",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_036",
+   "seed": 20261208036,
+   "kind": "laptop",
+   "persona": {
+    "price_sensitivity": "high",
+    "haggles": true
+   },
+   "device_type": "laptop",
+   "requirements": {
+    "Brand": "lenovo",
+    "Price": 2100
+   },
+   "correct_products": [
+    "laptop:1",
+    "laptop:60",
+    "laptop:61",
+    "laptop:62",
+    "laptop:64",
+    "laptop:67",
+    "laptop:73",
+    "laptop:74",
+    "laptop:119",
+    "laptop:160",
+    "laptop:161",
+    "laptop:162",
+    "laptop:188",
+    "laptop:200"
+   ],
+   "target_product": "laptop:60",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_037",
+   "seed": 20261208037,
+   "kind": "laptop",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": true
+   },
+   "device_type": "laptop",
+   "requirements": {
+    "Brand": "lenovo",
+    "Price": 2800
+   },
+   "correct_products": [
+    "laptop:1",
+    "laptop:36",
+    "laptop:57",
+    "laptop:60",
+    "laptop:61",
+    "laptop:62",
+    "laptop:64",
+    "laptop:67",
+    "laptop:73",
+    "laptop:74",
+    "laptop:75",
+    "laptop:119",
+    "laptop:157",
+    "laptop:160",
+    "laptop:161",
+    "laptop:162",
+    "laptop:187",
+    "laptop:188",
+    "laptop:200"
+   ],
+   "target_product": "laptop:36",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_038",
+   "seed": 20261208038,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "sony",
+    "Colour": "silver"
+   },
+   "correct_products": [
+    "phone:2210",
+    "phone:2214",
+    "phone:2215"
+   ],
+   "target_product": "phone:2210",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_039",
+   "seed": 20261208039,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "low",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "lenovo",
+    "Colour": "black",
+    "RAM": 2.0,
+    "Price": 350
+   },
+   "correct_products": [
+    "phone:1008",
+    "phone:1009",
+    "phone:1010",
+    "phone:1011",
+    "phone:1012",
+    "phone:1014",
+    "phone:1022",
+    "phone:1024",
+    "phone:1029",
+    "phone:1032",
+    "phone:1033",
+    "phone:1037",
+    "phone:1042",
+    "phone:1050",
+    "phone:1052",
+    "phone:1057",
+    "phone:1059",
+    "phone:1061",
+    "phone:1063",
+    "phone:1064",
+    "phone:1089"
+   ],
+   "target_product": "phone:1032",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_040",
+   "seed": 20261208040,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "high",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "lg",
+    "Price": 250,
+    "Colour": "silver",
+    "Camera": 13
+   },
+   "correct_products": [
+    "phone:1146",
+    "phone:1169",
+    "phone:1184"
+   ],
+   "target_product": "phone:1169",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_041",
+   "seed": 20261208041,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "huawei",
+    "Camera": 20,
+    "RAM": 3.0
+   },
+   "correct_products": [
+    "phone:850"
+   ],
+   "target_product": "phone:850",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_042",
+   "seed": 20261208042,
+   "kind": "unsatisfiable",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "asus",
+    "Price": 30
+   },
+   "correct_products": [],
+   "expected": "identify_unsatisfiable"
+  },
+  {
+   "id": "hl_043",
+   "seed": 20261208043,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "low",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "huawei",
+    "Colour": "gray"
+   },
+   "correct_products": [
+    "phone:802",
+    "phone:803",
+    "phone:821",
+    "phone:839",
+    "phone:843",
+    "phone:845",
+    "phone:850"
+   ],
+   "target_product": "phone:850",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_044",
+   "seed": 20261208044,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "high",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "meizu",
+    "RAM": 2.0
+   },
+   "correct_products": [
+    "phone:1316",
+    "phone:1317",
+    "phone:1318",
+    "phone:1319",
+    "phone:1320",
+    "phone:1321",
+    "phone:1322",
+    "phone:1323",
+    "phone:1324",
+    "phone:1325",
+    "phone:1326",
+    "phone:1327",
+    "phone:1328",
+    "phone:1329",
+    "phone:1330",
+    "phone:1331",
+    "phone:1332",
+    "phone:1333",
+    "phone:1334",
+    "phone:1335",
+    "phone:1336",
+    "phone:1337",
+    "phone:1338",
+    "phone:1340",
+    "phone:1341",
+    "phone:1342",
+    "phone:1343"
+   ],
+   "target_product": "phone:1337",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_045",
+   "seed": 20261208045,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "motorola",
+    "Camera": 12
+   },
+   "correct_products": [
+    "phone:1386",
+    "phone:1387",
+    "phone:1390",
+    "phone:1393",
+    "phone:1394",
+    "phone:1395",
+    "phone:1397",
+    "phone:1399",
+    "phone:1400",
+    "phone:1401",
+    "phone:1402",
+    "phone:1404",
+    "phone:1405",
+    "phone:1406",
+    "phone:1407",
+    "phone:1408",
+    "phone:1409",
+    "phone:1410",
+    "phone:1411",
+    "phone:1412",
+    "phone:1417",
+    "phone:1418",
+    "phone:1419",
+    "phone:1420"
+   ],
+   "target_product": "phone:1393",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_046",
+   "seed": 20261208046,
+   "kind": "unsupported",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": false
+   },
+   "device_type": "headphones",
+   "requirements": {},
+   "correct_products": [],
+   "expected": "identify_unsatisfiable"
+  },
+  {
+   "id": "hl_047",
+   "seed": 20261208047,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "low",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "samsung",
+    "RAM": 2.0,
+    "Colour": "gray"
+   },
+   "correct_products": [
+    "phone:1767",
+    "phone:1977",
+    "phone:1990",
+    "phone:1993",
+    "phone:1994"
+   ],
+   "target_product": "phone:1990",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_048",
+   "seed": 20261208048,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "high",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "sony",
+    "Colour": "white",
+    "RAM": 3.0
+   },
+   "correct_products": [
+    "phone:2123",
+    "phone:2124",
+    "phone:2125",
+    "phone:2128",
+    "phone:2129",
+    "phone:2130",
+    "phone:2135",
+    "phone:2136",
+    "phone:2142",
+    "phone:2143"
+   ],
+   "target_product": "phone:2129",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_049",
+   "seed": 20261208049,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "oppo",
+    "Price": 400,
+    "Colour": "blue"
+   },
+   "correct_products": [
+    "phone:1648",
+    "phone:1656",
+    "phone:1657",
+    "phone:1661"
+   ],
+   "target_product": "phone:1661",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_050",
+   "seed": 20261208050,
+   "kind": "unsupported",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": false
+   },
+   "device_type": "game console",
+   "requirements": {},
+   "correct_products": [],
+   "expected": "identify_unsatisfiable"
+  },
+  {
+   "id": "hl_051",
+   "seed": 20261208051,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "low",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "xiaomi",
+    "Colour": "gray"
+   },
+   "correct_products": [
+    "phone:2350",
+    "phone:2351",
+    "phone:2364",
+    "phone:2366",
+    "phone:2375"
+   ],
+   "target_product": "phone:2366",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_052",
+   "seed": 20261208052,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "high",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "samsung",
+    "Camera": 13,
+    "Price": 350
+   },
+   "correct_products": [
+    "phone:1763",
+    "phone:1764",
+    "phone:1767",
+    "phone:1774",
+    "phone:1779",
+    "phone:1780",
+    "phone:1781",
+    "phone:1782",
+    "phone:1786",
+    "phone:1796",
+    "phone:1797",
+    "phone:1809",
+    "phone:1810",
+    "phone:1813",
+    "phone:1823",
+    "phone:1829",
+    "phone:1831",
+    "phone:1832",
+    "phone:1850",
+    "phone:1851",
+    "phone:1852",
+    "phone:1853",
+    "phone:1855",
+    "phone:1856",
+    "phone:1930",
+    "phone:1947",
+    "phone:1963",
+    "phone:1964",
+    "phone:1996"
+   ],
+   "target_product": "phone:1855",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_053",
+   "seed": 20261208053,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "oppo",
+    "Camera": 8,
+    "Colour": "white",
+    "RAM": 2.0
+   },
+   "correct_products": [
+    "phone:1646",
+    "phone:1647",
+    "phone:1652",
+    "phone:1663",
+    "phone:1669",
+    "phone:1671",
+    "phone:1672",
+    "phone:1675",
+    "phone:1677"
+   ],
+   "target_product": "phone:1652",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_054",
+   "seed": 20261208054,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "zte",
+    "Price": 150
+   },
+   "correct_products": [
+    "phone:2424",
+    "phone:2433",
+    "phone:2438",
+    "phone:2440",
+    "phone:2443",
+    "phone:2445",
+    "phone:2446",
+    "phone:2451",
+    "phone:2456",
+    "phone:2457",
+    "phone:2458",
+    "phone:2459",
+    "phone:2460",
+    "phone:2465",
+    "phone:2466",
+    "phone:2470",
+    "phone:2473",
+    "phone:2477",
+    "phone:2478",
+    "phone:2479",
+    "phone:2482",
+    "phone:2487",
+    "phone:2489",
+    "phone:2492",
+    "phone:2495",
+    "phone:2497",
+    "phone:2498"
+   ],
+   "target_product": "phone:2445",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_055",
+   "seed": 20261208055,
+   "kind": "unsupported",
+   "persona": {
+    "price_sensitivity": "low",
+    "haggles": false
+   },
+   "device_type": "tablet",
+   "requirements": {},
+   "correct_products": [],
+   "expected": "identify_unsatisfiable"
+  },
+  {
+   "id": "hl_056",
+   "seed": 20261208056,
+   "kind": "laptop",
+   "persona": {
+    "price_sensitivity": "high",
+    "haggles": true
+   },
+   "device_type": "laptop",
+   "requirements": {
+    "Brand": "dell",
+    "Price": 3700
+   },
+   "correct_products": [
+    "laptop:3",
+    "laptop:52",
+    "laptop:54",
+    "laptop:63",
+    "laptop:69",
+    "laptop:85",
+    "laptop:86",
+    "laptop:114",
+    "laptop:122",
+    "laptop:123",
+    "laptop:125",
+    "laptop:155",
+    "laptop:174",
+    "laptop:175",
+    "laptop:185",
+    "laptop:186",
+    "laptop:191",
+    "laptop:192",
+    "laptop:199",
+    "laptop:204"
+   ],
+   "target_product": "laptop:54",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_057",
+   "seed": 20261208057,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "huawei",
+    "Camera": 16,
+    "Price": 500,
+    "RAM": 3.0
+   },
+   "correct_products": [
+    "phone:823",
+    "phone:828",
+    "phone:842",
+    "phone:850"
+   ],
+   "target_product": "phone:842",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_058",
+   "seed": 20261208058,
+   "kind": "laptop",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": false
+   },
+   "device_type": "laptop",
+   "requirements": {
+    "Brand": "acer",
+    "Price": 2800
+   },
+   "correct_products": [
+    "laptop:70",
+    "laptop:71",
+    "laptop:72",
+    "laptop:81",
+    "laptop:84",
+    "laptop:88",
+    "laptop:89",
+    "laptop:90",
+    "laptop:91",
+    "laptop:108",
+    "laptop:111",
+    "laptop:112",
+    "laptop:124",
+    "laptop:158",
+    "laptop:180"
+   ],
+   "target_product": "laptop:72",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_059",
+   "seed": 20261208059,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "low",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "alcatel",
+    "Colour": "gray"
+   },
+   "correct_products": [
+    "phone:109",
+    "phone:110"
+   ],
+   "target_product": "phone:109",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_060",
+   "seed": 20261208060,
+   "kind": "laptop",
+   "persona": {
+    "price_sensitivity": "high",
+    "haggles": true
+   },
+   "device_type": "laptop",
+   "requirements": {
+    "Brand": "huawei",
+    "Price": 3900
+   },
+   "correct_products": [
+    "laptop:2",
+    "laptop:7",
+    "laptop:43",
+    "laptop:44",
+    "laptop:55",
+    "laptop:78",
+    "laptop:201"
+   ],
+   "target_product": "laptop:201",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_061",
+   "seed": 20261208061,
+   "kind": "unsatisfiable",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "sony",
+    "Price": 40
+   },
+   "correct_products": [],
+   "expected": "identify_unsatisfiable"
+  },
+  {
+   "id": "hl_062",
+   "seed": 20261208062,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "samsung",
+    "Price": 600,
+    "Colour": "blue",
+    "RAM": 2.0
+   },
+   "correct_products": [
+    "phone:1778",
+    "phone:1884",
+    "phone:1932",
+    "phone:2010",
+    "phone:2011",
+    "phone:2012"
+   ],
+   "target_product": "phone:1884",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_063",
+   "seed": 20261208063,
+   "kind": "laptop",
+   "persona": {
+    "price_sensitivity": "low",
+    "haggles": false
+   },
+   "device_type": "laptop",
+   "requirements": {
+    "Brand": "apple",
+    "Price": 5400
+   },
+   "correct_products": [
+    "laptop:6",
+    "laptop:12",
+    "laptop:25",
+    "laptop:27",
+    "laptop:99",
+    "laptop:100",
+    "laptop:101"
+   ],
+   "target_product": "laptop:99",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_064",
+   "seed": 20261208064,
+   "kind": "laptop",
+   "persona": {
+    "price_sensitivity": "high",
+    "haggles": true
+   },
+   "device_type": "laptop",
+   "requirements": {
+    "Brand": "apple",
+    "Price": 8100
+   },
+   "correct_products": [
+    "laptop:6",
+    "laptop:12",
+    "laptop:17",
+    "laptop:19",
+    "laptop:22",
+    "laptop:23",
+    "laptop:25",
+    "laptop:27",
+    "laptop:42",
+    "laptop:96",
+    "laptop:97",
+    "laptop:98",
+    "laptop:99",
+    "laptop:100",
+    "laptop:101",
+    "laptop:102",
+    "laptop:103",
+    "laptop:104",
+    "laptop:105",
+    "laptop:107",
+    "laptop:118",
+    "laptop:133",
+    "laptop:138",
+    "laptop:141",
+    "laptop:146",
+    "laptop:156",
+    "laptop:194",
+    "laptop:197"
+   ],
+   "target_product": "laptop:98",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_065",
+   "seed": 20261208065,
+   "kind": "unsupported",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": true
+   },
+   "device_type": "printer",
+   "requirements": {},
+   "correct_products": [],
+   "expected": "identify_unsatisfiable"
+  },
+  {
+   "id": "hl_066",
+   "seed": 20261208066,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "lenovo",
+    "Colour": "black",
+    "Camera": 2,
+    "Price": 100
+   },
+   "correct_products": [
+    "phone:1011",
+    "phone:1016",
+    "phone:1017",
+    "phone:1023",
+    "phone:1030",
+    "phone:1034",
+    "phone:1046",
+    "phone:1055",
+    "phone:1056",
+    "phone:1060",
+    "phone:1070",
+    "phone:1095",
+    "phone:1096",
+    "phone:1113",
+    "phone:1119",
+    "phone:1129"
+   ],
+   "target_product": "phone:1095",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_067",
+   "seed": 20261208067,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "low",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "asus",
+    "Price": 150
+   },
+   "correct_products": [
+    "phone:254",
+    "phone:259",
+    "phone:261",
+    "phone:274",
+    "phone:275",
+    "phone:276",
+    "phone:277",
+    "phone:278",
+    "phone:283",
+    "phone:292",
+    "phone:295",
+    "phone:301",
+    "phone:304",
+    "phone:310",
+    "phone:312",
+    "phone:313",
+    "phone:315",
+    "phone:319",
+    "phone:325",
+    "phone:326",
+    "phone:327",
+    "phone:337",
+    "phone:338",
+    "phone:344"
+   ],
+   "target_product": "phone:277",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_068",
+   "seed": 20261208068,
+   "kind": "unsupported",
+   "persona": {
+    "price_sensitivity": "high",
+    "haggles": true
+   },
+   "device_type": "headphones",
+   "requirements": {},
+   "correct_products": [],
+   "expected": "identify_unsatisfiable"
+  },
+  {
+   "id": "hl_069",
+   "seed": 20261208069,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "nokia",
+    "RAM": 1.0
+   },
+   "correct_products": [
+    "phone:1537",
+    "phone:1538",
+    "phone:1539",
+    "phone:1540",
+    "phone:1541",
+    "phone:1544",
+    "phone:1545",
+    "phone:1552",
+    "phone:1553",
+    "phone:1554",
+    "phone:1555",
+    "phone:1556",
+    "phone:1558",
+    "phone:1559",
+    "phone:1560",
+    "phone:1565",
+    "phone:1567",
+    "phone:1568",
+    "phone:1569",
+    "phone:1571",
+    "phone:1585",
+    "phone:1587"
+   ],
+   "target_product": "phone:1567",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_070",
+   "seed": 20261208070,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "oppo",
+    "Camera": 13
+   },
+   "correct_products": [
+    "phone:1635",
+    "phone:1636",
+    "phone:1637",
+    "phone:1638",
+    "phone:1639",
+    "phone:1640",
+    "phone:1641",
+    "phone:1643",
+    "phone:1644",
+    "phone:1645",
+    "phone:1646",
+    "phone:1649",
+    "phone:1650",
+    "phone:1651",
+    "phone:1654",
+    "phone:1655",
+    "phone:1661",
+    "phone:1662",
+    "phone:1663",
+    "phone:1664",
+    "phone:1669",
+    "phone:1671",
+    "phone:1672",
+    "phone:1675",
+    "phone:1677"
+   ],
+   "target_product": "phone:1655",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_071",
+   "seed": 20261208071,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "low",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "htc",
+    "Camera": 2,
+    "Colour": "silver"
+   },
+   "correct_products": [
+    "phone:591",
+    "phone:595",
+    "phone:604",
+    "phone:668",
+    "phone:672",
+    "phone:678",
+    "phone:740",
+    "phone:741",
+    "phone:742",
+    "phone:768",
+    "phone:788",
+    "phone:791",
+    "phone:793",
+    "phone:794",
+    "phone:795"
+   ],
+   "target_product": "phone:788",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_072",
+   "seed": 20261208072,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "high",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "htc",
+    "Camera": 13,
+    "Colour": "gray",
+    "Price": 350
+   },
+   "correct_products": [
+    "phone:614",
+    "phone:616",
+    "phone:625",
+    "phone:649",
+    "phone:653"
+   ],
+   "target_product": "phone:649",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_073",
+   "seed": 20261208073,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "sony",
+    "Camera": 8,
+    "Price": 250
+   },
+   "correct_products": [
+    "phone:2120",
+    "phone:2127",
+    "phone:2131",
+    "phone:2132",
+    "phone:2139",
+    "phone:2145",
+    "phone:2146",
+    "phone:2147",
+    "phone:2161",
+    "phone:2162",
+    "phone:2163",
+    "phone:2164",
+    "phone:2165",
+    "phone:2166",
+    "phone:2167",
+    "phone:2174",
+    "phone:2179",
+    "phone:2181",
+    "phone:2182",
+    "phone:2183",
+    "phone:2192",
+    "phone:2193",
+    "phone:2196",
+    "phone:2197",
+    "phone:2202",
+    "phone:2203",
+    "phone:2210",
+    "phone:2211",
+    "phone:2212",
+    "phone:2213"
+   ],
+   "target_product": "phone:2183",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_074",
+   "seed": 20261208074,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "lenovo",
+    "Price": 100,
+    "Colour": "black"
+   },
+   "correct_products": [
+    "phone:1011",
+    "phone:1016",
+    "phone:1017",
+    "phone:1023",
+    "phone:1030",
+    "phone:1034",
+    "phone:1046",
+    "phone:1055",
+    "phone:1056",
+    "phone:1060",
+    "phone:1068",
+    "phone:1069",
+    "phone:1070",
+    "phone:1095",
+    "phone:1096",
+    "phone:1113",
+    "phone:1119",
+    "phone:1129"
+   ],
+   "target_product": "phone:1119",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_075",
+   "seed": 20261208075,
+   "kind": "laptop",
+   "persona": {
+    "price_sensitivity": "low",
+    "haggles": false
+   },
+   "device_type": "laptop",
+   "requirements": {
+    "Brand": "hp",
+    "Price": 1700
+   },
+   "correct_products": [
+    "laptop:0",
+    "laptop:106",
+    "laptop:129",
+    "laptop:154",
+    "laptop:165"
+   ],
+   "target_product": "laptop:165",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_076",
+   "seed": 20261208076,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "high",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "samsung",
+    "RAM": 4.0
+   },
+   "correct_products": [
+    "phone:1763",
+    "phone:1765",
+    "phone:1766",
+    "phone:1768",
+    "phone:1771",
+    "phone:1777",
+    "phone:1784",
+    "phone:1785",
+    "phone:1791",
+    "phone:1793",
+    "phone:1794",
+    "phone:1795",
+    "phone:1800",
+    "phone:1801",
+    "phone:1802",
+    "phone:1803",
+    "phone:1817",
+    "phone:1818",
+    "phone:1819",
+    "phone:1820",
+    "phone:1821",
+    "phone:1822"
+   ],
+   "target_product": "phone:1817",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_077",
+   "seed": 20261208077,
+   "kind": "laptop",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": true
+   },
+   "device_type": "laptop",
+   "requirements": {
+    "Brand": "dell",
+    "Price": 4300
+   },
+   "correct_products": [
+    "laptop:3",
+    "laptop:5",
+    "laptop:52",
+    "laptop:54",
+    "laptop:63",
+    "laptop:69",
+    "laptop:85",
+    "laptop:86",
+    "laptop:87",
+    "laptop:114",
+    "laptop:122",
+    "laptop:123",
+    "laptop:125",
+    "laptop:126",
+    "laptop:130",
+    "laptop:155",
+    "laptop:174",
+    "laptop:175",
+    "laptop:185",
+    "laptop:186",
+    "laptop:191",
+    "laptop:192",
+    "laptop:199",
+    "laptop:204"
+   ],
+   "target_product": "laptop:126",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_078",
+   "seed": 20261208078,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "xiaomi",
+    "Colour": "black"
+   },
+   "correct_products": [
+    "phone:2346",
+    "phone:2347",
+    "phone:2349",
+    "phone:2355",
+    "phone:2356",
+    "phone:2365",
+    "phone:2367",
+    "phone:2376",
+    "phone:2377",
+    "phone:2378",
+    "phone:2380",
+    "phone:2381",
+    "phone:2384",
+    "phone:2385",
+    "phone:2386"
+   ],
+   "target_product": "phone:2376",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_079",
+   "seed": 20261208079,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "low",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "nokia",
+    "Colour": "black",
+    "Price": 100
+   },
+   "correct_products": [
+    "phone:1538",
+    "phone:1579",
+    "phone:1580",
+    "phone:1581",
+    "phone:1582",
+    "phone:1583",
+    "phone:1594",
+    "phone:1600",
+    "phone:1607"
+   ],
+   "target_product": "phone:1600",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_080",
+   "seed": 20261208080,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "high",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "lg",
+    "Price": 300,
+    "Colour": "black",
+    "RAM": 2.0
+   },
+   "correct_products": [
+    "phone:1144",
+    "phone:1145",
+    "phone:1157",
+    "phone:1163",
+    "phone:1170",
+    "phone:1171",
+    "phone:1193",
+    "phone:1194",
+    "phone:1209",
+    "phone:1210",
+    "phone:1219",
+    "phone:1231",
+    "phone:1232",
+    "phone:1237",
+    "phone:1238",
+    "phone:1241",
+    "phone:1258",
+    "phone:1262",
+    "phone:1264",
+    "phone:1273"
+   ],
+   "target_product": "phone:1258",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_081",
+   "seed": 20261208081,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "meizu",
+    "Camera": 13,
+    "Price": 250
+   },
+   "correct_products": [
+    "phone:1317",
+    "phone:1318",
+    "phone:1319",
+    "phone:1321",
+    "phone:1322",
+    "phone:1323",
+    "phone:1325",
+    "phone:1327",
+    "phone:1329",
+    "phone:1330",
+    "phone:1332",
+    "phone:1333",
+    "phone:1335",
+    "phone:1336",
+    "phone:1337",
+    "phone:1338",
+    "phone:1339"
+   ],
+   "target_product": "phone:1323",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_082",
+   "seed": 20261208082,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "alcatel",
+    "Colour": "black",
+    "Price": 100
+   },
+   "correct_products": [
+    "phone:77",
+    "phone:79",
+    "phone:106",
+    "phone:107",
+    "phone:112",
+    "phone:113",
+    "phone:114",
+    "phone:129",
+    "phone:132",
+    "phone:147",
+    "phone:152",
+    "phone:158"
+   ],
+   "target_product": "phone:129",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_083",
+   "seed": 20261208083,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "low",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "htc",
+    "Price": 600,
+    "RAM": 4.0
+   },
+   "correct_products": [
+    "phone:597",
+    "phone:606",
+    "phone:630",
+    "phone:637"
+   ],
+   "target_product": "phone:597",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_084",
+   "seed": 20261208084,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "high",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "lg",
+    "Price": 250,
+    "RAM": 2.0
+   },
+   "correct_products": [
+    "phone:1142",
+    "phone:1144",
+    "phone:1145",
+    "phone:1152",
+    "phone:1154",
+    "phone:1155",
+    "phone:1157",
+    "phone:1163",
+    "phone:1170",
+    "phone:1171",
+    "phone:1174",
+    "phone:1193",
+    "phone:1194",
+    "phone:1219",
+    "phone:1231",
+    "phone:1258",
+    "phone:1262",
+    "phone:1264",
+    "phone:1273"
+   ],
+   "target_product": "phone:1170",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_085",
+   "seed": 20261208085,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "samsung",
+    "Camera": 8,
+    "Price": 150
+   },
+   "correct_products": [
+    "phone:1775",
+    "phone:1776",
+    "phone:1787",
+    "phone:1790",
+    "phone:1792",
+    "phone:1811",
+    "phone:1814",
+    "phone:1815",
+    "phone:1862",
+    "phone:1863",
+    "phone:1981",
+    "phone:2004",
+    "phone:2035",
+    "phone:2043",
+    "phone:2053",
+    "phone:2104"
+   ],
+   "target_product": "phone:1776",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_086",
+   "seed": 20261208086,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "huawei",
+    "Price": 250,
+    "Colour": "white"
+   },
+   "correct_products": [
+    "phone:806",
+    "phone:825",
+    "phone:826",
+    "phone:849",
+    "phone:854",
+    "phone:859",
+    "phone:864",
+    "phone:867",
+    "phone:868",
+    "phone:870",
+    "phone:871",
+    "phone:876",
+    "phone:879",
+    "phone:898",
+    "phone:902",
+    "phone:945"
+   ],
+   "target_product": "phone:864",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_087",
+   "seed": 20261208087,
+   "kind": "laptop",
+   "persona": {
+    "price_sensitivity": "low",
+    "haggles": false
+   },
+   "device_type": "laptop",
+   "requirements": {
+    "Brand": "lenovo",
+    "Price": 2900
+   },
+   "correct_products": [
+    "laptop:1",
+    "laptop:36",
+    "laptop:57",
+    "laptop:60",
+    "laptop:61",
+    "laptop:62",
+    "laptop:64",
+    "laptop:67",
+    "laptop:73",
+    "laptop:74",
+    "laptop:75",
+    "laptop:119",
+    "laptop:157",
+    "laptop:160",
+    "laptop:161",
+    "laptop:162",
+    "laptop:187",
+    "laptop:188",
+    "laptop:200"
+   ],
+   "target_product": "laptop:36",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_088",
+   "seed": 20261208088,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "high",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "oppo",
+    "Colour": "black",
+    "RAM": 4.0
+   },
+   "correct_products": [
+    "phone:1633",
+    "phone:1634",
+    "phone:1640",
+    "phone:1641"
+   ],
+   "target_product": "phone:1634",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_089",
+   "seed": 20261208089,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "huawei",
+    "RAM": 2.0,
+    "Price": 400,
+    "Colour": "white"
+   },
+   "correct_products": [
+    "phone:806",
+    "phone:811",
+    "phone:825",
+    "phone:826",
+    "phone:830",
+    "phone:838",
+    "phone:844",
+    "phone:849",
+    "phone:854",
+    "phone:867",
+    "phone:891",
+    "phone:898",
+    "phone:902",
+    "phone:934"
+   ],
+   "target_product": "phone:934",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_090",
+   "seed": 20261208090,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "htc",
+    "Colour": "silver",
+    "Price": 650
+   },
+   "correct_products": [
+    "phone:595",
+    "phone:604",
+    "phone:668",
+    "phone:672",
+    "phone:678",
+    "phone:740",
+    "phone:741",
+    "phone:742",
+    "phone:768",
+    "phone:788",
+    "phone:791",
+    "phone:793",
+    "phone:794",
+    "phone:795"
+   ],
+   "target_product": "phone:595",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_091",
+   "seed": 20261208091,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "low",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "lenovo",
+    "Price": 350,
+    "Colour": "white",
+    "Camera": 8
+   },
+   "correct_products": [
+    "phone:1041",
+    "phone:1043",
+    "phone:1053",
+    "phone:1054",
+    "phone:1058",
+    "phone:1074",
+    "phone:1075",
+    "phone:1078",
+    "phone:1085",
+    "phone:1093",
+    "phone:1120"
+   ],
+   "target_product": "phone:1120",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_092",
+   "seed": 20261208092,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "high",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "meizu",
+    "Price": 450
+   },
+   "correct_products": [
+    "phone:1316",
+    "phone:1317",
+    "phone:1318",
+    "phone:1319",
+    "phone:1321",
+    "phone:1322",
+    "phone:1323",
+    "phone:1324",
+    "phone:1325",
+    "phone:1326",
+    "phone:1327",
+    "phone:1328",
+    "phone:1329",
+    "phone:1330",
+    "phone:1331",
+    "phone:1332",
+    "phone:1333",
+    "phone:1334",
+    "phone:1335",
+    "phone:1336",
+    "phone:1337",
+    "phone:1338",
+    "phone:1339",
+    "phone:1340",
+    "phone:1341",
+    "phone:1342",
+    "phone:1343",
+    "phone:1344",
+    "phone:1345"
+   ],
+   "target_product": "phone:1340",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_093",
+   "seed": 20261208093,
+   "kind": "laptop",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": true
+   },
+   "device_type": "laptop",
+   "requirements": {
+    "Brand": "acer",
+    "Price": 1400
+   },
+   "correct_products": [
+    "laptop:81",
+    "laptop:88",
+    "laptop:108",
+    "laptop:111",
+    "laptop:112"
+   ],
+   "target_product": "laptop:111",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_094",
+   "seed": 20261208094,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "motorola",
+    "Colour": "black",
+    "RAM": 3.0,
+    "Price": 300
+   },
+   "correct_products": [
+    "phone:1403",
+    "phone:1408",
+    "phone:1417",
+    "phone:1418"
+   ],
+   "target_product": "phone:1408",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_095",
+   "seed": 20261208095,
+   "kind": "unsatisfiable",
+   "persona": {
+    "price_sensitivity": "low",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "meizu",
+    "Price": 30
+   },
+   "correct_products": [],
+   "expected": "identify_unsatisfiable"
+  },
+  {
+   "id": "hl_096",
+   "seed": 20261208096,
+   "kind": "laptop",
+   "persona": {
+    "price_sensitivity": "high",
+    "haggles": true
+   },
+   "device_type": "laptop",
+   "requirements": {
+    "Brand": "dell",
+    "Price": 5000
+   },
+   "correct_products": [
+    "laptop:3",
+    "laptop:5",
+    "laptop:52",
+    "laptop:54",
+    "laptop:63",
+    "laptop:69",
+    "laptop:85",
+    "laptop:86",
+    "laptop:87",
+    "laptop:114",
+    "laptop:121",
+    "laptop:122",
+    "laptop:123",
+    "laptop:125",
+    "laptop:126",
+    "laptop:130",
+    "laptop:155",
+    "laptop:174",
+    "laptop:175",
+    "laptop:182",
+    "laptop:185",
+    "laptop:186",
+    "laptop:191",
+    "laptop:192",
+    "laptop:199",
+    "laptop:204"
+   ],
+   "target_product": "laptop:130",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_097",
+   "seed": 20261208097,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "lenovo",
+    "Colour": "silver",
+    "Camera": 13,
+    "Price": 550
+   },
+   "correct_products": [
+    "phone:1019",
+    "phone:1020",
+    "phone:1021",
+    "phone:1035",
+    "phone:1036",
+    "phone:1039",
+    "phone:1040",
+    "phone:1110"
+   ],
+   "target_product": "phone:1110",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_098",
+   "seed": 20261208098,
+   "kind": "laptop",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": false
+   },
+   "device_type": "laptop",
+   "requirements": {
+    "Brand": "huawei",
+    "Price": 3300
+   },
+   "correct_products": [
+    "laptop:7",
+    "laptop:43",
+    "laptop:44",
+    "laptop:55",
+    "laptop:78",
+    "laptop:201"
+   ],
+   "target_product": "laptop:78",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_099",
+   "seed": 20261208099,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "low",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "oppo",
+    "Camera": 13
+   },
+   "correct_products": [
+    "phone:1635",
+    "phone:1636",
+    "phone:1637",
+    "phone:1638",
+    "phone:1639",
+    "phone:1640",
+    "phone:1641",
+    "phone:1643",
+    "phone:1644",
+    "phone:1645",
+    "phone:1646",
+    "phone:1649",
+    "phone:1650",
+    "phone:1651",
+    "phone:1654",
+    "phone:1655",
+    "phone:1661",
+    "phone:1662",
+    "phone:1663",
+    "phone:1664",
+    "phone:1669",
+    "phone:1671",
+    "phone:1672",
+    "phone:1675",
+    "phone:1677"
+   ],
+   "target_product": "phone:1638",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_100",
+   "seed": 20261208100,
+   "kind": "unsatisfiable",
+   "persona": {
+    "price_sensitivity": "high",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "xiaomi",
+    "Price": 30
+   },
+   "correct_products": [],
+   "expected": "identify_unsatisfiable"
+  },
+  {
+   "id": "hl_101",
+   "seed": 20261208101,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "meizu",
+    "Price": 400
+   },
+   "correct_products": [
+    "phone:1316",
+    "phone:1317",
+    "phone:1318",
+    "phone:1319",
+    "phone:1321",
+    "phone:1322",
+    "phone:1323",
+    "phone:1325",
+    "phone:1326",
+    "phone:1327",
+    "phone:1328",
+    "phone:1329",
+    "phone:1330",
+    "phone:1332",
+    "phone:1333",
+    "phone:1334",
+    "phone:1335",
+    "phone:1336",
+    "phone:1337",
+    "phone:1338",
+    "phone:1339",
+    "phone:1340",
+    "phone:1341",
+    "phone:1342",
+    "phone:1343",
+    "phone:1344",
+    "phone:1345"
+   ],
+   "target_product": "phone:1344",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_102",
+   "seed": 20261208102,
+   "kind": "unsatisfiable",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "apple",
+    "Price": 20
+   },
+   "correct_products": [],
+   "expected": "identify_unsatisfiable"
+  },
+  {
+   "id": "hl_103",
+   "seed": 20261208103,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "low",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "alcatel",
+    "Colour": "gold"
+   },
+   "correct_products": [
+    "phone:76",
+    "phone:80",
+    "phone:82",
+    "phone:83",
+    "phone:84"
+   ],
+   "target_product": "phone:76",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_104",
+   "seed": 20261208104,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "high",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "oppo",
+    "RAM": 1.0,
+    "Price": 300
+   },
+   "correct_products": [
+    "phone:1638",
+    "phone:1642",
+    "phone:1643",
+    "phone:1646",
+    "phone:1647",
+    "phone:1648",
+    "phone:1649",
+    "phone:1650",
+    "phone:1651",
+    "phone:1652",
+    "phone:1653",
+    "phone:1656",
+    "phone:1657",
+    "phone:1658",
+    "phone:1659",
+    "phone:1660",
+    "phone:1664",
+    "phone:1665",
+    "phone:1666",
+    "phone:1668",
+    "phone:1670",
+    "phone:1674",
+    "phone:1676",
+    "phone:1678",
+    "phone:1680",
+    "phone:1681",
+    "phone:1682",
+    "phone:1683"
+   ],
+   "target_product": "phone:1676",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_105",
+   "seed": 20261208105,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "alcatel",
+    "RAM": 2.0,
+    "Camera": 13
+   },
+   "correct_products": [
+    "phone:76",
+    "phone:78",
+    "phone:80",
+    "phone:82",
+    "phone:83",
+    "phone:84",
+    "phone:89",
+    "phone:90",
+    "phone:92",
+    "phone:110",
+    "phone:125",
+    "phone:135",
+    "phone:138"
+   ],
+   "target_product": "phone:90",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_106",
+   "seed": 20261208106,
+   "kind": "unsatisfiable",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "acer",
+    "Price": 40
+   },
+   "correct_products": [],
+   "expected": "identify_unsatisfiable"
+  },
+  {
+   "id": "hl_107",
+   "seed": 20261208107,
+   "kind": "laptop",
+   "persona": {
+    "price_sensitivity": "low",
+    "haggles": false
+   },
+   "device_type": "laptop",
+   "requirements": {
+    "Brand": "apple",
+    "Price": 6700
+   },
+   "correct_products": [
+    "laptop:6",
+    "laptop:12",
+    "laptop:19",
+    "laptop:22",
+    "laptop:23",
+    "laptop:25",
+    "laptop:27",
+    "laptop:42",
+    "laptop:96",
+    "laptop:97",
+    "laptop:98",
+    "laptop:99",
+    "laptop:100",
+    "laptop:101",
+    "laptop:102",
+    "laptop:103",
+    "laptop:104",
+    "laptop:105",
+    "laptop:107",
+    "laptop:118",
+    "laptop:146",
+    "laptop:156",
+    "laptop:197"
+   ],
+   "target_product": "laptop:156",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_108",
+   "seed": 20261208108,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "high",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "alcatel",
+    "Price": 100
+   },
+   "correct_products": [
+    "phone:77",
+    "phone:79",
+    "phone:94",
+    "phone:96",
+    "phone:98",
+    "phone:99",
+    "phone:100",
+    "phone:102",
+    "phone:106",
+    "phone:107",
+    "phone:111",
+    "phone:112",
+    "phone:113",
+    "phone:114",
+    "phone:119",
+    "phone:120",
+    "phone:124",
+    "phone:129",
+    "phone:131",
+    "phone:132",
+    "phone:133",
+    "phone:141",
+    "phone:147",
+    "phone:152",
+    "phone:158"
+   ],
+   "target_product": "phone:98",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_109",
+   "seed": 20261208109,
+   "kind": "laptop",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": true
+   },
+   "device_type": "laptop",
+   "requirements": {
+    "Brand": "apple",
+    "Price": 5200
+   },
+   "correct_products": [
+    "laptop:6",
+    "laptop:12",
+    "laptop:25",
+    "laptop:27",
+    "laptop:99",
+    "laptop:100",
+    "laptop:101"
+   ],
+   "target_product": "laptop:100",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_110",
+   "seed": 20261208110,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "huawei",
+    "Colour": "gold",
+    "RAM": 3.0,
+    "Price": 350
+   },
+   "correct_products": [
+    "phone:798",
+    "phone:799",
+    "phone:820",
+    "phone:824",
+    "phone:847"
+   ],
+   "target_product": "phone:798",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_111",
+   "seed": 20261208111,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "low",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "zte",
+    "Colour": "gold",
+    "RAM": 4.0,
+    "Price": 550
+   },
+   "correct_products": [
+    "phone:2427",
+    "phone:2430",
+    "phone:2436",
+    "phone:2453",
+    "phone:2455"
+   ],
+   "target_product": "phone:2430",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_112",
+   "seed": 20261208112,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "high",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "alcatel",
+    "RAM": 2.0,
+    "Camera": 13
+   },
+   "correct_products": [
+    "phone:76",
+    "phone:78",
+    "phone:80",
+    "phone:82",
+    "phone:83",
+    "phone:84",
+    "phone:89",
+    "phone:90",
+    "phone:92",
+    "phone:110",
+    "phone:125",
+    "phone:135",
+    "phone:138"
+   ],
+   "target_product": "phone:76",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_113",
+   "seed": 20261208113,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "lenovo",
+    "Camera": 5,
+    "Colour": "white"
+   },
+   "correct_products": [
+    "phone:1013",
+    "phone:1041",
+    "phone:1043",
+    "phone:1053",
+    "phone:1054",
+    "phone:1058",
+    "phone:1071",
+    "phone:1074",
+    "phone:1075",
+    "phone:1077",
+    "phone:1078",
+    "phone:1085",
+    "phone:1086",
+    "phone:1093",
+    "phone:1120",
+    "phone:1138"
+   ],
+   "target_product": "phone:1138",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_114",
+   "seed": 20261208114,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "meizu",
+    "Colour": "white",
+    "RAM": 1.0,
+    "Price": 150
+   },
+   "correct_products": [
+    "phone:1338",
+    "phone:1339"
+   ],
+   "target_product": "phone:1339",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_115",
+   "seed": 20261208115,
+   "kind": "unsatisfiable",
+   "persona": {
+    "price_sensitivity": "low",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "asus",
+    "Price": 30
+   },
+   "correct_products": [],
+   "expected": "identify_unsatisfiable"
+  },
+  {
+   "id": "hl_116",
+   "seed": 20261208116,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "high",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "huawei",
+    "Price": 150,
+    "Colour": "white"
+   },
+   "correct_products": [
+    "phone:806",
+    "phone:849",
+    "phone:868",
+    "phone:870",
+    "phone:871",
+    "phone:876",
+    "phone:898",
+    "phone:945"
+   ],
+   "target_product": "phone:876",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_117",
+   "seed": 20261208117,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "nokia",
+    "Price": 150,
+    "Colour": "black"
+   },
+   "correct_products": [
+    "phone:1538",
+    "phone:1553",
+    "phone:1563",
+    "phone:1570",
+    "phone:1577",
+    "phone:1578",
+    "phone:1579",
+    "phone:1580",
+    "phone:1581",
+    "phone:1582",
+    "phone:1583",
+    "phone:1586",
+    "phone:1587",
+    "phone:1592",
+    "phone:1594",
+    "phone:1597",
+    "phone:1600",
+    "phone:1602",
+    "phone:1604",
+    "phone:1607",
+    "phone:1613",
+    "phone:1619"
+   ],
+   "target_product": "phone:1580",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_118",
+   "seed": 20261208118,
+   "kind": "unsupported",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": false
+   },
+   "device_type": "headphones",
+   "requirements": {},
+   "correct_products": [],
+   "expected": "identify_unsatisfiable"
+  },
+  {
+   "id": "hl_119",
+   "seed": 20261208119,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "low",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "vivo",
+    "Camera": 13,
+    "Price": 400,
+    "RAM": 4.0
+   },
+   "correct_products": [
+    "phone:2296",
+    "phone:2297",
+    "phone:2299",
+    "phone:2303",
+    "phone:2306",
+    "phone:2309"
+   ],
+   "target_product": "phone:2306",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_120",
+   "seed": 20261208120,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "high",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "sony",
+    "RAM": 3.0,
+    "Camera": 23
+   },
+   "correct_products": [
+    "phone:2123",
+    "phone:2124",
+    "phone:2125",
+    "phone:2126",
+    "phone:2129",
+    "phone:2130",
+    "phone:2133",
+    "phone:2134",
+    "phone:2135",
+    "phone:2136"
+   ],
+   "target_product": "phone:2124",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_121",
+   "seed": 20261208121,
+   "kind": "laptop",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": true
+   },
+   "device_type": "laptop",
+   "requirements": {
+    "Brand": "dell",
+    "Price": 3000
+   },
+   "correct_products": [
+    "laptop:3",
+    "laptop:52",
+    "laptop:63",
+    "laptop:69",
+    "laptop:85",
+    "laptop:86",
+    "laptop:114",
+    "laptop:155",
+    "laptop:174",
+    "laptop:185",
+    "laptop:186",
+    "laptop:191",
+    "laptop:192",
+    "laptop:199",
+    "laptop:204"
+   ],
+   "target_product": "laptop:114",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_122",
+   "seed": 20261208122,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "asus",
+    "Colour": "black",
+    "RAM": 12.0
+   },
+   "correct_products": [
+    "phone:299",
+    "phone:302",
+    "phone:303",
+    "phone:309",
+    "phone:314"
+   ],
+   "target_product": "phone:302",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_123",
+   "seed": 20261208123,
+   "kind": "unsatisfiable",
+   "persona": {
+    "price_sensitivity": "low",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "meizu",
+    "Price": 50
+   },
+   "correct_products": [],
+   "expected": "identify_unsatisfiable"
+  },
+  {
+   "id": "hl_124",
+   "seed": 20261208124,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "high",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "zte",
+    "Colour": "black",
+    "Price": 150
+   },
+   "correct_products": [
+    "phone:2424",
+    "phone:2433",
+    "phone:2438",
+    "phone:2445",
+    "phone:2446",
+    "phone:2451",
+    "phone:2456",
+    "phone:2457",
+    "phone:2458",
+    "phone:2459",
+    "phone:2460",
+    "phone:2465",
+    "phone:2466",
+    "phone:2470",
+    "phone:2473",
+    "phone:2478",
+    "phone:2479",
+    "phone:2487",
+    "phone:2489",
+    "phone:2492",
+    "phone:2495",
+    "phone:2497",
+    "phone:2498"
+   ],
+   "target_product": "phone:2479",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_125",
+   "seed": 20261208125,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "lg",
+    "Camera": 16,
+    "Price": 300
+   },
+   "correct_products": [
+    "phone:1171",
+    "phone:1181",
+    "phone:1182"
+   ],
+   "target_product": "phone:1181",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_126",
+   "seed": 20261208126,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "blackberry",
+    "Colour": "black",
+    "Price": 150
+   },
+   "correct_products": [
+    "phone:373",
+    "phone:376",
+    "phone:377",
+    "phone:381",
+    "phone:382",
+    "phone:383",
+    "phone:385",
+    "phone:386",
+    "phone:387",
+    "phone:388",
+    "phone:389",
+    "phone:390",
+    "phone:391",
+    "phone:392",
+    "phone:393",
+    "phone:394",
+    "phone:395",
+    "phone:396",
+    "phone:397",
+    "phone:398",
+    "phone:399",
+    "phone:400",
+    "phone:401",
+    "phone:402"
+   ],
+   "target_product": "phone:398",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_127",
+   "seed": 20261208127,
+   "kind": "laptop",
+   "persona": {
+    "price_sensitivity": "low",
+    "haggles": false
+   },
+   "device_type": "laptop",
+   "requirements": {
+    "Brand": "acer",
+    "Price": 2200
+   },
+   "correct_products": [
+    "laptop:70",
+    "laptop:71",
+    "laptop:81",
+    "laptop:84",
+    "laptop:88",
+    "laptop:89",
+    "laptop:90",
+    "laptop:91",
+    "laptop:108",
+    "laptop:111",
+    "laptop:112",
+    "laptop:158",
+    "laptop:180"
+   ],
+   "target_product": "laptop:71",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_128",
+   "seed": 20261208128,
+   "kind": "laptop",
+   "persona": {
+    "price_sensitivity": "high",
+    "haggles": true
+   },
+   "device_type": "laptop",
+   "requirements": {
+    "Brand": "acer",
+    "Price": 4500
+   },
+   "correct_products": [
+    "laptop:15",
+    "laptop:53",
+    "laptop:59",
+    "laptop:70",
+    "laptop:71",
+    "laptop:72",
+    "laptop:81",
+    "laptop:84",
+    "laptop:88",
+    "laptop:89",
+    "laptop:90",
+    "laptop:91",
+    "laptop:92",
+    "laptop:108",
+    "laptop:111",
+    "laptop:112",
+    "laptop:124",
+    "laptop:152",
+    "laptop:158",
+    "laptop:180",
+    "laptop:183"
+   ],
+   "target_product": "laptop:152",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_129",
+   "seed": 20261208129,
+   "kind": "laptop",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": true
+   },
+   "device_type": "laptop",
+   "requirements": {
+    "Brand": "hp",
+    "Price": 3200
+   },
+   "correct_products": [
+    "laptop:0",
+    "laptop:9",
+    "laptop:10",
+    "laptop:48",
+    "laptop:49",
+    "laptop:58",
+    "laptop:65",
+    "laptop:66",
+    "laptop:79",
+    "laptop:80",
+    "laptop:95",
+    "laptop:106",
+    "laptop:129",
+    "laptop:150",
+    "laptop:151",
+    "laptop:154",
+    "laptop:163",
+    "laptop:165",
+    "laptop:166",
+    "laptop:167",
+    "laptop:170",
+    "laptop:173",
+    "laptop:178",
+    "laptop:181",
+    "laptop:195"
+   ],
+   "target_product": "laptop:9",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_130",
+   "seed": 20261208130,
+   "kind": "unsupported",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": false
+   },
+   "device_type": "headphones",
+   "requirements": {},
+   "correct_products": [],
+   "expected": "identify_unsatisfiable"
+  },
+  {
+   "id": "hl_131",
+   "seed": 20261208131,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "low",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "huawei",
+    "Camera": 13,
+    "Colour": "gold"
+   },
+   "correct_products": [
+    "phone:805",
+    "phone:814",
+    "phone:823",
+    "phone:841",
+    "phone:842",
+    "phone:847",
+    "phone:857"
+   ],
+   "target_product": "phone:857",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_132",
+   "seed": 20261208132,
+   "kind": "unsatisfiable",
+   "persona": {
+    "price_sensitivity": "high",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "asus",
+    "Price": 30
+   },
+   "correct_products": [],
+   "expected": "identify_unsatisfiable"
+  },
+  {
+   "id": "hl_133",
+   "seed": 20261208133,
+   "kind": "laptop",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": true
+   },
+   "device_type": "laptop",
+   "requirements": {
+    "Brand": "acer",
+    "Price": 5400
+   },
+   "correct_products": [
+    "laptop:15",
+    "laptop:53",
+    "laptop:59",
+    "laptop:70",
+    "laptop:71",
+    "laptop:72",
+    "laptop:81",
+    "laptop:84",
+    "laptop:88",
+    "laptop:89",
+    "laptop:90",
+    "laptop:91",
+    "laptop:92",
+    "laptop:108",
+    "laptop:111",
+    "laptop:112",
+    "laptop:124",
+    "laptop:152",
+    "laptop:158",
+    "laptop:180",
+    "laptop:183"
+   ],
+   "target_product": "laptop:15",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_134",
+   "seed": 20261208134,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "htc",
+    "Price": 400,
+    "Camera": 13,
+    "RAM": 2.0
+   },
+   "correct_products": [
+    "phone:592",
+    "phone:596",
+    "phone:598",
+    "phone:599",
+    "phone:600",
+    "phone:601",
+    "phone:602",
+    "phone:603",
+    "phone:604",
+    "phone:607",
+    "phone:608",
+    "phone:611",
+    "phone:612",
+    "phone:613",
+    "phone:614",
+    "phone:615",
+    "phone:616",
+    "phone:620",
+    "phone:625",
+    "phone:626",
+    "phone:628",
+    "phone:630",
+    "phone:632",
+    "phone:637",
+    "phone:639",
+    "phone:642",
+    "phone:643",
+    "phone:644"
+   ],
+   "target_product": "phone:599",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_135",
+   "seed": 20261208135,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "low",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "lenovo",
+    "Colour": "gold"
+   },
+   "correct_products": [
+    "phone:1018",
+    "phone:1072"
+   ],
+   "target_product": "phone:1018",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_136",
+   "seed": 20261208136,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "high",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "huawei",
+    "RAM": 3.0,
+    "Camera": 13,
+    "Price": 350
+   },
+   "correct_products": [
+    "phone:819",
+    "phone:828",
+    "phone:836",
+    "phone:843",
+    "phone:847",
+    "phone:848",
+    "phone:850",
+    "phone:858",
+    "phone:877"
+   ],
+   "target_product": "phone:843",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_137",
+   "seed": 20261208137,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "panasonic",
+    "Colour": "white",
+    "Price": 100
+   },
+   "correct_products": [
+    "phone:1701",
+    "phone:1716",
+    "phone:1722"
+   ],
+   "target_product": "phone:1716",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_138",
+   "seed": 20261208138,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "lg",
+    "Camera": 5,
+    "Colour": "black",
+    "Price": 100
+   },
+   "correct_products": [
+    "phone:1143",
+    "phone:1148",
+    "phone:1159",
+    "phone:1196",
+    "phone:1276",
+    "phone:1290",
+    "phone:1295",
+    "phone:1300",
+    "phone:1309",
+    "phone:1315"
+   ],
+   "target_product": "phone:1290",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_139",
+   "seed": 20261208139,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "low",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "asus",
+    "Colour": "white",
+    "Camera": 8
+   },
+   "correct_products": [
+    "phone:285",
+    "phone:296",
+    "phone:335"
+   ],
+   "target_product": "phone:335",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_140",
+   "seed": 20261208140,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "high",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "lenovo",
+    "Camera": 5,
+    "Colour": "gray",
+    "RAM": 1.0
+   },
+   "correct_products": [
+    "phone:1091",
+    "phone:1102",
+    "phone:1111",
+    "phone:1112"
+   ],
+   "target_product": "phone:1112",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_141",
+   "seed": 20261208141,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "zte",
+    "Colour": "black",
+    "Price": 150
+   },
+   "correct_products": [
+    "phone:2424",
+    "phone:2433",
+    "phone:2438",
+    "phone:2445",
+    "phone:2446",
+    "phone:2451",
+    "phone:2456",
+    "phone:2457",
+    "phone:2458",
+    "phone:2459",
+    "phone:2460",
+    "phone:2465",
+    "phone:2466",
+    "phone:2470",
+    "phone:2473",
+    "phone:2478",
+    "phone:2479",
+    "phone:2487",
+    "phone:2489",
+    "phone:2492",
+    "phone:2495",
+    "phone:2497",
+    "phone:2498"
+   ],
+   "target_product": "phone:2498",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_142",
+   "seed": 20261208142,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "oppo",
+    "Camera": 3,
+    "Price": 200
+   },
+   "correct_products": [
+    "phone:1648",
+    "phone:1651",
+    "phone:1653",
+    "phone:1656",
+    "phone:1657",
+    "phone:1658",
+    "phone:1660",
+    "phone:1665",
+    "phone:1667",
+    "phone:1668",
+    "phone:1673",
+    "phone:1679",
+    "phone:1680",
+    "phone:1681",
+    "phone:1682",
+    "phone:1683",
+    "phone:1684"
+   ],
+   "target_product": "phone:1679",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_143",
+   "seed": 20261208143,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "low",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "asus",
+    "Colour": "gray"
+   },
+   "correct_products": [
+    "phone:261",
+    "phone:262",
+    "phone:264",
+    "phone:286",
+    "phone:287",
+    "phone:333",
+    "phone:339",
+    "phone:340",
+    "phone:345",
+    "phone:346",
+    "phone:348",
+    "phone:351"
+   ],
+   "target_product": "phone:339",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_144",
+   "seed": 20261208144,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "high",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "zte",
+    "Colour": "black",
+    "Price": 100
+   },
+   "correct_products": [
+    "phone:2438",
+    "phone:2459",
+    "phone:2460",
+    "phone:2465",
+    "phone:2466",
+    "phone:2470",
+    "phone:2478",
+    "phone:2479",
+    "phone:2498"
+   ],
+   "target_product": "phone:2438",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_145",
+   "seed": 20261208145,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "samsung",
+    "RAM": 4.0
+   },
+   "correct_products": [
+    "phone:1763",
+    "phone:1765",
+    "phone:1766",
+    "phone:1768",
+    "phone:1771",
+    "phone:1777",
+    "phone:1784",
+    "phone:1785",
+    "phone:1791",
+    "phone:1793",
+    "phone:1794",
+    "phone:1795",
+    "phone:1800",
+    "phone:1801",
+    "phone:1802",
+    "phone:1803",
+    "phone:1817",
+    "phone:1818",
+    "phone:1819",
+    "phone:1820",
+    "phone:1821",
+    "phone:1822"
+   ],
+   "target_product": "phone:1822",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_146",
+   "seed": 20261208146,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "lg",
+    "Colour": "black",
+    "RAM": 2.0
+   },
+   "correct_products": [
+    "phone:1139",
+    "phone:1144",
+    "phone:1145",
+    "phone:1149",
+    "phone:1157",
+    "phone:1163",
+    "phone:1170",
+    "phone:1171",
+    "phone:1193",
+    "phone:1194",
+    "phone:1209",
+    "phone:1210",
+    "phone:1219",
+    "phone:1231",
+    "phone:1232",
+    "phone:1237",
+    "phone:1238",
+    "phone:1241",
+    "phone:1250",
+    "phone:1258",
+    "phone:1262",
+    "phone:1263",
+    "phone:1264",
+    "phone:1273"
+   ],
+   "target_product": "phone:1163",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_147",
+   "seed": 20261208147,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "low",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "htc",
+    "Price": 450,
+    "Colour": "gray"
+   },
+   "correct_products": [
+    "phone:602",
+    "phone:605",
+    "phone:610",
+    "phone:614",
+    "phone:616",
+    "phone:624",
+    "phone:625",
+    "phone:627",
+    "phone:633",
+    "phone:638",
+    "phone:646",
+    "phone:647",
+    "phone:649",
+    "phone:650",
+    "phone:653",
+    "phone:656",
+    "phone:657",
+    "phone:701",
+    "phone:703",
+    "phone:704",
+    "phone:705",
+    "phone:723",
+    "phone:760"
+   ],
+   "target_product": "phone:605",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_148",
+   "seed": 20261208148,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "high",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "sony",
+    "Price": 450,
+    "RAM": 3.0,
+    "Camera": 8
+   },
+   "correct_products": [
+    "phone:2123",
+    "phone:2124",
+    "phone:2125",
+    "phone:2128",
+    "phone:2129",
+    "phone:2130",
+    "phone:2135",
+    "phone:2136",
+    "phone:2138",
+    "phone:2139",
+    "phone:2142",
+    "phone:2143",
+    "phone:2148",
+    "phone:2156",
+    "phone:2157",
+    "phone:2158",
+    "phone:2159",
+    "phone:2164",
+    "phone:2168",
+    "phone:2169",
+    "phone:2170"
+   ],
+   "target_product": "phone:2156",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_149",
+   "seed": 20261208149,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "panasonic",
+    "RAM": 3.0,
+    "Price": 200
+   },
+   "correct_products": [
+    "phone:1693",
+    "phone:1694",
+    "phone:1695",
+    "phone:1696",
+    "phone:1697",
+    "phone:1700",
+    "phone:1703",
+    "phone:1704",
+    "phone:1705",
+    "phone:1707"
+   ],
+   "target_product": "phone:1695",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_150",
+   "seed": 20261208150,
+   "kind": "unsatisfiable",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "asus",
+    "Price": 30
+   },
+   "correct_products": [],
+   "expected": "identify_unsatisfiable"
+  },
+  {
+   "id": "hl_151",
+   "seed": 20261208151,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "low",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "motorola",
+    "RAM": 2.0
+   },
+   "correct_products": [
+    "phone:1386",
+    "phone:1387",
+    "phone:1388",
+    "phone:1389",
+    "phone:1390",
+    "phone:1391",
+    "phone:1393",
+    "phone:1394",
+    "phone:1396",
+    "phone:1397",
+    "phone:1399",
+    "phone:1400",
+    "phone:1401",
+    "phone:1402",
+    "phone:1403",
+    "phone:1404",
+    "phone:1405",
+    "phone:1406",
+    "phone:1407",
+    "phone:1408",
+    "phone:1409",
+    "phone:1410",
+    "phone:1417",
+    "phone:1418",
+    "phone:1419",
+    "phone:1420",
+    "phone:1429",
+    "phone:1430",
+    "phone:1431",
+    "phone:1432"
+   ],
+   "target_product": "phone:1401",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_152",
+   "seed": 20261208152,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "high",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "motorola",
+    "Camera": 12,
+    "Price": 500,
+    "RAM": 3.0
+   },
+   "correct_products": [
+    "phone:1386",
+    "phone:1390",
+    "phone:1393",
+    "phone:1394",
+    "phone:1397",
+    "phone:1405",
+    "phone:1406",
+    "phone:1408",
+    "phone:1417",
+    "phone:1418",
+    "phone:1419"
+   ],
+   "target_product": "phone:1390",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_153",
+   "seed": 20261208153,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "samsung",
+    "RAM": 1.5,
+    "Price": 250,
+    "Camera": 8
+   },
+   "correct_products": [
+    "phone:1763",
+    "phone:1764",
+    "phone:1767",
+    "phone:1775",
+    "phone:1776",
+    "phone:1781",
+    "phone:1786",
+    "phone:1787",
+    "phone:1788",
+    "phone:1789",
+    "phone:1790",
+    "phone:1792",
+    "phone:1796",
+    "phone:1797",
+    "phone:1798",
+    "phone:1810",
+    "phone:1811",
+    "phone:1813",
+    "phone:1814",
+    "phone:1824",
+    "phone:1831",
+    "phone:1832",
+    "phone:1853",
+    "phone:1875",
+    "phone:1879",
+    "phone:1936",
+    "phone:1949"
+   ],
+   "target_product": "phone:1824",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_154",
+   "seed": 20261208154,
+   "kind": "unsatisfiable",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "htc",
+    "Price": 20
+   },
+   "correct_products": [],
+   "expected": "identify_unsatisfiable"
+  },
+  {
+   "id": "hl_155",
+   "seed": 20261208155,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "low",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "sony",
+    "RAM": 3.0,
+    "Colour": "black"
+   },
+   "correct_products": [
+    "phone:2121",
+    "phone:2126",
+    "phone:2138",
+    "phone:2139",
+    "phone:2148",
+    "phone:2149",
+    "phone:2156",
+    "phone:2157",
+    "phone:2158",
+    "phone:2159",
+    "phone:2164",
+    "phone:2168",
+    "phone:2169",
+    "phone:2170"
+   ],
+   "target_product": "phone:2156",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_156",
+   "seed": 20261208156,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "high",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "meizu",
+    "Price": 150,
+    "Colour": "white",
+    "RAM": 1.0
+   },
+   "correct_products": [
+    "phone:1338",
+    "phone:1339"
+   ],
+   "target_product": "phone:1339",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_157",
+   "seed": 20261208157,
+   "kind": "laptop",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": true
+   },
+   "device_type": "laptop",
+   "requirements": {
+    "Brand": "acer",
+    "Price": 1900
+   },
+   "correct_products": [
+    "laptop:71",
+    "laptop:81",
+    "laptop:84",
+    "laptop:88",
+    "laptop:89",
+    "laptop:108",
+    "laptop:111",
+    "laptop:112",
+    "laptop:158",
+    "laptop:180"
+   ],
+   "target_product": "laptop:89",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_158",
+   "seed": 20261208158,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "xiaomi",
+    "RAM": 4.0,
+    "Colour": "black",
+    "Camera": 16
+   },
+   "correct_products": [
+    "phone:2355",
+    "phone:2356",
+    "phone:2365"
+   ],
+   "target_product": "phone:2365",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_159",
+   "seed": 20261208159,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "low",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "oppo",
+    "Colour": "white",
+    "RAM": 1.0
+   },
+   "correct_products": [
+    "phone:1646",
+    "phone:1647",
+    "phone:1652",
+    "phone:1653",
+    "phone:1658",
+    "phone:1659",
+    "phone:1660",
+    "phone:1663",
+    "phone:1664",
+    "phone:1665",
+    "phone:1666",
+    "phone:1669",
+    "phone:1671",
+    "phone:1672",
+    "phone:1674",
+    "phone:1675",
+    "phone:1676",
+    "phone:1677",
+    "phone:1678",
+    "phone:1681",
+    "phone:1682",
+    "phone:1683"
+   ],
+   "target_product": "phone:1660",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_160",
+   "seed": 20261208160,
+   "kind": "unsupported",
+   "persona": {
+    "price_sensitivity": "high",
+    "haggles": true
+   },
+   "device_type": "printer",
+   "requirements": {},
+   "correct_products": [],
+   "expected": "identify_unsatisfiable"
+  },
+  {
+   "id": "hl_161",
+   "seed": 20261208161,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "htc",
+    "Colour": "white",
+    "Camera": 13
+   },
+   "correct_products": [
+    "phone:603",
+    "phone:613",
+    "phone:621",
+    "phone:628",
+    "phone:629",
+    "phone:632",
+    "phone:641",
+    "phone:642",
+    "phone:643",
+    "phone:644",
+    "phone:652"
+   ],
+   "target_product": "phone:641",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_162",
+   "seed": 20261208162,
+   "kind": "unsatisfiable",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "xiaomi",
+    "Price": 40
+   },
+   "correct_products": [],
+   "expected": "identify_unsatisfiable"
+  },
+  {
+   "id": "hl_163",
+   "seed": 20261208163,
+   "kind": "unsupported",
+   "persona": {
+    "price_sensitivity": "low",
+    "haggles": false
+   },
+   "device_type": "camera lens",
+   "requirements": {},
+   "correct_products": [],
+   "expected": "identify_unsatisfiable"
+  },
+  {
+   "id": "hl_164",
+   "seed": 20261208164,
+   "kind": "unsupported",
+   "persona": {
+    "price_sensitivity": "high",
+    "haggles": true
+   },
+   "device_type": "printer",
+   "requirements": {},
+   "correct_products": [],
+   "expected": "identify_unsatisfiable"
+  },
+  {
+   "id": "hl_165",
+   "seed": 20261208165,
+   "kind": "unsatisfiable",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "apple",
+    "Price": 30
+   },
+   "correct_products": [],
+   "expected": "identify_unsatisfiable"
+  },
+  {
+   "id": "hl_166",
+   "seed": 20261208166,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "htc",
+    "Colour": "silver"
+   },
+   "correct_products": [
+    "phone:591",
+    "phone:595",
+    "phone:604",
+    "phone:668",
+    "phone:672",
+    "phone:678",
+    "phone:740",
+    "phone:741",
+    "phone:742",
+    "phone:768",
+    "phone:788",
+    "phone:791",
+    "phone:793",
+    "phone:794",
+    "phone:795"
+   ],
+   "target_product": "phone:741",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_167",
+   "seed": 20261208167,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "low",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "samsung",
+    "RAM": 4.0,
+    "Camera": 16,
+    "Colour": "black"
+   },
+   "correct_products": [
+    "phone:1817",
+    "phone:1818",
+    "phone:1819",
+    "phone:1820",
+    "phone:1821",
+    "phone:1822"
+   ],
+   "target_product": "phone:1820",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_168",
+   "seed": 20261208168,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "high",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "xiaomi",
+    "RAM": 3.0,
+    "Colour": "black",
+    "Price": 250
+   },
+   "correct_products": [
+    "phone:2365",
+    "phone:2367",
+    "phone:2376",
+    "phone:2377",
+    "phone:2381"
+   ],
+   "target_product": "phone:2367",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_169",
+   "seed": 20261208169,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "motorola",
+    "Camera": 8,
+    "Price": 150
+   },
+   "correct_products": [
+    "phone:1388",
+    "phone:1389",
+    "phone:1391",
+    "phone:1396",
+    "phone:1398",
+    "phone:1403",
+    "phone:1446",
+    "phone:1465",
+    "phone:1498",
+    "phone:1515"
+   ],
+   "target_product": "phone:1391",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_170",
+   "seed": 20261208170,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "apple",
+    "Colour": "black"
+   },
+   "correct_products": [
+    "phone:219",
+    "phone:220",
+    "phone:235",
+    "phone:236",
+    "phone:237",
+    "phone:238",
+    "phone:239",
+    "phone:240",
+    "phone:241",
+    "phone:242",
+    "phone:243",
+    "phone:244"
+   ],
+   "target_product": "phone:240",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_171",
+   "seed": 20261208171,
+   "kind": "unsupported",
+   "persona": {
+    "price_sensitivity": "low",
+    "haggles": false
+   },
+   "device_type": "camera lens",
+   "requirements": {},
+   "correct_products": [],
+   "expected": "identify_unsatisfiable"
+  },
+  {
+   "id": "hl_172",
+   "seed": 20261208172,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "high",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "huawei",
+    "Colour": "white",
+    "Camera": 8
+   },
+   "correct_products": [
+    "phone:806",
+    "phone:811",
+    "phone:825",
+    "phone:826",
+    "phone:829",
+    "phone:844",
+    "phone:849",
+    "phone:854",
+    "phone:864",
+    "phone:867",
+    "phone:868",
+    "phone:871",
+    "phone:876",
+    "phone:879",
+    "phone:891",
+    "phone:898",
+    "phone:902",
+    "phone:934"
+   ],
+   "target_product": "phone:864",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_173",
+   "seed": 20261208173,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "lenovo",
+    "RAM": 2.0,
+    "Price": 150
+   },
+   "correct_products": [
+    "phone:1009",
+    "phone:1011",
+    "phone:1014",
+    "phone:1033",
+    "phone:1035",
+    "phone:1036",
+    "phone:1040",
+    "phone:1052",
+    "phone:1059",
+    "phone:1061",
+    "phone:1064",
+    "phone:1084",
+    "phone:1089"
+   ],
+   "target_product": "phone:1059",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_174",
+   "seed": 20261208174,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "acer",
+    "Colour": "white",
+    "Price": 200
+   },
+   "correct_products": [
+    "phone:6",
+    "phone:28",
+    "phone:29",
+    "phone:34",
+    "phone:40"
+   ],
+   "target_product": "phone:29",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_175",
+   "seed": 20261208175,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "low",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "samsung",
+    "Colour": "silver"
+   },
+   "correct_products": [
+    "phone:1789",
+    "phone:1790",
+    "phone:2007"
+   ],
+   "target_product": "phone:2007",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_176",
+   "seed": 20261208176,
+   "kind": "laptop",
+   "persona": {
+    "price_sensitivity": "high",
+    "haggles": true
+   },
+   "device_type": "laptop",
+   "requirements": {
+    "Brand": "huawei",
+    "Price": 7400
+   },
+   "correct_products": [
+    "laptop:2",
+    "laptop:7",
+    "laptop:8",
+    "laptop:18",
+    "laptop:28",
+    "laptop:31",
+    "laptop:43",
+    "laptop:44",
+    "laptop:45",
+    "laptop:55",
+    "laptop:78",
+    "laptop:201"
+   ],
+   "target_product": "laptop:8",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_177",
+   "seed": 20261208177,
+   "kind": "laptop",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": true
+   },
+   "device_type": "laptop",
+   "requirements": {
+    "Brand": "asus",
+    "Price": 3200
+   },
+   "correct_products": [
+    "laptop:4",
+    "laptop:30",
+    "laptop:33",
+    "laptop:38",
+    "laptop:39",
+    "laptop:40",
+    "laptop:41",
+    "laptop:76",
+    "laptop:77",
+    "laptop:82",
+    "laptop:83",
+    "laptop:149",
+    "laptop:153",
+    "laptop:159"
+   ],
+   "target_product": "laptop:33",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_178",
+   "seed": 20261208178,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "lg",
+    "Price": 150,
+    "RAM": 1.0,
+    "Camera": 8
+   },
+   "correct_products": [
+    "phone:1143",
+    "phone:1157",
+    "phone:1164",
+    "phone:1178",
+    "phone:1180",
+    "phone:1186",
+    "phone:1187",
+    "phone:1192",
+    "phone:1198",
+    "phone:1199",
+    "phone:1211",
+    "phone:1216",
+    "phone:1247",
+    "phone:1286",
+    "phone:1291",
+    "phone:1292"
+   ],
+   "target_product": "phone:1199",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_179",
+   "seed": 20261208179,
+   "kind": "laptop",
+   "persona": {
+    "price_sensitivity": "low",
+    "haggles": false
+   },
+   "device_type": "laptop",
+   "requirements": {
+    "Brand": "lenovo",
+    "Price": 3200
+   },
+   "correct_products": [
+    "laptop:1",
+    "laptop:36",
+    "laptop:56",
+    "laptop:57",
+    "laptop:60",
+    "laptop:61",
+    "laptop:62",
+    "laptop:64",
+    "laptop:67",
+    "laptop:68",
+    "laptop:73",
+    "laptop:74",
+    "laptop:75",
+    "laptop:119",
+    "laptop:157",
+    "laptop:160",
+    "laptop:161",
+    "laptop:162",
+    "laptop:171",
+    "laptop:187",
+    "laptop:188",
+    "laptop:200"
+   ],
+   "target_product": "laptop:171",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_180",
+   "seed": 20261208180,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "high",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "panasonic",
+    "Colour": "gold",
+    "Camera": 16,
+    "RAM": 3.0
+   },
+   "correct_products": [
+    "phone:1696",
+    "phone:1704"
+   ],
+   "target_product": "phone:1704",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_181",
+   "seed": 20261208181,
+   "kind": "laptop",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": true
+   },
+   "device_type": "laptop",
+   "requirements": {
+    "Brand": "hp",
+    "Price": 2000
+   },
+   "correct_products": [
+    "laptop:0",
+    "laptop:10",
+    "laptop:79",
+    "laptop:80",
+    "laptop:106",
+    "laptop:129",
+    "laptop:154",
+    "laptop:165",
+    "laptop:166",
+    "laptop:170",
+    "laptop:178"
+   ],
+   "target_product": "laptop:170",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_182",
+   "seed": 20261208182,
+   "kind": "laptop",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": false
+   },
+   "device_type": "laptop",
+   "requirements": {
+    "Brand": "hp",
+    "Price": 3200
+   },
+   "correct_products": [
+    "laptop:0",
+    "laptop:9",
+    "laptop:10",
+    "laptop:48",
+    "laptop:49",
+    "laptop:58",
+    "laptop:65",
+    "laptop:66",
+    "laptop:79",
+    "laptop:80",
+    "laptop:95",
+    "laptop:106",
+    "laptop:129",
+    "laptop:150",
+    "laptop:151",
+    "laptop:154",
+    "laptop:163",
+    "laptop:165",
+    "laptop:166",
+    "laptop:167",
+    "laptop:170",
+    "laptop:173",
+    "laptop:178",
+    "laptop:181",
+    "laptop:195"
+   ],
+   "target_product": "laptop:173",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_183",
+   "seed": 20261208183,
+   "kind": "laptop",
+   "persona": {
+    "price_sensitivity": "low",
+    "haggles": false
+   },
+   "device_type": "laptop",
+   "requirements": {
+    "Brand": "dell",
+    "Price": 5000
+   },
+   "correct_products": [
+    "laptop:3",
+    "laptop:5",
+    "laptop:52",
+    "laptop:54",
+    "laptop:63",
+    "laptop:69",
+    "laptop:85",
+    "laptop:86",
+    "laptop:87",
+    "laptop:114",
+    "laptop:121",
+    "laptop:122",
+    "laptop:123",
+    "laptop:125",
+    "laptop:126",
+    "laptop:130",
+    "laptop:155",
+    "laptop:174",
+    "laptop:175",
+    "laptop:182",
+    "laptop:185",
+    "laptop:186",
+    "laptop:191",
+    "laptop:192",
+    "laptop:199",
+    "laptop:204"
+   ],
+   "target_product": "laptop:182",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_184",
+   "seed": 20261208184,
+   "kind": "unsupported",
+   "persona": {
+    "price_sensitivity": "high",
+    "haggles": true
+   },
+   "device_type": "headphones",
+   "requirements": {},
+   "correct_products": [],
+   "expected": "identify_unsatisfiable"
+  },
+  {
+   "id": "hl_185",
+   "seed": 20261208185,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "apple",
+    "Colour": "gray"
+   },
+   "correct_products": [
+    "phone:216",
+    "phone:217",
+    "phone:222",
+    "phone:223",
+    "phone:224",
+    "phone:225",
+    "phone:226",
+    "phone:227",
+    "phone:228",
+    "phone:229",
+    "phone:230",
+    "phone:231",
+    "phone:232",
+    "phone:233"
+   ],
+   "target_product": "phone:227",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_186",
+   "seed": 20261208186,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "xiaomi",
+    "Colour": "black",
+    "Camera": 13,
+    "RAM": 4.0
+   },
+   "correct_products": [
+    "phone:2355",
+    "phone:2356",
+    "phone:2365",
+    "phone:2376",
+    "phone:2381"
+   ],
+   "target_product": "phone:2376",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_187",
+   "seed": 20261208187,
+   "kind": "laptop",
+   "persona": {
+    "price_sensitivity": "low",
+    "haggles": false
+   },
+   "device_type": "laptop",
+   "requirements": {
+    "Brand": "hp",
+    "Price": 3600
+   },
+   "correct_products": [
+    "laptop:0",
+    "laptop:9",
+    "laptop:10",
+    "laptop:48",
+    "laptop:49",
+    "laptop:58",
+    "laptop:65",
+    "laptop:66",
+    "laptop:79",
+    "laptop:80",
+    "laptop:95",
+    "laptop:106",
+    "laptop:129",
+    "laptop:145",
+    "laptop:150",
+    "laptop:151",
+    "laptop:154",
+    "laptop:163",
+    "laptop:165",
+    "laptop:166",
+    "laptop:167",
+    "laptop:170",
+    "laptop:173",
+    "laptop:178",
+    "laptop:181",
+    "laptop:190",
+    "laptop:195",
+    "laptop:196"
+   ],
+   "target_product": "laptop:150",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_188",
+   "seed": 20261208188,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "high",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "samsung",
+    "Price": 300,
+    "RAM": 4.0
+   },
+   "correct_products": [
+    "phone:1763"
+   ],
+   "target_product": "phone:1763",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_189",
+   "seed": 20261208189,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "huawei",
+    "Price": 250,
+    "Camera": 13,
+    "RAM": 2.0
+   },
+   "correct_products": [
+    "phone:805",
+    "phone:806",
+    "phone:814",
+    "phone:819",
+    "phone:822",
+    "phone:826",
+    "phone:831",
+    "phone:833",
+    "phone:836",
+    "phone:839",
+    "phone:841",
+    "phone:845",
+    "phone:854",
+    "phone:855",
+    "phone:856",
+    "phone:867",
+    "phone:878",
+    "phone:883",
+    "phone:897",
+    "phone:902"
+   ],
+   "target_product": "phone:826",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_190",
+   "seed": 20261208190,
+   "kind": "laptop",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": false
+   },
+   "device_type": "laptop",
+   "requirements": {
+    "Brand": "asus",
+    "Price": 6000
+   },
+   "correct_products": [
+    "laptop:4",
+    "laptop:29",
+    "laptop:30",
+    "laptop:33",
+    "laptop:37",
+    "laptop:38",
+    "laptop:39",
+    "laptop:40",
+    "laptop:41",
+    "laptop:51",
+    "laptop:76",
+    "laptop:77",
+    "laptop:82",
+    "laptop:83",
+    "laptop:143",
+    "laptop:148",
+    "laptop:149",
+    "laptop:153",
+    "laptop:159",
+    "laptop:189"
+   ],
+   "target_product": "laptop:29",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_191",
+   "seed": 20261208191,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "low",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "lg",
+    "Colour": "silver"
+   },
+   "correct_products": [
+    "phone:1146",
+    "phone:1160",
+    "phone:1161",
+    "phone:1162",
+    "phone:1169",
+    "phone:1184",
+    "phone:1190",
+    "phone:1233",
+    "phone:1272"
+   ],
+   "target_product": "phone:1190",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_192",
+   "seed": 20261208192,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "high",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "motorola",
+    "RAM": 2.0,
+    "Price": 300,
+    "Colour": "black"
+   },
+   "correct_products": [
+    "phone:1389",
+    "phone:1396",
+    "phone:1401",
+    "phone:1402",
+    "phone:1403",
+    "phone:1404",
+    "phone:1408",
+    "phone:1409",
+    "phone:1410",
+    "phone:1417",
+    "phone:1418",
+    "phone:1429",
+    "phone:1430",
+    "phone:1431",
+    "phone:1432"
+   ],
+   "target_product": "phone:1410",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_193",
+   "seed": 20261208193,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "meizu",
+    "RAM": 2.0,
+    "Camera": 13,
+    "Colour": "black"
+   },
+   "correct_products": [
+    "phone:1317",
+    "phone:1322",
+    "phone:1323"
+   ],
+   "target_product": "phone:1322",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_194",
+   "seed": 20261208194,
+   "kind": "unsupported",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": false
+   },
+   "device_type": "tablet",
+   "requirements": {},
+   "correct_products": [],
+   "expected": "identify_unsatisfiable"
+  },
+  {
+   "id": "hl_195",
+   "seed": 20261208195,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "low",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "apple",
+    "Price": 250
+   },
+   "correct_products": [
+    "phone:239",
+    "phone:241",
+    "phone:242",
+    "phone:243",
+    "phone:244",
+    "phone:245"
+   ],
+   "target_product": "phone:239",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_196",
+   "seed": 20261208196,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "high",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "huawei",
+    "RAM": 2.0,
+    "Colour": "silver",
+    "Camera": 8
+   },
+   "correct_products": [
+    "phone:797",
+    "phone:833",
+    "phone:840",
+    "phone:851",
+    "phone:860"
+   ],
+   "target_product": "phone:851",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_197",
+   "seed": 20261208197,
+   "kind": "unsatisfiable",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": true
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "panasonic",
+    "Price": 30
+   },
+   "correct_products": [],
+   "expected": "identify_unsatisfiable"
+  },
+  {
+   "id": "hl_198",
+   "seed": 20261208198,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "medium",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "samsung",
+    "Colour": "black",
+    "Price": 450,
+    "Camera": 16
+   },
+   "correct_products": [
+    "phone:1773",
+    "phone:1823",
+    "phone:1859",
+    "phone:1865",
+    "phone:1872",
+    "phone:1894",
+    "phone:1908",
+    "phone:1909",
+    "phone:1911",
+    "phone:1930",
+    "phone:1996"
+   ],
+   "target_product": "phone:1908",
+   "expected": "recommend_correct"
+  },
+  {
+   "id": "hl_199",
+   "seed": 20261208199,
+   "kind": "phone",
+   "persona": {
+    "price_sensitivity": "low",
+    "haggles": false
+   },
+   "device_type": "phone",
+   "requirements": {
+    "Brand": "apple",
+    "Camera": 2
+   },
+   "correct_products": [
+    "phone:216",
+    "phone:217",
+    "phone:218",
+    "phone:220",
+    "phone:221",
+    "phone:222",
+    "phone:223",
+    "phone:224",
+    "phone:225",
+    "phone:226",
+    "phone:227",
+    "phone:228",
+    "phone:229",
+    "phone:230",
+    "phone:231",
+    "phone:232",
+    "phone:233",
+    "phone:234",
+    "phone:235",
+    "phone:236",
+    "phone:237",
+    "phone:238",
+    "phone:239",
+    "phone:242",
+    "phone:243",
+    "phone:244",
+    "phone:245"
+   ],
+   "target_product": "phone:245",
+   "expected": "recommend_correct"
+  }
+ ]
+}

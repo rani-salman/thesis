@@ -1,0 +1,11 @@
+{
+ "seller_actions": [
+  "SHOW_PRODUCTS",
+  "TERMINATE"
+ ],
+ "buyer_changes_criteria": [
+  false,
+  true,
+  false
+ ]
+}

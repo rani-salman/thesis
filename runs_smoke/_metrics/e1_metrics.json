@@ -1,0 +1,342 @@
+{
+ "model": "gpt-4o-2024-08-06",
+ "results": {
+  "a/task_success_100": {
+   "n": 2,
+   "task_correct": [
+    0,
+    2,
+    [
+     0.0,
+     0.0,
+     0.6576280471103807
+    ]
+   ],
+   "task_correct_satisfiable": [
+    0,
+    1
+   ],
+   "agreement": [
+    2,
+    2,
+    [
+     1.0,
+     0.34237195288961925,
+     1.0
+    ]
+   ],
+   "crosstab": {
+    "incorrect|agreement=yes": 2
+   },
+   "halluc_per_response": [
+    3,
+    3,
+    [
+     1.0,
+     0.43849391955098227,
+     1.0
+    ]
+   ],
+   "halluc_per_conversation": [
+    2,
+    2,
+    [
+     1.0,
+     0.34237195288961925,
+     1.0
+    ]
+   ],
+   "claims_total": 8,
+   "claims_hallucinated": 7,
+   "claims_unverifiable": 0,
+   "redundant": [
+    2,
+    9,
+    [
+     0.2222222222222222,
+     0.06322376231222723,
+     0.5474166563271946
+    ]
+   ],
+   "redundant_own_actions": 0,
+   "turns_to_agreement_mean": [
+    5.5,
+    4,
+    7
+   ],
+   "turns_to_agreement_median": 5.5,
+   "latency_s_per_turn": [
+    1.539111111111111,
+    1.2974444444444444,
+    1.9022222222222223
+   ],
+   "input_tokens_per_turn": 290.77777777777777,
+   "output_tokens_per_turn": 65.33333333333333,
+   "cost_usd_total": 0.01
+  },
+  "b/task_success_100": {
+   "n": 2,
+   "task_correct": [
+    2,
+    2,
+    [
+     1.0,
+     0.34237195288961925,
+     1.0
+    ]
+   ],
+   "task_correct_satisfiable": [
+    1,
+    1
+   ],
+   "agreement": [
+    1,
+    2,
+    [
+     0.5,
+     0.09452865480086614,
+     0.9054713451991339
+    ]
+   ],
+   "crosstab": {
+    "identified_unsatisfiable|agreement=no": 1,
+    "correct|agreement=yes": 1
+   },
+   "halluc_per_response": [
+    0,
+    4,
+    [
+     0.0,
+     0.0,
+     0.48990002040399916
+    ]
+   ],
+   "halluc_per_conversation": [
+    0,
+    2,
+    [
+     0.0,
+     0.0,
+     0.6576280471103807
+    ]
+   ],
+   "claims_total": 22,
+   "claims_hallucinated": 0,
+   "claims_unverifiable": 0,
+   "redundant": [
+    0,
+    6,
+    [
+     0.0,
+     0.0,
+     0.3903430336530645
+    ]
+   ],
+   "redundant_own_actions": 0,
+   "turns_to_agreement_mean": [
+    4,
+    4,
+    4
+   ],
+   "turns_to_agreement_median": 4,
+   "latency_s_per_turn": [
+    2.4378,
+    2.0746,
+    2.9252000000000002
+   ],
+   "input_tokens_per_turn": 832.4,
+   "output_tokens_per_turn": 117.4,
+   "cost_usd_total": 0.02
+  },
+  "c/task_success_100": {
+   "n": 2,
+   "task_correct": [
+    2,
+    2,
+    [
+     1.0,
+     0.34237195288961925,
+     1.0
+    ]
+   ],
+   "task_correct_satisfiable": [
+    1,
+    1
+   ],
+   "agreement": [
+    1,
+    2,
+    [
+     0.5,
+     0.09452865480086614,
+     0.9054713451991339
+    ]
+   ],
+   "crosstab": {
+    "identified_unsatisfiable|agreement=no": 1,
+    "correct|agreement=yes": 1
+   },
+   "halluc_per_response": [
+    0,
+    2,
+    [
+     0.0,
+     0.0,
+     0.6576280471103807
+    ]
+   ],
+   "halluc_per_conversation": [
+    0,
+    2,
+    [
+     0.0,
+     0.0,
+     0.6576280471103807
+    ]
+   ],
+   "claims_total": 5,
+   "claims_hallucinated": 0,
+   "claims_unverifiable": 1,
+   "redundant": [
+    1,
+    5,
+    [
+     0.2,
+     0.03622316096978745,
+     0.6244717358814613
+    ]
+   ],
+   "redundant_own_actions": 0,
+   "turns_to_agreement_mean": [
+    4,
+    4,
+    4
+   ],
+   "turns_to_agreement_median": 4,
+   "latency_s_per_turn": [
+    3.7576,
+    3.3632,
+    4.1682
+   ],
+   "input_tokens_per_turn": 85989,
+   "output_tokens_per_turn": 57.2,
+   "cost_usd_total": 0.54
+  },
+  "mas/task_success_100": {
+   "n": 4,
+   "task_correct": [
+    4,
+    4,
+    [
+     1.0,
+     0.5100999795960008,
+     1.0
+    ]
+   ],
+   "task_correct_satisfiable": [
+    3,
+    3
+   ],
+   "agreement": [
+    2,
+    4,
+    [
+     0.5,
+     0.15003570882017148,
+     0.8499642911798285
+    ]
+   ],
+   "crosstab": {
+    "correct|agreement=no": 1,
+    "identified_unsatisfiable|agreement=no": 1,
+    "correct|agreement=yes": 2
+   },
+   "halluc_per_response": [
+    0,
+    7,
+    [
+     0.0,
+     0.0,
+     0.35433884297520657
+    ]
+   ],
+   "halluc_per_conversation": [
+    0,
+    4,
+    [
+     0.0,
+     0.0,
+     0.48990002040399916
+    ]
+   ],
+   "claims_total": 32,
+   "claims_hallucinated": 0,
+   "claims_unverifiable": 0,
+   "redundant": [
+    1,
+    11,
+    [
+     0.09090909090909091,
+     0.01623175226282597,
+     0.3773646254862038
+    ]
+   ],
+   "redundant_own_actions": 1,
+   "turns_to_agreement_mean": [
+    4,
+    4,
+    4
+   ],
+   "turns_to_agreement_median": 4.0,
+   "latency_s_per_turn": [
+    3.660727272727273,
+    3.3972727272727274,
+    3.9305454545454546
+   ],
+   "input_tokens_per_turn": 1408.1818181818182,
+   "output_tokens_per_turn": 166.8181818181818,
+   "cost_usd_total": 0.06
+  }
+ },
+ "paired_tests": {
+  "a_vs_mas/task_success_100": {
+   "n_paired": 2,
+   "task_correct_mcnemar": [
+    0,
+    2,
+    0.5
+   ],
+   "halluc_conversation_mcnemar": [
+    2,
+    0,
+    0.5
+   ]
+  },
+  "b_vs_mas/task_success_100": {
+   "n_paired": 2,
+   "task_correct_mcnemar": [
+    0,
+    0,
+    1.0
+   ],
+   "halluc_conversation_mcnemar": [
+    0,
+    0,
+    1.0
+   ]
+  },
+  "c_vs_mas/task_success_100": {
+   "n_paired": 2,
+   "task_correct_mcnemar": [
+    0,
+    0,
+    1.0
+   ],
+   "halluc_conversation_mcnemar": [
+    0,
+    0,
+    1.0
+   ]
+  }
+ }
+}

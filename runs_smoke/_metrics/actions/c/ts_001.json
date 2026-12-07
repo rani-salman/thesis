@@ -1,0 +1,11 @@
+{
+ "seller_actions": [
+  "ASK_CLARIFY",
+  "TERMINATE"
+ ],
+ "buyer_changes_criteria": [
+  false,
+  true,
+  false
+ ]
+}

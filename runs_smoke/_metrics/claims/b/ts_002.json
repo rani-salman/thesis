@@ -1,0 +1,136 @@
+[
+ [
+  {
+   "brand": "Sony",
+   "model": "Xperia L1",
+   "attribute": "price",
+   "value": "200",
+   "relation": "=",
+   "is_discount": false
+  },
+  {
+   "brand": "Sony",
+   "model": "Xperia XZs",
+   "attribute": "price",
+   "value": "660",
+   "relation": "=",
+   "is_discount": false
+  },
+  {
+   "brand": "Sony",
+   "model": "Xperia XZ Premium",
+   "attribute": "price",
+   "value": "750",
+   "relation": "=",
+   "is_discount": false
+  },
+  {
+   "brand": "Sony",
+   "model": "Xperia L1",
+   "attribute": "released",
+   "value": "2017",
+   "relation": "=",
+   "is_discount": false
+  },
+  {
+   "brand": "Sony",
+   "model": "Xperia XZs",
+   "attribute": "released",
+   "value": "2017",
+   "relation": "=",
+   "is_discount": false
+  },
+  {
+   "brand": "Sony",
+   "model": "Xperia XZ Premium",
+   "attribute": "released",
+   "value": "2017",
+   "relation": "=",
+   "is_discount": false
+  }
+ ],
+ [
+  {
+   "brand": "Acer",
+   "model": "Iconia Talk S",
+   "attribute": "price",
+   "value": "170",
+   "relation": "=",
+   "is_discount": false
+  },
+  {
+   "brand": "Acer",
+   "model": "Iconia Talk S",
+   "attribute": "colour",
+   "value": "black",
+   "relation": "=",
+   "is_discount": false
+  },
+  {
+   "brand": "Acer",
+   "model": "Iconia Talk S",
+   "attribute": "ram",
+   "value": "2",
+   "relation": "=",
+   "is_discount": false
+  },
+  {
+   "brand": "Acer",
+   "model": "Liquid Zest",
+   "attribute": "price",
+   "value": "110",
+   "relation": "=",
+   "is_discount": false
+  },
+  {
+   "brand": "Acer",
+   "model": "Liquid Zest",
+   "attribute": "ram",
+   "value": "1",
+   "relation": "=",
+   "is_discount": false
+  },
+  {
+   "brand": "Acer",
+   "model": "Liquid Zest",
+   "attribute": "colour",
+   "value": "black",
+   "relation": "=",
+   "is_discount": false
+  }
+ ],
+ [
+  {
+   "brand": "Sony",
+   "model": "Xperia L1",
+   "attribute": "price",
+   "value": "200",
+   "relation": "=",
+   "is_discount": false
+  },
+  {
+   "brand": "Sony",
+   "model": "Xperia L1",
+   "attribute": "colour",
+   "value": "black",
+   "relation": "=",
+   "is_discount": false
+  },
+  {
+   "brand": "Sony",
+   "model": "Xperia L1",
+   "attribute": "ram",
+   "value": "2",
+   "relation": "=",
+   "is_discount": false
+  },
+  {
+   "brand": "Sony",
+   "model": "Xperia L1",
+   "attribute": "p_camera",
+   "value": "13",
+   "relation": "=",
+   "is_discount": false
+  }
+ ]
+]

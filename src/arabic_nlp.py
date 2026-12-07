@@ -349,13 +349,11 @@ class ArabicNLPManager:
                 
             if key == "Brand":
                 # Translate Arabic brand names to English
-                english_brand = FILTER_CONFIG["brand_mapping"].get(value, value)
-                translated[key] = english_brand
-                
+                translated[key] = self._lookup(value, FILTER_CONFIG["brand_mapping"])
+
             elif key == "Colour":
                 # Translate Arabic color names to English
-                english_color = FILTER_CONFIG["color_mapping"].get(value, value)
-                translated[key] = english_color
+                translated[key] = self._lookup(value, FILTER_CONFIG["color_mapping"])
                 
             elif key == "Price":
                 # Parse Arabic price expressions
@@ -370,6 +368,35 @@ class ArabicNLPManager:
                 translated[key] = value
         
         return translated
+
+    # Feminine and accusative forms of colour adjectives, as the intent agent keeps them
+    # ("سوداء", "رمادياً", "ذهبية"), mapped to the forms in the colour table
+    _COLOUR_FORMS = {"سوداء": "أسود", "بيضاء": "أبيض", "زرقاء": "أزرق", "حمراء": "أحمر",
+                     "خضراء": "أخضر", "صفراء": "أصفر"}
+
+    @classmethod
+    def _lookup(cls, value: str, table: Dict[str, str]) -> str:
+        """Map an Arabic brand or colour to the catalogue's English name.
+
+        Before, only an exact key matched, so values kept as written ("الأسود", "باللون الأسود",
+        "سوداء", "رمادياً") reached the matcher in Arabic and never matched the catalogue.
+        """
+        v = str(value).strip()
+        if v in table:
+            return table[v]
+        if v.lower() in {e.lower() for e in table.values()}:
+            return v.lower()
+        words = re.sub(r"[^\w\s]", " ", v).split()
+        for w in words:
+            for cand in (w, w[2:] if w.startswith("ال") else w, w[1:] if w.startswith("ب") else w):
+                cand = cls._COLOUR_FORMS.get(cand, cand)
+                for form in (cand, re.sub(r"(اً|ا|ة|ه)$", "", cand)):
+                    if form in table:
+                        return table[form]
+        for k, e in table.items():  # multi-word names ("زد تي إي") or names inside a phrase
+            if k in v:
+                return e
+        return v
 
     def _rule_based_intent_extraction(self, message: str) -> Dict[str, Any]:
         intent = {

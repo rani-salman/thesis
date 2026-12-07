@@ -21,7 +21,8 @@ PRODUCTS_JSON_PATH = DATA_DIR / "phone_db_processed.json"
 # Model configuration
 MODEL_CONFIG = {
     "arabic_model": "aubmindlab/bert-base-arabert",  # Fallback Arabic model
-    "openai_model": "gpt-4o",  # Using GPT-4o for superior reasoning and Arabic understanding
+    # Pinned snapshot (the "gpt-4o" alias moves); every LLM call in the pipeline uses it
+    "openai_model": os.getenv("OPENAI_MODEL", "gpt-4o-2024-08-06"),
     "max_tokens": 512,
     "temperature": 0.7,
 }
@@ -154,7 +155,12 @@ FILTER_CONFIG = {
         "كوداك": "kodak",
         "فوجي فيلم": "fujifilm",
         "بنتاكس": "pentax",
-        "كاسيو": "casio"
+        "كاسيو": "casio",
+        # common spelling variants
+        "ابل": "apple",
+        "سامسونغ": "samsung",
+        "هواوى": "huawei",
+        "شاومى": "xiaomi"
     }
 }
 
