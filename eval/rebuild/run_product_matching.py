@@ -15,8 +15,8 @@ from src.data_manager import ProductDataManager
 TOP_N, MIN_RATIO = 10, 0.5
 
 
-def main():
-    sets = json.load(open(OUT_DIR / "product_matching_200.json", encoding="utf-8"))
+def main(set_name="product_matching_200.json", out_name="product_matching_run.json"):
+    sets = json.load(open(OUT_DIR / set_name, encoding="utf-8"))
     dm = ProductDataManager(device_type="phone")
     rows = []
     for q in sets["queries"]:
@@ -34,13 +34,15 @@ def main():
                       "mean": round(sum(r["mean"] for r in rs) / len(rs), 3),
                       "no_candidates": sum(r["returned"] == 0 for r in rs)}
     commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
-    out = ROOT / "eval" / "rebuild" / "results" / "product_matching_run.json"
+    out = ROOT / "eval" / "rebuild" / "results" / out_name
     out.parent.mkdir(parents=True, exist_ok=True)
-    json.dump({"run_at": datetime.now(timezone.utc).isoformat(), "code_commit": commit, "top_n": TOP_N,
+    json.dump({"set": set_name, "run_at": datetime.now(timezone.utc).isoformat(), "code_commit": commit, "top_n": TOP_N,
                "min_match_ratio": MIN_RATIO, "summary": summary, "rows": rows},
               open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     print(json.dumps(summary, indent=2))
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    # usage: python -m eval.rebuild.run_product_matching [set_file out_file]
+    main(*sys.argv[1:3]) if len(sys.argv) >= 3 else main()

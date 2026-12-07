@@ -396,22 +396,23 @@ class ProductDataManager:
                     except (ValueError, TypeError):
                         pass
                 elif key == 'RAM':
-                    try:
-                        min_ram = float(value)
-                        if prod_ram is not None and prod_ram >= min_ram:
-                            matched_fields.append(key)
-                    except (ValueError, TypeError):
-                        pass
+                    # Accept 4, "4", "4GB", "4 جيجا" (intent output is text)
+                    min_ram = self._parse_number(value)
+                    if min_ram is not None and prod_ram is not None and prod_ram >= min_ram:
+                        matched_fields.append(key)
                 elif key == 'Camera':
                     # Interpret qualitative descriptor
+                    # Qualitative descriptor (e.g. "ممتازة") or a megapixel value (e.g. 12, "12 ميجابكسل", "12MP")
+                    threshold = None
                     if isinstance(value, str):
-                        threshold = None
                         for desc, mp in camera_quality_thresholds.items():
                             if desc in value:
                                 threshold = mp
                                 break
-                        if threshold is not None and prod_camera is not None and prod_camera >= threshold:
-                            matched_fields.append(key)
+                    if threshold is None:
+                        threshold = self._parse_number(value)
+                    if threshold is not None and prod_camera is not None and prod_camera >= threshold:
+                        matched_fields.append(key)
                 elif key == 'OS':
                     if isinstance(value, str) and isinstance(row.get('os'), str) and value.lower() in row.get('os', '').lower():
                         matched_fields.append(key)
@@ -426,20 +427,28 @@ class ProductDataManager:
                 product_dict = row.to_dict()
                 product_dict['_match_score'] = round(match_score, 3)
                 product_dict['_matched_fields'] = matched_fields
+                # Label relaxations so downstream agents can say what was not met
+                product_dict['_relaxed_fields'] = [k for k in effective_filters if k not in matched_fields]
+                product_dict['_match_type'] = 'exact' if not product_dict['_relaxed_fields'] else 'relaxed'
                 ranked.append(product_dict)
 
         if not ranked:
             logger.info(f"Ranked matching found 0 products above ratio {min_match_ratio}")
             return []
 
-        # Sort: highest score desc, then price asc (if comparable), then RAM desc
+        # Sort: highest score desc; then, when the buyer gave a budget, the price
+        # closest to that budget (the best phone they can afford, not the cheapest);
+        # without a budget, price asc; then RAM desc.
+        budget = self._parse_number(effective_filters.get('Price'))
+
         def sort_key(p: Dict[str, Any]):
             price_val = p.get('price') if isinstance(p.get('price'), (int, float)) else float('inf')
             try:
                 ram_val = float(p.get('ram'))
             except (TypeError, ValueError):
                 ram_val = -1
-            return (-p.get('_match_score', 0.0), price_val, -ram_val)
+            price_rank = abs(budget - price_val) if budget is not None and price_val != float('inf') else price_val
+            return (-p.get('_match_score', 0.0), price_rank, -ram_val)
 
         ranked.sort(key=sort_key)
         top_ranked = ranked[:top_n]
@@ -448,6 +457,18 @@ class ProductDataManager:
         )
         return top_ranked
     
+    @staticmethod
+    def _parse_number(value: Any) -> Optional[float]:
+        """First number in value (handles Arabic-Indic digits); None if absent."""
+        import re
+        if value is None or isinstance(value, bool):
+            return None
+        if isinstance(value, (int, float)):
+            return float(value)
+        text = str(value).translate(str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789"))
+        m = re.search(r"\d+(?:\.\d+)?", text)
+        return float(m.group()) if m else None
+
     def _extract_ram_value(self, ram_text: str) -> Optional[int]:
         """
         Extract numeric RAM value from Arabic or English text
