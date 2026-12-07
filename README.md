@@ -1,195 +1,44 @@
-# Arabic E-commerce Chatbot
+# Multi-agent seller for Arabic e-commerce negotiation
 
-An intelligent Arabic chatbot system for e-commerce mobile phone sales using AraGPT and advanced NLP techniques.
+A seller chatbot built from six agents that run in a fixed order on every buyer message:
 
-## 🌟 Features
+| # | Agent | Input → output | Implementation |
+|---|---|---|---|
+| 1 | Image Understanding Agent | buyer photo → `{Brand, Colour}` | Florence-2 + LoRA adapter (`finetune_florence2.py`), `src/image_understanding_agent.py` |
+| 2 | User Intent Generator | buyer text → slots `{Brand, Colour, Price, RAM, Camera, device_type}` | LLM (`prompts/<lang>/intent_extraction.txt`), keyword backup, `src/arabic_nlp.py` |
+| 3 | Persona Tracker Agent | intent + keyword slots + photo attributes → merged requirements, persona, negotiation state | `PersonaTracker` in `src/enhanced_chatbot_pipeline.py` |
+| 4 | Product Matching Agent | requirements → ranked candidates labelled exact / partial / relaxed | rules, `ProductDataManager.match_products` in `src/data_manager.py` |
+| 5 | Dialogue Planning Agent | state → one of six actions | LLM proposal checked against the formal action space (`src/action_space.py`) |
+| 6 | Response Generation Agent | action + top-3 candidates + state → reply | LLM, one prompt per action (`prompts/<lang>/response_*.txt`) |
 
-- **Arabic Language Support**: Native Arabic conversation interface with RTL text support
-- **Intent Recognition**: Extracts customer purchase intent from Arabic messages
-- **Slot Filling**: Identifies product requirements (brand, color, price, RAM, etc.)
-- **Product Matching**: JSON-based product database with intelligent filtering
-- **Dialogue Management**: Context-aware conversation flow with multi-turn support
-- **AraGPT Integration**: Uses Arabic language models for natural conversations
-- **Fallback Mechanisms**: Rule-based processing when LLMs are unavailable
+Every turn returns a `trace` with the state each agent produced (buyer utterance, intent, photo
+attributes, merged requirements, candidates with match labels, planner proposal and final action, offer,
+reply).
 
-## 🏗️ Architecture
-
+## Setup
 ```
-├── src/
-│   ├── chatbot_pipeline.py    # Main orchestrator
-│   ├── arabic_nlp.py          # Arabic NLP processing
-│   └── data_manager.py        # Product data management
-├── data/
-│   └── products.json          # Product database
-├── config/
-│   └── settings.py            # Configuration settings
-├── tests/
-│   └── test_chatbot.py        # Test cases
-└── main.py                    # Application entry point
+pip install -r requirements.txt
+cp .env.example .env        # set OPENAI_API_KEY
+python -m pytest tests      # offline tests, no key needed
+python main.py cli          # chat in the terminal;  python main.py api  for the HTTP API
 ```
+Model: `gpt-4o-2024-08-06` for every LLM call (`config/settings.py`, `MODEL_CONFIG`). The vision adapter
+is not in the repository; point `FLORENCE_ADAPTER` at it. Without it the image agent returns nothing.
 
-## 📋 Requirements
+## Languages
+Every prompt and user-facing string is in `prompts/ar/` (the system) and `prompts/en/` (literal English
+translations, for experiment E5b). `PIPELINE_LANG=en` switches the whole pipeline. The action names
+inside the planner prompt stay in Arabic in both versions: they are identifiers the code parses.
 
-- Python 3.8+
-- OpenAI API key (optional, has fallbacks)
-- Required packages (see requirements.txt)
+## Data
+`data/{phone,laptop,camera}_db_processed.json`: the product catalogue. Known catalogue quirks are listed in
+`CHANGES.md`.
 
-## 🚀 Quick Start
+## Evaluation
+- `eval/rebuild/`: component-level test sets (intent, product matching, persona merging, planner), their
+  generators and runners (`SPEC.md`).
+- `eval/e1/`: system-level experiment E1 (MAS vs single-prompt baselines A/B/C), buyer simulator, metric
+  script; `RUNBOOK.md` says how to run it from the `e1-frozen` tag.
+- `eval/e5/`: E5a (intent extraction, English vs Arabic).
 
-### 1. Setup Environment
-
-```bash
-# Install dependencies
-python setup_env.py
-
-# Set OpenAI API key (optional)
-export OPENAI_API_KEY=your_key_here
-```
-
-### 2. Run the Chatbot
-
-**CLI Interface:**
-```bash
-python main.py cli
-```
-
-**API Server:**
-```bash
-python main.py api
-# Access: http://localhost:8000/docs
-```
-
-**Quick Test:**
-```bash
-python main.py test
-```
-
-### 3. Run Tests
-
-```bash
-python tests/test_chatbot.py
-```
-
-## 💬 Usage Examples
-
-**Arabic Conversations:**
-```
-👤 أريد هاتف سامسونج أزرق بسعر أقل من 500 دولار
-🤖 بناءً على طلبك، إليك المنتجات المناسبة:
-   📱 Samsung Galaxy S23 - 499$ - أزرق - 8GB RAM
-
-👤 ما هي الألوان المتاحة؟
-🤖 الألوان المتاحة: أسود، أبيض، أزرق، ذهبي
-
-👤 أريد الأسود
-🤖 ممتاز! Samsung Galaxy S23 باللون الأسود متوفر بسعر 499$
-```
-
-## 🔧 Configuration
-
-### Product Database
-Edit `data/products.json` to add/modify products:
-```json
-{
-  "Brand": "Samsung",
-  "Model": "Galaxy S23",
-  "Battery": 4000.0,
-  "RAM": 8,
-  "P_Camera": 50,
-  "Colour": "Blue",
-  "Price": 499,
-  "Rating": 4.5
-}
-```
-
-### Arabic Prompts
-Modify prompts in `config/settings.py`:
-```python
-ARABIC_PROMPTS = {
-    "intent_extraction": "استخرج متطلبات الشراء...",
-    "response_generation": "كوكيل مبيعات..."
-}
-```
-
-## 🎯 Pipeline Steps
-
-1. **Intent Extraction**: Parse Arabic message for purchase requirements
-2. **Slot Filling**: Extract missing product attributes
-3. **Product Matching**: Filter JSON database using slot values
-4. **Query Generation**: Create clarifying questions when needed
-5. **Dialogue Planning**: Decide next action (offer/ask/persuade)
-6. **Response Generation**: Generate natural Arabic responses
-
-## 🔌 API Endpoints
-
-- `POST /chat`: Process chat message
-- `GET /stats`: Get product database statistics  
-- `POST /reset/{user_id}`: Reset conversation
-- `GET /`: API information
-
-### API Example
-```python
-import requests
-
-response = requests.post("http://localhost:8000/chat", json={
-    "message": "أريد هاتف آيفون",
-    "user_id": "user123"
-})
-
-print(response.json()["response"])
-```
-
-## 🧪 Testing
-
-The test suite includes:
-- Data manager functionality
-- Arabic NLP processing
-- Complete pipeline flow
-- Multi-turn conversations
-
-## 🌍 Localization
-
-- **Primary Language**: Arabic (العربية)
-- **RTL Support**: Right-to-left text processing
-- **Fallback**: English for system messages
-- **Color Mapping**: Arabic color names to English
-
-## 📊 Product Features
-
-Supported product attributes:
-- Brand, Model, Price
-- RAM, Storage, Camera
-- Battery, Display Size
-- Color, Weight, OS
-- Release Year, Rating
-
-## ⚡ Performance
-
-- **Memory Efficient**: JSON-based in-memory filtering
-- **Fast Response**: < 2 seconds per query
-- **Scalable**: Supports multiple concurrent users
-- **Robust**: Fallback mechanisms for reliability
-
-## 🔮 Future Enhancements
-
-- **Image Processing**: CNN/CLIP for product image analysis
-- **Voice Support**: Arabic speech recognition
-- **Recommendation Engine**: ML-based product suggestions
-- **Analytics Dashboard**: Conversation insights
-- **Multi-language**: Support for other Arabic dialects
-
-## 📝 License
-
-This project is provided as an educational example for Arabic NLP and e-commerce chatbot development.
-
-## 🤝 Contributing
-
-Contributions welcome! Areas for improvement:
-- Enhanced Arabic language models
-- Better product matching algorithms
-- UI/UX improvements
-- Additional test cases
-
----
-
-**Made with ❤️ for Arabic e-commerce**
+`CHANGES.md` lists what changed since the component tests and which tests must be re-run.

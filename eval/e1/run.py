@@ -1,7 +1,8 @@
 """Run one system over one scenario set: runs/{system}/{scenario_id}.json
 
 python -m eval.e1.run SYSTEM SET [--ids ts_000,ts_001] [--limit N] [--allow-untagged] [--out-dir runs]
-SYSTEM: a | b | c | mas    SET: task_success_100 | hallucination_200
+SYSTEM: a | b | c | mas    SET: task_success_100 | hallucination_extra_100
+(the hallucination set is task_success_100 + hallucination_extra_100)
 
 Refuses to run unless HEAD is the e1-frozen tag with no uncommitted changes (the plan: every system
 from one tag). --allow-untagged is for smoke tests only; those outputs are marked and go elsewhere.
@@ -50,7 +51,7 @@ def run_scenario(system, scenario, state):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("system", choices=["a", "b", "c", "mas"])
-    ap.add_argument("set", choices=["task_success_100", "hallucination_200"])
+    ap.add_argument("set", choices=["task_success_100", "hallucination_extra_100"])
     ap.add_argument("--ids")
     ap.add_argument("--limit", type=int)
     ap.add_argument("--allow-untagged", action="store_true")

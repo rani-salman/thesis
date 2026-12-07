@@ -5,7 +5,7 @@ python -m eval.e5.run_e5a
 Arabic: the frozen utterances (eval/rebuild/sets/intent_500.json) with the system's Arabic prompt.
 English: one utterance per same object (claude_gen/intent_utt_en_*.tsv, written by the same generator as
 the Arabic ones: Claude, in-session, from the objects only) with a literal English translation of the
-prompt (prompts/intent_extraction_en.txt). Both run now, from the same commit, model and temperature.
+prompt (prompts/en/intent_extraction.txt, the pipeline's English prompt set). Both run now, from the same commit, model and temperature.
 Scored with the same scorer (eval/rebuild/scoring.py); exact McNemar per slot.
 """
 import glob
@@ -68,8 +68,9 @@ def main():
         fallbacks[lang["cur"]] += 1
         return _rb(m)
     nlp._rule_based_intent_extraction = counted
-    en_prompt = (E5 / "prompts" / "intent_extraction_en.txt").read_text(encoding="utf-8")
-    en_system = (E5 / "prompts" / "intent_system_en.txt").read_text(encoding="utf-8").strip()
+    from src import prompts
+    en_prompt = prompts.prompt("intent_extraction", lang="en")
+    en_system = prompts.prompt("intent_system", lang="en").strip()
     en_utt = english_utterances()
     rows = []
     for o in objects():

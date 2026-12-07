@@ -1,25 +1,30 @@
 """
-Image Understanding Agent using Florence-2
-Detects URLs in messages, downloads images, and extracts product attributes
+Image Understanding Agent: brand and colour of the product in the buyer's photo.
+
+The model is Florence-2 fine-tuned with LoRA (finetune_florence2.py): the base model plus the adapter
+in FLORENCE_CONFIG["adapter_path"], prompted with the custom task token used in training
+("<PRODUCT_ATTR>") and answering "brand: <brand>, color: <colour>". The output is passed to the
+Persona Tracker as {"Brand": ..., "Colour": ...}. Without the adapter (or with use_florence=False) the
+agent returns no attributes rather than falling back to a different model.
 """
 
 import re
 import logging
+from pathlib import Path
 from typing import Dict, Any, Optional, List
 from io import BytesIO
 import requests
 from PIL import Image
 
-# Register AVIF plugin if available
-try:
-    from pillow_avif import AvifImagePlugin
-    logging.info("AVIF plugin registered successfully")
+from config.settings import FLORENCE_CONFIG
+
+try:  # AVIF product images
+    from pillow_avif import AvifImagePlugin  # noqa: F401
 except ImportError:
-    logging.warning("pillow-avif-plugin not installed, AVIF images won't be supported")
+    pass
 
 logger = logging.getLogger(__name__)
 
-# URL detection regex pattern
 URL_PATTERN = re.compile(
     r'http[s]?://(?:[a-zA-Z]|[0-9]|[$-_@.&+]|[!*\\(\\),]|(?:%[0-9a-fA-F][0-9a-fA-F]))+'
     r'|www\.(?:[a-zA-Z]|[0-9]|[$-_@.&+]|[!*\\(\\),]|(?:%[0-9a-fA-F][0-9a-fA-F]))+'
@@ -27,56 +32,40 @@ URL_PATTERN = re.compile(
 
 
 class ImageUnderstandingAgent:
-    """
-    Agent responsible for detecting product images in messages and extracting attributes.
-    Uses pretrained Florence-2 model for vision-language understanding.
-    """
-    
-    def __init__(self, model_name: str = "microsoft/florence-2-base", use_florence: bool = True):
-        """
-        Initialize the Image Understanding Agent.
-        
-        Args:
-            model_name: HuggingFace model name for Florence-2
-            use_florence: If True, load Florence-2 model; if False, use mock extraction
-        """
-        self.model_name = model_name
-        self.use_florence = use_florence
+    """Fine-tuned Florence-2 (LoRA) brand/colour extractor."""
+
+    def __init__(self, use_florence: bool = True, base_model: str = None, adapter_path: str = None):
+        self.base_model = base_model or FLORENCE_CONFIG["base_model"]
+        self.adapter_path = adapter_path or FLORENCE_CONFIG["adapter_path"]
+        self.task_prompt = FLORENCE_CONFIG["task_prompt"]
         self.model = None
         self.processor = None
-        
+        self.use_florence = use_florence
+        self.load_requested = use_florence
         if use_florence:
             self._load_model()
-    
+
     def _load_model(self):
-        """Load Florence-2 model and processor from HuggingFace"""
+        """Load the base model and attach the LoRA adapter."""
+        if not Path(self.adapter_path).exists():
+            logger.warning(f"Florence-2 adapter not found at {self.adapter_path}: the image agent returns no attributes")
+            self.use_florence = False
+            return
         try:
-            from transformers import AutoProcessor, AutoModelForCausalLM
             import torch
-            
-            logger.info(f"Loading Florence-2 model: {self.model_name}")
-            self.processor = AutoProcessor.from_pretrained(
-                self.model_name, 
-                trust_remote_code=True
-            )
-            self.model = AutoModelForCausalLM.from_pretrained(
-                self.model_name,
-                trust_remote_code=True,
-                torch_dtype=torch.float16 if torch.cuda.is_available() else torch.float32
-            )
-            
-            # Move to GPU if available
+            from transformers import AutoProcessor, AutoModelForCausalLM
+            from peft import PeftModel
+            self.processor = AutoProcessor.from_pretrained(self.base_model, trust_remote_code=True)
+            base = AutoModelForCausalLM.from_pretrained(self.base_model, trust_remote_code=True)
+            self.model = PeftModel.from_pretrained(base, self.adapter_path).eval()
             if torch.cuda.is_available():
                 self.model = self.model.cuda()
-                logger.info("Florence-2 model loaded on GPU")
-            else:
-                logger.info("Florence-2 model loaded on CPU")
-                
-        except Exception as e:
-            logger.error(f"Failed to load Florence-2 model: {e}")
-            logger.warning("Falling back to mock extraction mode")
+            logger.info(f"Florence-2 + LoRA adapter loaded ({self.adapter_path})")
+        except Exception as e:  # noqa: BLE001
+            logger.error(f"Failed to load Florence-2 with adapter: {e}")
             self.use_florence = False
-    
+            self.model = None
+
     def extract_urls(self, message: str) -> List[str]:
         """
         Extract URLs from a message using regex.
@@ -171,244 +160,74 @@ class ImageUnderstandingAgent:
             logger.error(f"Error processing image: {e}")
             return None
     
-    def extract_attributes_with_florence(self, image: Image.Image) -> Dict[str, Any]:
-        """
-        Extract product attributes from image using Florence-2 model.
-        
-        Args:
-            image: PIL Image object
-            
-        Returns:
-            Dictionary with extracted attributes and confidence
-        """
+    @staticmethod
+    def parse_output(text: str) -> Dict[str, str]:
+        """'brand: samsung, color: black' -> {"Brand": "samsung", "Colour": "black"}."""
+        out = {}
+        for part in (text or "").split(","):
+            if ":" in part:
+                k, v = part.split(":", 1)
+                k, v = k.strip().lower(), v.strip().lower()
+                if k == "brand" and v:
+                    out["Brand"] = v
+                elif k in ("color", "colour") and v:
+                    out["Colour"] = v
+        return out
+
+    def extract_attributes(self, image: Image.Image) -> Dict[str, str]:
+        """Run the fine-tuned model on one image."""
         if not self.use_florence or self.model is None:
-            return self._mock_extraction(image)
-        
+            return {}
         try:
             import torch
-            
-            # Prepare prompt for attribute extraction
-            prompt = "<DETAILED_CAPTION>"
-            
-            # Process image and generate caption
-            inputs = self.processor(text=prompt, images=image, return_tensors="pt")
-            
-            # Move to same device as model and ensure correct dtype
-            device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-            
-            # Ensure inputs match model dtype
-            if hasattr(self.model, 'dtype'):
-                model_dtype = self.model.dtype
-            else:
-                model_dtype = torch.float32
-                
-            inputs = {
-                k: v.to(device=device, dtype=model_dtype if v.dtype == torch.float32 else v.dtype) 
-                for k, v in inputs.items()
-            }
-            
-            # Generate description
+            device = next(self.model.parameters()).device
+            inputs = self.processor(text=self.task_prompt, images=image.convert("RGB"), return_tensors="pt").to(device)
             with torch.no_grad():
-                generated_ids = self.model.generate(
-                    input_ids=inputs["input_ids"],
-                    pixel_values=inputs["pixel_values"],
-                    max_new_tokens=100,
-                    num_beams=3,
-                    early_stopping=True
-                )
-            
-            generated_text = self.processor.batch_decode(
-                generated_ids, 
-                skip_special_tokens=False
-            )[0]
-            
-            # Parse the generated text
-            parsed_answer = self.processor.post_process_generation(
-                generated_text,
-                task=prompt,
-                image_size=(image.width, image.height)
-            )
-            
-            # Extract caption
-            caption = parsed_answer.get("<DETAILED_CAPTION>", "").lower()
-            logger.info(f"Florence-2 caption: {caption}")
-            
-            # Parse attributes from caption
-            attributes = self._parse_attributes_from_caption(caption)
-            
-            # Compute confidence (placeholder - would need fine-tuned model for real scores)
-            confidence = 0.75  # Base confidence for pretrained model
-            
-            return {
-                "Brand": attributes.get("brand", ""),
-                "Model": attributes.get("model", ""),
-                "Colour": attributes.get("color", ""),
-                "DeviceType": attributes.get("device_type", ""),
-                "confidence": confidence,
-                "raw_caption": caption
-            }
-            
-        except Exception as e:
+                ids = self.model.generate(input_ids=inputs["input_ids"], pixel_values=inputs["pixel_values"],
+                                          max_new_tokens=32, num_beams=3)
+            text = self.processor.batch_decode(ids, skip_special_tokens=True)[0]
+            logger.info(f"Florence-2 output: {text}")
+            return self.parse_output(text)
+        except Exception as e:  # noqa: BLE001
             logger.error(f"Error during Florence-2 extraction: {e}")
-            return self._mock_extraction(image)
-    
-    def _parse_attributes_from_caption(self, caption: str) -> Dict[str, str]:
-        """
-        Parse product attributes from Florence-2 caption.
-        
-        Args:
-            caption: Generated caption from Florence-2
-            
-        Returns:
-            Dictionary with parsed attributes
-        """
-        attributes = {}
-        
-        # Brand detection (phones and laptops)
-        brands = [
-            'iphone', 'apple', 'samsung', 'galaxy', 'huawei', 'xiaomi', 
-            'oppo', 'vivo', 'realme', 'oneplus', 'sony', 'lg', 'nokia',
-            'motorola', 'google', 'pixel', 'htc', 'hp', 'dell', 'lenovo',
-            'asus', 'acer', 'microsoft', 'surface', 'thinkpad', 'macbook'
-        ]
-        for brand in brands:
-            if brand in caption:
-                attributes['brand'] = brand.upper() if brand == 'hp' else brand.capitalize()
-                if brand == 'iphone':
-                    attributes['brand'] = 'Apple'
-                elif brand == 'galaxy':
-                    attributes['brand'] = 'Samsung'
-                elif brand == 'thinkpad':
-                    attributes['brand'] = 'Lenovo'
-                elif brand == 'macbook':
-                    attributes['brand'] = 'Apple'
-                break
-        
-        # Device type detection
-        if 'phone' in caption or 'smartphone' in caption or 'mobile' in caption:
-            attributes['device_type'] = 'phone'
-        elif 'laptop' in caption or 'notebook' in caption:
-            attributes['device_type'] = 'laptop'
-        elif 'tablet' in caption or 'ipad' in caption:
-            attributes['device_type'] = 'tablet'
-        elif 'watch' in caption or 'smartwatch' in caption:
-            attributes['device_type'] = 'watch'
+            return {}
+
+    def extract_from_image(self, image: Any) -> Dict[str, str]:
+        """image: a PIL image, a file path or a URL. Returns {"Brand": ..., "Colour": ...} (possibly empty)."""
+        if isinstance(image, Image.Image):
+            img = image
+        elif isinstance(image, (str, Path)) and str(image).startswith(("http://", "https://", "www.")):
+            img = self.download_image(str(image))
+        elif isinstance(image, (str, Path)) and Path(image).exists():
+            img = Image.open(image)
         else:
-            attributes['device_type'] = 'phone'  # Default assumption
-        
-        # Color detection
-        colors = [
-            'black', 'white', 'blue', 'red', 'green', 'yellow', 
-            'gold', 'silver', 'grey', 'gray', 'pink', 'purple'
-        ]
-        for color in colors:
-            if color in caption:
-                attributes['color'] = color
-                break
-        
-        # Model detection (basic pattern matching)
-        # Look for model numbers like "14 Pro", "S23", "P50"
-        model_patterns = [
-            r'\b\d+\s*pro\b', r'\b\d+\s*plus\b', r'\b\d+\s*ultra\b',
-            r'\bs\d+\b', r'\bp\d+\b', r'\bnote\s*\d+\b'
-        ]
-        for pattern in model_patterns:
-            match = re.search(pattern, caption, re.IGNORECASE)
-            if match:
-                attributes['model'] = match.group(0).strip()
-                break
-        
-        return attributes
-    
-    def _mock_extraction(self, image: Image.Image) -> Dict[str, Any]:
-        """
-        Mock attribute extraction when Florence-2 is not available.
-        Returns empty attributes to indicate processing occurred but no extraction.
-        
-        Args:
-            image: PIL Image object
-            
-        Returns:
-            Dictionary with empty attributes
-        """
-        logger.warning("Using mock extraction (Florence-2 not available)")
-        return {
-            "Brand": "",
-            "Model": "",
-            "Colour": "",
-            "DeviceType": "",
-            "confidence": 0.0,
-            "raw_caption": "Mock extraction - Florence-2 not loaded"
-        }
-    
+            logger.warning(f"Unusable image input: {str(image)[:100]}")
+            img = None
+        return self.extract_attributes(img) if img is not None else {}
+
     def process_message(self, user_message: str) -> Dict[str, Any]:
-        """
-        Main processing method: detect URLs, download images, extract attributes.
-        
-        Args:
-            user_message: User's message that may contain image URLs
-            
-        Returns:
-            Dictionary with image understanding results
-        """
-        result = {
-            "has_image": False,
-            "image_url": None,
-            "extracted_attributes": {},
-            "confidence": 0.0,
-            "error": None
-        }
-        
-        # Step 1: Extract URLs from message
+        """Find the first image URL in a message and extract its attributes."""
+        result = {"has_image": False, "image_url": None, "extracted_attributes": {}, "error": None}
         urls = self.extract_urls(user_message)
-        
         if not urls:
-            logger.debug("No URLs detected in message")
             return result
-        
-        # Process first URL only
-        url = urls[0]
-        result["image_url"] = url
-        
-        # Step 2: Download image
-        image = self.download_image(url)
-        
+        result["image_url"] = urls[0]
+        image = self.download_image(urls[0])
         if image is None:
             result["error"] = "download_failed"
-            logger.warning(f"Failed to download image from {url}")
             return result
-        
-        # Step 3: Extract attributes
-        extracted = self.extract_attributes_with_florence(image)
-        
         result["has_image"] = True
-        result["extracted_attributes"] = {
-            "Brand": extracted.get("Brand", ""),
-            "Model": extracted.get("Model", ""),
-            "Colour": extracted.get("Colour", ""),
-            "DeviceType": extracted.get("DeviceType", "")
-        }
-        result["confidence"] = extracted.get("confidence", 0.0)
-        result["raw_caption"] = extracted.get("raw_caption", "")
-        
-        logger.info(f"Image understanding complete: {result['extracted_attributes']}")
+        result["extracted_attributes"] = self.extract_attributes(image)
         return result
 
 
-# Singleton instance for easy access
 _image_agent_instance = None
 
+
 def get_image_understanding_agent(use_florence: bool = True) -> ImageUnderstandingAgent:
-    """
-    Get or create singleton instance of ImageUnderstandingAgent.
-    
-    Args:
-        use_florence: Whether to use Florence-2 model (True) or mock extraction (False)
-        
-    Returns:
-        ImageUnderstandingAgent instance
-    """
+    """Shared instance, so the model is loaded once; asking for the model after a text-only
+    instance was made loads it then."""
     global _image_agent_instance
-    if _image_agent_instance is None:
+    if _image_agent_instance is None or (use_florence and not _image_agent_instance.load_requested):
         _image_agent_instance = ImageUnderstandingAgent(use_florence=use_florence)
     return _image_agent_instance

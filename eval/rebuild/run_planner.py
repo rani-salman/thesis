@@ -55,7 +55,7 @@ def main(out_name="planner_run1.json", subset=None):
     summary["confusion"] = {a: dict(Counter(r["pred"] for r in rows if r["target"] == a)) for a in ACTIONS}
     commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     json.dump({"subset": subset, "run_at": datetime.now(timezone.utc).isoformat(), "code_commit": commit,
-               "label_check": "not done (rani asked to run without it)", "summary": summary, "rows": rows},
+               "label_check": "not done (the author asked to run without it)", "summary": summary, "rows": rows},
               open(ROOT / "eval/rebuild/results" / out_name, "w", encoding="utf-8"), ensure_ascii=False, indent=2, default=str)
     print(json.dumps(summary, ensure_ascii=False, indent=2))
 

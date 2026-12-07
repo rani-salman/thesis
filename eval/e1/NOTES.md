@@ -17,12 +17,15 @@ k, and the token count of the C context").
 | C catalog actually used | set by `E1_C_CATALOG` (recorded in every C output as `c_catalog`); see below |
 | Stopping rule | buyer accepts, buyer leaves, or 10 buyer turns |
 | Code | every system runs from tag `e1-frozen`; `eval/e1/run.py` refuses otherwise and writes the tag and commit into each output |
+| MAS per-turn state | every MAS output keeps the pipeline `trace` per turn (E4) |
 
 ## What was rebuilt, and why (disclose in the paper)
 The plan's inputs did not exist in the repository: no task-success scenarios, no hallucination-test
 conversations and no metric scripts survive (see `eval/archive/README.md`). With the author's agreement
 (2026-12-07) they were rebuilt from the paper's documented design and frozen before any run:
-- `sets/task_success_100.json`, `sets/hallucination_200.json` (`gen_scenarios.py`, seeds 20261207 / 20261208):
+- `sets/task_success_100.json`, `sets/hallucination_extra_100.json` (`gen_scenarios.py`, seeds 20261207 / 20261208).
+  The hallucination test uses 200 conversations: the 100 task-success ones plus the 100 extra (author's decision,
+  2026-12-08). Each set:
   70% phone and 15% laptop requests with ground-truth requirements and a small set of correct catalog
   products (1–30, computed by `catalog.py`, independent of the Product Matching Agent); 8% requests the
   catalog cannot satisfy (brand + budget below its cheapest phone); 7% unsupported categories.
@@ -36,16 +39,13 @@ conversations and no metric scripts survive (see `eval/archive/README.md`). With
   labels on the two E3 dimensions, to be replaced by E3's blind human labels.
 - The images path is not exercised: scenarios are text-only, for all four systems.
 
-## Changes to the MAS made before the tag (found in smoke runs)
-Arabic colour/brand forms ("الأسود", "سوداء", "رمادياً") were not mapped to catalog names, so colour
-never matched end to end; the response prompts had no catalog specs, so spec answers were invented;
-a re-matched but identical product list was shown again; the clarifying question asked for things
-already given. All fixed before tagging; component results in `eval/rebuild/RESULTS.md` predate them.
+## Changes to the MAS made before the tag
+See `CHANGES.md` at the repository root (whole-pipeline review before freezing, 2026-12-08).
 
 ## Baseline C's catalog (decision pending with the author, 2026-12-08)
 The author asked not to put the full catalog in C's context. Options built into `systems.py`:
 - `scenario_brands` (default): every phone/laptop of the brands named in the 300 scenario specs, fixed before
-  any system runs — 2,172 products, 68,323 tokens. Neutral: it includes the correct products and same-brand
+  any system runs — 2,173 products, 68,347 tokens. Neutral: it includes the correct products and same-brand
   distractors, and does not depend on any system's output.
 - `mas_mentioned`: only the products the MAS named in its own E1 conversations. This pre-filters C's catalog
   with the MAS's retrieval, so C is no longer an independent single-prompt baseline; if used, it must be

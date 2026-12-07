@@ -274,9 +274,10 @@ def main():
     for sysname in systems:
         files = sorted((runs / sysname).glob("*.json"))
         recs = [json.load(open(f, encoding="utf-8")) for f in files]
-        by_set = {}
-        for r in recs:
-            by_set.setdefault(r.get("set", "task_success_100" if r["scenario_id"].startswith("ts") else "hallucination_200"), []).append(r)
+        # The hallucination set is the 100 task-success conversations plus the 100 extra ones
+        by_set = {"task_success_100": [r for r in recs if r["scenario_id"].startswith("ts")],
+                  "hallucination_200": recs}
+        by_set = {k: v for k, v in by_set.items() if v}
         for set_name, rs in by_set.items():
             conv = score_system(client, cache, rs)
             per[(sysname, set_name)] = conv

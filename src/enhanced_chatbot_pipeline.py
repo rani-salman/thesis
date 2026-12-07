@@ -1,6 +1,6 @@
 """
-Enhanced Chatbot Pipeline with Complete Agent Architecture
-Implements the full 9-agent pipeline design with persona tracking and utterance generation
+Seller pipeline: the six agents of the multi-agent negotiation system and their execution order
+(see EnhancedArabicEcommerceChatbot).
 """
 
 import logging
@@ -13,10 +13,15 @@ from src.data_manager import ProductDataManager
 from src.arabic_nlp import ArabicNLPManager
 from src.demo_logger import DemoLogger
 from src.image_understanding_agent import get_image_understanding_agent
-from src.action_space import ActionType, validate_action, select_best_action
+from src.action_space import ActionType, validate_action, select_best_action, detect_buyer_intent
+from src import prompts
 from config.settings import MODEL_CONFIG
 
 logger = logging.getLogger(__name__)
+
+# Qualitative camera requirements the Product Matching Agent understands (data_manager thresholds)
+CAMERA_WORDS = ("ممتازة", "عالية الجودة", "احترافية", "جيدة", "متوسطة", "عادية",
+                "excellent", "high quality", "professional", "good", "average", "ordinary")
 
 
 class PersonaTracker:
@@ -115,8 +120,10 @@ class PersonaTracker:
             # A value that only points at the photo ("خذ اللون من الصورة") is not a value, and a
             # Price or RAM without a number ("كم سعره؟", "السعر غالي") is a question, not a requirement
             return {k: v for k, v in (d or {}).items()
-                    if isinstance(v, str) and v.strip() and "صورة" not in v and "الصوره" not in v
-                    and (k not in ("Price", "RAM") or re.search(r"[0-9٠-٩]", v))}
+                    if isinstance(v, str) and v.strip() and not any(w in v.lower() for w in prompts.text("photo_words"))
+                    and (k not in ("Price", "RAM") or re.search(r"[0-9٠-٩]", v))
+                    # a camera question ("ما مواصفات الكاميرا؟") is not a camera requirement either
+                    and (k != "Camera" or re.search(r"[0-9٠-٩]", v) or any(w in v for w in CAMERA_WORDS))}
         persona = self.buyer_personas.setdefault(user_id, {"established_requirements": {}})
         established = persona.setdefault("established_requirements", {})
         pending = persona.get("pending_image_conflicts") or {}
@@ -184,394 +191,266 @@ class PersonaTracker:
         return state
 
 
-class UtteranceGenerator:
-    """Generates natural Arabic utterances from structured intent/persona"""
-    
-    def __init__(self, nlp_manager: ArabicNLPManager):
-        self.nlp_manager = nlp_manager
-    
-    def generate_buyer_utterance(self, intent: Dict, persona: Dict) -> str:
-        """Generate natural Arabic buyer utterance from intent and persona"""
-        
-        context = {
-            "intent": intent,
-            "persona": persona,
-            "communication_style": persona.get("communication_style", "neutral"),
-            "urgency": persona.get("urgency_level", "medium")
-        }
-        
-        prompt = f"""
-أنت عميل يريد شراء هاتف محمول. اكتب رسالة طبيعية باللغة العربية تعبر عن:
-
-المتطلبات: {intent}
-أسلوب التواصل: {context['communication_style']}
-مستوى الاستعجال: {context['urgency']}
-
-اكتب رسالة واحدة قصيرة ومباشرة:
-"""
-        
-        try:
-            if not self.nlp_manager.openai_client:
-                logger.warning("OpenAI client not available, using fallback")
-                return "أريد مساعدة في اختيار هاتف مناسب"
-                
-            response = self.nlp_manager.openai_client.chat.completions.create(
-                model=MODEL_CONFIG["openai_model"],
-                messages=[{"role": "user", "content": prompt}],
-                max_tokens=100,
-                temperature=0.7
-            )
-            return response.choices[0].message.content.strip()
-        except Exception as e:
-            logger.error(f"Error generating utterance: {e}")
-            return "أريد مساعدة في اختيار هاتف مناسب"
-
-
 class EnhancedArabicEcommerceChatbot:
-    """Enhanced chatbot with complete 9-agent pipeline architecture"""
-    
+    """The seller: six agents run in a fixed order for every buyer message.
+
+    1. Image Understanding Agent   photo -> {"Brand", "Colour"}            (only when a photo is attached)
+    2. User Intent Generator       buyer text -> intent slots               (LLM; rule-based backup)
+    3. Persona Tracker Agent       merges intent, rule slots and photo attributes into the requirements,
+                                   tracks the buyer persona and the negotiation state
+    4. Product Matching Agent      requirements -> ranked candidates labelled exact / partial / relaxed
+    5. Dialogue Planning Agent     state -> one of six actions              (LLM + formal preconditions)
+    6. Response Generation Agent   action + candidates + state -> reply     (LLM, one prompt per action)
+
+    Every turn returns a structured `trace` with the state each agent produced (experiment E4).
+    """
+
+    TOP_K = 3  # candidates given to the Response Generation Agent
+
     def __init__(self, use_florence: bool = False):
-        """
-        Initialize the enhanced chatbot pipeline.
-        
-        Args:
-            use_florence: Whether to load Florence-2 model for image understanding
-                         Set to False for faster initialization (uses mock extraction)
-        """
+        """use_florence=False skips loading the vision model (text-only runs)."""
         self.data_manager = ProductDataManager()
         self.nlp_manager = ArabicNLPManager()
         self.demo_logger = DemoLogger()
         self.persona_tracker = PersonaTracker()
-        self.utterance_generator = UtteranceGenerator(self.nlp_manager)
         self.image_agent = get_image_understanding_agent(use_florence=use_florence)
         self.conversation_state = {}
-        logger.info(f"Enhanced Arabic E-commerce Chatbot initialized with 9-agent pipeline (Florence-2: {use_florence})")
-    
+        logger.info(f"Seller pipeline initialised (language: {prompts.language()}, vision model: {use_florence})")
+
     def process_message(self, user_message: str, user_id: str = "default",
-                        image_attributes: Optional[Dict[str, str]] = None) -> Dict[str, Any]:
-        """
-        Process user message through the complete 9-agent pipeline
-        
-        Pipeline Steps:
-        1. User Intent Generator (Intent Extraction)
-        2. Persona Tracker (Customer) 
-        3. Utterance Generator (Buyer) [for testing/simulation]
-        4. Text Understanding Agent
-        5. Product Matching Agent
-        6. Persona Tracking Agent (Seller)
-        7. Dialogue Planning Agent (with Persuasion)
-        8. Response Generator Agent
+                        image_attributes: Optional[Dict[str, str]] = None,
+                        image: Any = None) -> Dict[str, Any]:
+        """Run one buyer message through the six agents and return the seller's reply.
+
+        image_attributes: the Image Understanding Agent's output given directly ({"Brand", "Colour"}),
+            as in the persona-merging test; image: a photo (path, URL or PIL image) to run the
+            Image Understanding Agent on. If both are given, image_attributes is used.
         """
         try:
             logger.info(f"Processing message from user {user_id}: {user_message}")
-            
-            # Initialize conversation state if needed
             if user_id not in self.conversation_state:
                 self.conversation_state[user_id] = {"history": [], "device_type": None}
-            
-            # Start conversation turn logging
             turn_number = len(self.conversation_state[user_id]["history"]) + 1
             self.demo_logger.start_conversation(user_message, user_id)
-            
-            # Step 1: User Intent Generator
+
+            # 1. Image Understanding Agent (only when a photo is attached)
+            if image is not None and not image_attributes:
+                self.demo_logger.log_agent_step(
+                    agent_name="Image Understanding Agent",
+                    function_description="Extract brand and colour from the buyer's photo",
+                    input_data={"image": str(image)[:200]})
+                image_attributes = self.image_agent.extract_from_image(image)
+                self.demo_logger.update_last_step_output(image_attributes)
+            image_attributes = {k: v for k, v in (image_attributes or {}).items() if v} or None
+
+            # 2. User Intent Generator
             self.demo_logger.log_agent_step(
                 agent_name="User Intent Generator",
-                function_description="Extract slot-values/goals from buyer text using AraGPT",
-                input_data={"user_message": user_message},
-                output_data=None,
-                processing_notes="Maintaining JSON state (brand, color, price, persona)"
-            )
-            
+                function_description="Extract product attributes (slots) from the buyer's text",
+                input_data={"user_message": user_message})
             intent = self.nlp_manager.extract_intent(user_message)
             self.demo_logger.update_last_step_output(intent)
-            
-            # Device type handling: use stored device_type if available, otherwise detect from intent
-            stored_device_type = self.conversation_state[user_id].get("device_type")
-            detected_device_type = intent.get("device_type", "phone")
-            
-            # On first turn, set device type from detection
-            # On subsequent turns, only change if customer explicitly mentions a different device type
-            if stored_device_type is None:
-                # First turn - use detected device type
-                device_type = detected_device_type
-                self.conversation_state[user_id]["device_type"] = device_type
-                logger.info(f"First turn - Device type set to: {device_type} for user {user_id}")
-            else:
-                # Subsequent turns - keep stored device_type unless customer explicitly changes it
-                # Only change if detected type is NOT "phone" (which is the default fallback)
-                if detected_device_type not in ["phone", ""] and detected_device_type != stored_device_type:
-                    device_type = detected_device_type
-                    self.conversation_state[user_id]["device_type"] = device_type
-                    logger.info(f"Device type changed to: {device_type} for user {user_id}")
-                else:
-                    device_type = stored_device_type
-                    logger.info(f"Using stored device type: {device_type} for user {user_id}")
-            
-            # Check for unsupported devices
-            if device_type == "unsupported":
-                # Terminate conversation politely
-                termination_message = "عذراً، أنا متخصص في بيع الهواتف الذكية، أجهزة الكمبيوتر المحمول، والكاميرات فقط. لا يمكنني مساعدتك في هذا المنتج."
-                return {
-                    "response": termination_message,
-                    "intent": intent,
-                    "action": "TERMINATE",
-                    "products": [],
-                    "slots": {},
-                    "metadata": {"intent": intent, "user_id": user_id, "pipeline_agents": 9}
-                }
-            
-            # Switch to appropriate device database if needed (only switch once per conversation)
-            if device_type != self.data_manager.device_type:
-                success = self.data_manager.switch_device_type(device_type)
-                if not success:
-                    logger.warning(f"Database for {device_type} not found, using default phone database")
-            
-            # Step 2: Image Understanding Agent (SELLER-SIDE ONLY - for product images from seller)
-            # Note: Buyer messages typically don't contain product images
-            # This agent is kept for future seller-side image handling
-            image_understanding = {"has_image": False, "image_url": None, "confidence": 0.0}
-            
-            # Step 3: Persona Tracker (Customer)
-            self.demo_logger.log_agent_step(
-                agent_name="Persona Tracker (Customer)",
-                function_description="Maintain buyer history, preferences, and communication style",
-                input_data={"intent": intent, "user_message": user_message},
-                output_data=None,
-                processing_notes="Simple in-memory JSON structure tracking buyer persona evolution"
-            )
-            
-            buyer_persona = self.persona_tracker.update_buyer_persona(user_id, intent, user_message)
-            # Store last message for contextual responses
-            buyer_persona["last_message"] = user_message
-            # Track image understanding results in persona if image was provided
-            if image_understanding.get("has_image"):
-                buyer_persona["last_image_url"] = image_understanding.get("image_url")
-                buyer_persona["image_confidence"] = image_understanding.get("confidence", 0.0)
-            self.demo_logger.update_last_step_output(buyer_persona)
-            
-            # Step 4: Skip Utterance Generator (causes multiple message issue)
-            # Using actual user message instead of simulated utterances
-            
-            # Step 5: Text Understanding Agent
-            self.demo_logger.log_agent_step(
-                agent_name="Text Understanding Agent",
-                function_description="Extract slot-values from buyer utterances and update seller's view",
-                input_data={"user_message": user_message, "image_understanding": image_understanding},
-                output_data=None,
-                processing_notes="Enhanced slot extraction merging text and image attributes"
-            )
-            
+
+            # The conversation's device type is set on the first turn and changes only when the
+            # buyer names another supported device type ("phone" is the intent agent's default)
             slots = self.nlp_manager.extract_slots(user_message)
-            # Merge with established requirements from persona and image understanding
-            if image_attributes:  # output of the image agent: {"Brand": ..., "Colour": ...}
+            stored_device_type = self.conversation_state[user_id].get("device_type")
+            detected_device_type = intent.get("device_type") or "phone"
+            if stored_device_type is None:
+                # The intent prompt names only some unsupported categories (tablet, watch, headphones);
+                # the keyword table also knows TVs, printers, consoles ..., so an opening request for
+                # one of those is not served as a phone request. First turn only: later mentions
+                # ("does it come with headphones?") are not requests.
+                if slots.get("device_type") == "unsupported" and detected_device_type not in ("laptop", "camera"):
+                    detected_device_type = "unsupported"
+                device_type = detected_device_type
+            elif detected_device_type not in ("phone", "") and detected_device_type != stored_device_type:
+                device_type = detected_device_type
+            else:
+                device_type = stored_device_type
+            self.conversation_state[user_id]["device_type"] = device_type
+
+            if device_type == "unsupported":
+                reply = prompts.text("unsupported_device")
+                return {
+                    "response": reply, "intent": intent, "action": "TERMINATE", "action_type": "TERMINATE",
+                    "products": [], "slots": {},
+                    "metadata": {"intent": intent, "user_id": user_id},
+                    "trace": {"turn": turn_number, "buyer_utterance": user_message, "intent": intent,
+                              "device_type": device_type, "action": "TERMINATE", "reply": reply},
+                }
+
+            if device_type != self.data_manager.device_type:
+                if not self.data_manager.switch_device_type(device_type):
+                    logger.warning(f"Database for {device_type} not found, keeping {self.data_manager.device_type}")
+
+            # 3. Persona Tracker Agent: buyer persona, then requirements merged across turns
+            self.demo_logger.log_agent_step(
+                agent_name="Persona Tracker Agent",
+                function_description="Merge text and photo attributes across turns; track persona and stage",
+                input_data={"intent": intent, "user_message": user_message, "image_attributes": image_attributes})
+            buyer_persona = self.persona_tracker.update_buyer_persona(user_id, intent, user_message)
+            buyer_persona["last_message"] = user_message
+            if image_attributes:
                 self.persona_tracker.add_image_attributes(user_id, image_attributes)
             current_slots = self.persona_tracker.merge_turn(
                 user_id, intent, slots, resolver=self.nlp_manager.resolve_image_conflict, user_message=user_message)
-            # The conversation's device type (set above) is the one in force; the LLM's per-turn
-            # guess (often the default "phone") must not overwrite it
             current_slots["device_type"] = device_type
             self.persona_tracker.buyer_personas[user_id]["established_requirements"]["device_type"] = device_type
             self.demo_logger.update_last_step_output(current_slots)
-            
-            # Step 6: Product Matching Agent
-            # Run product matching when we have requirements and no products yet shown
-            # OR when the action will be SHOW_PRODUCTS
-            seller_state_temp = self.persona_tracker.update_seller_state(user_id, current_slots, [], None)
-            existing_products = seller_state_temp.get("products_presented", [])
-            # Requirements changed since the products were matched (e.g. a new budget or a photo):
-            # match again and present the new set, instead of staying on the first turn's products
-            requirement_keys = ("Brand", "Colour", "Price", "RAM", "Camera", "device_type")
-            requirements = {k: current_slots.get(k) for k in requirement_keys}
-            previously_presented = list(existing_products)
-            if existing_products and seller_state_temp.get("matched_requirements") != requirements:
-                seller_state_temp["products_presented"] = []
-                seller_state_temp["current_offered_product"] = None
-                existing_products = []
-            products_already_shown = len(existing_products) > 0
-            
-            if not products_already_shown:
-                seller_state_temp["matched_requirements"] = requirements
-                # First time - do product matching
-                translated_filters = self.nlp_manager._translate_filters(current_slots)
-                
-                self.demo_logger.log_agent_step(
-                    agent_name="Product Matching Agent",
-                    function_description="Filter products using flexible matching (FIRST TURN ONLY)",
-                    input_data={"filter_criteria": translated_filters, "turn": turn_number},
-                    output_data=None,
-                    processing_notes="JSON DB filtering with staged relaxation and ranked matching - runs once to establish product set"
-                )
-                
-                exact_matches = self.data_manager.filter_products(translated_filters)
-                ranked_matches = self.data_manager.get_ranked_matches(translated_filters, top_n=5, min_match_ratio=0.5)
-                matching_products = exact_matches if exact_matches else ranked_matches
-                # Same top products as already presented: they stay "shown", so the seller
-                # does not present the same list again (counted as a redundant message)
-                key = lambda ps: [(p.get("brand"), p.get("model"), p.get("colour")) for p in ps[:3]]
-                if previously_presented and key(matching_products) == key(previously_presented):
-                    seller_state_temp["products_presented"] = previously_presented
-                    matching_products = previously_presented
 
-                self.demo_logger.update_last_step_output({
-                    "exact_found": len(exact_matches),
-                    "ranked_found": len(ranked_matches),
-                    "products_used": len(matching_products),
-                    "sample_products": matching_products[:3]
-                })
-            else:
-                # Products already shown - reuse them for making offers, answering questions
-                matching_products = existing_products
+            # 4. Product Matching Agent: match again whenever the requirements change; otherwise keep
+            # working on the products already presented
+            seller_state = self.persona_tracker.update_seller_state(user_id, current_slots, [], None)
+            previously_presented = list(seller_state.get("products_presented", []))
+            translated_filters = self.nlp_manager._translate_filters(current_slots)
+            # Requirements compared by meaning, not wording ("أسوس" = "Asus", "3 جيجابايت" = "RAM 3GB")
+            requirements = self._requirements_key(translated_filters, device_type)
+            rematched = not previously_presented or seller_state.get("matched_requirements") != requirements
+            if rematched:
+                if previously_presented:
+                    seller_state["products_presented"] = []
+                seller_state["matched_requirements"] = requirements
                 self.demo_logger.log_agent_step(
                     agent_name="Product Matching Agent",
-                    function_description="Reusing existing product set (products already shown)",
-                    input_data={"existing_products_count": len(matching_products)},
-                    output_data={"reused_products": len(matching_products)},
-                    processing_notes="Products already shown - now answering questions and making offers on these products"
-                )
-            
-            # Step 7: Persona Tracking Agent (Seller)
-            self.demo_logger.log_agent_step(
-                agent_name="Persona Tracking Agent (Seller)",
-                function_description="Persist buyer negotiation context and guide persuasion strategies",
-                input_data={"slots_filled": current_slots, "products_found": len(matching_products)},
-                output_data=None,
-                processing_notes="Tracks slots filled, history, negotiation stage for persuasion guidance"
-            )
-            
-            # Nothing is recorded as shown yet: that depends on the action chosen below
-            seller_state = self.persona_tracker.update_seller_state(user_id, current_slots, [], None)
-            self.demo_logger.update_last_step_output(seller_state)
-            
-            # Step 8: Dialogue Planning Agent (with Formal Action Space)
+                    function_description="Rank catalogue products against the requirements",
+                    input_data={"filters": translated_filters, "turn": turn_number})
+                match = self.data_manager.match_products(translated_filters)
+                matching_products, products_count = match["candidates"], match["n_candidates"]
+                # The same top products as already presented stay "shown", so they are not presented again
+                if previously_presented and [_key(p) for p in matching_products[:self.TOP_K]] == \
+                        [_key(p) for p in previously_presented[:self.TOP_K]]:
+                    seller_state["products_presented"] = previously_presented
+                    matching_products = previously_presented
+                # The product on offer stays on offer while it is still among the candidates
+                offered = seller_state.get("current_offered_product")
+                if offered and _key(offered) not in [_key(p) for p in matching_products[:self.TOP_K]]:
+                    seller_state["current_offered_product"] = None
+                self.demo_logger.update_last_step_output({"n_candidates": products_count,
+                                                          "top": matching_products[:self.TOP_K]})
+            else:
+                matching_products = previously_presented
+                products_count = len(matching_products)
+
+            # 5. Dialogue Planning Agent
             self.demo_logger.log_agent_step(
                 agent_name="Dialogue Planning Agent",
-                function_description="Select optimal action from formal action space with preconditions",
-                input_data={
-                    "slots": current_slots,
-                    "products_count": len(matching_products),
-                    "buyer_persona": buyer_persona,
-                    "seller_state": seller_state
-                },
-                output_data=None,
-                processing_notes="Formal action space: ASK_CLARIFY, MAKE_OFFER, COUNTER_OFFER, PERSUADE, ACCEPT_BUYER, REJECT, TERMINATE"
-            )
-            
+                function_description="Choose the next action under the formal action space",
+                input_data={"slots": current_slots, "products_count": products_count})
             action_plan = self._enhanced_dialogue_planning(
                 slots=current_slots,
-                products_count=len(matching_products),
+                products_count=products_count,
                 buyer_persona=buyer_persona,
                 seller_state=seller_state,
                 user_message=user_message,
                 products_shown=len(seller_state.get("products_presented", [])) > 0,
-                turn_number=turn_number
+                turn_number=turn_number,
             )
             self.demo_logger.update_last_step_output(action_plan)
-            
-            # Step 9: Response Generator Agent
+
+            # 6. Response Generation Agent
             self.demo_logger.log_agent_step(
-                agent_name="Response Generator Agent",
-                function_description="Generate fluent Arabic response using formal action + context",
-                input_data={
-                    "action": action_plan.get("action"),
-                    "action_type": action_plan.get("action_type"),
-                    "context": {
-                        "slots": current_slots,
-                        "products": matching_products[:3],
-                        "buyer_persona": buyer_persona,
-                        "seller_state": seller_state
-                    }
-                },
-                output_data=None,
-                processing_notes="Natural language generation adapting to communication style and negotiation stage"
-            )
-            
-            # Get conversation history for context
+                agent_name="Response Generation Agent",
+                function_description="Write the reply that carries out the chosen action",
+                input_data={"action": action_plan.get("action"), "products": matching_products[:self.TOP_K]})
             conversation_history = self.conversation_state[user_id]["history"]
-            
             response_data = self._enhanced_response_generation(
                 action_plan, matching_products, current_slots, buyer_persona, seller_state, conversation_history,
-                image_attributes=image_attributes
-            )
+                image_attributes=image_attributes, device_type=device_type)
             self.demo_logger.update_last_step_output(response_data)
-            
-            # Build final response
+
+            action_type = action_plan.get("action_type_name", "unknown")
+            # Products count as shown only when the reply presented them
+            presented = matching_products[:self.TOP_K] if action_type in (
+                "SHOW_PRODUCTS", "MAKE_OFFER", "COUNTER_OFFER", "CLOSE_DEAL") else []
+            self.persona_tracker.update_seller_state(user_id, current_slots, presented, action_plan.get("action", "unknown"))
+
+            trace = {
+                "turn": turn_number,
+                "buyer_utterance": user_message,
+                "intent": intent,
+                "rule_slots": slots,
+                "image_attributes": image_attributes,
+                "merged_requirements": {k: v for k, v in current_slots.items()},
+                "pending_image_conflicts": dict(buyer_persona.get("pending_image_conflicts") or {}),
+                "persona": {k: buyer_persona.get(k) for k in ("communication_style", "urgency_level", "price_sensitivity")},
+                "device_type": device_type,
+                "matcher_filters": translated_filters,
+                "rematched": rematched,
+                "n_candidates": products_count,
+                "candidates": [_candidate_record(p) for p in matching_products[:self.TOP_K]],
+                "planner_llm_action": action_plan.get("llm_action"),
+                "action": action_type,
+                "action_note": action_plan.get("سبب", ""),
+                "offered_product": _candidate_record(seller_state.get("current_offered_product")),
+                "offer_price": (seller_state.get("current_offered_product") or {}).get("_offer_price"),
+                "negotiation_stage": seller_state.get("current_strategy"),
+                "reply": response_data["message"],
+            }
+
             final_response = {
                 "response": response_data["message"],
                 "action": action_plan.get("action", "unknown"),
-                "action_type": action_plan.get("action_type", "unknown"),  # Already a string
-                "action_type_name": action_plan.get("action_type_name", "unknown"),
-                "products": matching_products[:3],
+                "action_type": action_plan.get("action_type", "unknown"),
+                "action_type_name": action_type,
+                "products": matching_products[:self.TOP_K],
                 "slots": current_slots,
                 "buyer_persona": buyer_persona,
                 "seller_state": seller_state,
                 "metadata": {
                     "intent": intent,
-                    "num_products": len(matching_products),
+                    "num_products": products_count,
                     "user_id": user_id,
-                    "pipeline_agents": 9,
-                    "has_image": image_understanding.get("has_image", False),
-                    "image_url": image_understanding.get("image_url"),
                     "image_attributes": image_attributes,
-                    "image_confidence": image_understanding.get("confidence", 0.0)
-                }
+                    "language": prompts.language(),
+                },
+                "trace": trace,
             }
-            
-            # Update seller state with final action; products count as shown only when the
-            # response presented them (not after a clarification question or a goodbye)
-            presented = matching_products[:3] if action_plan.get("action") in (
-                "عرض المنتجات", "تقديم عرض", "عرض مضاد", "إتمام الصفقة") else []
-            self.persona_tracker.update_seller_state(
-                user_id, current_slots, presented, action_plan.get("action", "unknown")
-            )
-            
-            # Update conversation history
             self.conversation_state[user_id]["history"].append({
                 "user_message": user_message,
                 "response": final_response,
-                "timestamp": datetime.now().isoformat()
+                "timestamp": datetime.now().isoformat(),
             })
-            
             self.demo_logger.log_final_response(final_response)
             return final_response
-            
-        except Exception as e:
-            logger.error(f"Error processing message: {e}")
+
+        except Exception as e:  # noqa: BLE001 - one bad turn must not end the conversation
+            logger.exception(f"Error processing message: {e}")
             error_response = {
-                "response": "عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.",
+                "response": prompts.text("error_reply"),
                 "action": "error",
                 "products": [],
                 "slots": {},
-                "metadata": {"error": str(e)}
+                "metadata": {"error": str(e)},
+                "trace": {"buyer_utterance": user_message, "error": str(e)},
             }
             self.demo_logger.log_final_response(error_response)
             return error_response
-    
-    def _enhanced_dialogue_planning(self, slots: Dict, products_count: int, buyer_persona: Dict, 
-                                  seller_state: Dict, user_message: str, products_shown: bool = False,
-                                  turn_number: int = 1) -> Dict[str, Any]:
-        """
-        Enhanced dialogue planning with formal action space and preconditions.
-        Maps Arabic actions to ActionType enum for consistency with thesis.
-        """
-        
-        # Import and use real buyer intent detection
-        from src.action_space import detect_buyer_intent
+
+    def _requirements_key(self, filters: Dict, device_type: str) -> Dict:
+        parse = ProductDataManager._parse_number
+        camera = filters.get("Camera")
+        return {
+            "device_type": device_type,
+            "Brand": self.data_manager.canonical_brand(filters.get("Brand")),
+            "Colour": str(filters.get("Colour") or "").strip().lower(),
+            "Price": filters.get("Price"),
+            "RAM": parse(filters.get("RAM")),
+            "Camera": parse(camera) if parse(camera) is not None else str(camera or "").strip(),
+        }
+
+    def _enhanced_dialogue_planning(self, slots: Dict, products_count: int, buyer_persona: Dict,
+                                    seller_state: Dict, user_message: str, products_shown: bool = False,
+                                    turn_number: int = 1) -> Dict[str, Any]:
+        """Dialogue Planning Agent: the LLM proposes an action, then the business rules and the formal
+        preconditions of the action space (src/action_space.py) accept or correct it."""
         buyer_accepted, buyer_rejected = detect_buyer_intent(user_message)
-        
-        # Override: Don't accept on first turn (initial inquiry is NOT acceptance)
-        # (turn_number used to be read from a seller_state key that never existed, so it was always 1)
-        if turn_number == 1:
-            buyer_accepted = False  # "أود شراء هاتف" in first message is inquiry, not acceptance
-        
-        # Update seller_state with buyer intent
+        if turn_number == 1:  # an opening request ("أود شراء هاتف") is an inquiry, not an acceptance
+            buyer_accepted = False
         seller_state["buyer_accepted"] = buyer_accepted
         seller_state["buyer_rejected"] = buyer_rejected
-        
-        # Log buyer intent detection
-        logger.info(f"📨 Turn {turn_number}: User message: '{user_message[:80]}...'")
-        logger.info(f"🎯 Buyer intent: accepted={buyer_accepted}, rejected={buyer_rejected}")
-        
-        # Build complete context for action space validation
+        logger.info(f"Turn {turn_number}: buyer accepted={buyer_accepted}, rejected={buyer_rejected}")
+
         action_context = {
             # device_type is always set, so it does not count as a stated requirement
             'filled_slots_count': sum(1 for k, v in slots.items() if k != "device_type" and v and str(v).strip()),
@@ -580,103 +459,53 @@ class EnhancedArabicEcommerceChatbot:
             'clarification_count': seller_state.get('clarification_count', 0),
             'counter_offer_made': seller_state.get('counter_offer_made', False),
             'buyer_accepted': buyer_accepted,
-            'buyer_rejected': buyer_rejected
+            'buyer_rejected': buyer_rejected,
         }
-        
-        # Log action context
         logger.info(f"Action context: {action_context}")
-        
-        prompt = f"""
-أنت وكيل مبيعات ذكي متخصص في الهواتف المحمولة. اختر الإجراء الأنسب من 5 إجراءات:
 
-الوضع:
-- متطلبات العميل: {slots}
-- عدد المنتجات المطابقة: {products_count}
-- هل تم عرض منتجات؟ {products_shown}
-- الرسالة الأخيرة: "{user_message}"
+        if not self.nlp_manager.openai_client:
+            logger.warning("No OpenAI client: the action is chosen by the action-space rules alone")
+            fallback = select_best_action(action_context)
+            return self._validate_dialogue_decision({"action": fallback.to_arabic(), "سبب": "rules only"},
+                                                    slots, products_count, user_message, action_context)
 
-الإجراءات المتاحة:
-
-1. "عرض المنتجات" - الدورة الأولى فقط
-   - متى: products_shown = False + منتجات متاحة
-   - مثال: "أريد سامسونج أزرق 500$" → عرض المنتجات
-
-2. "تقديم عرض" - بعد عرض المنتجات
-   - متى: products_shown = True + العميل يسأل سؤال واحد
-   - مثال: "ما مواصفات البطارية؟" → تقديم عرض (أجب + قدم العرض)
-
-3. "عرض مضاد" - بعد اعتراض العميل على العرض الأول (مرة واحدة فقط)
-   - متى: بعد تقديم عرض، يعترض العميل على السعر أو يطلب سعراً أقل أو خصماً دون أن يوافق
-   - مثال: "السعر غالي جداً" → عرض مضاد (عرض أفضل)
-
-4. "طلب التوضيح" - عند عدم وجود منتجات (مرة واحدة فقط)
-   - متى: products_count = 0 أو متطلبات غامضة
-   - مثال: "أريد هاتف حلو" → طلب التوضيح
-
-5. "إتمام الصفقة" - موافقة صريحة فقط
-   - متى: العميل يقول "موافق" أو "تمام" أو "هاخده" أو "أشتري"
-   - مثال: "موافق، أنا هاشتريه" → إتمام الصفقة
-
-6. "إنهاء المحادثة" - نهاية الحوار
-   - متى: العميل يرفض العرض المضاد أو لا توجد منتجات بعد التوضيح
-
-القواعد:
-- عرض المنتجات → تقديم عرض → (إما قبول → إتمام الصفقة) أو (رفض → عرض مضاد → قبول/رفض)
-- لا تستخدم "إتمام الصفقة" إلا بعد موافقة واضحة
-- استخدم "تقديم عرض" لكل أسئلة العميل بعد عرض المنتجات
-
-أعد JSON فقط:
-{{"action": "الإجراء", "سبب": "السبب", "strategy": "استراتيجية"}}
-"""
-        
+        prompt = prompts.render(
+            "planner",
+            device_label=prompts.text("device_label").get(slots.get("device_type") or "phone", ""),
+            slots=slots, products_count=products_count, products_shown=products_shown, user_message=user_message)
         try:
-            if not self.nlp_manager.openai_client:
-                logger.warning("OpenAI client not available, using enhanced fallback")
-                result = self.nlp_manager._enhanced_rule_based_action_planning(
-                    slots, products_count, user_message, buyer_persona, seller_state
-                )
-                return self._validate_dialogue_decision(result, slots, products_count, user_message, action_context)
-                
             response = self.nlp_manager.openai_client.chat.completions.create(
                 model=MODEL_CONFIG["openai_model"],
                 messages=[{"role": "user", "content": prompt}],
                 max_tokens=150,
-                temperature=0.3
+                temperature=MODEL_CONFIG["planner_temperature"],
             )
-            
             raw_response = response.choices[0].message.content.strip()
-            
-            # Extract JSON from code blocks if present
-            import re
-            json_match = re.search(r'```json\s*(.*?)\s*```', raw_response, re.DOTALL)
-            if json_match:
-                json_str = json_match.group(1).strip()
-            else:
-                # Try to find JSON without code blocks
-                json_match = re.search(r'\{.*\}', raw_response, re.DOTALL)
-                if json_match:
-                    json_str = json_match.group(0).strip()
-                else:
-                    json_str = raw_response
-            
+            fenced = re.search(r'```json\s*(.*?)\s*```', raw_response, re.DOTALL)
+            bare = re.search(r'\{.*\}', raw_response, re.DOTALL)
+            json_str = fenced.group(1) if fenced else bare.group(0) if bare else raw_response
             result = json.loads(json_str)
-            
-            # Apply validation rules to ensure business logic compliance
-            validated_result = self._validate_dialogue_decision(result, slots, products_count, user_message, action_context)
-            return validated_result
-        except Exception as e:
-            logger.error(f"Error in dialogue planning: {e}")
-            result = self.nlp_manager._enhanced_rule_based_action_planning(
-                slots, products_count, user_message, buyer_persona, seller_state
-            )
-            validated_result = self._validate_dialogue_decision(result, slots, products_count, user_message, action_context)
-            return validated_result
-    
+            llm_action = result.get("action")
+        except Exception as e:  # noqa: BLE001
+            logger.error(f"Error in dialogue planning, using the action-space rules: {e}")
+            result = {"action": select_best_action(action_context).to_arabic(), "سبب": f"rules only ({e})"}
+            llm_action = None
+        decided = self._validate_dialogue_decision(result, slots, products_count, user_message, action_context)
+        decided["llm_action"] = llm_action
+        return decided
+
     def _validate_dialogue_decision(self, result: Dict[str, Any], slots: Dict,
                                   products_count: int, user_message: str, action_context: Dict[str, Any]) -> Dict[str, Any]:
         """Apply the validation rules, then make sure every decision carries its ActionType
         (the early corrections used to return without one, so responses showed "unknown")."""
         decided = self._apply_validation_rules(result, slots, products_count, user_message, action_context)
+        # A price objection or a request for a discount after an offer gets the one counter-offer the
+        # flow allows (عرض → رفض → عرض مضاد), even when the LLM proposed answering with another offer
+        if (decided.get("action") == "تقديم عرض"
+                and validate_action(ActionType.COUNTER_OFFER, action_context)):
+            decided = {"action": "عرض مضاد",
+                       "سبب": "تصحيح: اعتراض على السعر بعد العرض - عرض مضاد - " + str(decided.get("سبب", "")),
+                       "strategy": decided.get("strategy", "")}
         if "action_type_name" not in decided:
             action_type = ActionType.from_arabic(decided.get("action", ""))
             decided["action_type_enum"] = action_type
@@ -751,9 +580,11 @@ class EnhancedArabicEcommerceChatbot:
         # Rule 3b: Force CLOSE_DEAL when buyer explicitly accepts
         # Check BOTH the buyer_accepted flag AND the message directly for acceptance keywords
         # Use original message (not lowercased) for Arabic keyword matching
-        acceptance_keywords = ["موافق", "أوافق", "تمام", "هاخد", "هاخذ", "أشتري", "سأشتري", "سأقوم بإتمام"]
+        acceptance_keywords = ["موافق", "أوافق", "تمام", "هاخد", "هاخذ", "أشتري", "سأشتري", "سأقوم بإتمام",
+                               # English (E5b): the same phrases
+                               "i agree", "agreed", "i'll take", "i will take", "i'll buy", "i will buy"]
         
-        keywords_found = [kw for kw in acceptance_keywords if kw in user_message_original]
+        keywords_found = [kw for kw in acceptance_keywords if kw in user_message_original.lower()]
         acceptance_keywords_in_message = len(keywords_found) > 0
         buyer_accepted_flag = action_context.get('buyer_accepted', False)
         # Acceptance only means something once a product has been shown: before that,
@@ -801,228 +632,138 @@ class EnhancedArabicEcommerceChatbot:
         
         # If no validation triggered, return result with action type
         return result
-    
-    def _enhanced_response_generation(self, action_plan: Dict, products: List[Dict], 
-                                    slots: Dict, buyer_persona: Dict, seller_state: Dict,
-                                    conversation_history: List[Dict] = None,
-                                    image_attributes: Optional[Dict[str, str]] = None) -> Dict[str, Any]:
-        """
-        Enhanced response generation with ACTION-SPECIFIC prompts.
-        The action type is THE PRIMARY driver of message content and structure.
-        Includes conversation history to avoid repetitive responses.
-        """
-        
-        action = action_plan.get("action", "عرض المنتجات")
-        strategy = action_plan.get("strategy", "عرض مباشر")
-        communication_style = buyer_persona.get("communication_style", "neutral")
-        price_sensitivity = buyer_persona.get("price_sensitivity", "medium")
-        
-        # Track which product is being offered, chosen here (not by the LLM), so the product
-        # named at deal closure is the one actually offered. Before, products[0] was recorded
-        # while the response LLM was free to talk about any of the top 3.
+
+    def _choose_offer(self, action_type: str, products: List[Dict], seller_state: Dict,
+                      last_message: str) -> Optional[Dict]:
+        """Which product (and at what price) the reply offers. Chosen here, not by the LLM, so the
+        product named at deal closure is the one actually offered, and no price is invented."""
         current = seller_state.get("current_offered_product")
-        if products and action in ["تقديم عرض", "عرض المنتجات", "عرض مضاد"]:
-            if action == "عرض مضاد" and current:
-                # Counter-offer: the cheapest shown product below the current price, if any
-                cheaper = [p for p in products if (p.get("price") or 0) < (current.get("price") or 0)]
-                primary_product = min(cheaper, key=lambda p: p.get("price") or 0) if cheaper else current
-            elif action == "تقديم عرض" and self._chosen_index(buyer_persona.get("last_message", ""), len(products[:3])) is not None:
-                # The buyer picked one of the listed products ("الأول", "الثاني", ...)
-                primary_product = products[self._chosen_index(buyer_persona.get("last_message", ""), len(products[:3]))]
-            elif action == "تقديم عرض" and current and current in products:
-                primary_product = current
-            else:
-                primary_product = products[0]
-            seller_state["current_offered_product"] = primary_product
-            seller_state["offered_product_history"].append({
-                "action": action,
-                "product": f"{primary_product.get('brand', '')} {primary_product.get('model', '')}".strip(),
-                "price": primary_product.get('price', 0)
-            })
-        elif action == "إتمام الصفقة" and not current:
+        shown = products[:self.TOP_K]
+        if action_type == "COUNTER_OFFER" and current:
+            price = current.get("_offer_price", current.get("price"))
+            discount = current.get("discount")
+            # 1) the item's own discounted price from the catalogue (laptops have one; phones do not)
+            if isinstance(discount, (int, float)) and isinstance(price, (int, float)) and discount < price:
+                return dict(current, _offer_price=discount, _offer_kind="discount", _previous_price=price)
+            # 2) the cheapest presented product below the current price
+            cheaper = [p for p in shown if isinstance(p.get("price"), (int, float))
+                       and isinstance(price, (int, float)) and p["price"] < price]
+            if cheaper:
+                p = min(cheaper, key=lambda p: p["price"])
+                return dict(p, _offer_price=p["price"], _offer_kind="cheaper",
+                            _previous_product=_name(current), _previous_price=price)
+            # 3) nothing lower to offer
+            return dict(current, _offer_kind="none")
+        if action_type == "MAKE_OFFER":
+            idx = self._chosen_index(last_message, len(shown))
+            if idx is not None:  # the buyer picked one of the listed products ("الأول", "the second", ...)
+                return dict(shown[idx], _offer_price=shown[idx].get("price"))
+            if current and any(_key(current) == _key(p) for p in shown):
+                return current
+        if shown:  # first offer of this product set (also a counter-offer with nothing offered yet)
+            return dict(shown[0], _offer_price=shown[0].get("price"))
+        return current
+
+    def _enhanced_response_generation(self, action_plan: Dict, products: List[Dict],
+                                      slots: Dict, buyer_persona: Dict, seller_state: Dict,
+                                      conversation_history: List[Dict] = None,
+                                      image_attributes: Optional[Dict[str, str]] = None,
+                                      device_type: str = "phone") -> Dict[str, Any]:
+        """Response Generation Agent: one prompt per action (prompts/<lang>/response_*.txt), with the
+        last three turns of the conversation as context."""
+        action_type = action_plan.get("action_type_name") or ActionType.from_arabic(action_plan.get("action", "")).name
+        last_message = buyer_persona.get("last_message", "")
+        context = {"action": action_type, "slots": slots, "products": products[:self.TOP_K],
+                   "products_count": len(products)}
+
+        if products and action_type in ("SHOW_PRODUCTS", "MAKE_OFFER", "COUNTER_OFFER"):
+            offer = self._choose_offer(action_type, products, seller_state, last_message)
+            if offer is not None:
+                seller_state["current_offered_product"] = offer
+                seller_state.setdefault("offered_product_history", []).append({
+                    "action": action_type, "product": _name(offer),
+                    "price": offer.get("_offer_price", offer.get("price"))})
+        elif action_type == "CLOSE_DEAL" and not seller_state.get("current_offered_product"):
             logger.error("Deal closure without a tracked offered product")
         offered = seller_state.get("current_offered_product")
-        offered_line = self._format_products_for_prompt([offered]) if offered else ""
-        
-        context = {
-            "action": action,
-            "strategy": strategy,
+
+        values = {
+            "product_names": self._extract_product_names(products[:self.TOP_K]),
             "slots": slots,
-            "products": products[:3],
-            "communication_style": communication_style,
-            "price_sensitivity": price_sensitivity,
-            "products_count": len(products)
+            "products": self._format_products_for_prompt(products[:self.TOP_K]),
+            "products_count": len(products),
+            "last_message": last_message,
+            "offered_line": self._format_products_for_prompt([_with_offer_price(offered)]) if offered else "",
+            "counter_terms": self._counter_terms(offered),
+            "deal_product": self._deal_product(offered),
+            "price_rule": prompts.text("price_rule"),
+            "askable": self._askable(slots, device_type),
         }
-        
-        # Helper method to format product for deal closure - ensures clear, unambiguous format
-        def _format_deal_closure_product(tracked_product):
-            """Format tracked product for deal closure in a way LLM cannot misinterpret"""
-            if not tracked_product:
-                return "خطأ: لم يتم تتبع أي منتج! يجب عدم إتمام الصفقة بدون منتج محدد."
-            
-            # Combine brand and model for full product name
-            brand = tracked_product.get('brand', '')
-            model = tracked_product.get('model', '')
-            full_name = f"{brand} {model}".strip()
-            
-            if not full_name:
-                full_name = "منتج غير معروف"
-            
-            price = tracked_product.get('price', 0)
-            
-            return f"""اسم المنتج: {full_name}
-السعر: {price}$
-
-⚠️ يجب عليك نسخ هذا الاسم والسعر بالضبط في ردك - لا تغير حرفاً واحداً."""
-        
-        # Make it available in template scope
-        self._format_deal_closure_product = _format_deal_closure_product
-        
-        # ACTION-SPECIFIC PROMPTS - Each action has COMPLETELY DIFFERENT instructions
-        product_names = self._extract_product_names(products)
-        
-        action_prompts = {
-            "عرض المنتجات": f"""
-أنت وكيل مبيعات تعرض منتجات للعميل لأول مرة.
-
-⚠️ قاعدة صارمة: اذكر فقط هذه المنتجات: {product_names}
-لا تذكر أي منتج آخر غير هذه القائمة.
-
-متطلبات العميل: {slots}
-المنتجات المتاحة ({len(products)} منتج)، أفضلها:
-{self._format_products_for_prompt(products[:3])}
-
-اكتب رداً قصيراً (30-50 كلمة فقط - جملتين أو ثلاث جمل):
-1. ترحيب سريع
-2. عرض هذه المنتجات بالترتيب نفسه وبأرقام (1، 2، 3) مع السعر
-   (إذا كان منتج لا يطابق بعض المتطلبات فقل ذلك بوضوح، مثلاً: لا يوجد ضمن الميزانية، وهذه أقرب الخيارات)
-3. سؤال قصير للعميل
-""",
-            
-            "تقديم عرض": f"""
-أنت وكيل مبيعات تجيب على سؤال محدد من العميل عن المنتجات المعروضة.
-
-⚠️ قاعدة صارمة: اذكر فقط هذه المنتجات: {product_names}
-لا تذكر أي منتج آخر غير هذه القائمة.
-
-سؤال العميل الأخير: "{buyer_persona.get('last_message', '')}"
-
-المنتج الذي تعرضه الآن (اجعل العرض عليه): {offered_line}
-
-المنتجات المعروضة سابقاً (مع مواصفاتها من قاعدة البيانات):
-{self._format_products_for_prompt(products[:3])}
-
-⚠️ أجب عن المواصفات من هذه البيانات فقط. إذا لم تكن المعلومة موجودة فقل إنها غير متوفرة لديك.
-
-⚠️ مهم جداً - تجنب التكرار:
-1. لا تكرر نفس المعلومات من الردود السابقة
-2. إذا سأل عن "المواصفات" بشكل عام، اختر جانباً جديداً
-3. قدم التفاصيل بشكل تدريجي
-
-اكتب رداً قصيراً ومركزاً (30-50 كلمة فقط):
-- إجابة مباشرة على السؤال المحدد
-- معلومة واحدة أو اثنتين فقط
-- سؤال قصير لإغلاق الصفقة
-""",
-            
-            "عرض مضاد": f"""
-أنت وكيل مبيعات تقدم عرضاً مضاداً أفضل بعد اعتراض العميل.
-
-⚠️ قاعدة صارمة: اذكر فقط هذه المنتجات: {product_names}
-لا تذكر أي منتج آخر غير هذه القائمة.
-
-المنتجات:
-{self._format_products_for_prompt(products[:3])}
-
-اعتراض العميل: "{buyer_persona.get('last_message', '')}"
-العرض المضاد على هذا المنتج (اذكره باسمه وسعره): {offered_line}
-
-اكتب عرضاً مضاداً قصيراً (40-60 كلمة):
-1. فهم اعتراض العميل
-2. تقديم خصم أو منتج أفضل من القائمة أعلاه
-3. سؤال نهائي: هل توافق؟
-""",
-            
-            "طلب التوضيح": f"""
-اطلب من العميل توضيح متطلباته بشكل محدد.
-
-المتطلبات الحالية: {slots}
-المشكلة: متطلبات غامضة أو لا توجد منتجات مطابقة
-
-اسأل بوضوح (30-40 كلمة فقط) عن متطلب واحد أو اثنين غير مذكورين في المتطلبات الحالية
-(مثل نطاق السعر أو اللون أو الذاكرة). لا تسأل عن شيء ذكره العميل بالفعل.
-عدد المنتجات المطابقة حالياً: {len(products)}
-""",
-            
-            "إتمام الصفقة": f"""
-أنت وكيل مبيعات يتم صفقة بيع ناجحة.
-
-⚠️⚠️⚠️ قاعدة حرجة - يجب الالتزام بها بدقة تامة:
-يجب عليك ذكر المنتج التالي بالضبط كما هو مكتوب (الاسم والسعر):
-
-{self._format_deal_closure_product(seller_state.get('current_offered_product'))}
-
-تعليمات الرد:
-- اكتب رداً قصيراً (30-50 كلمة) باللغة العربية
-- تهنئة العميل على إتمام الصفقة
-- اذكر بالضبط اسم المنتج والسعر المذكورين أعلاه (انسخهما كما هما)
-- اشكر العميل
-
-⚠️ ممنوع منعاً باتاً:
-- لا تذكر أي منتج آخر غير المذكور أعلاه
-- لا تغير الاسم أو السعر
-- لا تستخدم منتجات من ذاكرتك أو من المحادثة السابقة
-""",
-            
-            "إنهاء المحادثة": f"""
-أنت وكيل مبيعات ينهي المحادثة بلطف.
-
-السبب: العميل رفض العرض أو لا توجد منتجات مطابقة.
-
-اكتب رداً قصيراً (20-30 كلمة):
-1. شكر العميل على وقته
-2. دعوة للعودة مستقبلاً
-""",
-        }
-        
-        # Select prompt based on action (default to show products)
-        prompt = action_prompts.get(action, action_prompts["عرض المنتجات"])
+        template = {"SHOW_PRODUCTS": "response_show", "MAKE_OFFER": "response_offer",
+                    "COUNTER_OFFER": "response_counter", "ASK_CLARIFY": "response_clarify",
+                    "CLOSE_DEAL": "response_close", "TERMINATE": "response_terminate"}.get(action_type, "response_show")
+        prompt = prompts.render(template, **values)
         if image_attributes:  # the buyer sent a photo; the image agent's reading was already used
-            prompt += f"\nأرسل العميل صورة، واستُخرجت منها هذه الصفات واستُخدمت في البحث: {image_attributes}\n"
-        
+            prompt += prompts.text("image_note").format(image_attributes=image_attributes)
+
+        if not self.nlp_manager.openai_client:
+            logger.warning("OpenAI client not available, using fallback")
+            return {"message": prompts.text("fallback_reply"), "context": context, "prompt_template": template}
+
+        messages = [{"role": "system", "content": prompts.render(
+            "response_system", device_label=prompts.text("device_label").get(device_type, ""))}]
+        for turn in (conversation_history or [])[-3:]:
+            messages.append({"role": "user", "content": prompts.text("history_buyer_prefix") + turn["user_message"]})
+            messages.append({"role": "assistant", "content": turn["response"]["response"]})
+        messages.append({"role": "user", "content": prompt})
         try:
-            if not self.nlp_manager.openai_client:
-                logger.warning("OpenAI client not available, using fallback")
-                return {"message": "مرحباً! كيف يمكنني مساعدتك اليوم؟", "context": context}
-            
-            # Build messages with conversation history for context
-            messages = [{
-                "role": "system", 
-                "content": "أنت وكيل مبيعات محترف للهواتف المحمولة. مهمتك مساعدة العملاء في اختيار المنتج المناسب وإتمام عملية الشراء. تجنب تكرار المعلومات التي ذكرتها سابقاً في المحادثة."
-            }]
-            
-            # Add recent conversation history (last 3 turns) for context
-            if conversation_history:
-                for turn in conversation_history[-3:]:
-                    messages.append({"role": "user", "content": f"العميل: {turn['user_message']}"})
-                    messages.append({"role": "assistant", "content": f"{turn['response']['response']}"})
-            
-            # Add current prompt
-            messages.append({"role": "user", "content": prompt})
-                
             response = self.nlp_manager.openai_client.chat.completions.create(
                 model=MODEL_CONFIG["openai_model"],
                 messages=messages,
-                max_tokens=150,  # Reduced from 400 to enforce brevity
-                temperature=0.7
+                max_tokens=150,
+                temperature=MODEL_CONFIG["response_temperature"],
             )
-            
-            message = response.choices[0].message.content.strip()
-            return {"message": message, "context": context}
-        except Exception as e:
+            return {"message": response.choices[0].message.content.strip(), "context": context,
+                    "prompt_template": template}
+        except Exception as e:  # noqa: BLE001
             logger.error(f"Error generating response: {e}")
-            return {"message": "مرحباً! كيف يمكنني مساعدتك اليوم؟", "context": context}
-    
+            return {"message": prompts.text("fallback_reply"), "context": context, "prompt_template": template}
+
+    # Requirements the Product Matching Agent can use, per catalogue (the laptop catalogue has no
+    # colour, RAM or camera fields), so a clarifying question never asks for something it cannot use
+    MATCHABLE = {"phone": ["Price", "Brand", "Colour", "RAM", "Camera"], "laptop": ["Price", "Brand"],
+                 "camera": ["Price", "Brand"]}
+
+    @classmethod
+    def _askable(cls, slots: Dict, device_type: str) -> str:
+        names = prompts.text("field_names")
+        fields = cls.MATCHABLE.get(device_type, cls.MATCHABLE["phone"])
+        missing = [f for f in fields if not str(slots.get(f) or "").strip()] or fields
+        return prompts.text("list_sep").join(names[f] for f in missing)
+
+    @staticmethod
+    def _counter_terms(offer: Optional[Dict]) -> str:
+        if not offer:
+            return ""
+        kind = offer.get("_offer_kind")
+        if kind == "discount":
+            return prompts.text("counter_discount").format(
+                name=_name(offer), new_price=_num(offer["_offer_price"]), old_price=_num(offer["_previous_price"]))
+        if kind == "cheaper":
+            return prompts.text("counter_cheaper").format(
+                name=_name(offer), new_price=_num(offer["_offer_price"]),
+                old_name=offer["_previous_product"], old_price=_num(offer["_previous_price"]))
+        return prompts.text("counter_none").format(
+            name=_name(offer), old_price=_num(offer.get("_offer_price", offer.get("price"))))
+
+    @staticmethod
+    def _deal_product(offer: Optional[Dict]) -> str:
+        if not offer:
+            return prompts.text("deal_product_missing")
+        return prompts.text("deal_product").format(
+            name=_name(offer) or prompts.text("unknown_product"),
+            price=_num(offer.get("_offer_price", offer.get("price", 0))))
+
     def reset_conversation(self, user_id: str) -> None:
         """Forget everything about one buyer's conversation (used by main.py's /reset endpoint)."""
         self.conversation_state.pop(user_id, None)
@@ -1045,50 +786,70 @@ class EnhancedArabicEcommerceChatbot:
     @staticmethod
     def _chosen_index(message: str, n: int) -> Optional[int]:
         """Index of the listed product the buyer refers to ("الأول", "الثاني", "الثالث"), if any."""
-        ordinals = [("الأول", "الاول", "رقم 1"), ("الثاني", "رقم 2"), ("الثالث", "رقم 3")]
-        for i, words in enumerate(ordinals[:n]):
-            if any(w in (message or "") for w in words):
+        text = (message or "").lower()
+        for i, words in enumerate(prompts.text("ordinals")[:n]):
+            if any(w in text for w in words):
                 return i
         return None
 
-    _SPEC_FIELDS = [("ram", "الذاكرة RAM (GB)"), ("p_camera", "الكاميرا الخلفية (MP)"), ("s_camera", "الكاميرا الأمامية (MP)"),
-                    ("battery", "البطارية (mAh)"), ("display size", "الشاشة (بوصة)"), ("released", "سنة الإصدار"),
-                    ("processor", "المعالج"), ("disk storage", "التخزين"),
-                    ("graphics card", "كرت الشاشة")]
+    _SPEC_FIELDS = ["ram", "p_camera", "s_camera", "battery", "display size", "released",
+                    "processor", "disk storage", "graphics card"]
 
-    def _format_products_for_prompt(self, products: List[Dict]) -> str:
-        """Format products for the response generation prompt"""
+    @classmethod
+    def _format_products_for_prompt(cls, products: List[Dict]) -> str:
+        """One line per product with its catalogue specs, so spec questions are answered from data,
+        and the requirements a relaxed match does not meet."""
         if not products:
             return ""
-        
-        names = {"Brand": "الماركة", "Colour": "اللون", "Price": "السعر", "RAM": "الذاكرة", "Camera": "الكاميرا"}
+        labels = prompts.text("spec_labels")
+        names = prompts.text("field_names")
+        sep = prompts.text("list_sep")
         formatted = []
         for product in products:
             line = f"- {product.get('brand', 'Unknown')} {product.get('model', 'Unknown')} - {product.get('price', 'N/A')}$ - {product.get('colour', 'N/A')}"
-            # Catalogue specs, so questions about them can be answered from data (before, only
-            # brand/model/price/colour were given and spec answers were invented)
-            specs = [f"{label}: {product[f]}" for f, label in self._SPEC_FIELDS
+            specs = [f"{labels[f]}: {product[f]}" for f in cls._SPEC_FIELDS
                      if product.get(f) not in (None, "") and str(product.get(f)).lower() != "nan"
                      # phone "display size" values such as 210 or 401 are not inches: leave them out
                      and not (f == "display size" and isinstance(product.get(f), (int, float)) and product[f] > 30)]
             if specs:
-                line += " - " + "، ".join(specs)
+                line += " - " + sep.join(specs)
             relaxed = [names.get(k, k) for k in product.get('_relaxed_fields') or []]
             if relaxed:  # closest match, not an exact one: the response must say so
-                line += f" (لا يطابق طلب العميل في: {'، '.join(relaxed)})"
+                line += prompts.text("relaxed_note").format(fields=sep.join(relaxed))
             formatted.append(line)
-        
         return "\n".join(formatted)
-    
-    def _extract_product_names(self, products: List[Dict]) -> str:
-        """Extract ONLY product names (brand + model) for anti-hallucination constraint"""
+
+    @staticmethod
+    def _extract_product_names(products: List[Dict]) -> str:
+        """Brand + model of the candidates: the only products the reply may name."""
         if not products:
-            return "لا توجد منتجات"
-        
-        names = []
-        for product in products:
-            brand = product.get('brand', 'Unknown')
-            model = product.get('model', 'Unknown')
-            names.append(f"{brand} {model}")
-        
-        return ", ".join(names)
+            return prompts.text("no_products")
+        return ", ".join(f"{p.get('brand', 'Unknown')} {p.get('model', 'Unknown')}" for p in products)
+
+
+def _key(p: Optional[Dict]):
+    return (p.get("brand"), p.get("model"), p.get("colour")) if p else None
+
+
+def _name(p: Optional[Dict]) -> str:
+    return f"{p.get('brand', '')} {p.get('model', '')}".strip() if p else ""
+
+
+def _num(x) -> str:
+    return f"{x:g}" if isinstance(x, (int, float)) else str(x)
+
+
+def _with_offer_price(p: Dict) -> Dict:
+    """The product as offered: its offer price in place of the list price."""
+    if p and p.get("_offer_price") is not None:
+        return dict(p, price=p["_offer_price"])
+    return p
+
+
+def _candidate_record(p: Optional[Dict]) -> Optional[Dict]:
+    """The fields of a candidate that the per-turn trace keeps."""
+    if not p:
+        return None
+    keep = ("brand", "model", "colour", "price", "ram", "p_camera", "discount", "_match_type", "_match_score",
+            "_matched_fields", "_relaxed_fields", "_unknown_fields", "_violated_fields", "_offer_price", "_offer_kind")
+    return {k: (None if isinstance(p.get(k), float) and p.get(k) != p.get(k) else p.get(k)) for k in keep if k in p}

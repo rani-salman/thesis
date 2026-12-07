@@ -8,7 +8,7 @@
    export OPENAI_API_KEY=...
    for s in a b c mas; do
      python -m eval.e1.run $s task_success_100
-     python -m eval.e1.run $s hallucination_200
+     python -m eval.e1.run $s hallucination_extra_100
    done
    ```
    Outputs: `runs/{a,b,c,mas}/{scenario_id}.json`, one per conversation, with every prompt sent and reply

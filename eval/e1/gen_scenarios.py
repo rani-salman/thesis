@@ -1,6 +1,8 @@
 """Build the E1 scenario sets once, then freeze them.
 
-The plan assumed 100 task-success scenarios and 200 hallucination-test conversations already
+The hallucination test uses 200 conversations: the 100 task-success scenarios plus 100 extra ones
+(hallucination_extra_100; decided with the author on 2026-12-08). The plan assumed 100 task-success
+scenarios and 200 hallucination-test conversations already
 existed. They did not (no artifacts survive), so they are rebuilt here from the paper's documented
 design (LREC draft 4.3.3-4.3.4): realistic buyer requests over phones and laptops, each with
 ground-truth requirements and a small set of correct products, plus requests the catalog cannot
@@ -106,10 +108,11 @@ def build(n, seed, prefix):
 def main():
     SETS_DIR.mkdir(parents=True, exist_ok=True)
     for name, n, seed, prefix in [("task_success_100", 100, SEED, "ts"),
-                                  ("hallucination_200", 200, SEED + 1, "hl")]:
+                                  ("hallucination_extra_100", 100, SEED + 1, "hl")]:
         path = SETS_DIR / f"{name}.json"
-        if path.exists():
-            raise SystemExit(f"{path} exists: the sets are frozen. Delete it deliberately to rebuild.")
+        if path.exists():  # frozen: never rebuilt
+            print(f"{path} exists (frozen), skipped")
+            continue
         obj = {"name": name, "seed": seed, "generator": "eval/e1/gen_scenarios.py", "mix_per_100": dict(MIX),
                "scenarios": build(n, seed, prefix)}
         json.dump(obj, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

@@ -31,6 +31,17 @@ def setup_logging():
     )
 
 
+def _json_safe(obj):
+    """Catalogue rows hold NaN for missing fields, which JSON cannot carry."""
+    if isinstance(obj, float) and obj != obj:
+        return None
+    if isinstance(obj, dict):
+        return {k: _json_safe(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_json_safe(v) for v in obj]
+    return obj
+
+
 def run_cli_interface():
     """Run command line interface for testing"""
     print("🤖 Arabic E-commerce Chatbot")
@@ -38,7 +49,7 @@ def run_cli_interface():
     print("اكتب رسالتك بالعربية (أو 'quit' للخروج)")
     print()
     
-    chatbot = EnhancedArabicEcommerceChatbot()
+    chatbot = EnhancedArabicEcommerceChatbot(use_florence=True)
     user_id = "cli_user"
     
     while True:
@@ -63,7 +74,8 @@ def run_cli_interface():
             if response.get('products'):
                 print("📋 المنتجات المطابقة:")
                 for i, product in enumerate(response['products'], 1):
-                    print(f"  {i}. {product.get('Brand', '')} {product.get('Model', '')} - {product.get('Price', '')}$")
+                    print(f"  {i}. {product.get('brand', '')} {product.get('model', '')} - {product.get('price', '')}$"
+                          f" [{product.get('_match_type', '')}]")
                 print()
             
         except KeyboardInterrupt:
@@ -96,13 +108,14 @@ def run_api_server():
             allow_headers=["*"],
         )
         
-        # Initialize chatbot
-        chatbot = EnhancedArabicEcommerceChatbot()
+        # Initialize chatbot (loads the fine-tuned Florence-2 adapter if it is present)
+        chatbot = EnhancedArabicEcommerceChatbot(use_florence=True)
         
         class ChatRequest(BaseModel):
             message: str
             user_id: str = "default"
-            image_attributes: Optional[dict] = None  # image agent output, e.g. {"Brand": "apple", "Colour": "black"}
+            image_url: Optional[str] = None  # a photo for the Image Understanding Agent
+            image_attributes: Optional[dict] = None  # or its output given directly, e.g. {"Brand": "apple", "Colour": "black"}
         
         class ChatResponse(BaseModel):
             response: str
@@ -110,14 +123,16 @@ def run_api_server():
             products: list
             slots: dict
             metadata: dict
+            trace: Optional[dict] = None
         
         @app.post("/chat", response_model=ChatResponse)
         async def chat_endpoint(request: ChatRequest):
             """Process chat message"""
             try:
                 result = chatbot.process_message(request.message, request.user_id,
-                                                 image_attributes=request.image_attributes)
-                return ChatResponse(**result)
+                                                 image_attributes=request.image_attributes,
+                                                 image=request.image_url)
+                return ChatResponse(**_json_safe({k: result.get(k) for k in ChatResponse.model_fields}))
             except Exception as e:
                 raise HTTPException(status_code=500, detail=str(e))
         

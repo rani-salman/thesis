@@ -238,34 +238,6 @@ class ProductDataManager:
         
         return results
     
-    def get_partial_matches(self, filters: Dict[str, Any], max_results: int = 5) -> List[Dict[str, Any]]:
-        """
-        Get partial matches when exact filtering returns no results
-        Removes filters one by one in order of importance
-        """
-        # Order of filter removal (least important first)
-        filter_priority = ["Colour", "RAM", "Price", "Brand", "OS"]
-        
-        current_filters = filters.copy()
-        
-        for filter_to_remove in filter_priority:
-            if filter_to_remove in current_filters:
-                current_filters.pop(filter_to_remove)
-                results = self.filter_products(current_filters)
-                
-                if results:
-                    logger.info(f"Found {len(results)} partial matches after removing {filter_to_remove}")
-                    return results[:max_results]
-        
-        # If still no results, return top-rated products
-        if not self.products_df.empty:
-            # Sort by price since rating might be null
-            top_products = self.products_df.nlargest(max_results, 'price').to_dict('records')
-            logger.info(f"No partial matches found, returning {len(top_products)} top products")
-            return top_products
-        
-        return []
-    
     def get_product_summary(self, product: Dict[str, Any]) -> str:
         """Generate a summary string for a product"""
         brand = str(product.get('brand', 'Unknown')).title()
@@ -358,7 +330,9 @@ class ProductDataManager:
             "احترافية": 16,
             "جيدة": 8,
             "متوسطة": 5,
-            "عادية": 3
+            "عادية": 3,
+            # English (E5b); the Arabic entries above are unchanged
+            "excellent": 12, "high quality": 12, "professional": 16, "good": 8, "average": 5, "ordinary": 3,
         }
 
         ranked: List[Dict[str, Any]] = []
@@ -460,6 +434,56 @@ class ProductDataManager:
         )
         return top_ranked
     
+    MATCH_FIELDS = {"Brand": "brand", "Colour": "colour", "Price": "price", "RAM": "ram", "Camera": "p_camera", "OS": "os"}
+
+    def canonical_brand(self, value: Any) -> Any:
+        """The catalogue brand named in a brand value: "huawei honor 8" (a model given as the brand)
+        -> "huawei". Values naming no catalogue brand are returned unchanged."""
+        import re
+        if not isinstance(value, str) or self.products_df is None or self.products_df.empty:
+            return value
+        v = value.strip().lower()
+        brands = {b.lower() for b in self.products_df["brand"].dropna().astype(str)}
+        if v in brands:
+            return v
+        for b in sorted(brands, key=len, reverse=True):
+            if re.search(rf"(?<!\w){re.escape(b)}(?!\w)", v):
+                return b
+        return value
+
+    def match_products(self, filters: Dict[str, Any], top_n: int = 5, min_match_ratio: float = 0.5) -> Dict[str, Any]:
+        """Product Matching Agent, as the pipeline calls it.
+
+        Ranks every product with get_ranked_matches (per-attribute predicates; brand, when stated, is
+        required; at least min_match_ratio of the stated attributes must hold; then score, closeness to
+        the budget, RAM). Each candidate is labelled:
+          exact   - meets every stated attribute
+          partial - meets every stated attribute the catalogue records; the others are null in the catalogue
+          relaxed - violates at least one stated attribute
+        Exact matches are used when there are any; otherwise the best partial and relaxed ones.
+        Returns {"candidates": top_n products, "n_candidates": how many qualify, "n_exact": ...}.
+        """
+        filters = dict(filters)
+        if filters.get("Brand"):
+            filters["Brand"] = self.canonical_brand(filters["Brand"])
+        effective = {k: v for k, v in filters.items() if v not in (None, "") and k in self.MATCH_FIELDS}
+        n_products = 0 if self.products_df is None else len(self.products_df)
+        if not effective:  # nothing stated: every product qualifies; the cheapest are listed
+            candidates = self.get_ranked_matches({}, top_n=top_n)
+            for p in candidates:
+                p.update({"_match_type": "none", "_relaxed_fields": [], "_unknown_fields": [], "_violated_fields": []})
+            return {"candidates": candidates, "n_candidates": n_products, "n_exact": n_products}
+        ranked = self.get_ranked_matches(filters, top_n=max(n_products, 1), min_match_ratio=min_match_ratio)
+        for p in ranked:
+            unknown = [k for k in p.get("_relaxed_fields", []) if _is_null(p.get(self.MATCH_FIELDS[k]))]
+            p["_unknown_fields"] = unknown
+            p["_violated_fields"] = [k for k in p.get("_relaxed_fields", []) if k not in unknown]
+            p["_match_type"] = "exact" if not p["_relaxed_fields"] else "partial" if not p["_violated_fields"] else "relaxed"
+        exact = [p for p in ranked if p["_match_type"] == "exact"]
+        if exact:
+            return {"candidates": exact[:top_n], "n_candidates": len(exact), "n_exact": len(exact)}
+        return {"candidates": ranked[:top_n], "n_candidates": len(ranked[:top_n]), "n_exact": 0}
+
     @classmethod
     def _price_constraint(cls, value: Any) -> Optional[Dict[str, Any]]:
         """Turn a price filter into {"op", "amount"}.
@@ -510,19 +534,6 @@ class ProductDataManager:
         m = re.search(r"\d+(?:\.\d+)?", text)
         return float(m.group()) if m else None
 
-    def _extract_ram_value(self, ram_text: str) -> Optional[int]:
-        """
-        Extract numeric RAM value from Arabic or English text
-        Examples: '8 جيجابايت' -> 8, '4GB' -> 4, '16 جيجا' -> 16
-        """
-        import re
-        
-        # Remove any non-digit characters except for the number itself
-        # Look for digits in the text
-        digit_match = re.search(r'\d+', str(ram_text))
-        if digit_match:
-            try:
-                return int(digit_match.group())
-            except ValueError:
-                return None
-        return None
+
+def _is_null(value: Any) -> bool:
+    return value is None or value == "" or (isinstance(value, float) and value != value)

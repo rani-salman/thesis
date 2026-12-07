@@ -31,7 +31,7 @@ def c_rows(mode=None):
     if mode == "scenario_brands":
         from eval.e1.config import load_set
         brands = {(s["device_type"], s["requirements"].get("Brand"))
-                  for n in ("task_success_100", "hallucination_200") for s in load_set(n)["scenarios"]
+                  for n in ("task_success_100", "hallucination_extra_100") for s in load_set(n)["scenarios"]
                   if s["requirements"].get("Brand")}
         return [p for p in rows if (p["_id"].split(":")[0], str(p.get("brand", "")).lower()) in brands]
     if mode == "mas_mentioned":
@@ -76,7 +76,7 @@ class SinglePromptSeller:
             self.nlp.openai_client = client  # its intent call is metered with the seller turn
             self.dm = ProductDataManager()
             # the MAS's own formatter, so B's candidates read exactly as the Response Generation Agent's
-            self.fmt = lambda ps: EnhancedArabicEcommerceChatbot._format_products_for_prompt(EnhancedArabicEcommerceChatbot, ps)
+            self.fmt = EnhancedArabicEcommerceChatbot._format_products_for_prompt
 
     def retrieve(self, buyer_message):
         """Same retrieval as the MAS's Product Matching step, on the latest buyer message only."""
@@ -87,9 +87,7 @@ class SinglePromptSeller:
         if device != self.dm.device_type:
             self.dm.switch_device_type(device)
         filters = self.nlp._translate_filters(intent)
-        exact = self.dm.filter_products(filters)
-        ranked = self.dm.get_ranked_matches(filters, top_n=5, min_match_ratio=0.5)
-        return (exact if exact else ranked)[:K], intent
+        return self.dm.match_products(filters)["candidates"][:K], intent
 
     def reply(self, transcript, scenario=None):
         messages = [{"role": "system", "content": self.prompt}] + _history(transcript)
@@ -117,7 +115,8 @@ class MASSeller:
         r = self.bot.process_message(transcript[-1]["text"], self.user)
         extra = {"action": r.get("action"), "action_type_name": r.get("action_type_name"),
                  "slots": r.get("slots"), "candidates": [p.get("model") for p in r.get("products") or []],
-                 "error": (r.get("metadata") or {}).get("error")}
+                 "error": (r.get("metadata") or {}).get("error"),
+                 "trace": r.get("trace")}  # per-turn pipeline state (E4)
         return r["response"], extra
 
 

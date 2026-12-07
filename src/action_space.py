@@ -1,6 +1,7 @@
 """
-Action Space Formalization for Dialogue Planning - CLEAN 5-ACTION MODEL
-No legacy code - only the essential actions for clear conversation flow
+Formal action space of the Dialogue Planning Agent: six actions, each with a precondition on the
+conversation state. The planner's LLM proposes an action; an action whose precondition fails is
+replaced by the highest-priority action that is allowed (select_action).
 """
 
 from enum import Enum
@@ -10,7 +11,7 @@ from typing import Dict, List, Optional, Any
 
 class ActionType(Enum):
     """
-    Clean 5-action model for e-commerce negotiation:
+    Six actions for e-commerce negotiation:
     
     Flow 1 (Match Found):
     1. SHOW_PRODUCTS → 2. MAKE_OFFER → 3a. CLOSE_DEAL (accept)
@@ -171,19 +172,29 @@ def detect_buyer_intent(message: str) -> tuple[bool, bool]:
         "بخير", "تمام", "عظيم", "نعم", "موافق", "أوافق", "أنا أثق بك",
         # English equivalents
         "i would like to buy", "please book", "book it", "book one", "book both",
-        "fine!", "great.", "yeah!", "okay then", "i'll take"
+        "fine!", "great.", "yeah!", "okay then", "i'll take",
+        # English equivalents of the Arabic keywords above (E5b)
+        "i will take", "i'll buy", "i will buy", "please reserve", "reserve it", "agreed", "i agree",
+        "i trust you", "yes"
     ]
     
-    # Check for acceptance keywords
+    words = set(message_lower.replace("،", " ").replace(",", " ").replace("؟", " ").replace("?", " ")
+                .replace(".", " ").replace("!", " ").split())
+
+    # Check for acceptance keywords ("yes" only as a word: not "eyes", "yesterday")
     accepted = False
     if not is_question:  # Don't accept if it's a question
-        accepted = any(kw in message_lower for kw in accept_keywords)
+        accepted = any((kw in words) if kw == "yes" else (kw in message_lower) for kw in accept_keywords)
     
     # Rejection keywords
-    reject_keywords = ["غالي", "غالية", "مكلف", "لا يعجبني", "لا أريد", "رفض", "لا", "expensive", "too much"]
-    # "لا" must be a word on its own: as a substring it matches ألا، إلا، سلام ...
-    words = set(message_lower.replace("،", " ").replace(",", " ").replace("؟", " ").replace(".", " ").split())
-    rejected = any((kw in words) if kw == "لا" else (kw in message_lower) for kw in reject_keywords) and not accepted
+    reject_keywords = ["غالي", "غالية", "مكلف", "لا يعجبني", "لا أريد", "رفض", "لا", "expensive", "too much",
+                       # English equivalents (E5b)
+                       "costly", "i don't like", "i don't want", "refuse", "no",
+                       # a request for a discount or a lower price is an objection to the offered price
+                       "خصم", "تخفيض", "سعر أقل", "سعر أفضل", "أرخص",
+                       "discount", "lower price", "better price", "cheaper"]
+    # "لا" and "no" must be words on their own: as substrings they match ألا، إلا، سلام, "know", "not" ...
+    rejected = any((kw in words) if kw in ("لا", "no") else (kw in message_lower) for kw in reject_keywords) and not accepted
     
     return accepted, rejected
 
@@ -215,13 +226,3 @@ def select_best_action(context_dict: Dict[str, Any], candidate_actions=None) -> 
         buyer_rejected=context_dict.get('buyer_rejected', False)
     )
     return select_action(ctx)
-
-
-def get_action_preconditions(action: ActionType):
-    """Legacy function - returns None (not used in new model)"""
-    return None
-
-
-def get_action_effects(action: ActionType):
-    """Legacy function - returns None (not used in new model)"""
-    return None

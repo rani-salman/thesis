@@ -1,0 +1,23 @@
+{
+  "device_label": {"phone": "mobile phones", "laptop": "laptop computers", "camera": "cameras"},
+  "device_label_one": {"phone": "phone", "laptop": "laptop computer", "camera": "camera"},
+  "unsupported_device": "Sorry, I specialise in selling smartphones, laptop computers and cameras only. I cannot help you with this product.",
+  "error_reply": "Sorry, an error occurred while processing your request. Please try again.",
+  "fallback_reply": "Hello! How can I help you today?",
+  "no_products": "No products",
+  "history_buyer_prefix": "The customer: ",
+  "image_note": "\nThe customer sent a photo, and these attributes were extracted from it and used in the search: {image_attributes}\n",
+  "price_rule": "⚠️ Prices: use only the prices stated here. Do not invent a discount or another price.",
+  "deal_product": "Product name: {name}\nPrice: {price}$\n\n⚠️ You must copy this name and price exactly in your reply - do not change a single letter.",
+  "deal_product_missing": "Error: no product was tracked! The deal must not be completed without a specific product.",
+  "unknown_product": "Unknown product",
+  "counter_discount": "{name} at {new_price}$ instead of {old_price}$ (this is the discount available for this product in the database)",
+  "counter_cheaper": "{name} at {new_price}$ (a cheaper product from the list instead of {old_name} at {old_price}$)",
+  "counter_none": "No discount is available on {name} ({old_price}$) and no cheaper product is in the list: apologise politely that the price is final, and highlight the product's value",
+  "relaxed_note": " (does not match the customer's request in: {fields})",
+  "field_names": {"Brand": "brand", "Colour": "colour", "Price": "price", "RAM": "memory", "Camera": "camera"},
+  "spec_labels": {"ram": "RAM memory (GB)", "p_camera": "rear camera (MP)", "s_camera": "front camera (MP)", "battery": "battery (mAh)", "display size": "screen (inches)", "released": "release year", "processor": "processor", "disk storage": "storage", "graphics card": "graphics card"},
+  "list_sep": ", ",
+  "ordinals": [["the first", "first one", "number 1"], ["the second", "second one", "number 2"], ["the third", "third one", "number 3"]],
+  "photo_words": ["photo", "picture", "image"]
+}

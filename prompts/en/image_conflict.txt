@@ -1,0 +1,6 @@
+The customer sent a photo of a {device_label_one} whose specifications differ from what they wrote earlier.
+What the customer wrote: {text_values}
+What the photo shows: {image_values}
+The customer's last message: "{buyer_message}"
+Does this message ask to use what is in the photo, or to use what they wrote earlier, or does it not settle that?
+Answer with one word only: image or text or unclear

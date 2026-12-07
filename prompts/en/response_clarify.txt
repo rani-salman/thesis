@@ -1,0 +1,8 @@
+Ask the customer to clarify their requirements specifically.
+
+The current requirements: {slots}
+The problem: vague requirements or no matching products
+
+Ask clearly (30-40 words only) about one or two requirements not mentioned in the current requirements,
+from these only: {askable}. Do not ask about something the customer has already mentioned.
+Number of currently matching products: {products_count}

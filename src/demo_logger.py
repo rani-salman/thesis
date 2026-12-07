@@ -542,7 +542,3 @@ class DemoLogger:
             "session_id": self.session_data["session_id"],
             "log_file": str(self.log_file)
         }
-
-
-# Global demo logger instance
-demo_logger = DemoLogger()
