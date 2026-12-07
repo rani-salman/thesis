@@ -26,8 +26,11 @@ has no colour, RAM or camera fields.
   (the 4 formats in the original 10 cases) and بحد أقصى X دولار ("maximum", from the paper). Balanced because
   no proportion was ever documented; not tuned toward any accuracy.
 - Camera: 250 qualitative words from the original 10 cases, 250 megapixel values from the item *[new]*.
-- Utterances: gpt-4o, temperature 0, MSA. Validity check before freezing: every slot's surface string must
-  appear verbatim; up to 2 regenerations at temperature 0.7; any still-invalid case is listed, not dropped silently.
+- Utterances: written by Claude Opus 5.5 (claude-opus-5-5) from the objects alone, before any agent run
+  (`claude_gen/intent_utt_*.tsv`; the gpt-4o path in `gen_intent.py` was not used). MSA, phrasing varied by
+  intent type. Validity check (`check_utterances.py`) before freezing: every slot value appears in the text
+  (colours may take feminine/plural agreement, e.g. السوداء), and the price operator before the amount is exactly
+  the object's. All 500 pass.
 - Scoring *[new]*: Price compared as (operator, amount) after normalisation; the rule is stated in the paper.
 
 ## 2.2 Persona Tracker merging — `gen_merging.py` → `sets/merging_plans_200.json`, `sets/merging_200.json`
@@ -46,6 +49,11 @@ has no colour, RAM or camera fields.
   set to its brand's 10th-percentile price *[definitions new]*.
 - Camera stated as the strongest quality word whose threshold the item meets (thresholds from `src/data_manager.py`).
 - Matcher: `ProductDataManager.get_ranked_matches`, full phone catalogue, top_n = 10, min_match_ratio = 0.5.
+- Two sets: `product_matching_200.json` (seed 20261207) was run first on the unchanged matcher and then used as the
+  **development** set for fixes. `product_matching_heldout_200.json` (seed 20261307) was frozen before any matcher
+  change and is the set to report. Both matchers were run on it (`results/`).
+- Caveat to report: queries take the target phone's own price as the budget, so ranking by closeness to budget
+  favours the target. Report Recall@10 together with Best/Mean constraint satisfaction.
 
 ## 2.4 Dialogue Planning — `gen_planner.py` → `sets/planner_100.json`
 - Design (paper §4.1.4): gpt-4o writes an incomplete dialogue ending where the target action is the right next move;
