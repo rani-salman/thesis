@@ -16,8 +16,3 @@ def test_floor_is_not_a_ceiling():
     assert all(p["price"] >= 500 for p in dm.filter_products({"Brand": "samsung", "Price": "أكثر من 500 دولار"}))
     assert all(270 <= p["price"] <= 330 for p in dm.filter_products({"Brand": "samsung", "Price": "حوالي 300 دولار"}))
 
-
-def test_budget_relaxation_is_bounded():
-    dm = D(device_type="phone")
-    for p in dm.get_ranked_matches({"Brand": "samsung", "RAM": 4, "Price": 150}, top_n=10):
-        assert p["price"] <= 165

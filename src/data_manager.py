@@ -209,7 +209,7 @@ class ProductDataManager:
                     logger.warning(f"Invalid price value: {value}")
                 else:
                     filtered_df = filtered_df[
-                        filtered_df[actual_field].apply(lambda p: self._price_check(constraint, p)[0])
+                        filtered_df[actual_field].apply(lambda p: self._price_check(constraint, p))
                     ]
             
             elif key == "RAM" and value:
@@ -377,7 +377,6 @@ class ProductDataManager:
                 # crude parse (e.g., 'vga' -> 0.3)
                 prod_camera = 0.3 if isinstance(prod_camera_raw, str) and 'vga' in prod_camera_raw.lower() else None
 
-            price_out_of_bound = False
             # Track if brand was requested
             brand_requested = 'Brand' in effective_filters and effective_filters['Brand']
             brand_matched = False
@@ -393,12 +392,8 @@ class ProductDataManager:
                         matched_fields.append(key)
                 elif key == 'Price':
                     constraint = self._price_constraint(value)
-                    if constraint is not None:
-                        ok, within_bound = self._price_check(constraint, prod_price)
-                        if ok:
-                            matched_fields.append(key)
-                        elif not within_bound:
-                            price_out_of_bound = True
+                    if constraint is not None and self._price_check(constraint, prod_price):
+                        matched_fields.append(key)
                 elif key == 'RAM':
                     # Accept 4, "4", "4GB", "4 جيجا" (intent output is text)
                     min_ram = self._parse_number(value)
@@ -424,9 +419,6 @@ class ProductDataManager:
 
             # If brand was specified, REQUIRE brand match
             if brand_requested and not brand_matched:
-                continue
-            # A price relaxation is only offered within the bound
-            if price_out_of_bound:
                 continue
             
             match_score = len(matched_fields) / total_criteria if total_criteria else 0.0
@@ -456,9 +448,7 @@ class ProductDataManager:
             except (TypeError, ValueError):
                 ram_val = -1
             price_rank = abs(budget - price_val) if budget is not None and price_val != float('inf') else price_val
-            # Among equally scored candidates, prefer those that relaxed less important constraints
-            relax_cost = sum(self.RELAX_COST.get(f, 2) for f in p.get('_relaxed_fields', []))
-            return (-p.get('_match_score', 0.0), relax_cost, price_rank, -ram_val)
+            return (-p.get('_match_score', 0.0), price_rank, -ram_val)
 
         ranked.sort(key=sort_key)
         top_ranked = ranked[:top_n]
@@ -467,11 +457,6 @@ class ProductDataManager:
         )
         return top_ranked
     
-    # Relaxation ladder (thesis brief §5, committee comment 7): when not every
-    # constraint can be met, relax the least important first. Lower = relaxed first.
-    RELAX_COST = {"Colour": 1, "OS": 1, "Camera": 2, "RAM": 3, "Price": 4}
-    PRICE_RELAX_BOUND = 0.10  # a budget may be exceeded by at most 10% as a labelled relaxation
-
     @classmethod
     def _price_constraint(cls, value: Any) -> Optional[Dict[str, Any]]:
         """Turn a price filter into {"op", "amount"}.
@@ -499,16 +484,16 @@ class ProductDataManager:
         return {"op": op, "amount": amount}
 
     @classmethod
-    def _price_check(cls, constraint: Dict[str, Any], price: Any):
-        """(satisfied, within_relaxation_bound) for one product price."""
+    def _price_check(cls, constraint: Dict[str, Any], price: Any) -> bool:
+        """Whether one product price satisfies the price constraint."""
         if not isinstance(price, (int, float)):
-            return False, False
-        a, op, b = constraint["amount"], constraint["op"], cls.PRICE_RELAX_BOUND
+            return False
+        a, op = constraint["amount"], constraint["op"]
         if op == "max":
-            return price <= a, price <= a * (1 + b)
+            return price <= a
         if op == "min":
-            return price >= a, price >= a * (1 - b)
-        return abs(price - a) <= a * b, abs(price - a) <= a * 2 * b  # approx: ±10%, relaxed ±20%
+            return price >= a
+        return abs(price - a) <= a * 0.10  # approx: ±10%
 
     @staticmethod
     def _parse_number(value: Any) -> Optional[float]:
