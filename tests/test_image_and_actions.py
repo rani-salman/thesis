@@ -14,65 +14,30 @@ from src.action_space import ActionType, validate_action, select_best_action
 from src.image_understanding_agent import ImageUnderstandingAgent
 
 def test_action_space():
-    """Test formal action space preconditions"""
-    print("\n" + "="*70)
-    print("TESTING ACTION SPACE FORMALIZATION")
-    print("="*70)
-    
-    # Test case 1: Few slots filled, no products -> Should be ASK_CLARIFY
-    context1 = {
-        'filled_slots_count': 0,
-        'products_count': 0,
-        'products_shown': False,
-        'buyer_intent': False
-    }
-    action1 = select_best_action(context1)
-    print(f"\n✓ Test 1 - Empty intent:")
-    print(f"  Context: {context1}")
-    print(f"  Selected Action: {action1} ({action1.to_arabic()})")
-    assert action1 == ActionType.ASK_CLARIFY, "Should select ASK_CLARIFY for empty intent"
-    
-    # Test case 2: Sufficient slots, products available -> Should be MAKE_OFFER
-    context2 = {
-        'filled_slots_count': 2,
-        'products_count': 5,
-        'products_shown': False,
-        'buyer_intent': True
-    }
-    action2 = select_best_action(context2)
-    print(f"\n✓ Test 2 - Products available:")
-    print(f"  Context: {context2}")
-    print(f"  Selected Action: {action2} ({action2.to_arabic()})")
-    assert action2 == ActionType.MAKE_OFFER, "Should select MAKE_OFFER when products available"
-    
-    # Test case 3: No products available -> Should be REJECT or ASK_CLARIFY
-    context3 = {
-        'filled_slots_count': 2,
-        'products_count': 0,
-        'products_shown': False,
-        'buyer_intent': True
-    }
-    action3 = select_best_action(context3)
-    print(f"\n✓ Test 3 - No products available:")
-    print(f"  Context: {context3}")
-    print(f"  Selected Action: {action3} ({action3.to_arabic()})")
-    assert action3 in [ActionType.REJECT, ActionType.ASK_CLARIFY], "Should select REJECT or ASK_CLARIFY when no products"
-    
-    # Test case 4: Products already shown -> Should enable COUNTER_OFFER or PERSUADE
-    context4 = {
-        'filled_slots_count': 2,
-        'products_count': 3,
-        'products_shown': True,
-        'buyer_intent': True
-    }
-    action4 = select_best_action(context4)
-    print(f"\n✓ Test 4 - Products already shown:")
-    print(f"  Context: {context4}")
-    print(f"  Selected Action: {action4} ({action4.to_arabic()})")
-    # After showing products, can counter, persuade, or accept
-    assert action4 in [ActionType.COUNTER_OFFER, ActionType.PERSUADE, ActionType.ACCEPT_BUYER]
-    
-    print("\n✓ All action space tests passed!")
+    """Preconditions of the 6-action space (src/action_space.py).
+
+    Updated 2026-12-07: the old version expected actions (REJECT, PERSUADE, ACCEPT_BUYER)
+    from an earlier action space that no longer exists.
+    """
+    base = {'filled_slots_count': 2, 'products_count': 5, 'products_shown': False,
+            'clarification_count': 0, 'counter_offer_made': False,
+            'buyer_accepted': False, 'buyer_rejected': False}
+    # Nothing stated, nothing matched -> ask
+    assert select_best_action({**base, 'filled_slots_count': 0, 'products_count': 0}) == ActionType.ASK_CLARIFY
+    # Requirements and a few matches, nothing shown yet -> show them
+    assert select_best_action(base) == ActionType.SHOW_PRODUCTS
+    # Too many matches -> ask to narrow down first, then show the top ones
+    assert select_best_action({**base, 'products_count': 100}) == ActionType.ASK_CLARIFY
+    assert select_best_action({**base, 'products_count': 100, 'clarification_count': 1}) == ActionType.SHOW_PRODUCTS
+    # No matches after one clarification -> end politely
+    assert select_best_action({**base, 'products_count': 0, 'clarification_count': 1}) == ActionType.TERMINATE
+    shown = {**base, 'products_shown': True}
+    assert select_best_action(shown) == ActionType.MAKE_OFFER
+    assert select_best_action({**shown, 'buyer_rejected': True}) == ActionType.COUNTER_OFFER
+    assert select_best_action({**shown, 'buyer_rejected': True, 'counter_offer_made': True}) == ActionType.MAKE_OFFER
+    assert select_best_action({**shown, 'buyer_accepted': True}) == ActionType.CLOSE_DEAL
+    # Acceptance before anything was shown is not a deal
+    assert not validate_action(ActionType.CLOSE_DEAL, {**base, 'buyer_accepted': True})
 
 
 def test_image_understanding():
@@ -113,43 +78,23 @@ def test_image_understanding():
 
 
 def test_pipeline_integration():
-    """Test full pipeline with image understanding"""
-    print("\n" + "="*70)
-    print("TESTING PIPELINE INTEGRATION")
-    print("="*70)
-    
-    # Initialize chatbot without Florence-2 model for quick testing
+    """Text-only and photo turns through process_message.
+
+    Updated 2026-12-07: the pipeline takes the image agent's output as
+    image_attributes ({"Brand", "Colour"}) instead of looking for URLs in the text.
+    """
     chatbot = EnhancedArabicEcommerceChatbot(use_florence=False)
-    
-    # Test case 1: Text-only message
-    print(f"\n✓ Test 1 - Text-only message:")
-    msg1 = "أريد هاتف سامسونج"
-    response1 = chatbot.process_message(msg1, user_id="test_user_1")
-    print(f"  Message: {msg1}")
-    print(f"  Action: {response1.get('action')} ({response1.get('action_type')})")
-    print(f"  Has Image: {response1['metadata'].get('has_image')}")
-    print(f"  Pipeline Agents: {response1['metadata'].get('pipeline_agents')}")
-    assert response1['metadata'].get('pipeline_agents') == 9, "Should use 9-agent pipeline"
-    assert not response1['metadata'].get('has_image'), "Should not detect image"
-    
-    # Test case 2: Message with URL (will fail download but should process)
-    print(f"\n✓ Test 2 - Message with URL:")
-    msg2 = "أريد هاتف مثل هذا https://example.com/phone.jpg بسعر 500 دولار"
-    response2 = chatbot.process_message(msg2, user_id="test_user_2")
-    print(f"  Message: {msg2}")
-    print(f"  Action: {response2.get('action')} ({response2.get('action_type')})")
-    print(f"  Image URL: {response2['metadata'].get('image_url')}")
-    print(f"  Has Image: {response2['metadata'].get('has_image')}")
-    # Will be False because download fails, but URL should be detected
-    assert response2['metadata'].get('image_url') is not None, "Should detect URL"
-    
-    # Test case 3: Check action type mapping
-    print(f"\n✓ Test 3 - Action type mapping:")
-    print(f"  Arabic Action: {response1.get('action')}")
-    print(f"  English Action Type: {response1.get('action_type')}")
-    assert response1.get('action_type') is not None, "Should have action_type mapped"
-    
-    print("\n✓ All pipeline integration tests passed!")
+
+    response1 = chatbot.process_message("أريد هاتف سامسونج", user_id="test_user_1")
+    assert response1['metadata'].get('pipeline_agents') == 9
+    assert not response1['metadata'].get('image_attributes')
+    assert response1.get('action_type') not in (None, "unknown")
+
+    response2 = chatbot.process_message("أبحث عن هاتف مثل هذا بسعر 500 دولار", user_id="test_user_2",
+                                        image_attributes={"Brand": "apple", "Colour": "black"})
+    assert response2['metadata'].get('image_attributes') == {"Brand": "apple", "Colour": "black"}
+    assert response2['slots'].get('Brand') == "apple" and response2['slots'].get('Colour') == "black"
+    assert response2['slots'].get('device_type') == "phone"
 
 
 def test_arabic_to_english_action_mapping():

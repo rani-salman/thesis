@@ -68,11 +68,13 @@ def can_execute(action: ActionType, context: ConversationContext) -> bool:
     """
     
     if action == ActionType.SHOW_PRODUCTS:
-        # Only first turn when products available and not shown yet
+        # Only first turn when products available and not shown yet. With more than 20 matches
+        # the seller first asks to narrow down; once it has asked, it shows the top-ranked ones
+        # (before, that case had no valid action left and the conversation was terminated)
         return (
             context.slots_count >= 1 and
             context.products_count > 0 and
-            context.products_count <= 20 and
+            (context.products_count <= 20 or context.clarification_count > 0) and
             not context.products_shown
         )
     

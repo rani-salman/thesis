@@ -6,13 +6,14 @@ Implements the full 9-agent pipeline design with persona tracking and utterance 
 import logging
 from typing import Dict, Any, List, Optional
 import json
+import re
 from datetime import datetime
 
 from src.data_manager import ProductDataManager
 from src.arabic_nlp import ArabicNLPManager
 from src.demo_logger import DemoLogger
 from src.image_understanding_agent import get_image_understanding_agent
-from src.action_space import ActionType, validate_action, get_action_preconditions, select_best_action
+from src.action_space import ActionType, validate_action, select_best_action
 
 logger = logging.getLogger(__name__)
 
@@ -55,10 +56,8 @@ class PersonaTracker:
         else:
             logger.debug(f"PersonaTracker: Skipped duplicate message for {user_id}: {user_message[:50]}...")
         
-        # Update established requirements
-        for key, value in intent_slots.items():
-            if value and value.strip():  # Only update if there's actual content
-                persona["established_requirements"][key] = value
+        # Requirements are written only by merge_turn (before, the raw intent was copied here
+        # first, so values such as "اللون الذي في الصورة" bypassed merge_turn's checks)
         
         # Analyze communication style from message patterns
         if "أريد" in user_message or "أبحث عن" in user_message:
@@ -112,9 +111,11 @@ class PersonaTracker:
         wins over the rule-based slots; rule-based values only fill slots the LLM left empty.
         """
         def nonempty(d):
-            # A value that only points at the photo ("خذ اللون من الصورة") is not a value
+            # A value that only points at the photo ("خذ اللون من الصورة") is not a value, and a
+            # Price or RAM without a number ("كم سعره؟", "السعر غالي") is a question, not a requirement
             return {k: v for k, v in (d or {}).items()
-                    if isinstance(v, str) and v.strip() and "صورة" not in v and "الصوره" not in v}
+                    if isinstance(v, str) and v.strip() and "صورة" not in v and "الصوره" not in v
+                    and (k not in ("Price", "RAM") or re.search(r"[0-9٠-٩]", v))}
         persona = self.buyer_personas.setdefault(user_id, {"established_requirements": {}})
         established = persona.setdefault("established_requirements", {})
         pending = persona.get("pending_image_conflicts") or {}
@@ -133,7 +134,7 @@ class PersonaTracker:
         """Get current buyer persona"""
         return self.buyer_personas.get(user_id, {})
     
-    def update_seller_state(self, user_id: str, slots_filled: Dict, products_shown: List, last_action: str):
+    def update_seller_state(self, user_id: str, slots_filled: Dict, products_shown: List, last_action: Optional[str]):
         """Update seller's knowledge about the negotiation state"""
         if user_id not in self.seller_state:
             self.seller_state[user_id] = {
@@ -151,7 +152,11 @@ class PersonaTracker:
         
         state = self.seller_state[user_id]
         state["slots_progress"] = slots_filled
-        state["products_presented"].extend(products_shown)
+        for p in products_shown:  # record each product once
+            if p not in state["products_presented"]:
+                state["products_presented"].append(p)
+        if last_action is None:  # read-only refresh before planning
+            return state
         state["negotiation_history"].append({
             "timestamp": datetime.now().isoformat(),
             "action": last_action,
@@ -310,7 +315,8 @@ class EnhancedArabicEcommerceChatbot:
                     "intent": intent,
                     "action": "TERMINATE",
                     "products": [],
-                    "slots": {}
+                    "slots": {},
+                    "metadata": {"intent": intent, "user_id": user_id, "pipeline_agents": 9}
                 }
             
             # Switch to appropriate device database if needed (only switch once per conversation)
@@ -360,17 +366,29 @@ class EnhancedArabicEcommerceChatbot:
                 self.persona_tracker.add_image_attributes(user_id, image_attributes)
             current_slots = self.persona_tracker.merge_turn(
                 user_id, intent, slots, resolver=self.nlp_manager.resolve_image_conflict, user_message=user_message)
+            # The conversation's device type (set above) is the one in force; the LLM's per-turn
+            # guess (often the default "phone") must not overwrite it
+            current_slots["device_type"] = device_type
+            self.persona_tracker.buyer_personas[user_id]["established_requirements"]["device_type"] = device_type
             self.demo_logger.update_last_step_output(current_slots)
             
             # Step 6: Product Matching Agent
             # Run product matching when we have requirements and no products yet shown
             # OR when the action will be SHOW_PRODUCTS
-            seller_state_temp = self.persona_tracker.seller_state.get(user_id, {})
+            seller_state_temp = self.persona_tracker.update_seller_state(user_id, current_slots, [], None)
             existing_products = seller_state_temp.get("products_presented", [])
+            # Requirements changed since the products were matched (e.g. a new budget or a photo):
+            # match again and present the new set, instead of staying on the first turn's products
+            requirement_keys = ("Brand", "Colour", "Price", "RAM", "Camera", "device_type")
+            requirements = {k: current_slots.get(k) for k in requirement_keys}
+            if existing_products and seller_state_temp.get("matched_requirements") != requirements:
+                seller_state_temp["products_presented"] = []
+                seller_state_temp["current_offered_product"] = None
+                existing_products = []
             products_already_shown = len(existing_products) > 0
             
-            # Always do fresh product matching if we haven't shown products yet
             if not products_already_shown:
+                seller_state_temp["matched_requirements"] = requirements
                 # First time - do product matching
                 translated_filters = self.nlp_manager._translate_filters(current_slots)
                 
@@ -412,9 +430,8 @@ class EnhancedArabicEcommerceChatbot:
                 processing_notes="Tracks slots filled, history, negotiation stage for persuasion guidance"
             )
             
-            seller_state = self.persona_tracker.update_seller_state(
-                user_id, current_slots, matching_products[:3], "analysis"
-            )
+            # Nothing is recorded as shown yet: that depends on the action chosen below
+            seller_state = self.persona_tracker.update_seller_state(user_id, current_slots, [], None)
             self.demo_logger.update_last_step_output(seller_state)
             
             # Step 8: Dialogue Planning Agent (with Formal Action Space)
@@ -437,7 +454,8 @@ class EnhancedArabicEcommerceChatbot:
                 buyer_persona=buyer_persona,
                 seller_state=seller_state,
                 user_message=user_message,
-                products_shown=len(seller_state.get("products_presented", [])) > 0
+                products_shown=len(seller_state.get("products_presented", [])) > 0,
+                turn_number=turn_number
             )
             self.demo_logger.update_last_step_output(action_plan)
             
@@ -463,7 +481,8 @@ class EnhancedArabicEcommerceChatbot:
             conversation_history = self.conversation_state[user_id]["history"]
             
             response_data = self._enhanced_response_generation(
-                action_plan, matching_products, current_slots, buyer_persona, seller_state, conversation_history
+                action_plan, matching_products, current_slots, buyer_persona, seller_state, conversation_history,
+                image_attributes=image_attributes
             )
             self.demo_logger.update_last_step_output(response_data)
             
@@ -484,13 +503,17 @@ class EnhancedArabicEcommerceChatbot:
                     "pipeline_agents": 9,
                     "has_image": image_understanding.get("has_image", False),
                     "image_url": image_understanding.get("image_url"),
+                    "image_attributes": image_attributes,
                     "image_confidence": image_understanding.get("confidence", 0.0)
                 }
             }
             
-            # Update seller state with final action
+            # Update seller state with final action; products count as shown only when the
+            # response presented them (not after a clarification question or a goodbye)
+            presented = matching_products[:3] if action_plan.get("action") in (
+                "عرض المنتجات", "تقديم عرض", "عرض مضاد", "إتمام الصفقة") else []
             self.persona_tracker.update_seller_state(
-                user_id, current_slots, matching_products[:3], action_plan.get("action", "unknown")
+                user_id, current_slots, presented, action_plan.get("action", "unknown")
             )
             
             # Update conversation history
@@ -516,23 +539,19 @@ class EnhancedArabicEcommerceChatbot:
             return error_response
     
     def _enhanced_dialogue_planning(self, slots: Dict, products_count: int, buyer_persona: Dict, 
-                                  seller_state: Dict, user_message: str, products_shown: bool = False) -> Dict[str, Any]:
+                                  seller_state: Dict, user_message: str, products_shown: bool = False,
+                                  turn_number: int = 1) -> Dict[str, Any]:
         """
         Enhanced dialogue planning with formal action space and preconditions.
         Maps Arabic actions to ActionType enum for consistency with thesis.
         """
-        
-        strategy = seller_state.get("current_strategy", "information_gathering")
-        communication_style = buyer_persona.get("communication_style", "neutral")
-        urgency = buyer_persona.get("urgency_level", "medium")
-        price_sensitivity = buyer_persona.get("price_sensitivity", "medium")
         
         # Import and use real buyer intent detection
         from src.action_space import detect_buyer_intent
         buyer_accepted, buyer_rejected = detect_buyer_intent(user_message)
         
         # Override: Don't accept on first turn (initial inquiry is NOT acceptance)
-        turn_number = len(seller_state.get('conversation_history', [])) + 1
+        # (turn_number used to be read from a seller_state key that never existed, so it was always 1)
         if turn_number == 1:
             buyer_accepted = False  # "أود شراء هاتف" in first message is inquiry, not acceptance
         
@@ -546,7 +565,8 @@ class EnhancedArabicEcommerceChatbot:
         
         # Build complete context for action space validation
         action_context = {
-            'filled_slots_count': sum(1 for v in slots.values() if v and str(v).strip()),
+            # device_type is always set, so it does not count as a stated requirement
+            'filled_slots_count': sum(1 for k, v in slots.items() if k != "device_type" and v and str(v).strip()),
             'products_count': products_count,
             'products_shown': products_shown,
             'clarification_count': seller_state.get('clarification_count', 0),
@@ -607,8 +627,7 @@ class EnhancedArabicEcommerceChatbot:
                 result = self.nlp_manager._enhanced_rule_based_action_planning(
                     slots, products_count, user_message, buyer_persona, seller_state
                 )
-                validated_result = self._validate_dialogue_decision(result, slots, products_count, user_message)
-                return validated_result
+                return self._validate_dialogue_decision(result, slots, products_count, user_message, action_context)
                 
             response = self.nlp_manager.openai_client.chat.completions.create(
                 model="gpt-4o",
@@ -645,8 +664,20 @@ class EnhancedArabicEcommerceChatbot:
             validated_result = self._validate_dialogue_decision(result, slots, products_count, user_message, action_context)
             return validated_result
     
-    def _validate_dialogue_decision(self, result: Dict[str, Any], slots: Dict, 
+    def _validate_dialogue_decision(self, result: Dict[str, Any], slots: Dict,
                                   products_count: int, user_message: str, action_context: Dict[str, Any]) -> Dict[str, Any]:
+        """Apply the validation rules, then make sure every decision carries its ActionType
+        (the early corrections used to return without one, so responses showed "unknown")."""
+        decided = self._apply_validation_rules(result, slots, products_count, user_message, action_context)
+        if "action_type_name" not in decided:
+            action_type = ActionType.from_arabic(decided.get("action", ""))
+            decided["action_type_enum"] = action_type
+            decided["action_type"] = str(action_type)
+            decided["action_type_name"] = action_type.name
+        return decided
+
+    def _apply_validation_rules(self, result: Dict[str, Any], slots: Dict,
+                                products_count: int, user_message: str, action_context: Dict[str, Any]) -> Dict[str, Any]:
         """
         Apply business logic validation rules and map to formal action space.
         Converts Arabic actions to ActionType enum for consistency.
@@ -658,19 +689,8 @@ class EnhancedArabicEcommerceChatbot:
         
         # Keep original user_message for Arabic keyword checking (lowercasing doesn't work well with Arabic)
         user_message_original = user_message if user_message else ""
-        user_message_lower = user_message.lower() if user_message else ""
         
-        # 🔍 DEBUG: Log all validation inputs
-        logger.info(f"\n{'='*80}")
-        logger.info(f"🔍 VALIDATION DEBUG - START")
-        logger.info(f"📝 user_message_original: '{user_message_original}'")
-        logger.info(f"🎬 action (before validation): '{action}'")
-        logger.info(f"📊 action_context: {action_context}")
-        logger.info(f"🛒 products count: {products_count}")
-        logger.info(f"{'='*80}")
-        
-        # Log validation input
-        logger.info(f"📥 VALIDATION - Action from LLM: '{action}', User msg: '{user_message_original[:60]}...'")
+        logger.debug(f"Validation: LLM action={action!r}, context={action_context}, products={products_count}")
         
         # ========== VALIDATION RULES FOR SIMPLIFIED 3-ACTION MODEL ==========
         
@@ -699,8 +719,6 @@ class EnhancedArabicEcommerceChatbot:
             }
         
         # Rule 3: Only close deal when buyer explicitly accepts
-        purchase_intent_keywords = ["موافق", "تمام", "أوافق", "هاخد", "أشتري", "كيف أدفع", "التوصيل"]
-        has_purchase_intent = any(keyword in user_message for keyword in purchase_intent_keywords)
         
         # Rule 3a: Don't close deal without acceptance. Keyword lists miss many ways of
         # agreeing, so once a product has been shown and the buyer has not objected,
@@ -727,19 +745,6 @@ class EnhancedArabicEcommerceChatbot:
         # Use original message (not lowercased) for Arabic keyword matching
         acceptance_keywords = ["موافق", "أوافق", "تمام", "هاخد", "هاخذ", "أشتري", "سأشتري", "سأقوم بإتمام"]
         
-        # 🔍 DEBUG: Check each keyword individually with context
-        logger.info(f"\n{'='*80}")
-        logger.info(f"🔍 ACCEPTANCE KEYWORD DETECTION")
-        logger.info(f"{'='*80}")
-        for kw in acceptance_keywords:
-            is_found = kw in user_message_original
-            logger.info(f"  '{kw}' in message: {is_found}")
-            if is_found:
-                idx = user_message_original.find(kw)
-                start = max(0, idx - 15)
-                end = min(len(user_message_original), idx + len(kw) + 15)
-                logger.info(f"    ➡️ Context: '...{user_message_original[start:end]}...'")
-        
         keywords_found = [kw for kw in acceptance_keywords if kw in user_message_original]
         acceptance_keywords_in_message = len(keywords_found) > 0
         buyer_accepted_flag = action_context.get('buyer_accepted', False)
@@ -748,38 +753,13 @@ class EnhancedArabicEcommerceChatbot:
         has_acceptance = action_context.get('products_shown', False) and (
             buyer_accepted_flag or acceptance_keywords_in_message)
         
-        # Log keyword detection summary
-        logger.info(f"\n📊 ACCEPTANCE SUMMARY:")
-        logger.info(f"  Keywords found: {keywords_found}")
-        logger.info(f"  acceptance_keywords_in_message: {acceptance_keywords_in_message}")
-        logger.info(f"  buyer_accepted_flag: {buyer_accepted_flag}")
-        logger.info(f"  has_acceptance (OR): {has_acceptance}")
-        logger.info(f"  current action: '{action}'")
-        logger.info(f"{'='*80}")
-        
         if has_acceptance and action != "إتمام الصفقة":
-            logger.info(f"\n{'🔄'*40}")
-            logger.info(f"🔄 🚨 FORCING ACTION CHANGE: {action} → إتمام الصفقة")
-            logger.info(f"{'🔄'*40}")
-            logger.info(f"  Why: Acceptance detected but LLM chose '{action}'")
-            logger.info(f"  buyer_accepted_flag: {buyer_accepted_flag}")
-            logger.info(f"  keywords_in_message: {acceptance_keywords_in_message}")
-            logger.info(f"  keywords_found: {keywords_found}")
-            logger.info(f"{'='*80}\n")
+            logger.info(f"Acceptance detected ({keywords_found or 'LLM flag'}): {action} -> إتمام الصفقة")
             return {
                 "action": "إتمام الصفقة",
                 "سبب": "تصحيح: العميل وافق، يجب إتمام الصفقة - " + reason,
                 "strategy": "إتمام البيع"
             }
-        elif has_acceptance:
-            logger.info(f"\n✅ ACCEPTANCE + ACTION MATCH")
-            logger.info(f"  Action is already: '{action}'")
-            logger.info(f"  Proceeding with deal closure")
-            logger.info(f"{'='*80}\n")
-        else:
-            logger.info(f"\n❌ NO ACCEPTANCE")
-            logger.info(f"  Proceeding with: '{action}'")
-            logger.info(f"{'='*80}\n")
         
         # Rule 4: Any questions/concerns after showing → use MAKE_OFFER
         if action_context.get('products_shown') and action not in ["تقديم عرض", "إتمام الصفقة", "عرض مضاد", "إنهاء المحادثة"]:
@@ -816,7 +796,8 @@ class EnhancedArabicEcommerceChatbot:
     
     def _enhanced_response_generation(self, action_plan: Dict, products: List[Dict], 
                                     slots: Dict, buyer_persona: Dict, seller_state: Dict,
-                                    conversation_history: List[Dict] = None) -> Dict[str, Any]:
+                                    conversation_history: List[Dict] = None,
+                                    image_attributes: Optional[Dict[str, str]] = None) -> Dict[str, Any]:
         """
         Enhanced response generation with ACTION-SPECIFIC prompts.
         The action type is THE PRIMARY driver of message content and structure.
@@ -828,25 +809,32 @@ class EnhancedArabicEcommerceChatbot:
         communication_style = buyer_persona.get("communication_style", "neutral")
         price_sensitivity = buyer_persona.get("price_sensitivity", "medium")
         
-        # Track which product is being offered (for accurate deal closure)
+        # Track which product is being offered, chosen here (not by the LLM), so the product
+        # named at deal closure is the one actually offered. Before, products[0] was recorded
+        # while the response LLM was free to talk about any of the top 3.
+        current = seller_state.get("current_offered_product")
         if products and action in ["تقديم عرض", "عرض المنتجات", "عرض مضاد"]:
-            primary_product = products[0]  # The main product being offered
+            if action == "عرض مضاد" and current:
+                # Counter-offer: the cheapest shown product below the current price, if any
+                cheaper = [p for p in products if (p.get("price") or 0) < (current.get("price") or 0)]
+                primary_product = min(cheaper, key=lambda p: p.get("price") or 0) if cheaper else current
+            elif action == "تقديم عرض" and self._chosen_index(buyer_persona.get("last_message", ""), len(products[:3])) is not None:
+                # The buyer picked one of the listed products ("الأول", "الثاني", ...)
+                primary_product = products[self._chosen_index(buyer_persona.get("last_message", ""), len(products[:3]))]
+            elif action == "تقديم عرض" and current and current in products:
+                primary_product = current
+            else:
+                primary_product = products[0]
             seller_state["current_offered_product"] = primary_product
-            product_name = f"{primary_product.get('brand', '')} {primary_product.get('model', 'unknown')}".strip()
             seller_state["offered_product_history"].append({
                 "action": action,
-                "product": product_name,
+                "product": f"{primary_product.get('brand', '')} {primary_product.get('model', '')}".strip(),
                 "price": primary_product.get('price', 0)
             })
-            logger.info(f"📦 TRACKING PRODUCT: {product_name} at ${primary_product.get('price', 0)}")
-            logger.info(f"   Saved to seller_state['current_offered_product']")
-        elif action == "إتمام الصفقة":
-            tracked_prod = seller_state.get('current_offered_product')
-            if tracked_prod:
-                product_name = f"{tracked_prod.get('brand', '')} {tracked_prod.get('model', 'NONE')}".strip()
-                logger.info(f"💳 DEAL CLOSURE - Using tracked product: {product_name} at ${tracked_prod.get('price', 0)}")
-            else:
-                logger.error(f"⚠️ DEAL CLOSURE - NO TRACKED PRODUCT! This will cause mismatch.")
+        elif action == "إتمام الصفقة" and not current:
+            logger.error("Deal closure without a tracked offered product")
+        offered = seller_state.get("current_offered_product")
+        offered_line = self._format_products_for_prompt([offered]) if offered else ""
         
         context = {
             "action": action,
@@ -893,12 +881,13 @@ class EnhancedArabicEcommerceChatbot:
 لا تذكر أي منتج آخر غير هذه القائمة.
 
 متطلبات العميل: {slots}
-المنتجات المتاحة ({len(products)} منتج):
-{self._format_products_for_prompt(products[:5])}
+المنتجات المتاحة ({len(products)} منتج)، أفضلها:
+{self._format_products_for_prompt(products[:3])}
 
 اكتب رداً قصيراً (30-50 كلمة فقط - جملتين أو ثلاث جمل):
 1. ترحيب سريع
-2. عرض المنتجات الرئيسية بوضوح
+2. عرض هذه المنتجات بالترتيب نفسه وبأرقام (1، 2، 3) مع السعر
+   (إذا كان منتج لا يطابق بعض المتطلبات فقل ذلك بوضوح، مثلاً: لا يوجد ضمن الميزانية، وهذه أقرب الخيارات)
 3. سؤال قصير للعميل
 """,
             
@@ -909,6 +898,8 @@ class EnhancedArabicEcommerceChatbot:
 لا تذكر أي منتج آخر غير هذه القائمة.
 
 سؤال العميل الأخير: "{buyer_persona.get('last_message', '')}"
+
+المنتج الذي تعرضه الآن (اجعل العرض عليه): {offered_line}
 
 المنتجات المعروضة سابقاً:
 {self._format_products_for_prompt(products[:3])}
@@ -933,7 +924,8 @@ class EnhancedArabicEcommerceChatbot:
 المنتجات:
 {self._format_products_for_prompt(products[:3])}
 
-اعتراض العميل: (السعر غالي أو لا يعجبني)
+اعتراض العميل: "{buyer_persona.get('last_message', '')}"
+العرض المضاد على هذا المنتج (اذكره باسمه وسعره): {offered_line}
 
 اكتب عرضاً مضاداً قصيراً (40-60 كلمة):
 1. فهم اعتراض العميل
@@ -984,6 +976,8 @@ class EnhancedArabicEcommerceChatbot:
         
         # Select prompt based on action (default to show products)
         prompt = action_prompts.get(action, action_prompts["عرض المنتجات"])
+        if image_attributes:  # the buyer sent a photo; the image agent's reading was already used
+            prompt += f"\nأرسل العميل صورة، واستُخرجت منها هذه الصفات واستُخدمت في البحث: {image_attributes}\n"
         
         try:
             if not self.nlp_manager.openai_client:
@@ -1018,14 +1012,47 @@ class EnhancedArabicEcommerceChatbot:
             logger.error(f"Error generating response: {e}")
             return {"message": "مرحباً! كيف يمكنني مساعدتك اليوم؟", "context": context}
     
+    def reset_conversation(self, user_id: str) -> None:
+        """Forget everything about one buyer's conversation (used by main.py's /reset endpoint)."""
+        self.conversation_state.pop(user_id, None)
+        self.persona_tracker.buyer_personas.pop(user_id, None)
+        self.persona_tracker.seller_state.pop(user_id, None)
+
+    def get_product_stats(self) -> Dict[str, Any]:
+        """Summary of the loaded product database (used by main.py's /stats endpoint)."""
+        df = self.data_manager.products_df
+        if df is None or df.empty:
+            return {"device_type": self.data_manager.device_type, "products": 0}
+        return {
+            "device_type": self.data_manager.device_type,
+            "products": int(len(df)),
+            "brands": int(df["brand"].nunique()) if "brand" in df else 0,
+            "price_min": float(df["price"].min()) if "price" in df else None,
+            "price_max": float(df["price"].max()) if "price" in df else None,
+        }
+
+    @staticmethod
+    def _chosen_index(message: str, n: int) -> Optional[int]:
+        """Index of the listed product the buyer refers to ("الأول", "الثاني", "الثالث"), if any."""
+        ordinals = [("الأول", "الاول", "رقم 1"), ("الثاني", "رقم 2"), ("الثالث", "رقم 3")]
+        for i, words in enumerate(ordinals[:n]):
+            if any(w in (message or "") for w in words):
+                return i
+        return None
+
     def _format_products_for_prompt(self, products: List[Dict]) -> str:
         """Format products for the response generation prompt"""
         if not products:
             return ""
         
+        names = {"Brand": "الماركة", "Colour": "اللون", "Price": "السعر", "RAM": "الذاكرة", "Camera": "الكاميرا"}
         formatted = []
         for product in products:
-            formatted.append(f"- {product.get('brand', 'Unknown')} {product.get('model', 'Unknown')} - {product.get('price', 'N/A')}$ - {product.get('colour', 'N/A')}")
+            line = f"- {product.get('brand', 'Unknown')} {product.get('model', 'Unknown')} - {product.get('price', 'N/A')}$ - {product.get('colour', 'N/A')}"
+            relaxed = [names.get(k, k) for k in product.get('_relaxed_fields') or []]
+            if relaxed:  # closest match, not an exact one: the response must say so
+                line += f" (لا يطابق طلب العميل في: {'، '.join(relaxed)})"
+            formatted.append(line)
         
         return "\n".join(formatted)
     

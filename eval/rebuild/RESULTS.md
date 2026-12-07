@@ -32,3 +32,12 @@ slot (mostly turns that only refer to the photo), handled by the rule-based back
 - Product matching queries use the target phone's own price, which makes the price constraint easy for the target.
 - Other paper fixes found in the audit: LLM judge is 25 pairs with gpt-4o and swapped Human/MAS columns;
   pipeline model is gpt-4o (not GPT-4); the human study has 13 raters.
+
+## Code changes after this run (2026-12-07 clean-up)
+The numbers above were produced at commit `75691b5`. The clean-up afterwards fixed pipeline bugs that a
+full conversation run exposed; they are **not** reflected above, and a new run would need a new held-out set:
+`update_buyer_persona` no longer writes requirements (the cause of two merging misses); Price/RAM values
+without a number are ignored; the conversation's device type is kept; products count as shown only after
+they are shown; `device_type` no longer counts as a matching criterion; with more than 20 matches the
+seller shows the top ones after one clarification instead of ending the conversation; the offered product
+is chosen in code so deal closure names the product actually offered.

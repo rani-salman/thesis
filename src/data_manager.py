@@ -336,7 +336,10 @@ class ProductDataManager:
             return []
 
         # Normalize and count effective (non-empty) criteria
-        effective_filters = {k: v for k, v in filters.items() if v not in (None, "")}
+        # Only product attributes are criteria: device_type selects the database and used to
+        # count as a criterion that no product can match, which lowered every score in the chatbot
+        effective_filters = {k: v for k, v in filters.items()
+                             if v not in (None, "") and k in ("Brand", "Colour", "Price", "RAM", "Camera", "OS")}
         if not effective_filters:
             # No filters – return cheapest top_n products
             base = self.products_df.sort_values(by=['price'], ascending=True).head(top_n)

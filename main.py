@@ -3,10 +3,10 @@ Main Application Entry Point
 Provides both CLI and API interfaces for the Arabic e-commerce chatbot
 """
 
-import os
 import sys
 import logging
 from pathlib import Path
+from typing import Optional
 
 # Add project root to path
 project_root = Path(__file__).parent
@@ -102,6 +102,7 @@ def run_api_server():
         class ChatRequest(BaseModel):
             message: str
             user_id: str = "default"
+            image_attributes: Optional[dict] = None  # image agent output, e.g. {"Brand": "apple", "Colour": "black"}
         
         class ChatResponse(BaseModel):
             response: str
@@ -114,7 +115,8 @@ def run_api_server():
         async def chat_endpoint(request: ChatRequest):
             """Process chat message"""
             try:
-                result = chatbot.process_message(request.message, request.user_id)
+                result = chatbot.process_message(request.message, request.user_id,
+                                                 image_attributes=request.image_attributes)
                 return ChatResponse(**result)
             except Exception as e:
                 raise HTTPException(status_code=500, detail=str(e))

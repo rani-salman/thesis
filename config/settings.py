@@ -142,7 +142,19 @@ FILTER_CONFIG = {
         "ألكاتيل": "alcatel",
         "ميزو": "meizu",
         "باناسونيك": "panasonic",
-        "بلاك بيري": "blackberry"
+        "بلاك بيري": "blackberry",
+        # laptop and camera brands in the catalogue
+        "ديل": "dell",
+        "إتش بي": "hp",
+        "اتش بي": "hp",
+        "مايكروسوفت": "microsoft",
+        "كانون": "canon",
+        "نيكون": "nikon",
+        "أوليمبوس": "olympus",
+        "كوداك": "kodak",
+        "فوجي فيلم": "fujifilm",
+        "بنتاكس": "pentax",
+        "كاسيو": "casio"
     }
 }
 

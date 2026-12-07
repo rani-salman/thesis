@@ -8,7 +8,6 @@ import re
 import logging
 from typing import Dict, Any, List, Optional
 from openai import OpenAI
-from transformers import pipeline, AutoTokenizer, AutoModel
 
 from config.settings import MODEL_CONFIG, ARABIC_PROMPTS, OPENAI_API_KEY, FILTER_CONFIG
 
