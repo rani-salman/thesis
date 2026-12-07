@@ -36,7 +36,10 @@ has no colour, RAM or camera fields.
 ## 2.2 Persona Tracker merging — `gen_merging.py` → `sets/merging_plans_200.json`, `sets/merging_200.json`
 - Design (paper §4.2.1): ground-truth final object + multi-turn buyer conversation leading to it.
 - *[changed]* The change plan and final object are built in code from two sampled phones that differ on every
-  slot, so the ground truth is correct by construction; gpt-4o only writes each buyer turn.
+  slot, so the ground truth is correct by construction. Claude Opus 5.5 wrote each buyer turn from the plan alone,
+  before any agent run (`claude_gen/merging_turns_*.tsv`). `check_merging.py` verifies every planned value is
+  stated, image turns name no brand or colour, and each text-vs-image turn clearly picks the planned side.
+- Catalogue quirk kept as is: some old phones have implausible RAM values (e.g. 23GB, 34GB, 46GB) in the catalogue.
 - 50 each of: slot_change, slot_addition, text_image_conflict, mixed *[new]*. Image steps give brand/colour
   attributes as the Florence-2 output, so this tests merging, not vision.
 

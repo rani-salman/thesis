@@ -1,0 +1,8198 @@
+{
+  "seed": 20261209,
+  "cases": [
+    {
+      "id": "mg_001",
+      "type": "slot_change",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "xiaomi",
+            "Colour": "gold",
+            "Price": 150,
+            "RAM": 3.0
+          },
+          "text": "أبحث عن هاتف شاومي ذهبي، ميزانيتي 150 دولار وأريد ذاكرة 3GB."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "oppo"
+          },
+          "text": "غيرت رأيي، أفضل أوبو بدلاً من شاومي."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "RAM": 2.0
+          },
+          "text": "ذاكرة 2GB تكفيني بدلاً من 3GB."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 370
+          },
+          "text": "يمكنني أن أرفع الميزانية إلى 370 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Colour": "white"
+          },
+          "text": "وبالنسبة للون، أريده أبيض وليس ذهبياً."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "oppo",
+        "Colour": "white",
+        "Price": 370,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_002",
+      "type": "slot_change",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "meizu",
+            "Colour": "white",
+            "Price": 130,
+            "RAM": 2.0
+          },
+          "text": "مرحباً، أريد هاتف ميزو أبيض بذاكرة 2GB وسعر 130 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Colour": "black"
+          },
+          "text": "في الحقيقة أفضل اللون الأسود."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "RAM": 1.5
+          },
+          "text": "لا مانع من ذاكرة 1.5GB بدلاً من ذلك."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "htc"
+          },
+          "text": "فكرت أكثر، أريد إتش تي سي بدل ميزو."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 110
+          },
+          "text": "وخفضت ميزانيتي إلى 110 دولار."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "htc",
+        "Colour": "black",
+        "Price": 110,
+        "RAM": 1.5
+      }
+    },
+    {
+      "id": "mg_003",
+      "type": "mixed",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "asus",
+            "Colour": "black",
+            "RAM": 2.0
+          },
+          "text": "أريد هاتف أسوس أسود بذاكرة 2GB."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Colour": "gray"
+          },
+          "text": "أرسلت لك صورة هاتف يعجبني، انظر إليها."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "اعتمد اللون الذي في الصورة وليس ما كتبته."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 150
+          },
+          "text": "ميزانيتي 150 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "RAM": 3.0
+          },
+          "text": "وأريد الذاكرة 3GB بدلاً من 2GB."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "asus",
+        "Colour": "gray",
+        "Price": 150,
+        "RAM": 3.0
+      }
+    },
+    {
+      "id": "mg_004",
+      "type": "slot_change",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "huawei",
+            "Colour": "gold",
+            "Price": 430,
+            "RAM": 3.0
+          },
+          "text": "أبحث عن هاتف هواوي ذهبي بسعر 430 دولار وذاكرة 3GB."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 150
+          },
+          "text": "هذا كثير، ميزانيتي الآن 150 دولار فقط."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "RAM": 1.0
+          },
+          "text": "إذن تكفيني ذاكرة 1GB."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "huawei",
+        "Colour": "gold",
+        "Price": 150,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_005",
+      "type": "text_image_conflict",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "huawei",
+            "Colour": "white",
+            "Price": 440,
+            "RAM": 4.0
+          },
+          "text": "أريد هاتف هواوي أبيض بذاكرة 4GB وميزانية 440 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Brand": "asus",
+            "Colour": "black"
+          },
+          "text": "هذه صورة لهاتف رأيته عند صديقي."
+        },
+        {
+          "type": "resolve",
+          "keep": "text",
+          "text": "لا، التزم بما كتبته لك أولاً وتجاهل الصورة."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "huawei",
+        "Colour": "white",
+        "Price": 440,
+        "RAM": 4.0
+      }
+    },
+    {
+      "id": "mg_006",
+      "type": "slot_change",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "motorola",
+            "Colour": "black",
+            "Price": 250,
+            "RAM": 1.0
+          },
+          "text": "أبحث عن هاتف موتورولا أسود بذاكرة 1GB وسعر 250 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 220
+          },
+          "text": "أريد أن أخفض الميزانية إلى 220 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "RAM": 2.0
+          },
+          "text": "لو أمكن ذاكرة 2GB بدل 1GB."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Colour": "white"
+          },
+          "text": "غيرت اللون إلى أبيض."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "lg"
+          },
+          "text": "وأفضل إل جي بدلاً من موتورولا."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "lg",
+        "Colour": "white",
+        "Price": 220,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_007",
+      "type": "slot_change",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "htc",
+            "Colour": "blue",
+            "Price": 200,
+            "RAM": 2.0
+          },
+          "text": "أريد هاتف إتش تي سي أزرق، ذاكرة 2GB، بسعر 200 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 190
+          },
+          "text": "لنجعل الميزانية 190 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "sony"
+          },
+          "text": "ربما سوني أفضل من إتش تي سي."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Colour": "black"
+          },
+          "text": "اللون الأسود أحسن من الأزرق."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "RAM": 1.0
+          },
+          "text": "ذاكرة 1GB تكفي."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "sony",
+        "Colour": "black",
+        "Price": 190,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_008",
+      "type": "slot_change",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "samsung",
+            "Colour": "black",
+            "Price": 210,
+            "RAM": 1.0
+          },
+          "text": "أبحث عن هاتف سامسونج أسود بذاكرة 1GB وسعر 210 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 150
+          },
+          "text": "ميزانيتي نزلت إلى 150 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "panasonic"
+          },
+          "text": "وبدلاً من سامسونج أريد باناسونيك."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "panasonic",
+        "Colour": "black",
+        "Price": 150,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_009",
+      "type": "mixed",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "lenovo",
+            "Colour": "silver",
+            "RAM": 34.0
+          },
+          "text": "أريد هاتف لينوفو فضي بذاكرة 34GB."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Colour": "black"
+          },
+          "text": "انظر إلى هذه الصورة، هذا الشكل الذي أريده."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "خذ اللون من الصورة لا مما كتبت."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 190
+          },
+          "text": "ميزانيتي 190 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "acer"
+          },
+          "text": "وغيرت رأيي في الماركة، أريد أيسر بدلاً من لينوفو."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "acer",
+        "Colour": "black",
+        "Price": 190,
+        "RAM": 34.0
+      }
+    },
+    {
+      "id": "mg_010",
+      "type": "slot_change",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "huawei",
+            "Colour": "white",
+            "Price": 200,
+            "RAM": 2.0
+          },
+          "text": "أريد هاتف هواوي أبيض بذاكرة 2GB وسعر 200 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 130
+          },
+          "text": "الميزانية الآن 130 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Colour": "black"
+          },
+          "text": "أفضل اللون الأسود بدلاً من الأبيض."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "samsung"
+          },
+          "text": "لنجرب سامسونج بدل هواوي."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "RAM": 1.5
+          },
+          "text": "وذاكرة 1.5GB مناسبة."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "samsung",
+        "Colour": "black",
+        "Price": 130,
+        "RAM": 1.5
+      }
+    },
+    {
+      "id": "mg_011",
+      "type": "slot_change",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "samsung",
+            "Colour": "white",
+            "Price": 600,
+            "RAM": 3.0
+          },
+          "text": "أبحث عن هاتف سامسونج أبيض بذاكرة 3GB وسعر 600 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "asus"
+          },
+          "text": "غيرت الماركة إلى أسوس."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 340
+          },
+          "text": "وميزانيتي أصبحت 340 دولار."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "asus",
+        "Colour": "white",
+        "Price": 340,
+        "RAM": 3.0
+      }
+    },
+    {
+      "id": "mg_012",
+      "type": "text_image_conflict",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "lg",
+            "Colour": "white",
+            "Price": 330,
+            "RAM": 3.0
+          },
+          "text": "أريد هاتف إل جي أبيض بذاكرة 3GB وميزانية 330 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Brand": "sony",
+            "Colour": "black"
+          },
+          "text": "هذه صورة هاتف وجدته على الإنترنت."
+        },
+        {
+          "type": "resolve",
+          "keep": "text",
+          "text": "لا، ما كتبته في البداية هو المطلوب وليس ما في الصورة."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "lg",
+        "Colour": "white",
+        "Price": 330,
+        "RAM": 3.0
+      }
+    },
+    {
+      "id": "mg_013",
+      "type": "slot_change",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "sony",
+            "Colour": "white",
+            "Price": 420,
+            "RAM": 3.0
+          },
+          "text": "أبحث عن هاتف سوني أبيض بسعر 420 دولار وذاكرة 3GB."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 110
+          },
+          "text": "في الواقع ميزانيتي 110 دولار فقط."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "lenovo"
+          },
+          "text": "إذن أريد لينوفو بدلاً من سوني."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Colour": "black"
+          },
+          "text": "واللون الأسود بدل الأبيض."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "RAM": 1.0
+          },
+          "text": "وذاكرة 1GB تكفي."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "lenovo",
+        "Colour": "black",
+        "Price": 110,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_014",
+      "type": "slot_change",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "acer",
+            "Colour": "black",
+            "Price": 180,
+            "RAM": 1.0
+          },
+          "text": "أريد هاتف أيسر أسود بذاكرة 1GB وسعر 180 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 250
+          },
+          "text": "يمكن أن أدفع حتى 250 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "RAM": 34.0
+          },
+          "text": "وأريد الذاكرة 34GB بدلاً من 1GB."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "lenovo"
+          },
+          "text": "وغيرت الماركة إلى لينوفو."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "lenovo",
+        "Colour": "black",
+        "Price": 250,
+        "RAM": 34.0
+      }
+    },
+    {
+      "id": "mg_015",
+      "type": "slot_addition",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "silver",
+            "Price": 180
+          },
+          "text": "أبحث عن هاتف فضي بميزانية 180 دولار."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "sony"
+          },
+          "text": "أفضل أن يكون من سوني."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 1.0
+          },
+          "text": "وذاكرته 1GB."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "sony",
+        "Colour": "silver",
+        "Price": 180,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_016",
+      "type": "mixed",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "oppo",
+            "Colour": "white",
+            "RAM": 1.0
+          },
+          "text": "أريد هاتف أوبو أبيض بذاكرة 1GB."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Colour": "gold"
+          },
+          "text": "أرفقت صورة للهاتف الذي أعجبني."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "اعتمد اللون الظاهر في الصورة."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 100
+          },
+          "text": "ميزانيتي 100 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "vivo"
+          },
+          "text": "ولنغير الماركة إلى فيفو بدلاً من أوبو."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "vivo",
+        "Colour": "gold",
+        "Price": 100,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_017",
+      "type": "mixed",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "samsung",
+            "Colour": "white",
+            "RAM": 2.0
+          },
+          "text": "أبحث عن هاتف سامسونج أبيض بذاكرة 2GB."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Colour": "black"
+          },
+          "text": "هذه صورة هاتف أعجبني."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "خذ اللون من الصورة بدلاً مما كتبته."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 220
+          },
+          "text": "ميزانيتي 220 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "RAM": 1.0
+          },
+          "text": "وتكفيني ذاكرة 1GB بدلاً من 2GB."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "samsung",
+        "Colour": "black",
+        "Price": 220,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_018",
+      "type": "slot_change",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "samsung",
+            "Colour": "white",
+            "Price": 750,
+            "RAM": 4.0
+          },
+          "text": "أريد هاتف سامسونج أبيض بذاكرة 4GB وسعر 750 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 300
+          },
+          "text": "هذا غالٍ، ميزانيتي 300 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "RAM": 2.0
+          },
+          "text": "إذن أقبل بذاكرة 2GB."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "samsung",
+        "Colour": "white",
+        "Price": 300,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_019",
+      "type": "slot_change",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "htc",
+            "Colour": "silver",
+            "Price": 270,
+            "RAM": 2.0
+          },
+          "text": "أبحث عن هاتف إتش تي سي فضي بذاكرة 2GB وسعر 270 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "acer"
+          },
+          "text": "أفضل أيسر بدلاً من إتش تي سي."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 140
+          },
+          "text": "وميزانيتي الآن 140 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Colour": "black"
+          },
+          "text": "واللون أسود بدلاً من الفضي."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "RAM": 1.0
+          },
+          "text": "وذاكرة 1GB تكفي."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "acer",
+        "Colour": "black",
+        "Price": 140,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_020",
+      "type": "text_image_conflict",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "htc",
+            "Colour": "white",
+            "Price": 370,
+            "RAM": 2.0
+          },
+          "text": "أريد هاتف إتش تي سي أبيض بذاكرة 2GB وميزانية 370 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Brand": "motorola",
+            "Colour": "black"
+          },
+          "text": "هذه صورة هاتف لصديقي."
+        },
+        {
+          "type": "resolve",
+          "keep": "text",
+          "text": "لا تعتمد على الصورة، المطلوب هو ما كتبته."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "htc",
+        "Colour": "white",
+        "Price": 370,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_021",
+      "type": "slot_addition",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Price": 130
+          },
+          "text": "ميزانيتي 130 دولار لهاتف جديد."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "gray"
+          },
+          "text": "أريده رمادي اللون."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 2.0
+          },
+          "text": "بذاكرة 2GB."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "meizu"
+          },
+          "text": "ومن ماركة ميزو."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "meizu",
+        "Colour": "gray",
+        "Price": 130,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_022",
+      "type": "text_image_conflict",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "asus",
+            "Colour": "white",
+            "Price": 230,
+            "RAM": 1.0
+          },
+          "text": "أبحث عن هاتف أسوس أبيض بذاكرة 1GB وسعر 230 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Brand": "xiaomi",
+            "Colour": "silver"
+          },
+          "text": "أرسلت لك صورة الهاتف الذي أريده بالضبط."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "اعتمد الماركة واللون من الصورة وليس مما كتبت."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "xiaomi",
+        "Colour": "silver",
+        "Price": 230,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_023",
+      "type": "slot_addition",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Price": 100
+          },
+          "text": "أريد هاتفاً بسعر 100 دولار."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 1.0
+          },
+          "text": "بذاكرة 1GB."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "black"
+          },
+          "text": "ولونه أسود."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "acer"
+          },
+          "text": "ومن أيسر."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "acer",
+        "Colour": "black",
+        "Price": 100,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_024",
+      "type": "mixed",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "black",
+            "Price": 140,
+            "RAM": 1.0
+          },
+          "text": "أبحث عن هاتف أسود بذاكرة 1GB وسعر 140 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Colour": "gray"
+          },
+          "text": "هذه صورة الهاتف الذي أفكر فيه."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "خذ اللون من الصورة."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "nokia"
+          },
+          "text": "أريده من نوكيا."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 420
+          },
+          "text": "ورفعت ميزانيتي إلى 420 دولار."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "nokia",
+        "Colour": "gray",
+        "Price": 420,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_025",
+      "type": "mixed",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "samsung",
+            "Colour": "black",
+            "Price": 260
+          },
+          "text": "أريد هاتف سامسونج أسود بسعر 260 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Colour": "white"
+          },
+          "text": "انظر إلى هذه الصورة."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "اللون الذي في الصورة هو ما أريده."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 1.0
+          },
+          "text": "بذاكرة 1GB."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "sony"
+          },
+          "text": "وغيرت رأيي في الماركة، أريد سوني بدل سامسونج."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "sony",
+        "Colour": "white",
+        "Price": 260,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_026",
+      "type": "text_image_conflict",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "xiaomi",
+            "Colour": "white",
+            "Price": 210,
+            "RAM": 2.0
+          },
+          "text": "أبحث عن هاتف شاومي أبيض بذاكرة 2GB وسعر 210 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Brand": "apple",
+            "Colour": "gray"
+          },
+          "text": "أرفقت صورة هاتف رأيته في إعلان."
+        },
+        {
+          "type": "resolve",
+          "keep": "text",
+          "text": "تجاهل الصورة، أريد ما طلبته في رسالتي الأولى."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "xiaomi",
+        "Colour": "white",
+        "Price": 210,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_027",
+      "type": "slot_addition",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "samsung"
+          },
+          "text": "أريد هاتف سامسونج."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 1.5
+          },
+          "text": "بذاكرة 1.5GB."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "white"
+          },
+          "text": "باللون الأبيض."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 280
+          },
+          "text": "وميزانيتي 280 دولار."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "samsung",
+        "Colour": "white",
+        "Price": 280,
+        "RAM": 1.5
+      }
+    },
+    {
+      "id": "mg_028",
+      "type": "text_image_conflict",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "samsung",
+            "Colour": "gray",
+            "Price": 190,
+            "RAM": 1.0
+          },
+          "text": "أبحث عن هاتف سامسونج رمادي بذاكرة 1GB وسعر 190 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Brand": "htc",
+            "Colour": "black"
+          },
+          "text": "هذه صورة هاتف أعجبني شكله."
+        },
+        {
+          "type": "resolve",
+          "keep": "text",
+          "text": "لكن التزم بما كتبته، لا بما في الصورة."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "samsung",
+        "Colour": "gray",
+        "Price": 190,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_029",
+      "type": "text_image_conflict",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "samsung",
+            "Colour": "blue",
+            "Price": 500,
+            "RAM": 2.0
+          },
+          "text": "أريد هاتف سامسونج أزرق بذاكرة 2GB وميزانية 500 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Brand": "acer",
+            "Colour": "black"
+          },
+          "text": "هذه صورة لهاتف رأيته في المحل."
+        },
+        {
+          "type": "resolve",
+          "keep": "text",
+          "text": "لا، أبقِ على طلبي المكتوب وتجاهل الصورة."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "samsung",
+        "Colour": "blue",
+        "Price": 500,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_030",
+      "type": "slot_addition",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Price": 200
+          },
+          "text": "ميزانيتي 200 دولار."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 1.0
+          },
+          "text": "أريد ذاكرة 1GB."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "htc"
+          },
+          "text": "ومن إتش تي سي."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "black"
+          },
+          "text": "ولونه أسود."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "htc",
+        "Colour": "black",
+        "Price": 200,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_031",
+      "type": "slot_change",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "htc",
+            "Colour": "gray",
+            "Price": 250,
+            "RAM": 1.0
+          },
+          "text": "أبحث عن هاتف إتش تي سي رمادي بذاكرة 1GB وسعر 250 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "RAM": 2.0
+          },
+          "text": "أفضل ذاكرة 2GB بدلاً من 1GB."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Colour": "black"
+          },
+          "text": "واللون أسود بدلاً من الرمادي."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "htc",
+        "Colour": "black",
+        "Price": 250,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_032",
+      "type": "slot_addition",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Price": 330
+          },
+          "text": "ميزانيتي 330 دولار."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "zte"
+          },
+          "text": "أريد هاتف زد تي إي."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 2.0
+          },
+          "text": "بذاكرة 2GB."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "black"
+          },
+          "text": "ولونه أسود."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "zte",
+        "Colour": "black",
+        "Price": 330,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_033",
+      "type": "mixed",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "samsung",
+            "Colour": "blue",
+            "RAM": 1.5
+          },
+          "text": "أريد هاتف سامسونج أزرق بذاكرة 1.5GB."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Colour": "black"
+          },
+          "text": "هذه صورة هاتف أعجبني."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "خذ اللون من الصورة لا من كلامي."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 170
+          },
+          "text": "ميزانيتي 170 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "RAM": 1.0
+          },
+          "text": "وتكفيني ذاكرة 1GB بدلاً من 1.5GB."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "samsung",
+        "Colour": "black",
+        "Price": 170,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_034",
+      "type": "slot_change",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "huawei",
+            "Colour": "black",
+            "Price": 170,
+            "RAM": 1.0
+          },
+          "text": "أبحث عن هاتف هواوي أسود بذاكرة 1GB وسعر 170 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 400
+          },
+          "text": "أستطيع أن أدفع حتى 400 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Colour": "silver"
+          },
+          "text": "أريده فضياً بدلاً من الأسود."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "asus"
+          },
+          "text": "وأفضل أسوس بدل هواوي."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "RAM": 2.0
+          },
+          "text": "وبذاكرة 2GB بدلاً من 1GB."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "asus",
+        "Colour": "silver",
+        "Price": 400,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_035",
+      "type": "slot_change",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "panasonic",
+            "Colour": "gold",
+            "Price": 150,
+            "RAM": 3.0
+          },
+          "text": "أريد هاتف باناسونيك ذهبي بذاكرة 3GB وسعر 150 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 180
+          },
+          "text": "سأرفع الميزانية إلى 180 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Colour": "silver"
+          },
+          "text": "واللون فضي بدلاً من الذهبي."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "RAM": 2.0
+          },
+          "text": "وذاكرة 2GB تكفيني."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "panasonic",
+        "Colour": "silver",
+        "Price": 180,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_036",
+      "type": "slot_addition",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 1.0,
+            "Brand": "samsung"
+          },
+          "text": "أريد هاتف سامسونج بذاكرة 1GB."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 210
+          },
+          "text": "ميزانيتي 210 دولار."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "white"
+          },
+          "text": "ولونه أبيض."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "samsung",
+        "Colour": "white",
+        "Price": 210,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_037",
+      "type": "slot_addition",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "white"
+          },
+          "text": "أريد هاتفاً أبيض."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 12.0
+          },
+          "text": "بذاكرة 12GB."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 260
+          },
+          "text": "ميزانيتي 260 دولار."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "lenovo"
+          },
+          "text": "ومن لينوفو."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "lenovo",
+        "Colour": "white",
+        "Price": 260,
+        "RAM": 12.0
+      }
+    },
+    {
+      "id": "mg_038",
+      "type": "slot_addition",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 1.0,
+            "Brand": "oppo"
+          },
+          "text": "أبحث عن هاتف أوبو بذاكرة 1GB."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "white"
+          },
+          "text": "لونه أبيض."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 240
+          },
+          "text": "وسعره 240 دولار."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "oppo",
+        "Colour": "white",
+        "Price": 240,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_039",
+      "type": "slot_addition",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "black"
+          },
+          "text": "أريد هاتفاً أسود."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "lenovo"
+          },
+          "text": "من لينوفو."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 1.0
+          },
+          "text": "بذاكرة 1GB."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 190
+          },
+          "text": "وميزانيتي 190 دولار."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "lenovo",
+        "Colour": "black",
+        "Price": 190,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_040",
+      "type": "slot_addition",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Price": 50
+          },
+          "text": "ميزانيتي 50 دولار فقط."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 1.0
+          },
+          "text": "أريد ذاكرة 1GB."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "black"
+          },
+          "text": "ولون أسود."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "zte"
+          },
+          "text": "ومن زد تي إي."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "zte",
+        "Colour": "black",
+        "Price": 50,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_041",
+      "type": "slot_addition",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "vivo",
+            "Price": 520
+          },
+          "text": "أبحث عن هاتف فيفو بسعر 520 دولار."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 4.0
+          },
+          "text": "بذاكرة 4GB."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "silver"
+          },
+          "text": "ولونه فضي."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "vivo",
+        "Colour": "silver",
+        "Price": 520,
+        "RAM": 4.0
+      }
+    },
+    {
+      "id": "mg_042",
+      "type": "slot_change",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "panasonic",
+            "Colour": "gold",
+            "Price": 100,
+            "RAM": 3.0
+          },
+          "text": "أريد هاتف باناسونيك ذهبي بذاكرة 3GB وسعر 100 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Colour": "black"
+          },
+          "text": "أفضل اللون الأسود بدلاً من الذهبي."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "samsung"
+          },
+          "text": "وغيرت الماركة إلى سامسونج."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "samsung",
+        "Colour": "black",
+        "Price": 100,
+        "RAM": 3.0
+      }
+    },
+    {
+      "id": "mg_043",
+      "type": "mixed",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "htc",
+            "Colour": "gray",
+            "Price": 480
+          },
+          "text": "أبحث عن هاتف إتش تي سي رمادي بسعر 480 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Colour": "black"
+          },
+          "text": "هذه صورة الهاتف الذي أعجبني."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "اعتمد اللون الذي في الصورة."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 3.0
+          },
+          "text": "بذاكرة 3GB."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 170
+          },
+          "text": "وخفضت ميزانيتي إلى 170 دولار."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "htc",
+        "Colour": "black",
+        "Price": 170,
+        "RAM": 3.0
+      }
+    },
+    {
+      "id": "mg_044",
+      "type": "text_image_conflict",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "htc",
+            "Colour": "black",
+            "Price": 250,
+            "RAM": 1.5
+          },
+          "text": "أريد هاتف إتش تي سي أسود بذاكرة 1.5GB وسعر 250 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Brand": "asus",
+            "Colour": "gold"
+          },
+          "text": "أرسلت لك صورة هاتف أفضله."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "اعتمد ما في الصورة من ماركة ولون بدل ما كتبته."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "asus",
+        "Colour": "gold",
+        "Price": 250,
+        "RAM": 1.5
+      }
+    },
+    {
+      "id": "mg_045",
+      "type": "text_image_conflict",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "samsung",
+            "Colour": "gold",
+            "Price": 620,
+            "RAM": 6.0
+          },
+          "text": "أبحث عن هاتف سامسونج ذهبي بذاكرة 6GB وسعر 620 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Brand": "sony",
+            "Colour": "black"
+          },
+          "text": "هذه صورة الهاتف الذي أريده فعلاً."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "خذ الماركة واللون من الصورة وليس من رسالتي."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "sony",
+        "Colour": "black",
+        "Price": 620,
+        "RAM": 6.0
+      }
+    },
+    {
+      "id": "mg_046",
+      "type": "text_image_conflict",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "sony",
+            "Colour": "black",
+            "Price": 250,
+            "RAM": 3.0
+          },
+          "text": "أريد هاتف سوني أسود بذاكرة 3GB وسعر 250 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Brand": "asus",
+            "Colour": "gray"
+          },
+          "text": "هذه صورة هاتف رأيته."
+        },
+        {
+          "type": "resolve",
+          "keep": "text",
+          "text": "لكن ما كتبته هو الصحيح، تجاهل الصورة."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "sony",
+        "Colour": "black",
+        "Price": 250,
+        "RAM": 3.0
+      }
+    },
+    {
+      "id": "mg_047",
+      "type": "slot_addition",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 4.0
+          },
+          "text": "أريد ذاكرة 4GB."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 750
+          },
+          "text": "ميزانيتي 750 دولار."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "black"
+          },
+          "text": "باللون الأسود."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "htc"
+          },
+          "text": "ومن إتش تي سي."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "htc",
+        "Colour": "black",
+        "Price": 750,
+        "RAM": 4.0
+      }
+    },
+    {
+      "id": "mg_048",
+      "type": "mixed",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "panasonic",
+            "Colour": "black",
+            "RAM": 1.0
+          },
+          "text": "أبحث عن هاتف باناسونيك أسود بذاكرة 1GB."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Colour": "white"
+          },
+          "text": "أرفقت صورة هاتف يعجبني."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "اعتمد اللون الذي في الصورة."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 440
+          },
+          "text": "ميزانيتي 440 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "RAM": 2.0
+          },
+          "text": "وأريد ذاكرة 2GB بدلاً من 1GB."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "panasonic",
+        "Colour": "white",
+        "Price": 440,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_049",
+      "type": "mixed",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "samsung",
+            "Colour": "gold",
+            "Price": 450
+          },
+          "text": "أريد هاتف سامسونج ذهبي بسعر 450 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Colour": "white"
+          },
+          "text": "انظر إلى هذه الصورة."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "اللون الذي في الصورة أفضل، اعتمده."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 4.0
+          },
+          "text": "بذاكرة 4GB."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "zte"
+          },
+          "text": "وغيرت الماركة إلى زد تي إي."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "zte",
+        "Colour": "white",
+        "Price": 450,
+        "RAM": 4.0
+      }
+    },
+    {
+      "id": "mg_050",
+      "type": "slot_change",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "sony",
+            "Colour": "white",
+            "Price": 410,
+            "RAM": 2.0
+          },
+          "text": "أبحث عن هاتف سوني أبيض بذاكرة 2GB وسعر 410 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "RAM": 1.5
+          },
+          "text": "تكفيني ذاكرة 1.5GB."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Colour": "black"
+          },
+          "text": "أفضل اللون الأسود."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "samsung"
+          },
+          "text": "وأريد سامسونج بدل سوني."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 220
+          },
+          "text": "وميزانيتي 220 دولار فقط."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "samsung",
+        "Colour": "black",
+        "Price": 220,
+        "RAM": 1.5
+      }
+    },
+    {
+      "id": "mg_051",
+      "type": "slot_change",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "meizu",
+            "Colour": "gray",
+            "Price": 340,
+            "RAM": 2.0
+          },
+          "text": "أريد هاتف ميزو رمادي بذاكرة 2GB وسعر 340 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 220
+          },
+          "text": "ميزانيتي الآن 220 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "htc"
+          },
+          "text": "وأفضل إتش تي سي بدل ميزو."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "htc",
+        "Colour": "gray",
+        "Price": 220,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_052",
+      "type": "text_image_conflict",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "lenovo",
+            "Colour": "silver",
+            "Price": 120,
+            "RAM": 2.0
+          },
+          "text": "أبحث عن هاتف لينوفو فضي بذاكرة 2GB وسعر 120 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Brand": "motorola",
+            "Colour": "black"
+          },
+          "text": "هذه صورة لهاتف آخر رأيته."
+        },
+        {
+          "type": "resolve",
+          "keep": "text",
+          "text": "لا تغير شيئاً، أريد ما كتبته وليس ما في الصورة."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "lenovo",
+        "Colour": "silver",
+        "Price": 120,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_053",
+      "type": "slot_addition",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "lenovo"
+          },
+          "text": "أريد هاتف لينوفو."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 1.0
+          },
+          "text": "بذاكرة 1GB."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "black"
+          },
+          "text": "ولونه أسود."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 110
+          },
+          "text": "وميزانيتي 110 دولار."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "lenovo",
+        "Colour": "black",
+        "Price": 110,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_054",
+      "type": "slot_change",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "lg",
+            "Colour": "black",
+            "Price": 250,
+            "RAM": 2.0
+          },
+          "text": "أبحث عن هاتف إل جي أسود بذاكرة 2GB وسعر 250 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "lenovo"
+          },
+          "text": "غيرت رأيي، أريد لينوفو بدلاً من إل جي."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "RAM": 34.0
+          },
+          "text": "وذاكرة 34GB بدلاً من 2GB."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Colour": "silver"
+          },
+          "text": "واللون فضي بدلاً من الأسود."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 190
+          },
+          "text": "وميزانيتي 190 دولار."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "lenovo",
+        "Colour": "silver",
+        "Price": 190,
+        "RAM": 34.0
+      }
+    },
+    {
+      "id": "mg_055",
+      "type": "slot_addition",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Price": 160
+          },
+          "text": "ميزانيتي 160 دولار."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "xiaomi"
+          },
+          "text": "أريد هاتف شاومي."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "silver"
+          },
+          "text": "لونه فضي."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 2.0
+          },
+          "text": "بذاكرة 2GB."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "xiaomi",
+        "Colour": "silver",
+        "Price": 160,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_056",
+      "type": "mixed",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "htc",
+            "Colour": "blue",
+            "RAM": 1.0
+          },
+          "text": "أريد هاتف إتش تي سي أزرق بذاكرة 1GB."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Colour": "white"
+          },
+          "text": "هذه صورة هاتف أعجبني."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "خذ اللون من الصورة."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 200
+          },
+          "text": "ميزانيتي 200 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "RAM": 3.0
+          },
+          "text": "وأريد ذاكرة 3GB بدلاً من 1GB."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "htc",
+        "Colour": "white",
+        "Price": 200,
+        "RAM": 3.0
+      }
+    },
+    {
+      "id": "mg_057",
+      "type": "mixed",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "motorola",
+            "Colour": "gray",
+            "RAM": 3.0
+          },
+          "text": "أبحث عن هاتف موتورولا رمادي بذاكرة 3GB."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Colour": "black"
+          },
+          "text": "أرفقت صورة للهاتف."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "اعتمد اللون الموجود في الصورة."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 400
+          },
+          "text": "ميزانيتي 400 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "RAM": 1.0
+          },
+          "text": "وتكفيني ذاكرة 1GB بدلاً من 3GB."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "motorola",
+        "Colour": "black",
+        "Price": 400,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_058",
+      "type": "mixed",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "samsung",
+            "Colour": "black",
+            "RAM": 1.5
+          },
+          "text": "أريد هاتف سامسونج أسود بذاكرة 1.5GB."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Colour": "gray"
+          },
+          "text": "هذه صورة الهاتف الذي أعجبني."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "أريد اللون الذي في الصورة."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 260
+          },
+          "text": "ميزانيتي 260 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "huawei"
+          },
+          "text": "وغيرت رأيي، أريد هواوي بدل سامسونج."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "huawei",
+        "Colour": "gray",
+        "Price": 260,
+        "RAM": 1.5
+      }
+    },
+    {
+      "id": "mg_059",
+      "type": "mixed",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "black",
+            "Price": 550,
+            "RAM": 4.0
+          },
+          "text": "أبحث عن هاتف أسود بذاكرة 4GB وسعر 550 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Colour": "white"
+          },
+          "text": "هذه صورة هاتف رأيته."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "اعتمد لون الصورة."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "samsung"
+          },
+          "text": "أريده من سامسونج."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "RAM": 2.0
+          },
+          "text": "وذاكرة 2GB تكفي بدلاً من 4GB."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "samsung",
+        "Colour": "white",
+        "Price": 550,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_060",
+      "type": "slot_change",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "xiaomi",
+            "Colour": "black",
+            "Price": 230,
+            "RAM": 23.0
+          },
+          "text": "أريد هاتف شاومي أسود بذاكرة 23GB وسعر 230 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "apple"
+          },
+          "text": "غيرت الماركة إلى آبل."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Colour": "gray"
+          },
+          "text": "واللون رمادي بدلاً من الأسود."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "RAM": 2.0
+          },
+          "text": "وذاكرة 2GB بدلاً من 23GB."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "apple",
+        "Colour": "gray",
+        "Price": 230,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_061",
+      "type": "mixed",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "samsung",
+            "Colour": "black",
+            "RAM": 4.0
+          },
+          "text": "أبحث عن هاتف سامسونج أسود بذاكرة 4GB."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Colour": "white"
+          },
+          "text": "أرسلت صورة الهاتف الذي أريده."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "خذ اللون من الصورة."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 600
+          },
+          "text": "ميزانيتي 600 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "RAM": 3.0
+          },
+          "text": "وذاكرة 3GB بدلاً من 4GB."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "samsung",
+        "Colour": "white",
+        "Price": 600,
+        "RAM": 3.0
+      }
+    },
+    {
+      "id": "mg_062",
+      "type": "mixed",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "samsung",
+            "Colour": "black",
+            "Price": 460
+          },
+          "text": "أريد هاتف سامسونج أسود بسعر 460 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Colour": "silver"
+          },
+          "text": "هذه صورة هاتف أفضله."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "اعتمد اللون الذي في الصورة لا ما كتبته."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 4.0
+          },
+          "text": "بذاكرة 4GB."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "xiaomi"
+          },
+          "text": "وأريد شاومي بدلاً من سامسونج."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "xiaomi",
+        "Colour": "silver",
+        "Price": 460,
+        "RAM": 4.0
+      }
+    },
+    {
+      "id": "mg_063",
+      "type": "text_image_conflict",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "panasonic",
+            "Colour": "white",
+            "Price": 120,
+            "RAM": 1.0
+          },
+          "text": "أبحث عن هاتف باناسونيك أبيض بذاكرة 1GB وسعر 120 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Brand": "samsung",
+            "Colour": "gray"
+          },
+          "text": "هذه صورة الهاتف الذي أريده فعلاً."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "اعتمد الماركة واللون من الصورة."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "samsung",
+        "Colour": "gray",
+        "Price": 120,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_064",
+      "type": "slot_addition",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "sony",
+            "Colour": "black"
+          },
+          "text": "أريد هاتف سوني أسود."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 1.0
+          },
+          "text": "بذاكرة 1GB."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 280
+          },
+          "text": "وميزانيتي 280 دولار."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "sony",
+        "Colour": "black",
+        "Price": 280,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_065",
+      "type": "text_image_conflict",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "samsung",
+            "Colour": "gray",
+            "Price": 350,
+            "RAM": 2.0
+          },
+          "text": "أبحث عن هاتف سامسونج رمادي بذاكرة 2GB وسعر 350 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Brand": "zte",
+            "Colour": "black"
+          },
+          "text": "أرفقت صورة هاتف أعجبني أكثر."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "خذ الماركة واللون من الصورة بدلاً مما كتبته."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "zte",
+        "Colour": "black",
+        "Price": 350,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_066",
+      "type": "mixed",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "blackberry",
+            "Colour": "black",
+            "RAM": 2.0
+          },
+          "text": "أريد هاتف بلاك بيري أسود بذاكرة 2GB."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Colour": "white"
+          },
+          "text": "هذه صورة الهاتف الذي أريده."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "اعتمد لون الصورة."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 180
+          },
+          "text": "ميزانيتي 180 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "oppo"
+          },
+          "text": "وغيرت الماركة إلى أوبو."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "oppo",
+        "Colour": "white",
+        "Price": 180,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_067",
+      "type": "slot_addition",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "gold"
+          },
+          "text": "أريد هاتفاً ذهبي اللون."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 460
+          },
+          "text": "ميزانيتي 460 دولار."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "vivo"
+          },
+          "text": "من فيفو."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 4.0
+          },
+          "text": "بذاكرة 4GB."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "vivo",
+        "Colour": "gold",
+        "Price": 460,
+        "RAM": 4.0
+      }
+    },
+    {
+      "id": "mg_068",
+      "type": "slot_addition",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "lg",
+            "Colour": "black"
+          },
+          "text": "أبحث عن هاتف إل جي أسود."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 1.0
+          },
+          "text": "بذاكرة 1GB."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 190
+          },
+          "text": "وميزانيتي 190 دولار."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "lg",
+        "Colour": "black",
+        "Price": 190,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_069",
+      "type": "mixed",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "huawei",
+            "Colour": "white",
+            "Price": 130
+          },
+          "text": "أريد هاتف هواوي أبيض بسعر 130 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Colour": "silver"
+          },
+          "text": "هذه صورة هاتف أعجبني."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "خذ اللون من الصورة."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 1.0
+          },
+          "text": "بذاكرة 1GB."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 480
+          },
+          "text": "ويمكنني رفع الميزانية إلى 480 دولار."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "huawei",
+        "Colour": "silver",
+        "Price": 480,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_070",
+      "type": "slot_change",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "xiaomi",
+            "Colour": "black",
+            "Price": 300,
+            "RAM": 3.0
+          },
+          "text": "أبحث عن هاتف شاومي أسود بذاكرة 3GB وسعر 300 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Colour": "white"
+          },
+          "text": "أفضل اللون الأبيض بدلاً من الأسود."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "lg"
+          },
+          "text": "وأريد إل جي بدلاً من شاومي."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "lg",
+        "Colour": "white",
+        "Price": 300,
+        "RAM": 3.0
+      }
+    },
+    {
+      "id": "mg_071",
+      "type": "text_image_conflict",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "acer",
+            "Colour": "white",
+            "Price": 130,
+            "RAM": 1.0
+          },
+          "text": "أريد هاتف أيسر أبيض بذاكرة 1GB وسعر 130 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Brand": "htc",
+            "Colour": "black"
+          },
+          "text": "هذه صورة هاتف أعجبني أكثر."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "اعتمد الماركة واللون من الصورة."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "htc",
+        "Colour": "black",
+        "Price": 130,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_072",
+      "type": "text_image_conflict",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "alcatel",
+            "Colour": "white",
+            "Price": 220,
+            "RAM": 1.0
+          },
+          "text": "أبحث عن هاتف ألكاتيل أبيض بذاكرة 1GB وسعر 220 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Brand": "asus",
+            "Colour": "black"
+          },
+          "text": "أرفقت صورة هاتف رأيته."
+        },
+        {
+          "type": "resolve",
+          "keep": "text",
+          "text": "لا، أريد ما كتبته أنا وليس ما في الصورة."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "alcatel",
+        "Colour": "white",
+        "Price": 220,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_073",
+      "type": "slot_change",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "sony",
+            "Colour": "white",
+            "Price": 420,
+            "RAM": 3.0
+          },
+          "text": "أريد هاتف سوني أبيض بذاكرة 3GB وسعر 420 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 140
+          },
+          "text": "ميزانيتي في الحقيقة 140 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "RAM": 1.0
+          },
+          "text": "إذن تكفيني ذاكرة 1GB."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "sony",
+        "Colour": "white",
+        "Price": 140,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_074",
+      "type": "slot_change",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "samsung",
+            "Colour": "black",
+            "Price": 550,
+            "RAM": 4.0
+          },
+          "text": "أبحث عن هاتف سامسونج أسود بذاكرة 4GB وسعر 550 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "asus"
+          },
+          "text": "أفضل أسوس بدلاً من سامسونج."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 1000
+          },
+          "text": "ويمكنني دفع حتى 1000 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "RAM": 2.0
+          },
+          "text": "وذاكرة 2GB تكفي."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Colour": "gray"
+          },
+          "text": "واللون رمادي بدلاً من الأسود."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "asus",
+        "Colour": "gray",
+        "Price": 1000,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_075",
+      "type": "mixed",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "xiaomi",
+            "Colour": "silver",
+            "RAM": 3.0
+          },
+          "text": "أريد هاتف شاومي فضي بذاكرة 3GB."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Colour": "white"
+          },
+          "text": "هذه صورة الهاتف الذي أعجبني."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "اللون الذي في الصورة هو ما أريده."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 310
+          },
+          "text": "ميزانيتي 310 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "zte"
+          },
+          "text": "وأريد زد تي إي بدلاً من شاومي."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "zte",
+        "Colour": "white",
+        "Price": 310,
+        "RAM": 3.0
+      }
+    },
+    {
+      "id": "mg_076",
+      "type": "slot_addition",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 2.0,
+            "Brand": "lg"
+          },
+          "text": "أريد هاتف إل جي بذاكرة 2GB."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "silver"
+          },
+          "text": "لونه فضي."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 360
+          },
+          "text": "وميزانيتي 360 دولار."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "lg",
+        "Colour": "silver",
+        "Price": 360,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_077",
+      "type": "mixed",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "samsung",
+            "Colour": "gold",
+            "Price": 80
+          },
+          "text": "أبحث عن هاتف سامسونج ذهبي بسعر 80 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Colour": "silver"
+          },
+          "text": "هذه صورة الهاتف."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "اعتمد اللون الذي في الصورة."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 1.0
+          },
+          "text": "بذاكرة 1GB."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 170
+          },
+          "text": "ورفعت ميزانيتي إلى 170 دولار."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "samsung",
+        "Colour": "silver",
+        "Price": 170,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_078",
+      "type": "slot_addition",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "black"
+          },
+          "text": "أريد هاتفاً أسود."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 170
+          },
+          "text": "ميزانيتي 170 دولار."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "asus"
+          },
+          "text": "من أسوس."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 2.0
+          },
+          "text": "بذاكرة 2GB."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "asus",
+        "Colour": "black",
+        "Price": 170,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_079",
+      "type": "mixed",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "lg",
+            "Colour": "black",
+            "RAM": 2.0
+          },
+          "text": "أبحث عن هاتف إل جي أسود بذاكرة 2GB."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Colour": "gold"
+          },
+          "text": "أرفقت صورة هاتف يعجبني."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "خذ اللون من الصورة."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 480
+          },
+          "text": "ميزانيتي 480 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "zte"
+          },
+          "text": "وغيرت رأيي، أريد زد تي إي بدل إل جي."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "zte",
+        "Colour": "gold",
+        "Price": 480,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_080",
+      "type": "slot_change",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "huawei",
+            "Colour": "silver",
+            "Price": 250,
+            "RAM": 3.0
+          },
+          "text": "أريد هاتف هواوي فضي بذاكرة 3GB وسعر 250 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "RAM": 1.0
+          },
+          "text": "تكفيني ذاكرة 1GB."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Colour": "black"
+          },
+          "text": "أفضل الأسود بدلاً من الفضي."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 120
+          },
+          "text": "وميزانيتي 120 دولار الآن."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "lg"
+          },
+          "text": "وأريد إل جي بدلاً من هواوي."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "lg",
+        "Colour": "black",
+        "Price": 120,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_081",
+      "type": "text_image_conflict",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "meizu",
+            "Colour": "gold",
+            "Price": 550,
+            "RAM": 4.0
+          },
+          "text": "أبحث عن هاتف ميزو ذهبي بذاكرة 4GB وسعر 550 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Brand": "motorola",
+            "Colour": "black"
+          },
+          "text": "هذه صورة هاتف رأيته في إعلان."
+        },
+        {
+          "type": "resolve",
+          "keep": "text",
+          "text": "لا، تجاهل الصورة وابقَ على طلبي المكتوب."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "meizu",
+        "Colour": "gold",
+        "Price": 550,
+        "RAM": 4.0
+      }
+    },
+    {
+      "id": "mg_082",
+      "type": "text_image_conflict",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "alcatel",
+            "Colour": "blue",
+            "Price": 280,
+            "RAM": 1.0
+          },
+          "text": "أريد هاتف ألكاتيل أزرق بذاكرة 1GB وسعر 280 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Brand": "htc",
+            "Colour": "white"
+          },
+          "text": "هذه صورة هاتف آخر."
+        },
+        {
+          "type": "resolve",
+          "keep": "text",
+          "text": "تجاهل الصورة، المطلوب هو ما كتبته."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "alcatel",
+        "Colour": "blue",
+        "Price": 280,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_083",
+      "type": "mixed",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "white",
+            "Price": 220,
+            "RAM": 1.0
+          },
+          "text": "أبحث عن هاتف أبيض بذاكرة 1GB وسعر 220 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Colour": "gray"
+          },
+          "text": "هذه صورة الهاتف الذي أعجبني."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "اعتمد اللون الذي في الصورة."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "alcatel"
+          },
+          "text": "من ألكاتيل."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 420
+          },
+          "text": "ويمكن أن أدفع حتى 420 دولار."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "alcatel",
+        "Colour": "gray",
+        "Price": 420,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_084",
+      "type": "slot_change",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "htc",
+            "Colour": "white",
+            "Price": 320,
+            "RAM": 2.0
+          },
+          "text": "أريد هاتف إتش تي سي أبيض بذاكرة 2GB وسعر 320 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Colour": "black"
+          },
+          "text": "أفضل اللون الأسود."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "motorola"
+          },
+          "text": "وأريد موتورولا بدل إتش تي سي."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 260
+          },
+          "text": "وميزانيتي 260 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "RAM": 1.0
+          },
+          "text": "وذاكرة 1GB تكفي."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "motorola",
+        "Colour": "black",
+        "Price": 260,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_085",
+      "type": "mixed",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "black",
+            "Price": 270,
+            "RAM": 1.0
+          },
+          "text": "أبحث عن هاتف أسود بذاكرة 1GB وسعر 270 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Colour": "white"
+          },
+          "text": "أرفقت صورة هاتف."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "خذ اللون من الصورة لا من كلامي."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "zte"
+          },
+          "text": "أريده من زد تي إي."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 390
+          },
+          "text": "ورفعت الميزانية إلى 390 دولار."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "zte",
+        "Colour": "white",
+        "Price": 390,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_086",
+      "type": "mixed",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "motorola",
+            "Colour": "gray",
+            "RAM": 2.0
+          },
+          "text": "أريد هاتف موتورولا رمادي بذاكرة 2GB."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Colour": "black"
+          },
+          "text": "هذه صورة الهاتف الذي أريده."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "اعتمد لون الصورة."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 180
+          },
+          "text": "ميزانيتي 180 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "RAM": 1.5
+          },
+          "text": "وتكفيني ذاكرة 1.5GB."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "motorola",
+        "Colour": "black",
+        "Price": 180,
+        "RAM": 1.5
+      }
+    },
+    {
+      "id": "mg_087",
+      "type": "slot_addition",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Price": 130
+          },
+          "text": "ميزانيتي 130 دولار."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "htc"
+          },
+          "text": "أريد هاتف إتش تي سي."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "white"
+          },
+          "text": "لونه أبيض."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 1.0
+          },
+          "text": "بذاكرة 1GB."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "htc",
+        "Colour": "white",
+        "Price": 130,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_088",
+      "type": "mixed",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "samsung",
+            "Colour": "white",
+            "Price": 200
+          },
+          "text": "أبحث عن هاتف سامسونج أبيض بسعر 200 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Colour": "black"
+          },
+          "text": "هذه صورة هاتف أعجبني."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "خذ اللون من الصورة."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 1.0
+          },
+          "text": "بذاكرة 1GB."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "motorola"
+          },
+          "text": "وغيرت الماركة إلى موتورولا."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "motorola",
+        "Colour": "black",
+        "Price": 200,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_089",
+      "type": "mixed",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "black",
+            "Price": 290,
+            "RAM": 2.0
+          },
+          "text": "أريد هاتفاً أسود بذاكرة 2GB وسعر 290 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Colour": "green"
+          },
+          "text": "هذه صورة الهاتف الذي أعجبني."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "اعتمد اللون الظاهر في الصورة."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "blackberry"
+          },
+          "text": "من بلاك بيري."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "RAM": 1.5
+          },
+          "text": "وذاكرة 1.5GB تكفي بدلاً من 2GB."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "blackberry",
+        "Colour": "green",
+        "Price": 290,
+        "RAM": 1.5
+      }
+    },
+    {
+      "id": "mg_090",
+      "type": "slot_addition",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "black"
+          },
+          "text": "أريد هاتفاً أسود."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 110
+          },
+          "text": "ميزانيتي 110 دولار."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 1.0
+          },
+          "text": "بذاكرة 1GB."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "zte"
+          },
+          "text": "من زد تي إي."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "zte",
+        "Colour": "black",
+        "Price": 110,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_091",
+      "type": "text_image_conflict",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "samsung",
+            "Colour": "gold",
+            "Price": 420,
+            "RAM": 4.0
+          },
+          "text": "أبحث عن هاتف سامسونج ذهبي بذاكرة 4GB وسعر 420 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Brand": "htc",
+            "Colour": "white"
+          },
+          "text": "أرسلت صورة لهاتف أفضله."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "خذ الماركة واللون من الصورة بدلاً مما كتبت."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "htc",
+        "Colour": "white",
+        "Price": 420,
+        "RAM": 4.0
+      }
+    },
+    {
+      "id": "mg_092",
+      "type": "text_image_conflict",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "samsung",
+            "Colour": "white",
+            "Price": 140,
+            "RAM": 1.5
+          },
+          "text": "أريد هاتف سامسونج أبيض بذاكرة 1.5GB وسعر 140 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Brand": "asus",
+            "Colour": "gray"
+          },
+          "text": "هذه صورة هاتف رأيته."
+        },
+        {
+          "type": "resolve",
+          "keep": "text",
+          "text": "لا تأخذ بالصورة، أريد ما كتبته."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "samsung",
+        "Colour": "white",
+        "Price": 140,
+        "RAM": 1.5
+      }
+    },
+    {
+      "id": "mg_093",
+      "type": "slot_change",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "huawei",
+            "Colour": "gold",
+            "Price": 350,
+            "RAM": 3.0
+          },
+          "text": "أبحث عن هاتف هواوي ذهبي بذاكرة 3GB وسعر 350 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "RAM": 1.0
+          },
+          "text": "تكفيني ذاكرة 1GB."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 90
+          },
+          "text": "وميزانيتي 90 دولار فقط."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "huawei",
+        "Colour": "gold",
+        "Price": 90,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_094",
+      "type": "text_image_conflict",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "meizu",
+            "Colour": "gray",
+            "Price": 410,
+            "RAM": 4.0
+          },
+          "text": "أريد هاتف ميزو رمادي بذاكرة 4GB وسعر 410 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Brand": "lg",
+            "Colour": "black"
+          },
+          "text": "أرفقت صورة هاتف آخر."
+        },
+        {
+          "type": "resolve",
+          "keep": "text",
+          "text": "لكن التزم بطلبي المكتوب، لا بالصورة."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "meizu",
+        "Colour": "gray",
+        "Price": 410,
+        "RAM": 4.0
+      }
+    },
+    {
+      "id": "mg_095",
+      "type": "mixed",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "gold",
+            "Price": 420,
+            "RAM": 4.0
+          },
+          "text": "أبحث عن هاتف ذهبي بذاكرة 4GB وسعر 420 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Colour": "silver"
+          },
+          "text": "هذه صورة هاتف يعجبني."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "خذ اللون من الصورة."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "samsung"
+          },
+          "text": "من سامسونج."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "RAM": 3.0
+          },
+          "text": "وذاكرة 3GB بدلاً من 4GB."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "samsung",
+        "Colour": "silver",
+        "Price": 420,
+        "RAM": 3.0
+      }
+    },
+    {
+      "id": "mg_096",
+      "type": "slot_change",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "sony",
+            "Colour": "black",
+            "Price": 350,
+            "RAM": 2.0
+          },
+          "text": "أريد هاتف سوني أسود بذاكرة 2GB وسعر 350 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "RAM": 1.0
+          },
+          "text": "ذاكرة 1GB تكفي."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "alcatel"
+          },
+          "text": "وغيرت الماركة إلى ألكاتيل."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 280
+          },
+          "text": "وميزانيتي 280 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Colour": "blue"
+          },
+          "text": "واللون أزرق بدل الأسود."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "alcatel",
+        "Colour": "blue",
+        "Price": 280,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_097",
+      "type": "mixed",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "motorola",
+            "Colour": "black",
+            "Price": 260
+          },
+          "text": "أبحث عن هاتف موتورولا أسود بسعر 260 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Colour": "white"
+          },
+          "text": "هذه صورة الهاتف."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "اعتمد اللون الذي في الصورة."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 3.0
+          },
+          "text": "بذاكرة 3GB."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 200
+          },
+          "text": "وخفضت ميزانيتي إلى 200 دولار."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "motorola",
+        "Colour": "white",
+        "Price": 200,
+        "RAM": 3.0
+      }
+    },
+    {
+      "id": "mg_098",
+      "type": "slot_change",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "zte",
+            "Colour": "silver",
+            "Price": 360,
+            "RAM": 4.0
+          },
+          "text": "أريد هاتف زد تي إي فضي بذاكرة 4GB وسعر 360 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "xiaomi"
+          },
+          "text": "أفضل شاومي بدلاً من زد تي إي."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Colour": "white"
+          },
+          "text": "واللون أبيض بدلاً من الفضي."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 120
+          },
+          "text": "وميزانيتي 120 دولار."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "xiaomi",
+        "Colour": "white",
+        "Price": 120,
+        "RAM": 4.0
+      }
+    },
+    {
+      "id": "mg_099",
+      "type": "slot_change",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "sony",
+            "Colour": "black",
+            "Price": 380,
+            "RAM": 3.0
+          },
+          "text": "أبحث عن هاتف سوني أسود بذاكرة 3GB وسعر 380 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Colour": "white"
+          },
+          "text": "أفضل اللون الأبيض."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "RAM": 2.0
+          },
+          "text": "وذاكرة 2GB تكفي."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "sony",
+        "Colour": "white",
+        "Price": 380,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_100",
+      "type": "text_image_conflict",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "zte",
+            "Colour": "black",
+            "Price": 230,
+            "RAM": 1.0
+          },
+          "text": "أريد هاتف زد تي إي أسود بذاكرة 1GB وسعر 230 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Brand": "samsung",
+            "Colour": "white"
+          },
+          "text": "هذه صورة الهاتف الذي أريده حقاً."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "اعتمد الماركة واللون من الصورة."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "samsung",
+        "Colour": "white",
+        "Price": 230,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_101",
+      "type": "slot_addition",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Price": 210,
+            "Colour": "black"
+          },
+          "text": "أريد هاتفاً أسود بسعر 210 دولار."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 1.0
+          },
+          "text": "بذاكرة 1GB."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "nokia"
+          },
+          "text": "ومن نوكيا."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "nokia",
+        "Colour": "black",
+        "Price": 210,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_102",
+      "type": "mixed",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "white",
+            "Price": 450,
+            "RAM": 3.0
+          },
+          "text": "أبحث عن هاتف أبيض بذاكرة 3GB وميزانية 450 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Colour": "black"
+          },
+          "text": "هذه صورة هاتف أعجبني."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "اعتمد اللون الذي في الصورة."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "samsung"
+          },
+          "text": "أريده من سامسونج."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 130
+          },
+          "text": "وخفضت ميزانيتي إلى 130 دولار."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "samsung",
+        "Colour": "black",
+        "Price": 130,
+        "RAM": 3.0
+      }
+    },
+    {
+      "id": "mg_103",
+      "type": "mixed",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "gold",
+            "Price": 110,
+            "RAM": 2.0
+          },
+          "text": "أريد هاتفاً ذهبي اللون بذاكرة 2GB وسعر 110 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Colour": "white"
+          },
+          "text": "أرفقت صورة للهاتف."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "خذ اللون من الصورة بدلاً مما كتبت."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "xiaomi"
+          },
+          "text": "من شاومي."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 250
+          },
+          "text": "ويمكنني دفع حتى 250 دولار."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "xiaomi",
+        "Colour": "white",
+        "Price": 250,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_104",
+      "type": "slot_addition",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 1.0
+          },
+          "text": "أريد ذاكرة 1GB."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "samsung"
+          },
+          "text": "من سامسونج."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "black"
+          },
+          "text": "باللون الأسود."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 200
+          },
+          "text": "وميزانيتي 200 دولار."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "samsung",
+        "Colour": "black",
+        "Price": 200,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_105",
+      "type": "slot_addition",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Price": 140
+          },
+          "text": "ميزانيتي 140 دولار."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "alcatel"
+          },
+          "text": "أفضل ألكاتيل."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 2.0
+          },
+          "text": "بذاكرة 2GB."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "gold"
+          },
+          "text": "ولونه ذهبي."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "alcatel",
+        "Colour": "gold",
+        "Price": 140,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_106",
+      "type": "slot_addition",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 4.0,
+            "Price": 500
+          },
+          "text": "أبحث عن هاتف بذاكرة 4GB وسعر 500 دولار."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "asus"
+          },
+          "text": "من أسوس."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "white"
+          },
+          "text": "ولونه أبيض."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "asus",
+        "Colour": "white",
+        "Price": 500,
+        "RAM": 4.0
+      }
+    },
+    {
+      "id": "mg_107",
+      "type": "slot_addition",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "meizu",
+            "Colour": "black"
+          },
+          "text": "أريد هاتف ميزو أسود."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 1.0
+          },
+          "text": "بذاكرة 1GB."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 310
+          },
+          "text": "وميزانيتي 310 دولار."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "meizu",
+        "Colour": "black",
+        "Price": 310,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_108",
+      "type": "slot_addition",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "lenovo"
+          },
+          "text": "أريد هاتف لينوفو."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "black"
+          },
+          "text": "لونه أسود."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 140
+          },
+          "text": "ميزانيتي 140 دولار."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 2.0
+          },
+          "text": "بذاكرة 2GB."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "lenovo",
+        "Colour": "black",
+        "Price": 140,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_109",
+      "type": "text_image_conflict",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "samsung",
+            "Colour": "white",
+            "Price": 300,
+            "RAM": 1.5
+          },
+          "text": "أبحث عن هاتف سامسونج أبيض بذاكرة 1.5GB وسعر 300 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Brand": "htc",
+            "Colour": "silver"
+          },
+          "text": "هذه صورة هاتف رأيته."
+        },
+        {
+          "type": "resolve",
+          "keep": "text",
+          "text": "تجاهل الصورة، طلبي هو ما كتبته."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "samsung",
+        "Colour": "white",
+        "Price": 300,
+        "RAM": 1.5
+      }
+    },
+    {
+      "id": "mg_110",
+      "type": "mixed",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "silver",
+            "Price": 280,
+            "RAM": 2.0
+          },
+          "text": "أريد هاتفاً فضياً بذاكرة 2GB وسعر 280 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Colour": "white"
+          },
+          "text": "هذه صورة الهاتف الذي أعجبني."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "اعتمد لون الصورة."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "zte"
+          },
+          "text": "من زد تي إي."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 190
+          },
+          "text": "وخفضت الميزانية إلى 190 دولار."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "zte",
+        "Colour": "white",
+        "Price": 190,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_111",
+      "type": "slot_change",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "lenovo",
+            "Colour": "silver",
+            "Price": 250,
+            "RAM": 34.0
+          },
+          "text": "أبحث عن هاتف لينوفو فضي بذاكرة 34GB وسعر 250 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 460
+          },
+          "text": "يمكنني دفع حتى 460 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "htc"
+          },
+          "text": "أفضل إتش تي سي بدل لينوفو."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "RAM": 4.0
+          },
+          "text": "وذاكرة 4GB بدلاً من 34GB."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Colour": "black"
+          },
+          "text": "واللون أسود بدلاً من الفضي."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "htc",
+        "Colour": "black",
+        "Price": 460,
+        "RAM": 4.0
+      }
+    },
+    {
+      "id": "mg_112",
+      "type": "text_image_conflict",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "alcatel",
+            "Colour": "gray",
+            "Price": 280,
+            "RAM": 2.0
+          },
+          "text": "أريد هاتف ألكاتيل رمادي بذاكرة 2GB وسعر 280 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Brand": "samsung",
+            "Colour": "blue"
+          },
+          "text": "أرسلت لك صورة الهاتف الذي أريده فعلاً."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "اعتمد الماركة واللون من الصورة."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "samsung",
+        "Colour": "blue",
+        "Price": 280,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_113",
+      "type": "slot_addition",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "zte",
+            "RAM": 2.0
+          },
+          "text": "أريد هاتف زد تي إي بذاكرة 2GB."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "silver"
+          },
+          "text": "لونه فضي."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 270
+          },
+          "text": "وميزانيتي 270 دولار."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "zte",
+        "Colour": "silver",
+        "Price": 270,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_114",
+      "type": "slot_addition",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "blue"
+          },
+          "text": "أريد هاتفاً أزرق."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 400
+          },
+          "text": "ميزانيتي 400 دولار."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 2.0
+          },
+          "text": "بذاكرة 2GB."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "asus"
+          },
+          "text": "من أسوس."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "asus",
+        "Colour": "blue",
+        "Price": 400,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_115",
+      "type": "text_image_conflict",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "acer",
+            "Colour": "black",
+            "Price": 180,
+            "RAM": 1.0
+          },
+          "text": "أبحث عن هاتف أيسر أسود بذاكرة 1GB وسعر 180 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Brand": "sony",
+            "Colour": "white"
+          },
+          "text": "هذه صورة هاتف آخر أعجبني."
+        },
+        {
+          "type": "resolve",
+          "keep": "text",
+          "text": "لا، التزم بما كتبته وتجاهل الصورة."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "acer",
+        "Colour": "black",
+        "Price": 180,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_116",
+      "type": "slot_addition",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 3.0
+          },
+          "text": "أريد ذاكرة 3GB."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "white"
+          },
+          "text": "ولون أبيض."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "lenovo"
+          },
+          "text": "من لينوفو."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 300
+          },
+          "text": "وميزانيتي 300 دولار."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "lenovo",
+        "Colour": "white",
+        "Price": 300,
+        "RAM": 3.0
+      }
+    },
+    {
+      "id": "mg_117",
+      "type": "slot_change",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "asus",
+            "Colour": "gold",
+            "Price": 230,
+            "RAM": 3.0
+          },
+          "text": "أبحث عن هاتف أسوس ذهبي بذاكرة 3GB وسعر 230 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Colour": "black"
+          },
+          "text": "أفضل اللون الأسود."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "htc"
+          },
+          "text": "وأريد إتش تي سي بدلاً من أسوس."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 320
+          },
+          "text": "ويمكنني دفع 320 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "RAM": 2.0
+          },
+          "text": "وذاكرة 2GB تكفي."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "htc",
+        "Colour": "black",
+        "Price": 320,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_118",
+      "type": "slot_change",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "motorola",
+            "Colour": "black",
+            "Price": 220,
+            "RAM": 2.0
+          },
+          "text": "أريد هاتف موتورولا أسود بذاكرة 2GB وسعر 220 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Colour": "gray"
+          },
+          "text": "غيرت اللون إلى رمادي."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "RAM": 1.0
+          },
+          "text": "وذاكرة 1GB تكفي."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "motorola",
+        "Colour": "gray",
+        "Price": 220,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_119",
+      "type": "mixed",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "meizu",
+            "Colour": "silver",
+            "Price": 120
+          },
+          "text": "أبحث عن هاتف ميزو فضي بسعر 120 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Colour": "black"
+          },
+          "text": "هذه صورة الهاتف الذي أريده."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "خذ اللون من الصورة."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 2.0
+          },
+          "text": "بذاكرة 2GB."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 150
+          },
+          "text": "ويمكنني رفع الميزانية إلى 150 دولار."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "meizu",
+        "Colour": "black",
+        "Price": 150,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_120",
+      "type": "text_image_conflict",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "oppo",
+            "Colour": "white",
+            "Price": 250,
+            "RAM": 1.0
+          },
+          "text": "أريد هاتف أوبو أبيض بذاكرة 1GB وسعر 250 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Brand": "xiaomi",
+            "Colour": "gold"
+          },
+          "text": "هذه صورة الهاتف الذي أفضله."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "اعتمد الماركة واللون من الصورة بدلاً مما كتبته."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "xiaomi",
+        "Colour": "gold",
+        "Price": 250,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_121",
+      "type": "slot_change",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "meizu",
+            "Colour": "blue",
+            "Price": 220,
+            "RAM": 3.0
+          },
+          "text": "أبحث عن هاتف ميزو أزرق بذاكرة 3GB وسعر 220 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "zte"
+          },
+          "text": "غيرت رأيي، أريد زد تي إي."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 270
+          },
+          "text": "وميزانيتي 270 دولار."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "zte",
+        "Colour": "blue",
+        "Price": 270,
+        "RAM": 3.0
+      }
+    },
+    {
+      "id": "mg_122",
+      "type": "slot_addition",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "white"
+          },
+          "text": "أريد هاتفاً أبيض."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "lenovo"
+          },
+          "text": "من لينوفو."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 330
+          },
+          "text": "ميزانيتي 330 دولار."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 1.0
+          },
+          "text": "بذاكرة 1GB."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "lenovo",
+        "Colour": "white",
+        "Price": 330,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_123",
+      "type": "slot_change",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "panasonic",
+            "Colour": "gold",
+            "Price": 150,
+            "RAM": 3.0
+          },
+          "text": "أبحث عن هاتف باناسونيك ذهبي بذاكرة 3GB وسعر 150 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "RAM": 1.0
+          },
+          "text": "تكفيني ذاكرة 1GB."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 300
+          },
+          "text": "ويمكن أن أدفع 300 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Colour": "black"
+          },
+          "text": "واللون أسود بدلاً من الذهبي."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "asus"
+          },
+          "text": "وأريد أسوس بدلاً من باناسونيك."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "asus",
+        "Colour": "black",
+        "Price": 300,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_124",
+      "type": "slot_addition",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Price": 340,
+            "Brand": "samsung"
+          },
+          "text": "أريد هاتف سامسونج بسعر 340 دولار."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 1.5
+          },
+          "text": "بذاكرة 1.5GB."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "white"
+          },
+          "text": "ولونه أبيض."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "samsung",
+        "Colour": "white",
+        "Price": 340,
+        "RAM": 1.5
+      }
+    },
+    {
+      "id": "mg_125",
+      "type": "text_image_conflict",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "samsung",
+            "Colour": "white",
+            "Price": 300,
+            "RAM": 3.0
+          },
+          "text": "أبحث عن هاتف سامسونج أبيض بذاكرة 3GB وسعر 300 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Brand": "meizu",
+            "Colour": "black"
+          },
+          "text": "أرفقت صورة هاتف أعجبني أكثر."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "خذ الماركة واللون من الصورة."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "meizu",
+        "Colour": "black",
+        "Price": 300,
+        "RAM": 3.0
+      }
+    },
+    {
+      "id": "mg_126",
+      "type": "text_image_conflict",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "sony",
+            "Colour": "silver",
+            "Price": 210,
+            "RAM": 1.0
+          },
+          "text": "أريد هاتف سوني فضي بذاكرة 1GB وسعر 210 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Brand": "samsung",
+            "Colour": "black"
+          },
+          "text": "هذه صورة هاتف رأيته."
+        },
+        {
+          "type": "resolve",
+          "keep": "text",
+          "text": "لا تعتمد على الصورة، أريد ما كتبته."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "sony",
+        "Colour": "silver",
+        "Price": 210,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_127",
+      "type": "mixed",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "samsung",
+            "Colour": "black",
+            "RAM": 3.0
+          },
+          "text": "أبحث عن هاتف سامسونج أسود بذاكرة 3GB."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Colour": "silver"
+          },
+          "text": "هذه صورة للهاتف الذي أعجبني."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "اعتمد اللون الذي في الصورة."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 420
+          },
+          "text": "ميزانيتي 420 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "huawei"
+          },
+          "text": "وغيرت الماركة إلى هواوي."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "huawei",
+        "Colour": "silver",
+        "Price": 420,
+        "RAM": 3.0
+      }
+    },
+    {
+      "id": "mg_128",
+      "type": "text_image_conflict",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "samsung",
+            "Colour": "black",
+            "Price": 280,
+            "RAM": 3.0
+          },
+          "text": "أريد هاتف سامسونج أسود بذاكرة 3GB وسعر 280 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Brand": "oppo",
+            "Colour": "white"
+          },
+          "text": "أرفقت صورة هاتف آخر."
+        },
+        {
+          "type": "resolve",
+          "keep": "text",
+          "text": "تجاهل الصورة، المطلوب ما كتبته."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "samsung",
+        "Colour": "black",
+        "Price": 280,
+        "RAM": 3.0
+      }
+    },
+    {
+      "id": "mg_129",
+      "type": "slot_addition",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Price": 80,
+            "Brand": "lenovo"
+          },
+          "text": "أريد هاتف لينوفو بسعر 80 دولار."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "silver"
+          },
+          "text": "لونه فضي."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 1.0
+          },
+          "text": "بذاكرة 1GB."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "lenovo",
+        "Colour": "silver",
+        "Price": 80,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_130",
+      "type": "text_image_conflict",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "meizu",
+            "Colour": "gray",
+            "Price": 410,
+            "RAM": 4.0
+          },
+          "text": "أبحث عن هاتف ميزو رمادي بذاكرة 4GB وسعر 410 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Brand": "samsung",
+            "Colour": "white"
+          },
+          "text": "هذه صورة هاتف أعجبني شكله."
+        },
+        {
+          "type": "resolve",
+          "keep": "text",
+          "text": "لا، أبقِ على ما كتبته وتجاهل الصورة."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "meizu",
+        "Colour": "gray",
+        "Price": 410,
+        "RAM": 4.0
+      }
+    },
+    {
+      "id": "mg_131",
+      "type": "text_image_conflict",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "panasonic",
+            "Colour": "black",
+            "Price": 200,
+            "RAM": 1.0
+          },
+          "text": "أريد هاتف باناسونيك أسود بذاكرة 1GB وسعر 200 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Brand": "samsung",
+            "Colour": "white"
+          },
+          "text": "هذه صورة الهاتف الذي أريده حقاً."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "اعتمد الماركة واللون من الصورة."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "samsung",
+        "Colour": "white",
+        "Price": 200,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_132",
+      "type": "text_image_conflict",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "asus",
+            "Colour": "red",
+            "Price": 240,
+            "RAM": 2.0
+          },
+          "text": "أبحث عن هاتف أسوس أحمر بذاكرة 2GB وسعر 240 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Brand": "samsung",
+            "Colour": "white"
+          },
+          "text": "أرفقت صورة الهاتف الذي أفضله."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "خذ الماركة واللون من الصورة بدلاً مما كتبت."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "samsung",
+        "Colour": "white",
+        "Price": 240,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_133",
+      "type": "text_image_conflict",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "panasonic",
+            "Colour": "white",
+            "Price": 90,
+            "RAM": 1.0
+          },
+          "text": "أريد هاتف باناسونيك أبيض بذاكرة 1GB وسعر 90 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Brand": "sony",
+            "Colour": "black"
+          },
+          "text": "هذه صورة الهاتف الذي أريده."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "اعتمد الماركة واللون اللذين في الصورة."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "sony",
+        "Colour": "black",
+        "Price": 90,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_134",
+      "type": "mixed",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "samsung",
+            "Colour": "black",
+            "Price": 640
+          },
+          "text": "أبحث عن هاتف سامسونج أسود بسعر 640 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Colour": "gray"
+          },
+          "text": "هذه صورة هاتف أعجبني."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "اعتمد اللون من الصورة."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 3.0
+          },
+          "text": "بذاكرة 3GB."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 270
+          },
+          "text": "وخفضت الميزانية إلى 270 دولار."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "samsung",
+        "Colour": "gray",
+        "Price": 270,
+        "RAM": 3.0
+      }
+    },
+    {
+      "id": "mg_135",
+      "type": "mixed",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "panasonic",
+            "Colour": "black",
+            "RAM": 1.0
+          },
+          "text": "أريد هاتف باناسونيك أسود بذاكرة 1GB."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Colour": "white"
+          },
+          "text": "هذه صورة الهاتف."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "خذ اللون من الصورة."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 500
+          },
+          "text": "ميزانيتي 500 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "samsung"
+          },
+          "text": "وأريد سامسونج بدل باناسونيك."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "samsung",
+        "Colour": "white",
+        "Price": 500,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_136",
+      "type": "text_image_conflict",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "htc",
+            "Colour": "black",
+            "Price": 350,
+            "RAM": 2.0
+          },
+          "text": "أبحث عن هاتف إتش تي سي أسود بذاكرة 2GB وسعر 350 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Brand": "apple",
+            "Colour": "gray"
+          },
+          "text": "أرسلت صورة الهاتف الذي أريده فعلاً."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "اعتمد الماركة واللون من الصورة."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "apple",
+        "Colour": "gray",
+        "Price": 350,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_137",
+      "type": "slot_addition",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "gold"
+          },
+          "text": "أريد هاتفاً ذهبي اللون."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 3.0
+          },
+          "text": "بذاكرة 3GB."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 350
+          },
+          "text": "ميزانيتي 350 دولار."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "huawei"
+          },
+          "text": "من هواوي."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "huawei",
+        "Colour": "gold",
+        "Price": 350,
+        "RAM": 3.0
+      }
+    },
+    {
+      "id": "mg_138",
+      "type": "slot_change",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "asus",
+            "Colour": "black",
+            "Price": 160,
+            "RAM": 1.0
+          },
+          "text": "أبحث عن هاتف أسوس أسود بذاكرة 1GB وسعر 160 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "sony"
+          },
+          "text": "أفضل سوني بدلاً من أسوس."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 420
+          },
+          "text": "ويمكنني دفع 420 دولار."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "sony",
+        "Colour": "black",
+        "Price": 420,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_139",
+      "type": "mixed",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "asus",
+            "Colour": "black",
+            "RAM": 2.0
+          },
+          "text": "أريد هاتف أسوس أسود بذاكرة 2GB."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Colour": "white"
+          },
+          "text": "هذه صورة الهاتف الذي أعجبني."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "اعتمد لون الصورة."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 150
+          },
+          "text": "ميزانيتي 150 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "RAM": 1.5
+          },
+          "text": "وتكفيني ذاكرة 1.5GB."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "asus",
+        "Colour": "white",
+        "Price": 150,
+        "RAM": 1.5
+      }
+    },
+    {
+      "id": "mg_140",
+      "type": "slot_change",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "htc",
+            "Colour": "black",
+            "Price": 320,
+            "RAM": 2.0
+          },
+          "text": "أبحث عن هاتف إتش تي سي أسود بذاكرة 2GB وسعر 320 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 440
+          },
+          "text": "أستطيع أن أدفع 440 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Colour": "white"
+          },
+          "text": "وأفضل اللون الأبيض."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "htc",
+        "Colour": "white",
+        "Price": 440,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_141",
+      "type": "text_image_conflict",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "asus",
+            "Colour": "black",
+            "Price": 170,
+            "RAM": 2.0
+          },
+          "text": "أريد هاتف أسوس أسود بذاكرة 2GB وسعر 170 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Brand": "lenovo",
+            "Colour": "silver"
+          },
+          "text": "هذه صورة هاتف رأيته."
+        },
+        {
+          "type": "resolve",
+          "keep": "text",
+          "text": "لا تأخذ بالصورة، طلبي هو ما كتبته."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "asus",
+        "Colour": "black",
+        "Price": 170,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_142",
+      "type": "slot_addition",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Price": 70
+          },
+          "text": "ميزانيتي 70 دولار."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "htc"
+          },
+          "text": "من إتش تي سي."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 1.5
+          },
+          "text": "بذاكرة 1.5GB."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "gray"
+          },
+          "text": "ولونه رمادي."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "htc",
+        "Colour": "gray",
+        "Price": 70,
+        "RAM": 1.5
+      }
+    },
+    {
+      "id": "mg_143",
+      "type": "slot_addition",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 1.0,
+            "Brand": "acer"
+          },
+          "text": "أريد هاتف أيسر بذاكرة 1GB."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "black"
+          },
+          "text": "لونه أسود."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 150
+          },
+          "text": "وميزانيتي 150 دولار."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "acer",
+        "Colour": "black",
+        "Price": 150,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_144",
+      "type": "mixed",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "zte",
+            "Colour": "silver",
+            "Price": 130
+          },
+          "text": "أبحث عن هاتف زد تي إي فضي بسعر 130 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Colour": "black"
+          },
+          "text": "هذه صورة الهاتف الذي أعجبني."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "خذ اللون من الصورة."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 2.0
+          },
+          "text": "بذاكرة 2GB."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "sony"
+          },
+          "text": "وغيرت الماركة إلى سوني."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "sony",
+        "Colour": "black",
+        "Price": 130,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_145",
+      "type": "slot_addition",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 2.0
+          },
+          "text": "أريد ذاكرة 2GB."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 340
+          },
+          "text": "ميزانيتي 340 دولار."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "acer"
+          },
+          "text": "من أيسر."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "black"
+          },
+          "text": "ولونه أسود."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "acer",
+        "Colour": "black",
+        "Price": 340,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_146",
+      "type": "slot_change",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "samsung",
+            "Colour": "gold",
+            "Price": 620,
+            "RAM": 6.0
+          },
+          "text": "أبحث عن هاتف سامسونج ذهبي بذاكرة 6GB وسعر 620 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 400
+          },
+          "text": "خفضت الميزانية إلى 400 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Colour": "silver"
+          },
+          "text": "واللون فضي بدلاً من الذهبي."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "asus"
+          },
+          "text": "وأفضل أسوس بدل سامسونج."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "RAM": 4.0
+          },
+          "text": "وذاكرة 4GB تكفي."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "asus",
+        "Colour": "silver",
+        "Price": 400,
+        "RAM": 4.0
+      }
+    },
+    {
+      "id": "mg_147",
+      "type": "mixed",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "lg",
+            "Colour": "white",
+            "Price": 110
+          },
+          "text": "أريد هاتف إل جي أبيض بسعر 110 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Colour": "black"
+          },
+          "text": "هذه صورة هاتف أعجبني."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "اعتمد اللون الذي في الصورة."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 1.0
+          },
+          "text": "بذاكرة 1GB."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 390
+          },
+          "text": "ويمكنني دفع حتى 390 دولار."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "lg",
+        "Colour": "black",
+        "Price": 390,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_148",
+      "type": "slot_change",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "asus",
+            "Colour": "gray",
+            "Price": 350,
+            "RAM": 1.0
+          },
+          "text": "أبحث عن هاتف أسوس رمادي بذاكرة 1GB وسعر 350 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "RAM": 4.0
+          },
+          "text": "أريد ذاكرة 4GB بدلاً من 1GB."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "samsung"
+          },
+          "text": "وأفضل سامسونج."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Colour": "black"
+          },
+          "text": "واللون أسود."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 540
+          },
+          "text": "وميزانيتي 540 دولار."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "samsung",
+        "Colour": "black",
+        "Price": 540,
+        "RAM": 4.0
+      }
+    },
+    {
+      "id": "mg_149",
+      "type": "text_image_conflict",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "alcatel",
+            "Colour": "gold",
+            "Price": 440,
+            "RAM": 4.0
+          },
+          "text": "أريد هاتف ألكاتيل ذهبي بذاكرة 4GB وسعر 440 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Brand": "htc",
+            "Colour": "black"
+          },
+          "text": "هذه صورة الهاتف الذي أريده."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "اعتمد الماركة واللون من الصورة."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "htc",
+        "Colour": "black",
+        "Price": 440,
+        "RAM": 4.0
+      }
+    },
+    {
+      "id": "mg_150",
+      "type": "slot_change",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "lg",
+            "Colour": "silver",
+            "Price": 360,
+            "RAM": 2.0
+          },
+          "text": "أبحث عن هاتف إل جي فضي بذاكرة 2GB وسعر 360 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 250
+          },
+          "text": "ميزانيتي الآن 250 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "oppo"
+          },
+          "text": "وأريد أوبو بدلاً من إل جي."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "RAM": 1.0
+          },
+          "text": "وذاكرة 1GB تكفي."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "oppo",
+        "Colour": "silver",
+        "Price": 250,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_151",
+      "type": "text_image_conflict",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "asus",
+            "Colour": "gray",
+            "Price": 360,
+            "RAM": 3.0
+          },
+          "text": "أريد هاتف أسوس رمادي بذاكرة 3GB وسعر 360 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Brand": "sony",
+            "Colour": "black"
+          },
+          "text": "أرفقت صورة هاتف آخر."
+        },
+        {
+          "type": "resolve",
+          "keep": "text",
+          "text": "لكن التزم بما كتبته، لا بالصورة."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "asus",
+        "Colour": "gray",
+        "Price": 360,
+        "RAM": 3.0
+      }
+    },
+    {
+      "id": "mg_152",
+      "type": "text_image_conflict",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "samsung",
+            "Colour": "blue",
+            "Price": 160,
+            "RAM": 1.0
+          },
+          "text": "أبحث عن هاتف سامسونج أزرق بذاكرة 1GB وسعر 160 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Brand": "nokia",
+            "Colour": "black"
+          },
+          "text": "هذه صورة هاتف رأيته."
+        },
+        {
+          "type": "resolve",
+          "keep": "text",
+          "text": "لا، تجاهل الصورة، المطلوب ما كتبته."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "samsung",
+        "Colour": "blue",
+        "Price": 160,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_153",
+      "type": "slot_addition",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "panasonic"
+          },
+          "text": "أريد هاتف باناسونيك."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 240
+          },
+          "text": "ميزانيتي 240 دولار."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "black"
+          },
+          "text": "لونه أسود."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 2.0
+          },
+          "text": "بذاكرة 2GB."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "panasonic",
+        "Colour": "black",
+        "Price": 240,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_154",
+      "type": "text_image_conflict",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "huawei",
+            "Colour": "white",
+            "Price": 350,
+            "RAM": 2.0
+          },
+          "text": "أبحث عن هاتف هواوي أبيض بذاكرة 2GB وسعر 350 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Brand": "motorola",
+            "Colour": "black"
+          },
+          "text": "هذه صورة الهاتف الذي أفضله."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "اعتمد الماركة واللون من الصورة."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "motorola",
+        "Colour": "black",
+        "Price": 350,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_155",
+      "type": "slot_change",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "xiaomi",
+            "Colour": "gray",
+            "Price": 160,
+            "RAM": 23.0
+          },
+          "text": "أريد هاتف شاومي رمادي بذاكرة 23GB وسعر 160 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 250
+          },
+          "text": "يمكنني دفع 250 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "RAM": 2.0
+          },
+          "text": "وذاكرة 2GB بدلاً من 23GB."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "motorola"
+          },
+          "text": "وأفضل موتورولا بدل شاومي."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Colour": "black"
+          },
+          "text": "واللون أسود بدلاً من الرمادي."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "motorola",
+        "Colour": "black",
+        "Price": 250,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_156",
+      "type": "text_image_conflict",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "lg",
+            "Colour": "white",
+            "Price": 100,
+            "RAM": 1.0
+          },
+          "text": "أبحث عن هاتف إل جي أبيض بذاكرة 1GB وسعر 100 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Brand": "samsung",
+            "Colour": "black"
+          },
+          "text": "هذه صورة هاتف رأيته."
+        },
+        {
+          "type": "resolve",
+          "keep": "text",
+          "text": "لا تعتمد على الصورة، المطلوب هو ما كتبته."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "lg",
+        "Colour": "white",
+        "Price": 100,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_157",
+      "type": "slot_addition",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "white"
+          },
+          "text": "أريد هاتفاً أبيض."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 1.0
+          },
+          "text": "بذاكرة 1GB."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 250
+          },
+          "text": "ميزانيتي 250 دولار."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "lenovo"
+          },
+          "text": "من لينوفو."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "lenovo",
+        "Colour": "white",
+        "Price": 250,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_158",
+      "type": "slot_change",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "samsung",
+            "Colour": "black",
+            "Price": 420,
+            "RAM": 2.0
+          },
+          "text": "أبحث عن هاتف سامسونج أسود بذاكرة 2GB وسعر 420 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "RAM": 46.0
+          },
+          "text": "أريد ذاكرة 46GB بدلاً من 2GB."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 690
+          },
+          "text": "ويمكنني دفع 690 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "asus"
+          },
+          "text": "وأفضل أسوس بدل سامسونج."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Colour": "silver"
+          },
+          "text": "واللون فضي بدلاً من الأسود."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "asus",
+        "Colour": "silver",
+        "Price": 690,
+        "RAM": 46.0
+      }
+    },
+    {
+      "id": "mg_159",
+      "type": "text_image_conflict",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "huawei",
+            "Colour": "gold",
+            "Price": 300,
+            "RAM": 3.0
+          },
+          "text": "أريد هاتف هواوي ذهبي بذاكرة 3GB وسعر 300 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Brand": "sony",
+            "Colour": "black"
+          },
+          "text": "هذه صورة هاتف آخر."
+        },
+        {
+          "type": "resolve",
+          "keep": "text",
+          "text": "تجاهل الصورة، التزم بطلبي المكتوب."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "huawei",
+        "Colour": "gold",
+        "Price": 300,
+        "RAM": 3.0
+      }
+    },
+    {
+      "id": "mg_160",
+      "type": "mixed",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "alcatel",
+            "Colour": "silver",
+            "Price": 120
+          },
+          "text": "أبحث عن هاتف ألكاتيل فضي بسعر 120 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Colour": "black"
+          },
+          "text": "هذه صورة الهاتف الذي أعجبني."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "خذ اللون من الصورة."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 1.0
+          },
+          "text": "بذاكرة 1GB."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 130
+          },
+          "text": "ويمكنني دفع 130 دولار."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "alcatel",
+        "Colour": "black",
+        "Price": 130,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_161",
+      "type": "mixed",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "motorola",
+            "Colour": "black",
+            "RAM": 1.0
+          },
+          "text": "أريد هاتف موتورولا أسود بذاكرة 1GB."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Colour": "white"
+          },
+          "text": "أرفقت صورة الهاتف."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "اعتمد اللون الذي في الصورة."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 170
+          },
+          "text": "ميزانيتي 170 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "oppo"
+          },
+          "text": "وغيرت الماركة إلى أوبو."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "oppo",
+        "Colour": "white",
+        "Price": 170,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_162",
+      "type": "text_image_conflict",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "htc",
+            "Colour": "white",
+            "Price": 240,
+            "RAM": 2.0
+          },
+          "text": "أبحث عن هاتف إتش تي سي أبيض بذاكرة 2GB وسعر 240 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Brand": "samsung",
+            "Colour": "black"
+          },
+          "text": "هذه صورة هاتف رأيته."
+        },
+        {
+          "type": "resolve",
+          "keep": "text",
+          "text": "لا، التزم بما كتبته وتجاهل الصورة."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "htc",
+        "Colour": "white",
+        "Price": 240,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_163",
+      "type": "text_image_conflict",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "samsung",
+            "Colour": "white",
+            "Price": 460,
+            "RAM": 3.0
+          },
+          "text": "أريد هاتف سامسونج أبيض بذاكرة 3GB وسعر 460 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Brand": "huawei",
+            "Colour": "black"
+          },
+          "text": "أرفقت صورة هاتف آخر."
+        },
+        {
+          "type": "resolve",
+          "keep": "text",
+          "text": "لا تأخذ بالصورة، أريد ما كتبته."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "samsung",
+        "Colour": "white",
+        "Price": 460,
+        "RAM": 3.0
+      }
+    },
+    {
+      "id": "mg_164",
+      "type": "text_image_conflict",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "alcatel",
+            "Colour": "gray",
+            "Price": 460,
+            "RAM": 2.0
+          },
+          "text": "أبحث عن هاتف ألكاتيل رمادي بذاكرة 2GB وسعر 460 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Brand": "samsung",
+            "Colour": "black"
+          },
+          "text": "هذه صورة الهاتف الذي أريده فعلاً."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "اعتمد الماركة واللون من الصورة."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "samsung",
+        "Colour": "black",
+        "Price": 460,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_165",
+      "type": "slot_change",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "alcatel",
+            "Colour": "blue",
+            "Price": 120,
+            "RAM": 1.0
+          },
+          "text": "أريد هاتف ألكاتيل أزرق بذاكرة 1GB وسعر 120 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "sony"
+          },
+          "text": "أفضل سوني بدلاً من ألكاتيل."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Colour": "white"
+          },
+          "text": "واللون أبيض بدلاً من الأزرق."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "sony",
+        "Colour": "white",
+        "Price": 120,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_166",
+      "type": "slot_change",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "zte",
+            "Colour": "black",
+            "Price": 130,
+            "RAM": 2.0
+          },
+          "text": "أبحث عن هاتف زد تي إي أسود بذاكرة 2GB وسعر 130 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Colour": "white"
+          },
+          "text": "أفضل اللون الأبيض."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "lenovo"
+          },
+          "text": "وأريد لينوفو بدلاً من زد تي إي."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "lenovo",
+        "Colour": "white",
+        "Price": 130,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_167",
+      "type": "slot_addition",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "acer",
+            "RAM": 2.0
+          },
+          "text": "أريد هاتف أيسر بذاكرة 2GB."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 260
+          },
+          "text": "ميزانيتي 260 دولار."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "black"
+          },
+          "text": "ولونه أسود."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "acer",
+        "Colour": "black",
+        "Price": 260,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_168",
+      "type": "slot_addition",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 3.0,
+            "Colour": "black"
+          },
+          "text": "أريد هاتفاً أسود بذاكرة 3GB."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "samsung"
+          },
+          "text": "من سامسونج."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 540
+          },
+          "text": "وميزانيتي 540 دولار."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "samsung",
+        "Colour": "black",
+        "Price": 540,
+        "RAM": 3.0
+      }
+    },
+    {
+      "id": "mg_169",
+      "type": "slot_change",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "meizu",
+            "Colour": "gold",
+            "Price": 550,
+            "RAM": 4.0
+          },
+          "text": "أبحث عن هاتف ميزو ذهبي بذاكرة 4GB وسعر 550 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "samsung"
+          },
+          "text": "أفضل سامسونج بدل ميزو."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "RAM": 3.0
+          },
+          "text": "وذاكرة 3GB تكفي."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 670
+          },
+          "text": "ويمكنني دفع 670 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Colour": "black"
+          },
+          "text": "واللون أسود بدلاً من الذهبي."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "samsung",
+        "Colour": "black",
+        "Price": 670,
+        "RAM": 3.0
+      }
+    },
+    {
+      "id": "mg_170",
+      "type": "mixed",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "lg",
+            "Colour": "black",
+            "RAM": 1.0
+          },
+          "text": "أريد هاتف إل جي أسود بذاكرة 1GB."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Colour": "gold"
+          },
+          "text": "هذه صورة الهاتف الذي أعجبني."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "اعتمد اللون الذي في الصورة."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 140
+          },
+          "text": "ميزانيتي 140 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "asus"
+          },
+          "text": "وغيرت الماركة إلى أسوس."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "asus",
+        "Colour": "gold",
+        "Price": 140,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_171",
+      "type": "slot_addition",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "acer"
+          },
+          "text": "أريد هاتف أيسر."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 1.0
+          },
+          "text": "بذاكرة 1GB."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 260
+          },
+          "text": "ميزانيتي 260 دولار."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "gray"
+          },
+          "text": "ولونه رمادي."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "acer",
+        "Colour": "gray",
+        "Price": 260,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_172",
+      "type": "slot_change",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "oppo",
+            "Colour": "white",
+            "Price": 100,
+            "RAM": 1.0
+          },
+          "text": "أبحث عن هاتف أوبو أبيض بذاكرة 1GB وسعر 100 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Colour": "black"
+          },
+          "text": "أفضل اللون الأسود."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "RAM": 2.0
+          },
+          "text": "وذاكرة 2GB بدلاً من 1GB."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "oppo",
+        "Colour": "black",
+        "Price": 100,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_173",
+      "type": "slot_addition",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "oppo"
+          },
+          "text": "أريد هاتف أوبو."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 2.0
+          },
+          "text": "بذاكرة 2GB."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 220
+          },
+          "text": "ميزانيتي 220 دولار."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "gold"
+          },
+          "text": "ولونه ذهبي."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "oppo",
+        "Colour": "gold",
+        "Price": 220,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_174",
+      "type": "mixed",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "alcatel",
+            "Colour": "gold",
+            "Price": 250
+          },
+          "text": "أبحث عن هاتف ألكاتيل ذهبي بسعر 250 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Colour": "white"
+          },
+          "text": "هذه صورة الهاتف."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "اعتمد اللون من الصورة."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 2.0
+          },
+          "text": "بذاكرة 2GB."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 440
+          },
+          "text": "ويمكنني دفع حتى 440 دولار."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "alcatel",
+        "Colour": "white",
+        "Price": 440,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_175",
+      "type": "mixed",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "samsung",
+            "Colour": "white",
+            "Price": 270
+          },
+          "text": "أريد هاتف سامسونج أبيض بسعر 270 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Colour": "black"
+          },
+          "text": "أرفقت صورة هاتف أعجبني."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "خذ اللون من الصورة."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 1.5
+          },
+          "text": "بذاكرة 1.5GB."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "sony"
+          },
+          "text": "وأفضل سوني بدل سامسونج."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "sony",
+        "Colour": "black",
+        "Price": 270,
+        "RAM": 1.5
+      }
+    },
+    {
+      "id": "mg_176",
+      "type": "slot_change",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "motorola",
+            "Colour": "black",
+            "Price": 210,
+            "RAM": 1.0
+          },
+          "text": "أبحث عن هاتف موتورولا أسود بذاكرة 1GB وسعر 210 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "RAM": 1.5
+          },
+          "text": "أريد ذاكرة 1.5GB بدلاً من 1GB."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Colour": "gray"
+          },
+          "text": "واللون رمادي."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 260
+          },
+          "text": "ويمكنني دفع 260 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "samsung"
+          },
+          "text": "وأفضل سامسونج بدل موتورولا."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "samsung",
+        "Colour": "gray",
+        "Price": 260,
+        "RAM": 1.5
+      }
+    },
+    {
+      "id": "mg_177",
+      "type": "slot_addition",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Price": 190,
+            "Colour": "gray"
+          },
+          "text": "أريد هاتفاً رمادياً بسعر 190 دولار."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 3.0
+          },
+          "text": "بذاكرة 3GB."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "meizu"
+          },
+          "text": "من ميزو."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "meizu",
+        "Colour": "gray",
+        "Price": 190,
+        "RAM": 3.0
+      }
+    },
+    {
+      "id": "mg_178",
+      "type": "text_image_conflict",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "htc",
+            "Colour": "white",
+            "Price": 180,
+            "RAM": 1.0
+          },
+          "text": "أبحث عن هاتف إتش تي سي أبيض بذاكرة 1GB وسعر 180 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Brand": "samsung",
+            "Colour": "gold"
+          },
+          "text": "هذه صورة الهاتف الذي أريده."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "اعتمد الماركة واللون من الصورة."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "samsung",
+        "Colour": "gold",
+        "Price": 180,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_179",
+      "type": "mixed",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "samsung",
+            "Colour": "white",
+            "Price": 400
+          },
+          "text": "أريد هاتف سامسونج أبيض بسعر 400 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Colour": "blue"
+          },
+          "text": "هذه صورة الهاتف الذي أعجبني."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "خذ اللون من الصورة."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 3.0
+          },
+          "text": "بذاكرة 3GB."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 290
+          },
+          "text": "وخفضت ميزانيتي إلى 290 دولار."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "samsung",
+        "Colour": "blue",
+        "Price": 290,
+        "RAM": 3.0
+      }
+    },
+    {
+      "id": "mg_180",
+      "type": "slot_change",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "huawei",
+            "Colour": "black",
+            "Price": 120,
+            "RAM": 2.0
+          },
+          "text": "أبحث عن هاتف هواوي أسود بذاكرة 2GB وسعر 120 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Colour": "pink"
+          },
+          "text": "أفضل اللون الوردي."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "oppo"
+          },
+          "text": "وأريد أوبو بدلاً من هواوي."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 480
+          },
+          "text": "ويمكنني دفع 480 دولار."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "oppo",
+        "Colour": "pink",
+        "Price": 480,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_181",
+      "type": "mixed",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "black",
+            "Price": 180,
+            "RAM": 1.0
+          },
+          "text": "أريد هاتفاً أسود بذاكرة 1GB وسعر 180 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Colour": "silver"
+          },
+          "text": "هذه صورة هاتف أعجبني."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "اعتمد اللون الذي في الصورة."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "huawei"
+          },
+          "text": "من هواوي."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "RAM": 2.0
+          },
+          "text": "وذاكرة 2GB بدلاً من 1GB."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "huawei",
+        "Colour": "silver",
+        "Price": 180,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_182",
+      "type": "text_image_conflict",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "samsung",
+            "Colour": "black",
+            "Price": 250,
+            "RAM": 1.0
+          },
+          "text": "أبحث عن هاتف سامسونج أسود بذاكرة 1GB وسعر 250 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Brand": "vivo",
+            "Colour": "gold"
+          },
+          "text": "هذه صورة الهاتف الذي أريده فعلاً."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "اعتمد الماركة واللون من الصورة."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "vivo",
+        "Colour": "gold",
+        "Price": 250,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_183",
+      "type": "mixed",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "samsung",
+            "Colour": "gray",
+            "RAM": 1.0
+          },
+          "text": "أريد هاتف سامسونج رمادي بذاكرة 1GB."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Colour": "black"
+          },
+          "text": "أرفقت صورة الهاتف."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "خذ اللون من الصورة."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 310
+          },
+          "text": "ميزانيتي 310 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "motorola"
+          },
+          "text": "وغيرت الماركة إلى موتورولا."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "motorola",
+        "Colour": "black",
+        "Price": 310,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_184",
+      "type": "slot_addition",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 1.0,
+            "Brand": "lenovo"
+          },
+          "text": "أريد هاتف لينوفو بذاكرة 1GB."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 300
+          },
+          "text": "ميزانيتي 300 دولار."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "black"
+          },
+          "text": "ولونه أسود."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "lenovo",
+        "Colour": "black",
+        "Price": 300,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_185",
+      "type": "slot_addition",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "gold"
+          },
+          "text": "أريد هاتفاً ذهبياً."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 2.0
+          },
+          "text": "بذاكرة 2GB."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 160
+          },
+          "text": "ميزانيتي 160 دولار."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "panasonic"
+          },
+          "text": "من باناسونيك."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "panasonic",
+        "Colour": "gold",
+        "Price": 160,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_186",
+      "type": "text_image_conflict",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "acer",
+            "Colour": "gray",
+            "Price": 230,
+            "RAM": 1.0
+          },
+          "text": "أبحث عن هاتف أيسر رمادي بذاكرة 1GB وسعر 230 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Brand": "xiaomi",
+            "Colour": "black"
+          },
+          "text": "هذه صورة هاتف آخر."
+        },
+        {
+          "type": "resolve",
+          "keep": "text",
+          "text": "لا، أبقِ على ما كتبته وتجاهل الصورة."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "acer",
+        "Colour": "gray",
+        "Price": 230,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_187",
+      "type": "mixed",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "acer",
+            "Colour": "black",
+            "RAM": 1.0
+          },
+          "text": "أريد هاتف أيسر أسود بذاكرة 1GB."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Colour": "white"
+          },
+          "text": "هذه صورة الهاتف الذي أعجبني."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "اعتمد اللون الذي في الصورة."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 150
+          },
+          "text": "ميزانيتي 150 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "oppo"
+          },
+          "text": "وأفضل أوبو بدل أيسر."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "oppo",
+        "Colour": "white",
+        "Price": 150,
+        "RAM": 1.0
+      }
+    },
+    {
+      "id": "mg_188",
+      "type": "slot_change",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "lg",
+            "Colour": "silver",
+            "Price": 190,
+            "RAM": 1.0
+          },
+          "text": "أبحث عن هاتف إل جي فضي بذاكرة 1GB وسعر 190 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 300
+          },
+          "text": "يمكنني دفع 300 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "RAM": 3.0
+          },
+          "text": "وأريد ذاكرة 3GB."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Colour": "gold"
+          },
+          "text": "واللون ذهبي بدلاً من الفضي."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "huawei"
+          },
+          "text": "وأفضل هواوي بدل إل جي."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "huawei",
+        "Colour": "gold",
+        "Price": 300,
+        "RAM": 3.0
+      }
+    },
+    {
+      "id": "mg_189",
+      "type": "slot_addition",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "white"
+          },
+          "text": "أريد هاتفاً أبيض."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 3.0
+          },
+          "text": "بذاكرة 3GB."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "samsung"
+          },
+          "text": "من سامسونج."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 520
+          },
+          "text": "وميزانيتي 520 دولار."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "samsung",
+        "Colour": "white",
+        "Price": 520,
+        "RAM": 3.0
+      }
+    },
+    {
+      "id": "mg_190",
+      "type": "text_image_conflict",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "lenovo",
+            "Colour": "black",
+            "Price": 190,
+            "RAM": 3.0
+          },
+          "text": "أبحث عن هاتف لينوفو أسود بذاكرة 3GB وسعر 190 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Brand": "lg",
+            "Colour": "blue"
+          },
+          "text": "هذه صورة هاتف رأيته."
+        },
+        {
+          "type": "resolve",
+          "keep": "text",
+          "text": "تجاهل الصورة، أريد ما كتبته."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "lenovo",
+        "Colour": "black",
+        "Price": 190,
+        "RAM": 3.0
+      }
+    },
+    {
+      "id": "mg_191",
+      "type": "mixed",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "apple",
+            "Colour": "gray",
+            "RAM": 1.0
+          },
+          "text": "أريد هاتف آبل رمادي بذاكرة 1GB."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Colour": "black"
+          },
+          "text": "هذه صورة الهاتف الذي أعجبني."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "اعتمد اللون الذي في الصورة."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 700
+          },
+          "text": "ميزانيتي 700 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "RAM": 2.0
+          },
+          "text": "وذاكرة 2GB بدلاً من 1GB."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "apple",
+        "Colour": "black",
+        "Price": 700,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_192",
+      "type": "text_image_conflict",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "samsung",
+            "Colour": "white",
+            "Price": 450,
+            "RAM": 3.0
+          },
+          "text": "أبحث عن هاتف سامسونج أبيض بذاكرة 3GB وسعر 450 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Brand": "asus",
+            "Colour": "black"
+          },
+          "text": "أرفقت صورة هاتف آخر."
+        },
+        {
+          "type": "resolve",
+          "keep": "text",
+          "text": "لا تعتمد على الصورة، طلبي هو ما كتبته."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "samsung",
+        "Colour": "white",
+        "Price": 450,
+        "RAM": 3.0
+      }
+    },
+    {
+      "id": "mg_193",
+      "type": "slot_addition",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "asus"
+          },
+          "text": "أريد هاتف أسوس."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 24.0
+          },
+          "text": "بذاكرة 24GB."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "black"
+          },
+          "text": "لونه أسود."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 400
+          },
+          "text": "وميزانيتي 400 دولار."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "asus",
+        "Colour": "black",
+        "Price": 400,
+        "RAM": 24.0
+      }
+    },
+    {
+      "id": "mg_194",
+      "type": "text_image_conflict",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "apple",
+            "Colour": "gray",
+            "Price": 360,
+            "RAM": 2.0
+          },
+          "text": "أبحث عن هاتف آبل رمادي بذاكرة 2GB وسعر 360 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Brand": "lg",
+            "Colour": "white"
+          },
+          "text": "هذه صورة الهاتف الذي أريده فعلاً."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "اعتمد الماركة واللون من الصورة."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "lg",
+        "Colour": "white",
+        "Price": 360,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_195",
+      "type": "mixed",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "asus",
+            "Colour": "black",
+            "Price": 220
+          },
+          "text": "أريد هاتف أسوس أسود بسعر 220 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Colour": "white"
+          },
+          "text": "هذه صورة الهاتف."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "خذ اللون من الصورة."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 2.0
+          },
+          "text": "بذاكرة 2GB."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 100
+          },
+          "text": "وخفضت ميزانيتي إلى 100 دولار."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "asus",
+        "Colour": "white",
+        "Price": 100,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_196",
+      "type": "mixed",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "gray",
+            "Price": 90,
+            "RAM": 1.0
+          },
+          "text": "أبحث عن هاتف رمادي بذاكرة 1GB وسعر 90 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Colour": "black"
+          },
+          "text": "هذه صورة هاتف أعجبني."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "اعتمد اللون الذي في الصورة."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "zte"
+          },
+          "text": "من زد تي إي."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "RAM": 2.0
+          },
+          "text": "وذاكرة 2GB بدلاً من 1GB."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "zte",
+        "Colour": "black",
+        "Price": 90,
+        "RAM": 2.0
+      }
+    },
+    {
+      "id": "mg_197",
+      "type": "slot_change",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "huawei",
+            "Colour": "black",
+            "Price": 250,
+            "RAM": 23.0
+          },
+          "text": "أريد هاتف هواوي أسود بذاكرة 23GB وسعر 250 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Brand": "samsung"
+          },
+          "text": "أفضل سامسونج بدلاً من هواوي."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 260
+          },
+          "text": "ويمكنني دفع 260 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "RAM": 1.5
+          },
+          "text": "وذاكرة 1.5GB تكفي."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Colour": "gray"
+          },
+          "text": "واللون رمادي بدلاً من الأسود."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "samsung",
+        "Colour": "gray",
+        "Price": 260,
+        "RAM": 1.5
+      }
+    },
+    {
+      "id": "mg_198",
+      "type": "text_image_conflict",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "samsung",
+            "Colour": "black",
+            "Price": 670,
+            "RAM": 3.0
+          },
+          "text": "أبحث عن هاتف سامسونج أسود بذاكرة 3GB وسعر 670 دولار."
+        },
+        {
+          "type": "image",
+          "image_attributes": {
+            "Brand": "asus",
+            "Colour": "gray"
+          },
+          "text": "هذه صورة الهاتف الذي أفضله."
+        },
+        {
+          "type": "resolve",
+          "keep": "image",
+          "text": "اعتمد الماركة واللون من الصورة."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "asus",
+        "Colour": "gray",
+        "Price": 670,
+        "RAM": 3.0
+      }
+    },
+    {
+      "id": "mg_199",
+      "type": "slot_change",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "lenovo",
+            "Colour": "black",
+            "Price": 80,
+            "RAM": 1.0
+          },
+          "text": "أريد هاتف لينوفو أسود بذاكرة 1GB وسعر 80 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Price": 280
+          },
+          "text": "يمكنني دفع 280 دولار."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "RAM": 4.0
+          },
+          "text": "وأريد ذاكرة 4GB."
+        },
+        {
+          "type": "change",
+          "slots": {
+            "Colour": "gold"
+          },
+          "text": "واللون ذهبي بدلاً من الأسود."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "lenovo",
+        "Colour": "gold",
+        "Price": 280,
+        "RAM": 4.0
+      }
+    },
+    {
+      "id": "mg_200",
+      "type": "slot_addition",
+      "steps": [
+        {
+          "type": "state",
+          "slots": {
+            "Brand": "apple"
+          },
+          "text": "أريد هاتف آبل."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Colour": "silver"
+          },
+          "text": "لونه فضي."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "RAM": 2.0
+          },
+          "text": "بذاكرة 2GB."
+        },
+        {
+          "type": "state",
+          "slots": {
+            "Price": 390
+          },
+          "text": "وميزانيتي 390 دولار."
+        }
+      ],
+      "ground_truth": {
+        "Brand": "apple",
+        "Colour": "silver",
+        "Price": 390,
+        "RAM": 2.0
+      }
+    }
+  ],
+  "generator": "Claude Opus 5.5 (claude-opus-5-5), turns written in-session from the plans only, before any agent run; source TSVs in eval/rebuild/claude_gen/",
+  "validity_check": "eval/rebuild/check_merging.py: all 200 pass"
+}
