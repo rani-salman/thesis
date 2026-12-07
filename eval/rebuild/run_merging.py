@@ -45,6 +45,8 @@ def main(out_name="merging_run1.json", subset=None):
     fallbacks = []
     _rb = nlp._rule_based_intent_extraction
     nlp._rule_based_intent_extraction = lambda m: (fallbacks.append(m), _rb(m))[1]
+    # extract_slots is rule-based by design and goes through the same function: do not count it
+    nlp._rule_based_slot_extraction = _rb
     rows = []
     keep = None
     if subset:  # "dev10" = the fixed 10% sample; "heldout90" = everything else

@@ -10,7 +10,7 @@ from typing import Dict, Any, List, Optional
 from openai import OpenAI
 from transformers import pipeline, AutoTokenizer, AutoModel
 
-from config.settings import MODEL_CONFIG, ARABIC_PROMPTS, OPENAI_API_KEY
+from config.settings import MODEL_CONFIG, ARABIC_PROMPTS, OPENAI_API_KEY, FILTER_CONFIG
 
 logger = logging.getLogger(__name__)
 
@@ -444,6 +444,10 @@ class ArabicNLPManager:
             "فيفو": "vivo",
             "نوكيا": "nokia"
         }
+        # Also use every Arabic brand name in the shared brand mapping (before, brands such as
+        # ميزو or لينوفو were known to the filters but not to this extractor)
+        for ar_brand, en_brand in FILTER_CONFIG.get("brand_mapping", {}).items():
+            arabic_brands.setdefault(ar_brand, en_brand)
         
         # Check Arabic brand names first
         for ar_brand, en_brand in arabic_brands.items():

@@ -74,3 +74,13 @@ has no colour, RAM or camera fields.
   before any run. Bugs are found and fixed using these samples only (they are development data).
 - Final numbers are reported on the other 90% (`heldout90`), with the full set given for reference only.
 - First 10% runs are kept in `results/*_dev10_run1.json` as the reference for the unfixed agents.
+
+### Merging: image input (2026-12-07, from run4)
+The Persona Tracker now takes the image agent's output directly as JSON (`{"Brand", "Colour"}`) through
+`PersonaTracker.add_image_attributes`. Image steps in the merging set pass their `image_attributes`
+this way, so the tracker is tested in isolation from the image agent. A photo value fills a slot the
+buyer has not stated; when it disagrees with a stated value, it is held as pending and the next buyer
+turn is classified by `ArabicNLPManager.resolve_image_conflict` (gpt-4o, temperature 0) as image / text / unclear.
+Run5 also fixed the rule-based extractor, which ignored the Arabic brand names in the shared brand mapping
+(e.g. ميزو), and stopped counting the by-design rule-based slot extraction as a "fallback".
+Dev10 history: run2 13/20 before fixes, run3 13/20 (no image input), run4 19/20, run5 20/20.
