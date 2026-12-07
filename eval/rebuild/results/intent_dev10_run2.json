@@ -1,0 +1,1026 @@
+{
+  "subset": "dev10",
+  "run_at": "2026-12-07T18:35:28.509173+00:00",
+  "code_commit": "64b670fadd16ce6624394a97e26912e43f340401",
+  "model": "gpt-4o",
+  "temperature": 0.7,
+  "summary": {
+    "Brand": "50/50",
+    "Colour": "50/50",
+    "Price": "50/50",
+    "RAM": "50/50",
+    "Camera": "50/50",
+    "rule_based_fallbacks": 0,
+    "mean_slot_accuracy": 1.0,
+    "exact_match": "50/50",
+    "price_by_format": {
+      "lt": "10/10",
+      "gt": "10/10",
+      "approx": "10/10",
+      "exact": "10/10",
+      "max": "10/10"
+    }
+  },
+  "rows": [
+    {
+      "id": "it_004",
+      "price_format": "approx",
+      "camera_kind": "word",
+      "pred": {
+        "Brand": "موتورولا",
+        "Colour": "أسود",
+        "Price": "حوالي 130 دولار",
+        "RAM": "2GB",
+        "Camera": "متوسطة",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true,
+        "Camera": true
+      }
+    },
+    {
+      "id": "it_014",
+      "price_format": "approx",
+      "camera_kind": "word",
+      "pred": {
+        "Brand": "إل جي",
+        "Colour": "الأسود",
+        "Price": "بحوالي 220 دولار",
+        "RAM": "1GB",
+        "Camera": "كاميرا ممتازة",
+        "device_type": ""
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true,
+        "Camera": true
+      }
+    },
+    {
+      "id": "it_017",
+      "price_format": "lt",
+      "camera_kind": "word",
+      "pred": {
+        "Brand": "أيسر",
+        "Colour": "أسود",
+        "Price": "بأقل من 170 دولار",
+        "RAM": "2GB",
+        "Camera": "جيدة",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true,
+        "Camera": true
+      }
+    },
+    {
+      "id": "it_019",
+      "price_format": "exact",
+      "camera_kind": "word",
+      "pred": {
+        "Brand": "سامسونج",
+        "Colour": "أسود",
+        "Price": "بسعر 150 دولار",
+        "RAM": "1GB",
+        "Camera": "عالية الجودة",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true,
+        "Camera": true
+      }
+    },
+    {
+      "id": "it_026",
+      "price_format": "gt",
+      "camera_kind": "word",
+      "pred": {
+        "Brand": "لينوفو",
+        "Colour": "أحمر",
+        "Price": "أكثر من 230 دولار",
+        "RAM": "1GB",
+        "Camera": "متوسطة",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true,
+        "Camera": true
+      }
+    },
+    {
+      "id": "it_027",
+      "price_format": "gt",
+      "camera_kind": "word",
+      "pred": {
+        "Brand": "سامسونج",
+        "Colour": "أسود",
+        "Price": "أكثر من 500 دولار",
+        "RAM": "3GB",
+        "Camera": "احترافية",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true,
+        "Camera": true
+      }
+    },
+    {
+      "id": "it_066",
+      "price_format": "gt",
+      "camera_kind": "word",
+      "pred": {
+        "Brand": "سوني",
+        "Colour": "أسود",
+        "Price": "بأكثر من 150 دولار",
+        "RAM": "1.5GB",
+        "Camera": "عادية",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true,
+        "Camera": true
+      }
+    },
+    {
+      "id": "it_069",
+      "price_format": "approx",
+      "camera_kind": "mp",
+      "pred": {
+        "Brand": "لينوفو",
+        "Colour": "السوداء",
+        "Price": "حوالي 300 دولار",
+        "RAM": "1GB",
+        "Camera": "5 ميجابكسل",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true,
+        "Camera": true
+      }
+    },
+    {
+      "id": "it_071",
+      "price_format": "lt",
+      "camera_kind": "mp",
+      "pred": {
+        "Brand": "إتش تي سي",
+        "Colour": "أبيض",
+        "Price": "بأقل من 200 دولار",
+        "RAM": "2GB",
+        "Camera": "13 ميجابكسل",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true,
+        "Camera": true
+      }
+    },
+    {
+      "id": "it_075",
+      "price_format": "lt",
+      "camera_kind": "word",
+      "pred": {
+        "Brand": "سامسونج",
+        "Colour": "أسود",
+        "Price": "أقل من 570 دولار",
+        "RAM": "4GB",
+        "Camera": "جيدة",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true,
+        "Camera": true
+      }
+    },
+    {
+      "id": "it_077",
+      "price_format": "gt",
+      "camera_kind": "word",
+      "pred": {
+        "Brand": "ألكاتيل",
+        "Colour": "ذهبي",
+        "Price": "أكثر من 440 دولار",
+        "RAM": "4GB",
+        "Camera": "عالية الجودة",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true,
+        "Camera": true
+      }
+    },
+    {
+      "id": "it_082",
+      "price_format": "max",
+      "camera_kind": "word",
+      "pred": {
+        "Brand": "إل جي",
+        "Colour": "أسود",
+        "Price": "بحد أقصى 120 دولار",
+        "RAM": "1GB",
+        "Camera": "ممتازة",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true,
+        "Camera": true
+      }
+    },
+    {
+      "id": "it_085",
+      "price_format": "max",
+      "camera_kind": "mp",
+      "pred": {
+        "Brand": "سامسونج",
+        "Colour": "أبيض",
+        "Price": "بحد أقصى 270 دولار",
+        "RAM": "1.5GB",
+        "Camera": "5 ميجابكسل",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true,
+        "Camera": true
+      }
+    },
+    {
+      "id": "it_087",
+      "price_format": "max",
+      "camera_kind": "mp",
+      "pred": {
+        "Brand": "سامسونج",
+        "Colour": "البيضاء",
+        "Price": "بحد أقصى 150 دولار",
+        "RAM": "1GB",
+        "Camera": "5 ميجابكسل",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true,
+        "Camera": true
+      }
+    },
+    {
+      "id": "it_146",
+      "price_format": "exact",
+      "camera_kind": "mp",
+      "pred": {
+        "Brand": "نوكيا",
+        "Colour": "أسود",
+        "Price": "بسعر 250 دولار",
+        "RAM": "1GB",
+        "Camera": "8 ميجابكسل",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true,
+        "Camera": true
+      }
+    },
+    {
+      "id": "it_148",
+      "price_format": "lt",
+      "camera_kind": "mp",
+      "pred": {
+        "Brand": "هواوي",
+        "Colour": "أسود",
+        "Price": "بأقل من 180 دولار",
+        "RAM": "1GB",
+        "Camera": "3.15 ميجابكسل",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true,
+        "Camera": true
+      }
+    },
+    {
+      "id": "it_167",
+      "price_format": "lt",
+      "camera_kind": "word",
+      "pred": {
+        "Brand": "هواوي",
+        "Colour": "أبيض",
+        "Price": "بأقل من 230 دولار",
+        "RAM": "2GB",
+        "Camera": "احترافية",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true,
+        "Camera": true
+      }
+    },
+    {
+      "id": "it_177",
+      "price_format": "exact",
+      "camera_kind": "mp",
+      "pred": {
+        "Brand": "موتورولا",
+        "Colour": "اللون الأسود",
+        "Price": "بسعر 210 دولار",
+        "RAM": "1GB",
+        "Camera": "8 ميجابكسل",
+        "device_type": ""
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true,
+        "Camera": true
+      }
+    },
+    {
+      "id": "it_188",
+      "price_format": "approx",
+      "camera_kind": "mp",
+      "pred": {
+        "Brand": "أوبو",
+        "Colour": "البيضاء",
+        "Price": "بحوالي 550 دولار",
+        "RAM": "2GB",
+        "Camera": "16 ميجابكسل",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true,
+        "Camera": true
+      }
+    },
+    {
+      "id": "it_195",
+      "price_format": "max",
+      "camera_kind": "mp",
+      "pred": {
+        "Brand": "إل جي",
+        "Colour": "السوداء",
+        "Price": "بحد أقصى 270 دولار",
+        "RAM": "1GB",
+        "Camera": "5 ميجابكسل",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true,
+        "Camera": true
+      }
+    },
+    {
+      "id": "it_214",
+      "price_format": "max",
+      "camera_kind": "word",
+      "pred": {
+        "Brand": "زد تي إي",
+        "Colour": "أسود",
+        "Price": "بحد أقصى 210 دولار",
+        "RAM": "2GB",
+        "Camera": "متوسطة",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true,
+        "Camera": true
+      }
+    },
+    {
+      "id": "it_229",
+      "price_format": "exact",
+      "camera_kind": "mp",
+      "pred": {
+        "Brand": "زد تي إي",
+        "Colour": "فضي",
+        "Price": "بسعر 270 دولار",
+        "RAM": "2GB",
+        "Camera": "13 ميجابكسل",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true,
+        "Camera": true
+      }
+    },
+    {
+      "id": "it_234",
+      "price_format": "exact",
+      "camera_kind": "mp",
+      "pred": {
+        "Brand": "هواوي",
+        "Colour": "أبيض",
+        "Price": "بـ 90 دولار",
+        "RAM": "12GB",
+        "Camera": "8 ميجابكسل",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true,
+        "Camera": true
+      }
+    },
+    {
+      "id": "it_237",
+      "price_format": "approx",
+      "camera_kind": "word",
+      "pred": {
+        "Brand": "موتورولا",
+        "Colour": "أسود",
+        "Price": "بحوالي 180 دولار",
+        "RAM": "2GB",
+        "Camera": "مقبولة",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true,
+        "Camera": true
+      }
+    },
+    {
+      "id": "it_246",
+      "price_format": "max",
+      "camera_kind": "mp",
+      "pred": {
+        "Brand": "هواوي",
+        "Colour": "أبيض",
+        "Price": "بحد أقصى 230 دولار",
+        "RAM": "2GB",
+        "Camera": "13 ميجابكسل",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true,
+        "Camera": true
+      }
+    },
+    {
+      "id": "it_262",
+      "price_format": "exact",
+      "camera_kind": "mp",
+      "pred": {
+        "Brand": "سامسونج",
+        "Colour": "الخضراء",
+        "Price": "بسعر 710 دولار",
+        "RAM": "4GB",
+        "Camera": "12 ميجابكسل",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true,
+        "Camera": true
+      }
+    },
+    {
+      "id": "it_294",
+      "price_format": "gt",
+      "camera_kind": "word",
+      "pred": {
+        "Brand": "سامسونج",
+        "Colour": "أسود",
+        "Price": "بأكثر من 390 دولار",
+        "RAM": "2GB",
+        "Camera": "مقبولة",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true,
+        "Camera": true
+      }
+    },
+    {
+      "id": "it_315",
+      "price_format": "gt",
+      "camera_kind": "word",
+      "pred": {
+        "Brand": "موتورولا",
+        "Colour": "أسود",
+        "Price": "أدفع أكثر من 100 دولار",
+        "RAM": "1GB",
+        "Camera": "جيدة",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true,
+        "Camera": true
+      }
+    },
+    {
+      "id": "it_318",
+      "price_format": "max",
+      "camera_kind": "mp",
+      "pred": {
+        "Brand": "موتورولا",
+        "Colour": "أسود",
+        "Price": "بحد أقصى 180 دولار",
+        "RAM": "1GB",
+        "Camera": "8 ميجابكسل",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true,
+        "Camera": true
+      }
+    },
+    {
+      "id": "it_325",
+      "price_format": "gt",
+      "camera_kind": "word",
+      "pred": {
+        "Brand": "أيسر",
+        "Colour": "أسود",
+        "Price": "أكثر من 120 دولار",
+        "RAM": "1GB",
+        "Camera": "متوسطة",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true,
+        "Camera": true
+      }
+    },
+    {
+      "id": "it_331",
+      "price_format": "lt",
+      "camera_kind": "mp",
+      "pred": {
+        "Brand": "سامسونج",
+        "Colour": "رمادي",
+        "Price": "بأقل من 220 دولار",
+        "RAM": "1GB",
+        "Camera": "8 ميجابكسل",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true,
+        "Camera": true
+      }
+    },
+    {
+      "id": "it_341",
+      "price_format": "exact",
+      "camera_kind": "word",
+      "pred": {
+        "Brand": "سامسونج",
+        "Colour": "أبيض",
+        "Price": "هل تقبل فيه 140 دولار؟",
+        "RAM": "1.5GB",
+        "Camera": "ممتازة",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true,
+        "Camera": true
+      }
+    },
+    {
+      "id": "it_359",
+      "price_format": "max",
+      "camera_kind": "mp",
+      "pred": {
+        "Brand": "إتش تي سي",
+        "Colour": "السوداء",
+        "Price": "بحد أقصى 180 دولار",
+        "RAM": "1GB",
+        "Camera": "8 ميجابكسل",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true,
+        "Camera": true
+      }
+    },
+    {
+      "id": "it_373",
+      "price_format": "lt",
+      "camera_kind": "word",
+      "pred": {
+        "Brand": "أوبو",
+        "Colour": "الزرقاء",
+        "Price": "بأقل من 160 دولار",
+        "RAM": "1GB",
+        "Camera": "كاميرا احترافية",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true,
+        "Camera": true
+      }
+    },
+    {
+      "id": "it_374",
+      "price_format": "exact",
+      "camera_kind": "mp",
+      "pred": {
+        "Brand": "لينوفو",
+        "Colour": "أسود",
+        "Price": "بسعر 140 دولار",
+        "RAM": "1GB",
+        "Camera": "5 ميجابكسل",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true,
+        "Camera": true
+      }
+    },
+    {
+      "id": "it_377",
+      "price_format": "exact",
+      "camera_kind": "mp",
+      "pred": {
+        "Brand": "أسوس",
+        "Colour": "السوداء",
+        "Price": "بسعر 370 دولار",
+        "RAM": "24GB",
+        "Camera": "13 ميجابكسل",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true,
+        "Camera": true
+      }
+    },
+    {
+      "id": "it_381",
+      "price_format": "lt",
+      "camera_kind": "word",
+      "pred": {
+        "Brand": "بلاك بيري",
+        "Colour": "الأسود",
+        "Price": "أقل من 170 دولار",
+        "RAM": "2GB",
+        "Camera": "كاميرا احترافية",
+        "device_type": ""
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true,
+        "Camera": true
+      }
+    },
+    {
+      "id": "it_391",
+      "price_format": "max",
+      "camera_kind": "mp",
+      "pred": {
+        "Brand": "سامسونج",
+        "Colour": "أسود",
+        "Price": "بحد أقصى 250 دولار",
+        "RAM": "1.5GB",
+        "Camera": "8 ميجابكسل",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true,
+        "Camera": true
+      }
+    },
+    {
+      "id": "it_397",
+      "price_format": "lt",
+      "camera_kind": "mp",
+      "pred": {
+        "Brand": "سامسونج",
+        "Colour": "أسود",
+        "Price": "بأقل من 210 دولار",
+        "RAM": "1GB",
+        "Camera": "8 ميجابكسل",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true,
+        "Camera": true
+      }
+    },
+    {
+      "id": "it_401",
+      "price_format": "lt",
+      "camera_kind": "mp",
+      "pred": {
+        "Brand": "إل جي",
+        "Colour": "أزرق",
+        "Price": "بأقل من 230 دولار",
+        "RAM": "1GB",
+        "Camera": "5 ميجابكسل",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true,
+        "Camera": true
+      }
+    },
+    {
+      "id": "it_405",
+      "price_format": "approx",
+      "camera_kind": "mp",
+      "pred": {
+        "Brand": "سامسونج",
+        "Colour": "أبيض",
+        "Price": "بحوالي 420 دولار",
+        "RAM": "3GB",
+        "Camera": "16 ميجابكسل",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true,
+        "Camera": true
+      }
+    },
+    {
+      "id": "it_412",
+      "price_format": "max",
+      "camera_kind": "word",
+      "pred": {
+        "Brand": "سامسونج",
+        "Colour": "أسود",
+        "Price": "بحد أقصى 330 دولار",
+        "RAM": "2GB",
+        "Camera": "عالية الجودة",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true,
+        "Camera": true
+      }
+    },
+    {
+      "id": "it_426",
+      "price_format": "gt",
+      "camera_kind": "word",
+      "pred": {
+        "Brand": "سامسونج",
+        "Colour": "أبيض",
+        "Price": "أكثر من 180 دولار",
+        "RAM": "1.5GB",
+        "Camera": "كاميرا احترافية",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true,
+        "Camera": true
+      }
+    },
+    {
+      "id": "it_431",
+      "price_format": "approx",
+      "camera_kind": "mp",
+      "pred": {
+        "Brand": "سامسونج",
+        "Colour": "أبيض",
+        "Price": "بحوالي 320 دولار",
+        "RAM": "2GB",
+        "Camera": "13 ميجابكسل",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true,
+        "Camera": true
+      }
+    },
+    {
+      "id": "it_434",
+      "price_format": "gt",
+      "camera_kind": "word",
+      "pred": {
+        "Brand": "أسوس",
+        "Colour": "فضي",
+        "Price": "أكثر من 400 دولار",
+        "RAM": "2GB",
+        "Camera": "جيدة",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true,
+        "Camera": true
+      }
+    },
+    {
+      "id": "it_446",
+      "price_format": "approx",
+      "camera_kind": "mp",
+      "pred": {
+        "Brand": "لينوفو",
+        "Colour": "أسود",
+        "Price": "حوالي 140 دولار",
+        "RAM": "2GB",
+        "Camera": "5 ميجابكسل",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true,
+        "Camera": true
+      }
+    },
+    {
+      "id": "it_464",
+      "price_format": "approx",
+      "camera_kind": "mp",
+      "pred": {
+        "Brand": "أوبو",
+        "Colour": "أسود",
+        "Price": "حوالي 270 دولار",
+        "RAM": "1GB",
+        "Camera": "8 ميجابكسل",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true,
+        "Camera": true
+      }
+    },
+    {
+      "id": "it_468",
+      "price_format": "approx",
+      "camera_kind": "mp",
+      "pred": {
+        "Brand": "باناسونيك",
+        "Colour": "أسود",
+        "Price": "بحوالي 220 دولار",
+        "RAM": "2GB",
+        "Camera": "13 ميجابكسل",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true,
+        "Camera": true
+      }
+    },
+    {
+      "id": "it_470",
+      "price_format": "exact",
+      "camera_kind": "mp",
+      "pred": {
+        "Brand": "أوبو",
+        "Colour": "أبيض",
+        "Price": "130 دولار هو آخر سعر",
+        "RAM": "1GB",
+        "Camera": "5 ميجابكسل",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true,
+        "Camera": true
+      }
+    },
+    {
+      "id": "it_496",
+      "price_format": "gt",
+      "camera_kind": "word",
+      "pred": {
+        "Brand": "ألكاتيل",
+        "Colour": "السوداء",
+        "Price": "بأكثر من 370 دولار",
+        "RAM": "2GB",
+        "Camera": "احترافية",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true,
+        "Camera": true
+      }
+    }
+  ]
+}

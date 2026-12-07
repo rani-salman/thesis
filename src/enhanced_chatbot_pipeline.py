@@ -76,6 +76,22 @@ class PersonaTracker:
         
         return persona
     
+    def merge_turn(self, user_id: str, intent: Dict, slots: Dict) -> Dict:
+        """Merge this turn's LLM intent and rule-based slots into the buyer's requirements.
+
+        Empty values never overwrite earlier ones (before, {**established, **intent, **slots}
+        let an empty "Colour": "" erase a colour stated in an earlier turn). The LLM intent
+        wins over the rule-based slots; rule-based values only fill slots the LLM left empty.
+        """
+        def nonempty(d):
+            return {k: v for k, v in (d or {}).items() if isinstance(v, str) and v.strip()}
+        persona = self.buyer_personas.setdefault(user_id, {"established_requirements": {}})
+        established = persona.setdefault("established_requirements", {})
+        llm = nonempty(intent)
+        established.update({k: v for k, v in nonempty(slots).items() if k not in llm})
+        established.update(llm)
+        return dict(established)
+
     def get_buyer_persona(self, user_id: str) -> Dict:
         """Get current buyer persona"""
         return self.buyer_personas.get(user_id, {})
@@ -302,7 +318,7 @@ class EnhancedArabicEcommerceChatbot:
             
             slots = self.nlp_manager.extract_slots(user_message)
             # Merge with established requirements from persona and image understanding
-            current_slots = {**buyer_persona.get("established_requirements", {}), **intent, **slots}
+            current_slots = self.persona_tracker.merge_turn(user_id, intent, slots)
             self.demo_logger.update_last_step_output(current_slots)
             
             # Step 6: Product Matching Agent

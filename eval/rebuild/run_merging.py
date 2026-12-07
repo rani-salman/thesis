@@ -2,7 +2,7 @@
 
 Each case is a fresh conversation. Every buyer turn goes through the same steps as
 EnhancedArabicEcommerceChatbot.process_message: extract_intent, update_buyer_persona,
-extract_slots, then current_slots = {established, intent, slots}. The final
+extract_slots, then PersonaTracker.merge_turn (before 2026-12-07 run3: {established, intent, slots}). The final
 current_slots are compared with the ground truth on Brand, Colour, Price, RAM.
 The pipeline has no input for image attributes (image_understanding is hard-coded to
 no image), so image steps reach it as their text only. This is reported per case type.
@@ -27,9 +27,9 @@ def run_case(nlp, case):
     for s in case["steps"]:
         text = s["text"]
         intent = nlp.extract_intent(text)
-        persona = tracker.update_buyer_persona(case["id"], {k: v for k, v in intent.items() if isinstance(v, str)}, text)
+        tracker.update_buyer_persona(case["id"], {k: v for k, v in intent.items() if isinstance(v, str)}, text)
         slots = nlp.extract_slots(text)
-        current = {**persona.get("established_requirements", {}), **intent, **slots}
+        current = tracker.merge_turn(case["id"], intent, slots)  # same call as process_message
     return current
 
 
