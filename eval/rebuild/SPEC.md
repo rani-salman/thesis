@@ -58,8 +58,13 @@ has no colour, RAM or camera fields.
 - Caveat to report: queries take the target phone's own price as the budget, so ranking by closeness to budget
   favours the target. Report Recall@10 together with Best/Mean constraint satisfaction.
 
-## 2.4 Dialogue Planning — `gen_planner.py` → `sets/planner_100.json`
-- Design (paper §4.1.4): gpt-4o writes an incomplete dialogue ending where the target action is the right next move;
-  25 each of ASK_CLARIFY, SHOW_PRODUCT, COUNTER_OFFER, CLOSE_DEAL.
+## 2.4 Dialogue Planning — `claude_gen/planner_contexts.tsv` → `sets/planner_100.json`
+- Design (paper §4.1.4): an incomplete dialogue ending where the target action is the right next move;
+  25 each of ASK_CLARIFY, SHOW_PRODUCT, COUNTER_OFFER, CLOSE_DEAL (labels and products from the seeded order in `gen_planner.py`).
+- Written by Claude Opus 5.5 instead of gpt-4o. Each context also records the dialogue state the planner needs
+  (buyer slots stated, products shown, counter-offer made, clarifications asked), fixed at writing time.
+- Sub-cases *[new]*: ASK_CLARIFY 12 vague (no slot) / 13 incomplete (one slot); CLOSE_DEAL 9 after a counter-offer / 16 without.
+- Disclosure: the generator had read `src/action_space.py`, including the planner's accept/reject keyword lists,
+  during the audit. Buyer wording was written as natural Arabic, not drawn from those lists; say this in the paper.
 - Human label check *[new]*: each context is read and `label_ok` set before any planner run; contexts marked false
   are dropped and the count is reported.

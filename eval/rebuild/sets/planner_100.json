@@ -1,0 +1,2496 @@
+{
+  "generator": "Claude Opus 5.5 (claude-opus-5-5), written in-session before any planner run. Note: the generator had read src/action_space.py (incl. detect_buyer_intent keyword lists) while auditing the repo; buyer wording was written naturally, not from those lists.",
+  "design": "LREC draft §4.1.4; ASK_CLARIFY split 12 vague (no slot) / 13 incomplete (one slot); CLOSE_DEAL 9 after a counter-offer, 16 without",
+  "contexts": [
+    {
+      "id": "dp_001",
+      "target_action": "ASK_CLARIFY",
+      "state": {
+        "buyer_slots": {},
+        "products_shown": false,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "مرحباً، أريد شراء هاتف جديد."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_002",
+      "target_action": "COUNTER_OFFER",
+      "state": {
+        "buyer_slots": {
+          "Brand": "motorola",
+          "Price": 210
+        },
+        "products_shown": true,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أبحث عن هاتف موتورولا في حدود 210 دولار."
+        },
+        {
+          "speaker": "seller",
+          "text": "لدينا موتورولا Moto G 4G الجيل الثاني باللون الأسود، ذاكرة 1GB وكاميرا 8 ميجابكسل، بسعر 210 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "الهاتف جيد لكن السعر مرتفع قليلاً بالنسبة لي، هل يمكنك أن تنزل في السعر؟"
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_003",
+      "target_action": "ASK_CLARIFY",
+      "state": {
+        "buyer_slots": {},
+        "products_shown": false,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "السلام عليكم، ماذا عندكم من أجهزة؟"
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_004",
+      "target_action": "SHOW_PRODUCT",
+      "state": {
+        "buyer_slots": {
+          "Brand": "lenovo",
+          "Colour": "white",
+          "Price": 160
+        },
+        "products_shown": false,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أهلاً، أبحث عن هاتف لينوفو."
+        },
+        {
+          "speaker": "seller",
+          "text": "أهلاً بك! هل لديك لون مفضل أو ميزانية معينة؟"
+        },
+        {
+          "speaker": "buyer",
+          "text": "أريده أبيض، وميزانيتي 160 دولار."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_005",
+      "target_action": "COUNTER_OFFER",
+      "state": {
+        "buyer_slots": {
+          "Brand": "sony",
+          "RAM": 2
+        },
+        "products_shown": true,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أريد هاتف سوني بشاشة كبيرة وذاكرة 2GB."
+        },
+        {
+          "speaker": "seller",
+          "text": "أنصحك بسوني Xperia C5 Ultra الأسود، شاشته كبيرة وذاكرته 2GB وكاميرته 13 ميجابكسل، وسعره 310 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "310 دولار كثير، رأيت عروضاً أرخص. ما أفضل سعر يمكنك تقديمه؟"
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_006",
+      "target_action": "COUNTER_OFFER",
+      "state": {
+        "buyer_slots": {
+          "Brand": "lg",
+          "Colour": "white"
+        },
+        "products_shown": true,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "هل عندكم إل جي أبيض؟"
+        },
+        {
+          "speaker": "seller",
+          "text": "نعم، إل جي G3 A أبيض بذاكرة 2GB وكاميرا 13 ميجابكسل، بسعر 360 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "أعجبني، لكن هذا فوق ميزانيتي. لو خفضت السعر سأفكر فيه جدياً."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_007",
+      "target_action": "SHOW_PRODUCT",
+      "state": {
+        "buyer_slots": {
+          "Brand": "lenovo",
+          "Price": 110,
+          "Colour": "white"
+        },
+        "products_shown": false,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أريد جهاز لينوفو رخيص لابني، بحدود 110 دولار، ويفضل أن يكون أبيض."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_008",
+      "target_action": "CLOSE_DEAL",
+      "state": {
+        "buyer_slots": {
+          "Brand": "zte",
+          "Price": 130
+        },
+        "products_shown": true,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أبحث عن هاتف زد تي إي بسعر مناسب، حوالي 130 دولار."
+        },
+        {
+          "speaker": "seller",
+          "text": "لدينا ZTE Grand X2 الأسود بذاكرة 2GB وكاميرا 8 ميجابكسل بسعر 130 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "ممتاز، هذا ما أبحث عنه بالضبط. سآخذه، كيف أدفع؟"
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_009",
+      "target_action": "ASK_CLARIFY",
+      "state": {
+        "buyer_slots": {
+          "Colour": "gold"
+        },
+        "products_shown": false,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أريد هاتفاً ذهبي اللون."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_010",
+      "target_action": "ASK_CLARIFY",
+      "state": {
+        "buyer_slots": {},
+        "products_shown": false,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أحتاج جوالاً جيداً، بماذا تنصحني؟"
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_011",
+      "target_action": "ASK_CLARIFY",
+      "state": {
+        "buyer_slots": {
+          "Brand": "samsung"
+        },
+        "products_shown": false,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أفكر في شراء سامسونج، لكن لا أعرف أي موديل."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_012",
+      "target_action": "CLOSE_DEAL",
+      "state": {
+        "buyer_slots": {
+          "Brand": "lg",
+          "Price": 100
+        },
+        "products_shown": true,
+        "counter_offer_made": true,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أريد هاتف إل جي بسعر 100 دولار تقريباً."
+        },
+        {
+          "speaker": "seller",
+          "text": "إل جي K3 الأسود بذاكرة 1GB وكاميرا 5 ميجابكسل، سعره 110 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "أعلى قليلاً من ميزانيتي."
+        },
+        {
+          "speaker": "seller",
+          "text": "أستطيع أن أعطيك إياه بـ 100 دولار مع شحن مجاني."
+        },
+        {
+          "speaker": "buyer",
+          "text": "اتفقنا، أرسله لي من فضلك."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_013",
+      "target_action": "ASK_CLARIFY",
+      "state": {
+        "buyer_slots": {},
+        "products_shown": false,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "مساء الخير، أبحث عن شيء مناسب لي."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_014",
+      "target_action": "CLOSE_DEAL",
+      "state": {
+        "buyer_slots": {
+          "Brand": "samsung",
+          "Colour": "silver"
+        },
+        "products_shown": true,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أريد سامسونج فضي."
+        },
+        {
+          "speaker": "seller",
+          "text": "سامسونج Galaxy J2 Pro (2016) الفضي، ذاكرة 2GB وكاميرا 8 ميجابكسل، بسعر 160 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "السعر مناسب والمواصفات جيدة، أريد إتمام الشراء."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_015",
+      "target_action": "CLOSE_DEAL",
+      "state": {
+        "buyer_slots": {
+          "Brand": "oppo",
+          "RAM": 6
+        },
+        "products_shown": true,
+        "counter_offer_made": true,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أبحث عن أوبو بذاكرة 6GB."
+        },
+        {
+          "speaker": "seller",
+          "text": "أوبو R9s Plus الأسود بذاكرة 6GB وكاميرا 16 ميجابكسل، سعره 570 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "غالٍ قليلاً، هل من خصم؟"
+        },
+        {
+          "speaker": "seller",
+          "text": "يمكنني أن أجعله 540 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "حسناً، صفقة. احجزه لي."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_016",
+      "target_action": "SHOW_PRODUCT",
+      "state": {
+        "buyer_slots": {
+          "Brand": "meizu",
+          "RAM": 2,
+          "Price": 190
+        },
+        "products_shown": false,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أريد هاتف ميزو بذاكرة 2GB، ولا أريد أن أدفع أكثر من 190 دولار."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_017",
+      "target_action": "COUNTER_OFFER",
+      "state": {
+        "buyer_slots": {
+          "Brand": "lg",
+          "Price": 250
+        },
+        "products_shown": true,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أريد جهاز إل جي في حدود 250 دولار."
+        },
+        {
+          "speaker": "seller",
+          "text": "أقرب خيار هو إل جي G Pad 8.3 الأسود بذاكرة 2GB، بسعر 300 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "يعني أكثر من ميزانيتي بخمسين دولار. هل يمكن أن تقترب من 250؟"
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_018",
+      "target_action": "ASK_CLARIFY",
+      "state": {
+        "buyer_slots": {},
+        "products_shown": false,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أريد جهازاً جديداً، لكنني محتار."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_019",
+      "target_action": "ASK_CLARIFY",
+      "state": {
+        "buyer_slots": {
+          "Price": 370
+        },
+        "products_shown": false,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "معي حوالي 370 دولار، ماذا يمكنني أن أشتري؟"
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_020",
+      "target_action": "COUNTER_OFFER",
+      "state": {
+        "buyer_slots": {
+          "Brand": "xiaomi",
+          "RAM": 3
+        },
+        "products_shown": true,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أبحث عن شاومي بذاكرة 3GB."
+        },
+        {
+          "speaker": "seller",
+          "text": "شاومي Mi 4s الأسود بذاكرة 3GB وكاميرا 13 ميجابكسل، بسعر 220 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "رأيته عند متجر آخر بسعر أقل. هل تستطيع أن تعطيني سعراً أفضل؟"
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_021",
+      "target_action": "SHOW_PRODUCT",
+      "state": {
+        "buyer_slots": {
+          "Brand": "samsung",
+          "Colour": "gold",
+          "RAM": 4
+        },
+        "products_shown": false,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أريد سامسونج ذهبي بذاكرة 4GB."
+        },
+        {
+          "speaker": "seller",
+          "text": "هل لديك ميزانية محددة؟"
+        },
+        {
+          "speaker": "buyer",
+          "text": "لا يهم كثيراً، المهم أن يكون ذهبياً وذاكرته 4GB."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_022",
+      "target_action": "COUNTER_OFFER",
+      "state": {
+        "buyer_slots": {
+          "Brand": "meizu",
+          "Colour": "white"
+        },
+        "products_shown": true,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أريد ميزو أبيض."
+        },
+        {
+          "speaker": "seller",
+          "text": "ميزو M1 Note الأبيض بذاكرة 2GB وكاميرا 13 ميجابكسل بسعر 130 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "كنت أتوقع سعراً أقل لهذا الموديل، هل يمكنك تخفيضه قليلاً؟"
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_023",
+      "target_action": "CLOSE_DEAL",
+      "state": {
+        "buyer_slots": {
+          "Brand": "samsung",
+          "Price": 110
+        },
+        "products_shown": true,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أريد سامسونج رخيص بحدود 110 دولار."
+        },
+        {
+          "speaker": "seller",
+          "text": "سامسونج Galaxy J1 Mini Prime الذهبي بذاكرة 1GB وكاميرا 5 ميجابكسل بسعر 110 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "تمام، سآخذه."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_024",
+      "target_action": "SHOW_PRODUCT",
+      "state": {
+        "buyer_slots": {
+          "Brand": "asus",
+          "Price": 100,
+          "Colour": "black"
+        },
+        "products_shown": false,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "هل عندكم شيء من أسوس بلون أسود بسعر 100 دولار؟"
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_025",
+      "target_action": "COUNTER_OFFER",
+      "state": {
+        "buyer_slots": {
+          "Brand": "htc",
+          "Colour": "black"
+        },
+        "products_shown": true,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أبحث عن إتش تي سي أسود."
+        },
+        {
+          "speaker": "seller",
+          "text": "إتش تي سي One SV الأسود بذاكرة 1GB وكاميرا 5 ميجابكسل، سعره 200 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "200 دولار لهذا الجهاز كثير. سأشتريه إن نزلت قليلاً."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_026",
+      "target_action": "ASK_CLARIFY",
+      "state": {
+        "buyer_slots": {
+          "Colour": "white"
+        },
+        "products_shown": false,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أفضل الهواتف البيضاء."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_027",
+      "target_action": "CLOSE_DEAL",
+      "state": {
+        "buyer_slots": {
+          "Brand": "sony",
+          "Price": 350
+        },
+        "products_shown": true,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أريد جهاز سوني بسعر 350 دولار."
+        },
+        {
+          "speaker": "seller",
+          "text": "سوني Xperia Tablet Z LTE الأسود بذاكرة 2GB، بسعر 350 دولار بالضبط."
+        },
+        {
+          "speaker": "buyer",
+          "text": "رائع، أوافق على هذا السعر. أكمل الطلب."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_028",
+      "target_action": "ASK_CLARIFY",
+      "state": {
+        "buyer_slots": {},
+        "products_shown": false,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أخي يقول إن هواتفكم جيدة، ماذا تقترح؟"
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_029",
+      "target_action": "CLOSE_DEAL",
+      "state": {
+        "buyer_slots": {
+          "Brand": "samsung",
+          "Colour": "black"
+        },
+        "products_shown": true,
+        "counter_offer_made": true,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أريد سامسونج أسود بسعر معقول."
+        },
+        {
+          "speaker": "seller",
+          "text": "سامسونج Galaxy Stratosphere II الأسود بذاكرة 1GB، سعره 180 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "أريده أرخص من ذلك."
+        },
+        {
+          "speaker": "seller",
+          "text": "يمكن أن أعطيك إياه بـ 170 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "نعم، موافق على 170 دولار."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_030",
+      "target_action": "ASK_CLARIFY",
+      "state": {
+        "buyer_slots": {
+          "RAM": 4
+        },
+        "products_shown": false,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أحتاج جهازاً بذاكرة 4GB."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_031",
+      "target_action": "COUNTER_OFFER",
+      "state": {
+        "buyer_slots": {
+          "Brand": "lenovo",
+          "Price": 100
+        },
+        "products_shown": true,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أريد لينوفو بسعر 100 دولار."
+        },
+        {
+          "speaker": "seller",
+          "text": "لينوفو A3690 الأسود بذاكرة 1GB وكاميرا 8 ميجابكسل بسعر 110 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "ميزانيتي 100 فقط، الفرق عشرة دولارات. ألا يمكنك أن تتساهل؟"
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_032",
+      "target_action": "COUNTER_OFFER",
+      "state": {
+        "buyer_slots": {
+          "Brand": "lenovo",
+          "RAM": 2
+        },
+        "products_shown": true,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أبحث عن لينوفو بذاكرة 2GB."
+        },
+        {
+          "speaker": "seller",
+          "text": "لينوفو A6000 Plus الأسود بذاكرة 2GB وكاميرا 8 ميجابكسل بسعر 110 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "الجهاز مناسب، لكن أريد خصماً قبل أن أقرر."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_033",
+      "target_action": "SHOW_PRODUCT",
+      "state": {
+        "buyer_slots": {
+          "Brand": "apple",
+          "Colour": "gray",
+          "Price": 270
+        },
+        "products_shown": false,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أريد جهاز آبل رمادي."
+        },
+        {
+          "speaker": "seller",
+          "text": "كم ميزانيتك تقريباً؟"
+        },
+        {
+          "speaker": "buyer",
+          "text": "في حدود 270 دولار."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_034",
+      "target_action": "ASK_CLARIFY",
+      "state": {
+        "buyer_slots": {},
+        "products_shown": false,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "هل يمكنك مساعدتي في اختيار جهاز؟"
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_035",
+      "target_action": "SHOW_PRODUCT",
+      "state": {
+        "buyer_slots": {
+          "Brand": "htc",
+          "Price": 110,
+          "RAM": 1.5
+        },
+        "products_shown": false,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أبحث عن إتش تي سي بذاكرة 1.5GB وبسعر لا يتجاوز 110 دولار."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_036",
+      "target_action": "COUNTER_OFFER",
+      "state": {
+        "buyer_slots": {
+          "Brand": "asus",
+          "Colour": "silver"
+        },
+        "products_shown": true,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أريد أسوس فضي."
+        },
+        {
+          "speaker": "seller",
+          "text": "أسوس Zenfone 2 Laser الفضي بذاكرة 3GB وكاميرا 13 ميجابكسل بسعر 180 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "السعر أعلى مما توقعت. كم آخر سعر عندك؟"
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_037",
+      "target_action": "ASK_CLARIFY",
+      "state": {
+        "buyer_slots": {
+          "Price": 150
+        },
+        "products_shown": false,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "ميزانيتي 150 دولار."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_038",
+      "target_action": "COUNTER_OFFER",
+      "state": {
+        "buyer_slots": {
+          "Brand": "sony",
+          "Price": 280
+        },
+        "products_shown": true,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أريد سوني في حدود 280 دولار."
+        },
+        {
+          "speaker": "seller",
+          "text": "سوني Xperia C5 Ultra الأسود، ذاكرة 2GB وكاميرا 13 ميجابكسل، بسعر 310 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "هذا يتجاوز ما خططت له. إن جعلته أقرب إلى 280 فقد نتفق."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_039",
+      "target_action": "ASK_CLARIFY",
+      "state": {
+        "buyer_slots": {},
+        "products_shown": false,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أريد هاتفاً قوياً، أي شيء تنصح به؟"
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_040",
+      "target_action": "CLOSE_DEAL",
+      "state": {
+        "buyer_slots": {
+          "Brand": "lg",
+          "Camera": "13"
+        },
+        "products_shown": true,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أبحث عن إل جي بكاميرا 13 ميجابكسل."
+        },
+        {
+          "speaker": "seller",
+          "text": "إل جي G3 Stylus الأسود، كاميرا 13 ميجابكسل وذاكرة 1GB، بسعر 240 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "ممتاز، سأشتريه."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_041",
+      "target_action": "SHOW_PRODUCT",
+      "state": {
+        "buyer_slots": {
+          "Brand": "acer",
+          "Colour": "black",
+          "Price": 490
+        },
+        "products_shown": false,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أبحث عن جهاز أيسر أسود، وميزانيتي 490 دولار."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_042",
+      "target_action": "SHOW_PRODUCT",
+      "state": {
+        "buyer_slots": {
+          "Brand": "asus",
+          "Colour": "gold",
+          "RAM": 4,
+          "Price": 440
+        },
+        "products_shown": false,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أريد أسوس ذهبي بذاكرة 4GB، وأستطيع دفع حتى 440 دولار."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_043",
+      "target_action": "CLOSE_DEAL",
+      "state": {
+        "buyer_slots": {
+          "Brand": "huawei",
+          "Price": 270
+        },
+        "products_shown": true,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "هواوي بحدود 270 دولار؟"
+        },
+        {
+          "speaker": "seller",
+          "text": "نعم، هواوي Ascend G730 الأسود بذاكرة 1GB وكاميرا 5 ميجابكسل بسعر 270 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "حسناً، اتفقنا. أرسل لي تفاصيل الدفع."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_044",
+      "target_action": "CLOSE_DEAL",
+      "state": {
+        "buyer_slots": {
+          "Brand": "lg",
+          "RAM": 2
+        },
+        "products_shown": true,
+        "counter_offer_made": true,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أريد إل جي بذاكرة 2GB."
+        },
+        {
+          "speaker": "seller",
+          "text": "إل جي K10 (2017) الأسود بذاكرة 2GB وكاميرا 13 ميجابكسل بسعر 230 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "غالٍ قليلاً."
+        },
+        {
+          "speaker": "seller",
+          "text": "أعطيك إياه بـ 210 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "تمام، اتفقنا على 210."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_045",
+      "target_action": "COUNTER_OFFER",
+      "state": {
+        "buyer_slots": {
+          "Brand": "samsung",
+          "Colour": "white",
+          "RAM": 2
+        },
+        "products_shown": true,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "سامسونج أبيض بذاكرة 2GB من فضلك."
+        },
+        {
+          "speaker": "seller",
+          "text": "سامسونج Galaxy S4 الأبيض بذاكرة 2GB وكاميرا 13 ميجابكسل، بسعر 460 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "السعر مبالغ فيه لجهاز ليس جديداً. كم تستطيع أن تخفض؟"
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_046",
+      "target_action": "COUNTER_OFFER",
+      "state": {
+        "buyer_slots": {
+          "Brand": "zte",
+          "Price": 100
+        },
+        "products_shown": true,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أريد زد تي إي بحوالي 100 دولار."
+        },
+        {
+          "speaker": "seller",
+          "text": "ZTE Warp 7 الأسود بذاكرة 2GB وكاميرا 13 ميجابكسل بسعر 110 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "أعطني سعراً أقل وسأفكر في الأمر."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_047",
+      "target_action": "CLOSE_DEAL",
+      "state": {
+        "buyer_slots": {
+          "Brand": "samsung",
+          "Price": 650
+        },
+        "products_shown": true,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أريد جهاز سامسونج كبير، ميزانيتي 650 دولار."
+        },
+        {
+          "speaker": "seller",
+          "text": "سامسونج Galaxy Note Pro 12.2 الأسود بذاكرة 3GB، بسعر 640 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "هذا مناسب جداً، أريد شراءه الآن."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_048",
+      "target_action": "CLOSE_DEAL",
+      "state": {
+        "buyer_slots": {
+          "Brand": "lenovo",
+          "Colour": "gray"
+        },
+        "products_shown": true,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "هل عندكم لينوفو رمادي؟"
+        },
+        {
+          "speaker": "seller",
+          "text": "لينوفو Yoga Tablet 8 الرمادي بذاكرة 1GB، بسعر 190 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "جميل، خذ طلبي."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_049",
+      "target_action": "CLOSE_DEAL",
+      "state": {
+        "buyer_slots": {
+          "Brand": "lenovo",
+          "Price": 200
+        },
+        "products_shown": true,
+        "counter_offer_made": true,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أريد لينوفو بأقل من 200 دولار."
+        },
+        {
+          "speaker": "seller",
+          "text": "لينوفو K800 الأسود بذاكرة 1GB وكاميرا 8 ميجابكسل بسعر 200 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "أريده بأقل من ذلك قليلاً."
+        },
+        {
+          "speaker": "seller",
+          "text": "أعطيك إياه بـ 190 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "عظيم، سأشتري به."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_050",
+      "target_action": "COUNTER_OFFER",
+      "state": {
+        "buyer_slots": {
+          "Brand": "acer",
+          "Colour": "white"
+        },
+        "products_shown": true,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أريد أيسر أبيض."
+        },
+        {
+          "speaker": "seller",
+          "text": "أيسر Iconia A1-830 الأبيض بذاكرة 1GB، بسعر 130 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "السعر عالٍ قليلاً، هل هناك تخفيض؟"
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_051",
+      "target_action": "ASK_CLARIFY",
+      "state": {
+        "buyer_slots": {
+          "Brand": "nokia"
+        },
+        "products_shown": false,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "هل تبيعون نوكيا؟"
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_052",
+      "target_action": "ASK_CLARIFY",
+      "state": {
+        "buyer_slots": {},
+        "products_shown": false,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أريد شيئاً للعمل والدراسة."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_053",
+      "target_action": "SHOW_PRODUCT",
+      "state": {
+        "buyer_slots": {
+          "Brand": "motorola",
+          "RAM": 2,
+          "Price": 250
+        },
+        "products_shown": false,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أريد هاتف موتورولا."
+        },
+        {
+          "speaker": "seller",
+          "text": "هل لديك متطلبات في الذاكرة أو السعر؟"
+        },
+        {
+          "speaker": "buyer",
+          "text": "ذاكرة 2GB، والسعر حوالي 250 دولار."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_054",
+      "target_action": "SHOW_PRODUCT",
+      "state": {
+        "buyer_slots": {
+          "Brand": "xiaomi",
+          "Price": 90
+        },
+        "products_shown": false,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أريد شاومي بأرخص سعر ممكن، حوالي 90 دولار."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_055",
+      "target_action": "SHOW_PRODUCT",
+      "state": {
+        "buyer_slots": {
+          "Brand": "htc",
+          "RAM": 3,
+          "Camera": "16"
+        },
+        "products_shown": false,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أبحث عن إتش تي سي بذاكرة 3GB وكاميرا 16 ميجابكسل."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_056",
+      "target_action": "ASK_CLARIFY",
+      "state": {
+        "buyer_slots": {},
+        "products_shown": false,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "صباح الخير، أحتاج مساعدة في شراء جهاز."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_057",
+      "target_action": "ASK_CLARIFY",
+      "state": {
+        "buyer_slots": {
+          "Colour": "silver"
+        },
+        "products_shown": false,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "هل لديكم شيء فضي؟"
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_058",
+      "target_action": "CLOSE_DEAL",
+      "state": {
+        "buyer_slots": {
+          "Brand": "zte",
+          "Price": 130
+        },
+        "products_shown": true,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أبحث عن زد تي إي بـ 130 دولار."
+        },
+        {
+          "speaker": "seller",
+          "text": "ZTE Obsidian الأسود بذاكرة 1GB وكاميرا 5 ميجابكسل بسعر 130 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "ممتاز، احجز لي واحداً."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_059",
+      "target_action": "CLOSE_DEAL",
+      "state": {
+        "buyer_slots": {
+          "Brand": "zte",
+          "Price": 80
+        },
+        "products_shown": true,
+        "counter_offer_made": true,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أريد زد تي إي بأقل من 80 دولار."
+        },
+        {
+          "speaker": "seller",
+          "text": "ZTE Blade Qlux 4G الأسود، بسعر 80 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "هل ينزل أكثر؟"
+        },
+        {
+          "speaker": "seller",
+          "text": "آخر سعر 70 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "خلاص، اتفقنا. أريد الشراء."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_060",
+      "target_action": "CLOSE_DEAL",
+      "state": {
+        "buyer_slots": {
+          "Brand": "samsung",
+          "Price": 150
+        },
+        "products_shown": true,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "سامسونج بـ 150 دولار؟"
+        },
+        {
+          "speaker": "seller",
+          "text": "سامسونج Galaxy Core Prime الأسود بذاكرة 1GB وكاميرا 5 ميجابكسل بسعر 150 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "نعم، هذا جيد. أكمل الطلب من فضلك."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_061",
+      "target_action": "SHOW_PRODUCT",
+      "state": {
+        "buyer_slots": {
+          "Brand": "samsung",
+          "Colour": "blue",
+          "Price": 280
+        },
+        "products_shown": false,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أريد سامسونج أزرق بسعر 280 دولار."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_062",
+      "target_action": "COUNTER_OFFER",
+      "state": {
+        "buyer_slots": {
+          "Brand": "lg",
+          "Colour": "white"
+        },
+        "products_shown": true,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أريد إل جي أبيض."
+        },
+        {
+          "speaker": "seller",
+          "text": "إل جي Optimus L9 II الأبيض بذاكرة 1GB وكاميرا 8 ميجابكسل بسعر 250 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "250 دولار لهذا الموديل القديم؟ أعطني سعراً أعقل."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_063",
+      "target_action": "COUNTER_OFFER",
+      "state": {
+        "buyer_slots": {
+          "Brand": "acer",
+          "Price": 80
+        },
+        "products_shown": true,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أيسر بحدود 80 دولار."
+        },
+        {
+          "speaker": "seller",
+          "text": "أيسر Liquid Z220 الأسود بذاكرة 1GB، بسعر 90 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "أعلى من 80 بعشرة دولارات، هل نجد حلاً وسطاً؟"
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_064",
+      "target_action": "COUNTER_OFFER",
+      "state": {
+        "buyer_slots": {
+          "Brand": "alcatel",
+          "Colour": "silver"
+        },
+        "products_shown": true,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "ألكاتيل فضي؟"
+        },
+        {
+          "speaker": "seller",
+          "text": "ألكاتيل Pixi 4 الفضي بذاكرة 1GB وكاميرا 13 ميجابكسل، بسعر 120 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "أريده لكن بسعر أقل من هذا."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_065",
+      "target_action": "SHOW_PRODUCT",
+      "state": {
+        "buyer_slots": {
+          "Brand": "lenovo",
+          "RAM": 2,
+          "Colour": "black"
+        },
+        "products_shown": false,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أريد لينوفو أسود بذاكرة 2GB."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_066",
+      "target_action": "ASK_CLARIFY",
+      "state": {
+        "buyer_slots": {},
+        "products_shown": false,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أريد هدية لزوجتي، لا أعرف ماذا أختار."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_067",
+      "target_action": "SHOW_PRODUCT",
+      "state": {
+        "buyer_slots": {
+          "Brand": "lg",
+          "Price": 300,
+          "RAM": 2
+        },
+        "products_shown": false,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أبحث عن جهاز إل جي بذاكرة 2GB، ميزانيتي 300 دولار."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_068",
+      "target_action": "COUNTER_OFFER",
+      "state": {
+        "buyer_slots": {
+          "Brand": "sony",
+          "Price": 200
+        },
+        "products_shown": true,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "سوني بسعر 200 دولار."
+        },
+        {
+          "speaker": "seller",
+          "text": "سوني Xperia C الأسود بذاكرة 1GB وكاميرا 8 ميجابكسل بسعر 220 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "يتجاوز ميزانيتي، هل يمكنك أن تنزل إلى 200؟"
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_069",
+      "target_action": "COUNTER_OFFER",
+      "state": {
+        "buyer_slots": {
+          "Brand": "samsung",
+          "Price": 150
+        },
+        "products_shown": true,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أريد سامسونج بـ 150 دولار."
+        },
+        {
+          "speaker": "seller",
+          "text": "سامسونج Galaxy S Relay 4G الأسود بذاكرة 1GB بسعر 150 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "هذا جهاز قديم، 150 كثير عليه. أعطني عرضاً أفضل."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_070",
+      "target_action": "SHOW_PRODUCT",
+      "state": {
+        "buyer_slots": {
+          "Brand": "lenovo",
+          "Colour": "gray",
+          "Price": 220
+        },
+        "products_shown": false,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أريد جهاز لينوفو رمادي، ميزانيتي 220 دولار."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_071",
+      "target_action": "CLOSE_DEAL",
+      "state": {
+        "buyer_slots": {
+          "Brand": "zte",
+          "Price": 230
+        },
+        "products_shown": true,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "زد تي إي بـ 230 دولار."
+        },
+        {
+          "speaker": "seller",
+          "text": "ZTE Imperial الأسود بذاكرة 1GB، بسعر 230 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "حسناً، سآخذه."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_072",
+      "target_action": "ASK_CLARIFY",
+      "state": {
+        "buyer_slots": {
+          "Brand": "lg"
+        },
+        "products_shown": false,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أحب ماركة إل جي."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_073",
+      "target_action": "COUNTER_OFFER",
+      "state": {
+        "buyer_slots": {
+          "Brand": "nokia",
+          "Colour": "black"
+        },
+        "products_shown": true,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أريد نوكيا أسود."
+        },
+        {
+          "speaker": "seller",
+          "text": "نوكيا Lumia 820 الأسود بذاكرة 1GB وكاميرا 8 ميجابكسل بسعر 170 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "كنت أفكر في 150 تقريباً. ما رأيك؟"
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_074",
+      "target_action": "CLOSE_DEAL",
+      "state": {
+        "buyer_slots": {
+          "Brand": "huawei",
+          "Colour": "silver"
+        },
+        "products_shown": true,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "هواوي فضي؟"
+        },
+        {
+          "speaker": "seller",
+          "text": "هواوي MediaPad M2 8.0 الفضي بذاكرة 2GB بسعر 250 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "ممتاز، أريد شراءه."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_075",
+      "target_action": "CLOSE_DEAL",
+      "state": {
+        "buyer_slots": {
+          "Brand": "lg",
+          "Price": 180
+        },
+        "products_shown": true,
+        "counter_offer_made": true,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "إل جي بحدود 180 دولار."
+        },
+        {
+          "speaker": "seller",
+          "text": "إل جي Spectrum II الأسود بذاكرة 1GB بسعر 190 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "أعلى قليلاً من ميزانيتي."
+        },
+        {
+          "speaker": "seller",
+          "text": "أجعله لك 170 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "عظيم، موافق."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_076",
+      "target_action": "SHOW_PRODUCT",
+      "state": {
+        "buyer_slots": {
+          "Brand": "huawei",
+          "Colour": "gold",
+          "RAM": 3
+        },
+        "products_shown": false,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أبحث عن هواوي ذهبي بذاكرة 3GB."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_077",
+      "target_action": "COUNTER_OFFER",
+      "state": {
+        "buyer_slots": {
+          "Brand": "huawei",
+          "Colour": "gold",
+          "RAM": 3
+        },
+        "products_shown": true,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أبحث عن هواوي ذهبي بذاكرة 3GB."
+        },
+        {
+          "speaker": "seller",
+          "text": "هواوي MediaPad M3 Lite 10 الذهبي بذاكرة 3GB بسعر 330 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "السعر مرتفع، هل يمكن أن تقدم لي عرضاً أفضل؟"
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_078",
+      "target_action": "SHOW_PRODUCT",
+      "state": {
+        "buyer_slots": {
+          "Brand": "samsung",
+          "Price": 270,
+          "Colour": "black"
+        },
+        "products_shown": false,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "سامسونج أسود."
+        },
+        {
+          "speaker": "seller",
+          "text": "كم تريد أن تدفع تقريباً؟"
+        },
+        {
+          "speaker": "buyer",
+          "text": "حوالي 270 دولار."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_079",
+      "target_action": "SHOW_PRODUCT",
+      "state": {
+        "buyer_slots": {
+          "Brand": "samsung",
+          "RAM": 4,
+          "Price": 600
+        },
+        "products_shown": false,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أريد سامسونج حديث بذاكرة 4GB، ميزانيتي 600 دولار."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_080",
+      "target_action": "SHOW_PRODUCT",
+      "state": {
+        "buyer_slots": {
+          "Brand": "samsung",
+          "Price": 450,
+          "RAM": 2
+        },
+        "products_shown": false,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أبحث عن جهاز سامسونج بذاكرة 2GB بحدود 450 دولار."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_081",
+      "target_action": "CLOSE_DEAL",
+      "state": {
+        "buyer_slots": {
+          "Brand": "samsung",
+          "Colour": "blue"
+        },
+        "products_shown": true,
+        "counter_offer_made": true,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "سامسونج أزرق."
+        },
+        {
+          "speaker": "seller",
+          "text": "سامسونج Galaxy S4 Active الأزرق بذاكرة 2GB وكاميرا 13 ميجابكسل بسعر 430 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "غالٍ."
+        },
+        {
+          "speaker": "seller",
+          "text": "أعطيك إياه بـ 410 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "تمام، أنا موافق."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_082",
+      "target_action": "COUNTER_OFFER",
+      "state": {
+        "buyer_slots": {
+          "Brand": "htc",
+          "Colour": "silver"
+        },
+        "products_shown": true,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "إتش تي سي فضي."
+        },
+        {
+          "speaker": "seller",
+          "text": "إتش تي سي 10 Evo الفضي بذاكرة 3GB وكاميرا 16 ميجابكسل بسعر 570 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "أكثر بكثير مما أريد دفعه. هل هناك مرونة في السعر؟"
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_083",
+      "target_action": "CLOSE_DEAL",
+      "state": {
+        "buyer_slots": {
+          "Brand": "motorola",
+          "Price": 130
+        },
+        "products_shown": true,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أريد موتورولا بـ 130 دولار."
+        },
+        {
+          "speaker": "seller",
+          "text": "موتورولا Moto E الجيل الثاني الأسود بذاكرة 1GB بسعر 130 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "هذا ما أريده، اتفقنا."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_084",
+      "target_action": "ASK_CLARIFY",
+      "state": {
+        "buyer_slots": {
+          "Camera": "16"
+        },
+        "products_shown": false,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أريد كاميرا جيدة، 16 ميجابكسل على الأقل."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_085",
+      "target_action": "CLOSE_DEAL",
+      "state": {
+        "buyer_slots": {
+          "Brand": "zte",
+          "RAM": 2
+        },
+        "products_shown": true,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "زد تي إي بذاكرة 2GB."
+        },
+        {
+          "speaker": "seller",
+          "text": "ZTE Blade A2 الفضي بذاكرة 2GB وكاميرا 13 ميجابكسل بسعر 130 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "جيد جداً، سأشتريه الآن."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_086",
+      "target_action": "COUNTER_OFFER",
+      "state": {
+        "buyer_slots": {
+          "Brand": "htc",
+          "Colour": "black"
+        },
+        "products_shown": true,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "إتش تي سي أسود."
+        },
+        {
+          "speaker": "seller",
+          "text": "إتش تي سي Butterfly الأسود بذاكرة 2GB بسعر 330 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "لا أستطيع دفع 330، أخفض السعر وسنتحدث."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_087",
+      "target_action": "SHOW_PRODUCT",
+      "state": {
+        "buyer_slots": {
+          "Brand": "htc",
+          "Price": 220,
+          "Colour": "black"
+        },
+        "products_shown": false,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أريد إتش تي سي أسود في حدود 220 دولار."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_088",
+      "target_action": "CLOSE_DEAL",
+      "state": {
+        "buyer_slots": {
+          "Brand": "blackberry",
+          "Price": 290
+        },
+        "products_shown": true,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "بلاك بيري بـ 290 دولار."
+        },
+        {
+          "speaker": "seller",
+          "text": "بلاك بيري Classic الأسود بذاكرة 2GB بسعر 290 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "ممتاز، أرسله لي."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_089",
+      "target_action": "CLOSE_DEAL",
+      "state": {
+        "buyer_slots": {
+          "Brand": "meizu",
+          "Colour": "gray"
+        },
+        "products_shown": true,
+        "counter_offer_made": true,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "ميزو رمادي."
+        },
+        {
+          "speaker": "seller",
+          "text": "ميزو M2 الرمادي بذاكرة 2GB بسعر 140 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "هل ينزل قليلاً؟"
+        },
+        {
+          "speaker": "seller",
+          "text": "أجعله 130 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "اتفقنا على 130، أكمل الطلب."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_090",
+      "target_action": "COUNTER_OFFER",
+      "state": {
+        "buyer_slots": {
+          "Brand": "zte",
+          "Colour": "white"
+        },
+        "products_shown": true,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "زد تي إي أبيض."
+        },
+        {
+          "speaker": "seller",
+          "text": "ZTE Blade A512 الأبيض بذاكرة 2GB وكاميرا 13 ميجابكسل بسعر 170 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "هذا أكثر مما يستحق، أريد سعراً أقل."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_091",
+      "target_action": "ASK_CLARIFY",
+      "state": {
+        "buyer_slots": {},
+        "products_shown": false,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "هاتفي القديم تعطل وأحتاج بديلاً."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_092",
+      "target_action": "ASK_CLARIFY",
+      "state": {
+        "buyer_slots": {
+          "Colour": "red"
+        },
+        "products_shown": false,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أريد شيئاً أحمر."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_093",
+      "target_action": "ASK_CLARIFY",
+      "state": {
+        "buyer_slots": {
+          "Brand": "xiaomi"
+        },
+        "products_shown": false,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "سمعت أن شاومي جيدة."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_094",
+      "target_action": "CLOSE_DEAL",
+      "state": {
+        "buyer_slots": {
+          "Brand": "htc",
+          "Price": 160
+        },
+        "products_shown": true,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "إتش تي سي بـ 160 دولار."
+        },
+        {
+          "speaker": "seller",
+          "text": "إتش تي سي Rezound الأسود بذاكرة 1GB بسعر 160 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "تمام، اتفقنا، سآخذه."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_095",
+      "target_action": "SHOW_PRODUCT",
+      "state": {
+        "buyer_slots": {
+          "Brand": "asus",
+          "RAM": 4,
+          "Camera": "13"
+        },
+        "products_shown": false,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أبحث عن أسوس بذاكرة 4GB وكاميرا 13 ميجابكسل، يهمني التصوير."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_096",
+      "target_action": "ASK_CLARIFY",
+      "state": {
+        "buyer_slots": {
+          "Price": 420
+        },
+        "products_shown": false,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "عندي 420 دولار للصرف."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_097",
+      "target_action": "SHOW_PRODUCT",
+      "state": {
+        "buyer_slots": {
+          "Brand": "panasonic",
+          "Colour": "gold",
+          "RAM": 3
+        },
+        "products_shown": false,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "هل عندكم باناسونيك ذهبي بذاكرة 3GB؟"
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_098",
+      "target_action": "SHOW_PRODUCT",
+      "state": {
+        "buyer_slots": {
+          "Brand": "panasonic",
+          "Price": 170,
+          "Camera": "16"
+        },
+        "products_shown": false,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "باناسونيك بكاميرا 16 ميجابكسل وبسعر 170 دولار."
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_099",
+      "target_action": "COUNTER_OFFER",
+      "state": {
+        "buyer_slots": {
+          "Brand": "lenovo",
+          "Price": 130
+        },
+        "products_shown": true,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "لينوفو بـ 130 دولار."
+        },
+        {
+          "speaker": "seller",
+          "text": "لينوفو IdeaTab A2107 الأسود بذاكرة 1GB بسعر 150 دولار."
+        },
+        {
+          "speaker": "buyer",
+          "text": "أغلى من ميزانيتي، ما رأيك في سعر أقرب إلى 130؟"
+        }
+      ],
+      "label_ok": null
+    },
+    {
+      "id": "dp_100",
+      "target_action": "SHOW_PRODUCT",
+      "state": {
+        "buyer_slots": {
+          "Brand": "motorola",
+          "RAM": 3,
+          "Price": 300
+        },
+        "products_shown": false,
+        "counter_offer_made": false,
+        "clarification_count": 0
+      },
+      "turns": [
+        {
+          "speaker": "buyer",
+          "text": "أريد موتورولا بذاكرة 3GB وسعر 300 دولار تقريباً."
+        }
+      ],
+      "label_ok": null
+    }
+  ]
+}
