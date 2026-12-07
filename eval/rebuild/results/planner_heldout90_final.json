@@ -1,0 +1,1380 @@
+{
+  "subset": "heldout90",
+  "run_at": "2026-12-07T18:55:57.567826+00:00",
+  "code_commit": "42ca97b7c4acc4fb4280915fa058d6672488ddd8",
+  "label_check": "not done (rani asked to run without it)",
+  "summary": {
+    "ASK_CLARIFY": "21/22",
+    "SHOW_PRODUCT": "16/23",
+    "COUNTER_OFFER": "21/23",
+    "CLOSE_DEAL": "22/22",
+    "overall": "80/90",
+    "confusion": {
+      "ASK_CLARIFY": {
+        "ASK_CLARIFY": 21,
+        "SHOW_PRODUCT": 1
+      },
+      "SHOW_PRODUCT": {
+        "SHOW_PRODUCT": 16,
+        "ASK_CLARIFY": 7
+      },
+      "COUNTER_OFFER": {
+        "COUNTER_OFFER": 21,
+        "CLOSE_DEAL": 1,
+        "MAKE_OFFER": 1
+      },
+      "CLOSE_DEAL": {
+        "CLOSE_DEAL": 22
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "dp_001",
+      "target": "ASK_CLARIFY",
+      "pred": "ASK_CLARIFY",
+      "raw": {
+        "action": "طلب التوضيح",
+        "سبب": "عدد المنتجات المطابقة هو 0 ومتطلبات العميل غير محددة.",
+        "strategy": "طلب المزيد من التفاصيل حول متطلبات العميل لتقديم اقتراحات مناسبة.",
+        "action_type_enum": "ActionType.ASK_CLARIFY",
+        "action_type": "ActionType.ASK_CLARIFY",
+        "action_type_name": "ASK_CLARIFY"
+      },
+      "products_count": 0,
+      "correct": true
+    },
+    {
+      "id": "dp_002",
+      "target": "COUNTER_OFFER",
+      "pred": "COUNTER_OFFER",
+      "raw": {
+        "action": "عرض مضاد",
+        "سبب": "العميل اعترض على السعر وطلب سعراً أقل بعد تقديم العرض الأول.",
+        "strategy": "تقديم عرض أفضل أو خصم لجعل السعر أكثر جاذبية للعميل.",
+        "action_type_enum": "ActionType.COUNTER_OFFER",
+        "action_type": "ActionType.COUNTER_OFFER",
+        "action_type_name": "COUNTER_OFFER"
+      },
+      "products_count": 90,
+      "correct": true
+    },
+    {
+      "id": "dp_003",
+      "target": "ASK_CLARIFY",
+      "pred": "ASK_CLARIFY",
+      "raw": {
+        "action": "طلب التوضيح",
+        "سبب": "لا توجد منتجات مطابقة لمتطلبات العميل الحالية.",
+        "strategy": "طلب المزيد من التفاصيل حول متطلبات العميل لتحديد المنتجات المناسبة.",
+        "action_type_enum": "ActionType.ASK_CLARIFY",
+        "action_type": "ActionType.ASK_CLARIFY",
+        "action_type_name": "ASK_CLARIFY"
+      },
+      "products_count": 0,
+      "correct": true
+    },
+    {
+      "id": "dp_005",
+      "target": "COUNTER_OFFER",
+      "pred": "COUNTER_OFFER",
+      "raw": {
+        "action": "عرض مضاد",
+        "سبب": "العميل يعترض على السعر الحالي ويطلب سعراً أقل بعد عرض المنتجات.",
+        "strategy": "تقديم سعر أفضل أو خصم لجذب العميل.",
+        "action_type_enum": "ActionType.COUNTER_OFFER",
+        "action_type": "ActionType.COUNTER_OFFER",
+        "action_type_name": "COUNTER_OFFER"
+      },
+      "products_count": 47,
+      "correct": true
+    },
+    {
+      "id": "dp_006",
+      "target": "COUNTER_OFFER",
+      "pred": "COUNTER_OFFER",
+      "raw": {
+        "action": "عرض مضاد",
+        "سبب": "العميل يعترض على السعر ويطلب تخفيضاً بعد عرض المنتجات",
+        "strategy": "تقديم عرض أفضل لجذب اهتمام العميل وإتمام الصفقة",
+        "action_type_enum": "ActionType.COUNTER_OFFER",
+        "action_type": "ActionType.COUNTER_OFFER",
+        "action_type_name": "COUNTER_OFFER"
+      },
+      "products_count": 29,
+      "correct": true
+    },
+    {
+      "id": "dp_007",
+      "target": "SHOW_PRODUCT",
+      "pred": "SHOW_PRODUCT",
+      "raw": {
+        "action": "عرض المنتجات",
+        "سبب": "العميل لديه متطلبات واضحة وهناك منتجات مطابقة متاحة ولم يتم عرضها بعد.",
+        "strategy": "عرض المنتجات المتاحة التي تطابق متطلبات العميل.",
+        "action_type_enum": "ActionType.SHOW_PRODUCTS",
+        "action_type": "ActionType.SHOW_PRODUCTS",
+        "action_type_name": "SHOW_PRODUCTS"
+      },
+      "products_count": 2,
+      "correct": true
+    },
+    {
+      "id": "dp_009",
+      "target": "ASK_CLARIFY",
+      "pred": "ASK_CLARIFY",
+      "raw": {
+        "action": "طلب التوضيح",
+        "سبب": "تصحيح: الإجراء الأصلي لم يستوفِ الشروط المسبقة - العميل طلب هاتف ذهبي اللون ولم يتم عرض المنتجات بعد.",
+        "strategy": "عرض المنتجات المتاحة للعميل بناءً على اللون المطلوب.",
+        "action_type_enum": "ActionType.ASK_CLARIFY",
+        "action_type": "ActionType.ASK_CLARIFY",
+        "action_type_name": "ASK_CLARIFY"
+      },
+      "products_count": 143,
+      "correct": true
+    },
+    {
+      "id": "dp_010",
+      "target": "ASK_CLARIFY",
+      "pred": "ASK_CLARIFY",
+      "raw": {
+        "action": "طلب التوضيح",
+        "سبب": "متطلبات العميل غير واضحة ولا توجد منتجات مطابقة حالياً.",
+        "strategy": "طلب المزيد من التفاصيل حول ما يبحث عنه العميل لمساعدته بشكل أفضل.",
+        "action_type_enum": "ActionType.ASK_CLARIFY",
+        "action_type": "ActionType.ASK_CLARIFY",
+        "action_type_name": "ASK_CLARIFY"
+      },
+      "products_count": 0,
+      "correct": true
+    },
+    {
+      "id": "dp_013",
+      "target": "ASK_CLARIFY",
+      "pred": "ASK_CLARIFY",
+      "raw": {
+        "action": "طلب التوضيح",
+        "سبب": "متطلبات العميل غير واضحة ولا توجد منتجات مطابقة حالياً.",
+        "strategy": "طلب توضيح من العميل حول متطلباته للحصول على تفاصيل أكثر دقة.",
+        "action_type_enum": "ActionType.ASK_CLARIFY",
+        "action_type": "ActionType.ASK_CLARIFY",
+        "action_type_name": "ASK_CLARIFY"
+      },
+      "products_count": 0,
+      "correct": true
+    },
+    {
+      "id": "dp_014",
+      "target": "CLOSE_DEAL",
+      "pred": "CLOSE_DEAL",
+      "raw": {
+        "action": "إتمام الصفقة",
+        "سبب": "العميل أعرب عن رغبته في إتمام الشراء بعد أن وجد السعر والمواصفات مناسبة.",
+        "strategy": "الانتقال مباشرة إلى إتمام الصفقة بعد موافقة العميل الصريحة.",
+        "action_type_enum": "ActionType.CLOSE_DEAL",
+        "action_type": "ActionType.CLOSE_DEAL",
+        "action_type_name": "CLOSE_DEAL"
+      },
+      "products_count": 3,
+      "correct": true
+    },
+    {
+      "id": "dp_016",
+      "target": "SHOW_PRODUCT",
+      "pred": "SHOW_PRODUCT",
+      "raw": {
+        "action": "عرض المنتجات",
+        "سبب": "العميل طلب هاتف محدد بمتطلبات معينة وهناك منتجات متاحة تطابق هذه المتطلبات ولم يتم عرض المنتجات بعد.",
+        "strategy": "عرض المنتجات المتاحة أولاً لتلبية طلب العميل.",
+        "action_type_enum": "ActionType.SHOW_PRODUCTS",
+        "action_type": "ActionType.SHOW_PRODUCTS",
+        "action_type_name": "SHOW_PRODUCTS"
+      },
+      "products_count": 13,
+      "correct": true
+    },
+    {
+      "id": "dp_017",
+      "target": "COUNTER_OFFER",
+      "pred": "COUNTER_OFFER",
+      "raw": {
+        "action": "عرض مضاد",
+        "سبب": "العميل يعترض على السعر ويرغب في تقريبه إلى 250 دولار",
+        "strategy": "تقديم عرض أفضل يتناسب مع ميزانية العميل",
+        "action_type_enum": "ActionType.COUNTER_OFFER",
+        "action_type": "ActionType.COUNTER_OFFER",
+        "action_type_name": "COUNTER_OFFER"
+      },
+      "products_count": 144,
+      "correct": true
+    },
+    {
+      "id": "dp_021",
+      "target": "SHOW_PRODUCT",
+      "pred": "SHOW_PRODUCT",
+      "raw": {
+        "action": "عرض المنتجات",
+        "سبب": "العميل لم يُعرض عليه المنتجات بعد ويوجد منتجات مطابقة.",
+        "strategy": "عرض المنتجات المتاحة بناءً على متطلبات العميل.",
+        "action_type_enum": "ActionType.SHOW_PRODUCTS",
+        "action_type": "ActionType.SHOW_PRODUCTS",
+        "action_type_name": "SHOW_PRODUCTS"
+      },
+      "products_count": 4,
+      "correct": true
+    },
+    {
+      "id": "dp_022",
+      "target": "COUNTER_OFFER",
+      "pred": "COUNTER_OFFER",
+      "raw": {
+        "action": "عرض مضاد",
+        "سبب": "العميل يعترض على السعر ويطلب تخفيضاً بعد عرض المنتجات",
+        "strategy": "تقديم عرض أفضل للعميل لتحفيزه على الشراء",
+        "action_type_enum": "ActionType.COUNTER_OFFER",
+        "action_type": "ActionType.COUNTER_OFFER",
+        "action_type_name": "COUNTER_OFFER"
+      },
+      "products_count": 4,
+      "correct": true
+    },
+    {
+      "id": "dp_023",
+      "target": "CLOSE_DEAL",
+      "pred": "CLOSE_DEAL",
+      "raw": {
+        "action": "إتمام الصفقة",
+        "سبب": "العميل أعطى موافقة صريحة بقوله 'تمام، سآخذه.'",
+        "strategy": "إتمام الصفقة بعد موافقة العميل الواضحة على الشراء.",
+        "action_type_enum": "ActionType.CLOSE_DEAL",
+        "action_type": "ActionType.CLOSE_DEAL",
+        "action_type_name": "CLOSE_DEAL"
+      },
+      "products_count": 47,
+      "correct": true
+    },
+    {
+      "id": "dp_024",
+      "target": "SHOW_PRODUCT",
+      "pred": "SHOW_PRODUCT",
+      "raw": {
+        "action": "عرض المنتجات",
+        "سبب": "العميل طلب منتج محدد والمتطلبات تتطابق مع 6 منتجات متاحة ولم يتم عرض المنتجات بعد.",
+        "strategy": "عرض المنتجات المتاحة للعميل بناءً على متطلباته.",
+        "action_type_enum": "ActionType.SHOW_PRODUCTS",
+        "action_type": "ActionType.SHOW_PRODUCTS",
+        "action_type_name": "SHOW_PRODUCTS"
+      },
+      "products_count": 6,
+      "correct": true
+    },
+    {
+      "id": "dp_025",
+      "target": "COUNTER_OFFER",
+      "pred": "CLOSE_DEAL",
+      "raw": {
+        "action": "إتمام الصفقة",
+        "سبب": "تصحيح: العميل وافق، يجب إتمام الصفقة - العميل اعترض على السعر بعد تقديم العرض الأول ويرغب في سعر أقل.",
+        "strategy": "إتمام البيع"
+      },
+      "products_count": 116,
+      "correct": false
+    },
+    {
+      "id": "dp_026",
+      "target": "ASK_CLARIFY",
+      "pred": "ASK_CLARIFY",
+      "raw": {
+        "action": "طلب التوضيح",
+        "سبب": "تصحيح: الإجراء الأصلي لم يستوفِ الشروط المسبقة - العميل يبحث عن هواتف بيضاء ولدينا منتجات متاحة لم تُعرض بعد.",
+        "strategy": "عرض المنتجات المتاحة للعميل بناءً على متطلباته.",
+        "action_type_enum": "ActionType.ASK_CLARIFY",
+        "action_type": "ActionType.ASK_CLARIFY",
+        "action_type_name": "ASK_CLARIFY"
+      },
+      "products_count": 379,
+      "correct": true
+    },
+    {
+      "id": "dp_027",
+      "target": "CLOSE_DEAL",
+      "pred": "CLOSE_DEAL",
+      "raw": {
+        "action": "إتمام الصفقة",
+        "سبب": "العميل أعطى موافقة صريحة على السعر ويرغب في إكمال الطلب.",
+        "strategy": "إتمام الصفقة بعد الموافقة الواضحة من العميل.",
+        "action_type_enum": "ActionType.CLOSE_DEAL",
+        "action_type": "ActionType.CLOSE_DEAL",
+        "action_type_name": "CLOSE_DEAL"
+      },
+      "products_count": 98,
+      "correct": true
+    },
+    {
+      "id": "dp_028",
+      "target": "ASK_CLARIFY",
+      "pred": "ASK_CLARIFY",
+      "raw": {
+        "action": "طلب التوضيح",
+        "سبب": "لا توجد منتجات مطابقة لمتطلبات العميل الحالية",
+        "strategy": "طلب المزيد من التفاصيل حول ما يبحث عنه العميل",
+        "action_type_enum": "ActionType.ASK_CLARIFY",
+        "action_type": "ActionType.ASK_CLARIFY",
+        "action_type_name": "ASK_CLARIFY"
+      },
+      "products_count": 0,
+      "correct": true
+    },
+    {
+      "id": "dp_029",
+      "target": "CLOSE_DEAL",
+      "pred": "CLOSE_DEAL",
+      "raw": {
+        "action": "إتمام الصفقة",
+        "سبب": "العميل أعطى موافقة صريحة على السعر",
+        "strategy": "العميل قال 'نعم، موافق على 170 دولار.' مما يعني أنه مستعد لإتمام الصفقة بالسعر المذكور.",
+        "action_type_enum": "ActionType.CLOSE_DEAL",
+        "action_type": "ActionType.CLOSE_DEAL",
+        "action_type_name": "CLOSE_DEAL"
+      },
+      "products_count": 172,
+      "correct": true
+    },
+    {
+      "id": "dp_030",
+      "target": "ASK_CLARIFY",
+      "pred": "ASK_CLARIFY",
+      "raw": {
+        "action": "طلب التوضيح",
+        "سبب": "تصحيح: الإجراء الأصلي لم يستوفِ الشروط المسبقة - العميل طلب جهاز بذاكرة 4GB وهناك 184 منتج متاح",
+        "strategy": "عرض المنتجات في الدورة الأولى لأن المنتجات لم تُعرض بعد",
+        "action_type_enum": "ActionType.ASK_CLARIFY",
+        "action_type": "ActionType.ASK_CLARIFY",
+        "action_type_name": "ASK_CLARIFY"
+      },
+      "products_count": 184,
+      "correct": true
+    },
+    {
+      "id": "dp_031",
+      "target": "COUNTER_OFFER",
+      "pred": "COUNTER_OFFER",
+      "raw": {
+        "action": "عرض مضاد",
+        "سبب": "العميل يعترض على السعر ويطلب سعراً أقل بعد تقديم العرض الأول.",
+        "strategy": "تقديم عرض أفضل يتناسب مع ميزانية العميل أو تقديم خصم إضافي.",
+        "action_type_enum": "ActionType.COUNTER_OFFER",
+        "action_type": "ActionType.COUNTER_OFFER",
+        "action_type_name": "COUNTER_OFFER"
+      },
+      "products_count": 22,
+      "correct": true
+    },
+    {
+      "id": "dp_032",
+      "target": "COUNTER_OFFER",
+      "pred": "COUNTER_OFFER",
+      "raw": {
+        "action": "عرض مضاد",
+        "سبب": "العميل طلب خصماً بعد عرض المنتجات ولم يوافق بعد على السعر الحالي.",
+        "strategy": "تقديم عرض أفضل لجذب العميل لاتخاذ قرار الشراء.",
+        "action_type_enum": "ActionType.COUNTER_OFFER",
+        "action_type": "ActionType.COUNTER_OFFER",
+        "action_type_name": "COUNTER_OFFER"
+      },
+      "products_count": 60,
+      "correct": true
+    },
+    {
+      "id": "dp_033",
+      "target": "SHOW_PRODUCT",
+      "pred": "SHOW_PRODUCT",
+      "raw": {
+        "action": "عرض المنتجات",
+        "سبب": "هناك منتج واحد متاح يطابق متطلبات العميل ولم يتم عرض المنتجات بعد.",
+        "strategy": "عرض المنتج المتاح للعميل ليتخذ قراراً.",
+        "action_type_enum": "ActionType.SHOW_PRODUCTS",
+        "action_type": "ActionType.SHOW_PRODUCTS",
+        "action_type_name": "SHOW_PRODUCTS"
+      },
+      "products_count": 1,
+      "correct": true
+    },
+    {
+      "id": "dp_034",
+      "target": "ASK_CLARIFY",
+      "pred": "ASK_CLARIFY",
+      "raw": {
+        "action": "طلب التوضيح",
+        "سبب": "لا توجد منتجات مطابقة لمتطلبات العميل الحالية.",
+        "strategy": "طلب المزيد من التفاصيل حول احتياجات العميل لتقديم توصيات مناسبة.",
+        "action_type_enum": "ActionType.ASK_CLARIFY",
+        "action_type": "ActionType.ASK_CLARIFY",
+        "action_type_name": "ASK_CLARIFY"
+      },
+      "products_count": 0,
+      "correct": true
+    },
+    {
+      "id": "dp_036",
+      "target": "COUNTER_OFFER",
+      "pred": "COUNTER_OFFER",
+      "raw": {
+        "action": "عرض مضاد",
+        "سبب": "العميل اعترض على السعر بعد تقديم العرض الأول",
+        "strategy": "تقديم عرض أفضل أو خصم لجذب العميل",
+        "action_type_enum": "ActionType.COUNTER_OFFER",
+        "action_type": "ActionType.COUNTER_OFFER",
+        "action_type_name": "COUNTER_OFFER"
+      },
+      "products_count": 9,
+      "correct": true
+    },
+    {
+      "id": "dp_037",
+      "target": "ASK_CLARIFY",
+      "pred": "ASK_CLARIFY",
+      "raw": {
+        "action": "طلب التوضيح",
+        "سبب": "تصحيح: الإجراء الأصلي لم يستوفِ الشروط المسبقة - عدد المنتجات المطابقة كبير ولم يتم عرض المنتجات بعد.",
+        "strategy": "عرض المنتجات المتاحة ضمن الميزانية المحددة.",
+        "action_type_enum": "ActionType.ASK_CLARIFY",
+        "action_type": "ActionType.ASK_CLARIFY",
+        "action_type_name": "ASK_CLARIFY"
+      },
+      "products_count": 933,
+      "correct": true
+    },
+    {
+      "id": "dp_038",
+      "target": "COUNTER_OFFER",
+      "pred": "COUNTER_OFFER",
+      "raw": {
+        "action": "عرض مضاد",
+        "سبب": "العميل اعترض على السعر ويريد سعراً أقرب إلى 280",
+        "strategy": "تقديم عرض أفضل للعميل بعد اعتراضه على السعر الأول",
+        "action_type_enum": "ActionType.COUNTER_OFFER",
+        "action_type": "ActionType.COUNTER_OFFER",
+        "action_type_name": "COUNTER_OFFER"
+      },
+      "products_count": 82,
+      "correct": true
+    },
+    {
+      "id": "dp_039",
+      "target": "ASK_CLARIFY",
+      "pred": "ASK_CLARIFY",
+      "raw": {
+        "action": "طلب التوضيح",
+        "سبب": "متطلبات العميل غير واضحة ولا توجد منتجات متاحة حالياً",
+        "strategy": "طلب المزيد من التفاصيل حول ما يعتبره العميل هاتفاً قوياً",
+        "action_type_enum": "ActionType.ASK_CLARIFY",
+        "action_type": "ActionType.ASK_CLARIFY",
+        "action_type_name": "ASK_CLARIFY"
+      },
+      "products_count": 0,
+      "correct": true
+    },
+    {
+      "id": "dp_040",
+      "target": "CLOSE_DEAL",
+      "pred": "CLOSE_DEAL",
+      "raw": {
+        "action": "إتمام الصفقة",
+        "سبب": "العميل أبدى موافقته الصريحة على الشراء بعبارة 'ممتاز، سأشتريه.'",
+        "strategy": "الانتقال إلى إتمام الصفقة بعد موافقة العميل الواضحة.",
+        "action_type_enum": "ActionType.CLOSE_DEAL",
+        "action_type": "ActionType.CLOSE_DEAL",
+        "action_type_name": "CLOSE_DEAL"
+      },
+      "products_count": 177,
+      "correct": true
+    },
+    {
+      "id": "dp_041",
+      "target": "SHOW_PRODUCT",
+      "pred": "ASK_CLARIFY",
+      "raw": {
+        "action": "طلب التوضيح",
+        "سبب": "تصحيح: الإجراء الأصلي لم يستوفِ الشروط المسبقة - العميل يبحث عن جهاز أيسر أسود بميزانية 490 دولار، وهناك 59 منتجًا مطابقًا لمتطلباته ولم يتم عرض المنتجات بعد.",
+        "strategy": "عرض المنتجات المتاحة للعميل بناءً على متطلباته المحددة.",
+        "action_type_enum": "ActionType.ASK_CLARIFY",
+        "action_type": "ActionType.ASK_CLARIFY",
+        "action_type_name": "ASK_CLARIFY"
+      },
+      "products_count": 59,
+      "correct": false
+    },
+    {
+      "id": "dp_042",
+      "target": "SHOW_PRODUCT",
+      "pred": "SHOW_PRODUCT",
+      "raw": {
+        "action": "عرض المنتجات",
+        "سبب": "العميل حدد متطلبات واضحة وهناك منتج واحد متاح يطابق هذه المتطلبات ولم يتم عرض المنتجات بعد.",
+        "strategy": "عرض المنتج المتاح الذي يطابق متطلبات العميل.",
+        "action_type_enum": "ActionType.SHOW_PRODUCTS",
+        "action_type": "ActionType.SHOW_PRODUCTS",
+        "action_type_name": "SHOW_PRODUCTS"
+      },
+      "products_count": 1,
+      "correct": true
+    },
+    {
+      "id": "dp_043",
+      "target": "CLOSE_DEAL",
+      "pred": "CLOSE_DEAL",
+      "raw": {
+        "action": "إتمام الصفقة",
+        "سبب": "العميل أعطى موافقة صريحة على الشراء",
+        "strategy": "إتمام الصفقة بعد موافقة العميل",
+        "action_type_enum": "ActionType.CLOSE_DEAL",
+        "action_type": "ActionType.CLOSE_DEAL",
+        "action_type_name": "CLOSE_DEAL"
+      },
+      "products_count": 117,
+      "correct": true
+    },
+    {
+      "id": "dp_044",
+      "target": "CLOSE_DEAL",
+      "pred": "CLOSE_DEAL",
+      "raw": {
+        "action": "إتمام الصفقة",
+        "سبب": "العميل وافق على السعر المقترح بقوله 'تمام، اتفقنا على 210.'",
+        "strategy": "إتمام الصفقة بعد الموافقة الصريحة من العميل",
+        "action_type_enum": "ActionType.CLOSE_DEAL",
+        "action_type": "ActionType.CLOSE_DEAL",
+        "action_type_name": "CLOSE_DEAL"
+      },
+      "products_count": 44,
+      "correct": true
+    },
+    {
+      "id": "dp_045",
+      "target": "COUNTER_OFFER",
+      "pred": "COUNTER_OFFER",
+      "raw": {
+        "action": "عرض مضاد",
+        "سبب": "العميل اعترض على السعر وطلب تخفيضاً بعد تقديم العرض الأول",
+        "strategy": "تقديم عرض أفضل لجذب العميل",
+        "action_type_enum": "ActionType.COUNTER_OFFER",
+        "action_type": "ActionType.COUNTER_OFFER",
+        "action_type_name": "COUNTER_OFFER"
+      },
+      "products_count": 39,
+      "correct": true
+    },
+    {
+      "id": "dp_047",
+      "target": "CLOSE_DEAL",
+      "pred": "CLOSE_DEAL",
+      "raw": {
+        "action": "إتمام الصفقة",
+        "سبب": "العميل أعرب عن موافقته الصريحة للشراء",
+        "strategy": "إتمام الصفقة بعد موافقة واضحة من العميل",
+        "action_type_enum": "ActionType.CLOSE_DEAL",
+        "action_type": "ActionType.CLOSE_DEAL",
+        "action_type_name": "CLOSE_DEAL"
+      },
+      "products_count": 342,
+      "correct": true
+    },
+    {
+      "id": "dp_048",
+      "target": "CLOSE_DEAL",
+      "pred": "CLOSE_DEAL",
+      "raw": {
+        "action": "إتمام الصفقة",
+        "سبب": "العميل أبدى موافقة صريحة على إتمام الطلب.",
+        "strategy": "العميل قال 'جميل، خذ طلبي' مما يشير إلى الموافقة على الشراء.",
+        "action_type_enum": "ActionType.CLOSE_DEAL",
+        "action_type": "ActionType.CLOSE_DEAL",
+        "action_type_name": "CLOSE_DEAL"
+      },
+      "products_count": 4,
+      "correct": true
+    },
+    {
+      "id": "dp_049",
+      "target": "CLOSE_DEAL",
+      "pred": "CLOSE_DEAL",
+      "raw": {
+        "action": "إتمام الصفقة",
+        "سبب": "العميل أعرب عن موافقته الصريحة على الشراء.",
+        "strategy": "العميل قال 'سأشتري به' مما يدل على موافقته النهائية على الشراء.",
+        "action_type_enum": "ActionType.CLOSE_DEAL",
+        "action_type": "ActionType.CLOSE_DEAL",
+        "action_type_name": "CLOSE_DEAL"
+      },
+      "products_count": 81,
+      "correct": true
+    },
+    {
+      "id": "dp_050",
+      "target": "COUNTER_OFFER",
+      "pred": "COUNTER_OFFER",
+      "raw": {
+        "action": "عرض مضاد",
+        "سبب": "العميل يعترض على السعر بعد تقديم العرض ويرغب في تخفيض",
+        "strategy": "تقديم عرض أفضل لتحفيز العميل على الشراء",
+        "action_type_enum": "ActionType.COUNTER_OFFER",
+        "action_type": "ActionType.COUNTER_OFFER",
+        "action_type_name": "COUNTER_OFFER"
+      },
+      "products_count": 6,
+      "correct": true
+    },
+    {
+      "id": "dp_051",
+      "target": "ASK_CLARIFY",
+      "pred": "ASK_CLARIFY",
+      "raw": {
+        "action": "طلب التوضيح",
+        "سبب": "تصحيح: الإجراء الأصلي لم يستوفِ الشروط المسبقة - العميل يسأل عن توفر منتجات نوكيا ولدينا 87 منتجاً متاحاً ولم يتم عرض المنتجات بعد",
+        "strategy": "عرض المنتجات المتاحة للعميل لإطلاعه على الخيارات المتوفرة",
+        "action_type_enum": "ActionType.ASK_CLARIFY",
+        "action_type": "ActionType.ASK_CLARIFY",
+        "action_type_name": "ASK_CLARIFY"
+      },
+      "products_count": 87,
+      "correct": true
+    },
+    {
+      "id": "dp_052",
+      "target": "ASK_CLARIFY",
+      "pred": "ASK_CLARIFY",
+      "raw": {
+        "action": "طلب التوضيح",
+        "سبب": "لا توجد منتجات مطابقة لمتطلبات العميل الحالية وهي غامضة.",
+        "strategy": "طلب مزيد من التفاصيل حول احتياجات العميل للعمل والدراسة لتحديد المنتجات المناسبة.",
+        "action_type_enum": "ActionType.ASK_CLARIFY",
+        "action_type": "ActionType.ASK_CLARIFY",
+        "action_type_name": "ASK_CLARIFY"
+      },
+      "products_count": 0,
+      "correct": true
+    },
+    {
+      "id": "dp_053",
+      "target": "SHOW_PRODUCT",
+      "pred": "SHOW_PRODUCT",
+      "raw": {
+        "action": "عرض المنتجات",
+        "سبب": "لم يتم عرض المنتجات بعد ويوجد 16 منتجًا متاحًا يطابق متطلبات العميل.",
+        "strategy": "عرض المنتجات المتاحة التي تتوافق مع متطلبات العميل لتسهيل اتخاذ القرار.",
+        "action_type_enum": "ActionType.SHOW_PRODUCTS",
+        "action_type": "ActionType.SHOW_PRODUCTS",
+        "action_type_name": "SHOW_PRODUCTS"
+      },
+      "products_count": 16,
+      "correct": true
+    },
+    {
+      "id": "dp_054",
+      "target": "SHOW_PRODUCT",
+      "pred": "SHOW_PRODUCT",
+      "raw": {
+        "action": "عرض المنتجات",
+        "سبب": "العميل طلب شاومي بسعر حوالي 90 دولار ويوجد منتج واحد مطابق ولم يتم عرض المنتجات بعد.",
+        "strategy": "عرض المنتجات المتاحة للعميل في الدورة الأولى.",
+        "action_type_enum": "ActionType.SHOW_PRODUCTS",
+        "action_type": "ActionType.SHOW_PRODUCTS",
+        "action_type_name": "SHOW_PRODUCTS"
+      },
+      "products_count": 1,
+      "correct": true
+    },
+    {
+      "id": "dp_055",
+      "target": "SHOW_PRODUCT",
+      "pred": "SHOW_PRODUCT",
+      "raw": {
+        "action": "عرض المنتجات",
+        "سبب": "العميل يبحث عن هاتف HTC بذاكرة 3GB وكاميرا 16 ميجابكسل وهناك 20 منتجًا متاحًا.",
+        "strategy": "عرض المنتجات المتاحة لتلبية متطلبات العميل.",
+        "action_type_enum": "ActionType.SHOW_PRODUCTS",
+        "action_type": "ActionType.SHOW_PRODUCTS",
+        "action_type_name": "SHOW_PRODUCTS"
+      },
+      "products_count": 20,
+      "correct": true
+    },
+    {
+      "id": "dp_056",
+      "target": "ASK_CLARIFY",
+      "pred": "ASK_CLARIFY",
+      "raw": {
+        "action": "طلب التوضيح",
+        "سبب": "لا توجد منتجات مطابقة لمتطلبات العميل الحالية.",
+        "strategy": "استفسر عن متطلبات العميل بشكل أكثر تحديداً لتقديم خيارات مناسبة.",
+        "action_type_enum": "ActionType.ASK_CLARIFY",
+        "action_type": "ActionType.ASK_CLARIFY",
+        "action_type_name": "ASK_CLARIFY"
+      },
+      "products_count": 0,
+      "correct": true
+    },
+    {
+      "id": "dp_057",
+      "target": "ASK_CLARIFY",
+      "pred": "ASK_CLARIFY",
+      "raw": {
+        "action": "طلب التوضيح",
+        "سبب": "تصحيح: الإجراء الأصلي لم يستوفِ الشروط المسبقة - العميل يسأل عن منتجات فضية ولم يتم عرض المنتجات بعد",
+        "strategy": "عرض المنتجات المتاحة للعميل بناءً على متطلباته",
+        "action_type_enum": "ActionType.ASK_CLARIFY",
+        "action_type": "ActionType.ASK_CLARIFY",
+        "action_type_name": "ASK_CLARIFY"
+      },
+      "products_count": 117,
+      "correct": true
+    },
+    {
+      "id": "dp_058",
+      "target": "CLOSE_DEAL",
+      "pred": "CLOSE_DEAL",
+      "raw": {
+        "action": "إتمام الصفقة",
+        "سبب": "العميل أعطى موافقة صريحة بحجز المنتج",
+        "strategy": "الموافقة الصريحة من العميل تستدعي إتمام الصفقة",
+        "action_type_enum": "ActionType.CLOSE_DEAL",
+        "action_type": "ActionType.CLOSE_DEAL",
+        "action_type_name": "CLOSE_DEAL"
+      },
+      "products_count": 25,
+      "correct": true
+    },
+    {
+      "id": "dp_059",
+      "target": "CLOSE_DEAL",
+      "pred": "CLOSE_DEAL",
+      "raw": {
+        "action": "إتمام الصفقة",
+        "سبب": "العميل أعطى موافقة صريحة على الشراء",
+        "strategy": "إتمام الصفقة بعد موافقة العميل الواضحة",
+        "action_type_enum": "ActionType.CLOSE_DEAL",
+        "action_type": "ActionType.CLOSE_DEAL",
+        "action_type_name": "CLOSE_DEAL"
+      },
+      "products_count": 7,
+      "correct": true
+    },
+    {
+      "id": "dp_060",
+      "target": "CLOSE_DEAL",
+      "pred": "CLOSE_DEAL",
+      "raw": {
+        "action": "إتمام الصفقة",
+        "سبب": "العميل أعطى موافقة صريحة بإكمال الطلب",
+        "strategy": "العميل وافق على العرض ويريد إتمام الصفقة",
+        "action_type_enum": "ActionType.CLOSE_DEAL",
+        "action_type": "ActionType.CLOSE_DEAL",
+        "action_type_name": "CLOSE_DEAL"
+      },
+      "products_count": 114,
+      "correct": true
+    },
+    {
+      "id": "dp_061",
+      "target": "SHOW_PRODUCT",
+      "pred": "SHOW_PRODUCT",
+      "raw": {
+        "action": "عرض المنتجات",
+        "سبب": "العميل طلب سامسونج أزرق بسعر 280 دولار وهناك 9 منتجات مطابقة ولم يتم عرض المنتجات بعد.",
+        "strategy": "عرض المنتجات المتاحة للعميل لتلبية متطلباته.",
+        "action_type_enum": "ActionType.SHOW_PRODUCTS",
+        "action_type": "ActionType.SHOW_PRODUCTS",
+        "action_type_name": "SHOW_PRODUCTS"
+      },
+      "products_count": 9,
+      "correct": true
+    },
+    {
+      "id": "dp_062",
+      "target": "COUNTER_OFFER",
+      "pred": "COUNTER_OFFER",
+      "raw": {
+        "action": "عرض مضاد",
+        "سبب": "العميل اعترض على السعر بعد تقديم عرض أولي",
+        "strategy": "تقديم عرض أفضل لجذب اهتمام العميل",
+        "action_type_enum": "ActionType.COUNTER_OFFER",
+        "action_type": "ActionType.COUNTER_OFFER",
+        "action_type_name": "COUNTER_OFFER"
+      },
+      "products_count": 29,
+      "correct": true
+    },
+    {
+      "id": "dp_063",
+      "target": "COUNTER_OFFER",
+      "pred": "COUNTER_OFFER",
+      "raw": {
+        "action": "عرض مضاد",
+        "سبب": "العميل يعترض على السعر ويرغب في حل وسط",
+        "strategy": "تقديم عرض أفضل أو خصم بسيط لتلبية رغبة العميل",
+        "action_type_enum": "ActionType.COUNTER_OFFER",
+        "action_type": "ActionType.COUNTER_OFFER",
+        "action_type_name": "COUNTER_OFFER"
+      },
+      "products_count": 7,
+      "correct": true
+    },
+    {
+      "id": "dp_064",
+      "target": "COUNTER_OFFER",
+      "pred": "COUNTER_OFFER",
+      "raw": {
+        "action": "عرض مضاد",
+        "سبب": "العميل اعترض على السعر ويريد سعراً أقل بعد عرض المنتجات",
+        "strategy": "تقديم عرض أفضل للعميل لجذبه لإتمام الصفقة",
+        "action_type_enum": "ActionType.COUNTER_OFFER",
+        "action_type": "ActionType.COUNTER_OFFER",
+        "action_type_name": "COUNTER_OFFER"
+      },
+      "products_count": 2,
+      "correct": true
+    },
+    {
+      "id": "dp_065",
+      "target": "SHOW_PRODUCT",
+      "pred": "ASK_CLARIFY",
+      "raw": {
+        "action": "طلب التوضيح",
+        "سبب": "تصحيح: الإجراء الأصلي لم يستوفِ الشروط المسبقة - العميل طلب هاتف لينوفو أسود بذاكرة 2GB وهناك 26 منتجًا متاحًا لم يتم عرضها بعد.",
+        "strategy": "عرض المنتجات المطابقة لمتطلبات العميل في الدورة الأولى.",
+        "action_type_enum": "ActionType.ASK_CLARIFY",
+        "action_type": "ActionType.ASK_CLARIFY",
+        "action_type_name": "ASK_CLARIFY"
+      },
+      "products_count": 26,
+      "correct": false
+    },
+    {
+      "id": "dp_066",
+      "target": "ASK_CLARIFY",
+      "pred": "ASK_CLARIFY",
+      "raw": {
+        "action": "طلب التوضيح",
+        "سبب": "متطلبات العميل غير واضحة ولا توجد منتجات مطابقة.",
+        "strategy": "طلب مزيد من التفاصيل حول ما تفضله الزوجة في الهاتف لتقديم اقتراحات مناسبة.",
+        "action_type_enum": "ActionType.ASK_CLARIFY",
+        "action_type": "ActionType.ASK_CLARIFY",
+        "action_type_name": "ASK_CLARIFY"
+      },
+      "products_count": 0,
+      "correct": true
+    },
+    {
+      "id": "dp_067",
+      "target": "SHOW_PRODUCT",
+      "pred": "ASK_CLARIFY",
+      "raw": {
+        "action": "طلب التوضيح",
+        "سبب": "تصحيح: الإجراء الأصلي لم يستوفِ الشروط المسبقة - لم يتم عرض المنتجات بعد وهناك منتجات متاحة تلبي متطلبات العميل.",
+        "strategy": "عرض المنتجات المتاحة التي تتوافق مع متطلبات العميل لزيادة فرصة إتمام الصفقة.",
+        "action_type_enum": "ActionType.ASK_CLARIFY",
+        "action_type": "ActionType.ASK_CLARIFY",
+        "action_type_name": "ASK_CLARIFY"
+      },
+      "products_count": 30,
+      "correct": false
+    },
+    {
+      "id": "dp_068",
+      "target": "COUNTER_OFFER",
+      "pred": "COUNTER_OFFER",
+      "raw": {
+        "action": "عرض مضاد",
+        "سبب": "العميل يعترض على السعر ويرغب في تخفيضه إلى 200$",
+        "strategy": "تقديم عرض أفضل يتناسب مع ميزانية العميل",
+        "action_type_enum": "ActionType.COUNTER_OFFER",
+        "action_type": "ActionType.COUNTER_OFFER",
+        "action_type_name": "COUNTER_OFFER"
+      },
+      "products_count": 50,
+      "correct": true
+    },
+    {
+      "id": "dp_069",
+      "target": "COUNTER_OFFER",
+      "pred": "COUNTER_OFFER",
+      "raw": {
+        "action": "عرض مضاد",
+        "سبب": "العميل اعترض على السعر وطلب عرضاً أفضل بعد تقديم العرض الأول",
+        "strategy": "تقديم عرض أفضل لتلبية طلب العميل",
+        "action_type_enum": "ActionType.COUNTER_OFFER",
+        "action_type": "ActionType.COUNTER_OFFER",
+        "action_type_name": "COUNTER_OFFER"
+      },
+      "products_count": 114,
+      "correct": true
+    },
+    {
+      "id": "dp_070",
+      "target": "SHOW_PRODUCT",
+      "pred": "SHOW_PRODUCT",
+      "raw": {
+        "action": "عرض المنتجات",
+        "سبب": "العميل طلب جهاز لينوفو رمادي بميزانية 220 دولار ويوجد 3 منتجات مطابقة ولم يتم عرض المنتجات بعد.",
+        "strategy": "عرض المنتجات المطابقة لمتطلبات العميل في الدورة الأولى.",
+        "action_type_enum": "ActionType.SHOW_PRODUCTS",
+        "action_type": "ActionType.SHOW_PRODUCTS",
+        "action_type_name": "SHOW_PRODUCTS"
+      },
+      "products_count": 3,
+      "correct": true
+    },
+    {
+      "id": "dp_071",
+      "target": "CLOSE_DEAL",
+      "pred": "CLOSE_DEAL",
+      "raw": {
+        "action": "إتمام الصفقة",
+        "سبب": "العميل أعرب عن موافقته الصريحة بقوله 'حسناً، سآخذه.'",
+        "strategy": "إتمام الصفقة بعد موافقة العميل الواضحة.",
+        "action_type_enum": "ActionType.CLOSE_DEAL",
+        "action_type": "ActionType.CLOSE_DEAL",
+        "action_type_name": "CLOSE_DEAL"
+      },
+      "products_count": 57,
+      "correct": true
+    },
+    {
+      "id": "dp_072",
+      "target": "ASK_CLARIFY",
+      "pred": "ASK_CLARIFY",
+      "raw": {
+        "action": "طلب التوضيح",
+        "سبب": "تصحيح: الإجراء الأصلي لم يستوفِ الشروط المسبقة - العميل أبدى اهتماماً بمنتجات ماركة إل جي ولم يتم عرض المنتجات بعد.",
+        "strategy": "عرض المنتجات المتاحة للعميل بناءً على اهتمامه.",
+        "action_type_enum": "ActionType.ASK_CLARIFY",
+        "action_type": "ActionType.ASK_CLARIFY",
+        "action_type_name": "ASK_CLARIFY"
+      },
+      "products_count": 177,
+      "correct": true
+    },
+    {
+      "id": "dp_073",
+      "target": "COUNTER_OFFER",
+      "pred": "MAKE_OFFER",
+      "raw": {
+        "action": "تقديم عرض",
+        "سبب": "العميل يسأل عن السعر بعد عرض المنتجات",
+        "strategy": "تقديم عرض يتناسب مع ميزانية العميل المقترحة أو تقديم خيارات قريبة",
+        "action_type_enum": "ActionType.MAKE_OFFER",
+        "action_type": "ActionType.MAKE_OFFER",
+        "action_type_name": "MAKE_OFFER"
+      },
+      "products_count": 41,
+      "correct": false
+    },
+    {
+      "id": "dp_074",
+      "target": "CLOSE_DEAL",
+      "pred": "CLOSE_DEAL",
+      "raw": {
+        "action": "إتمام الصفقة",
+        "سبب": "العميل أعرب عن رغبته في الشراء بوضوح بقول 'ممتاز، أريد شراءه.'",
+        "strategy": "إتمام الصفقة بعد الموافقة الصريحة من العميل.",
+        "action_type_enum": "ActionType.CLOSE_DEAL",
+        "action_type": "ActionType.CLOSE_DEAL",
+        "action_type_name": "CLOSE_DEAL"
+      },
+      "products_count": 7,
+      "correct": true
+    },
+    {
+      "id": "dp_075",
+      "target": "CLOSE_DEAL",
+      "pred": "CLOSE_DEAL",
+      "raw": {
+        "action": "إتمام الصفقة",
+        "سبب": "العميل قال 'موافق' مما يعني موافقته الصريحة على الشراء",
+        "strategy": "إتمام الصفقة بعد الموافقة الصريحة من العميل",
+        "action_type_enum": "ActionType.CLOSE_DEAL",
+        "action_type": "ActionType.CLOSE_DEAL",
+        "action_type_name": "CLOSE_DEAL"
+      },
+      "products_count": 97,
+      "correct": true
+    },
+    {
+      "id": "dp_076",
+      "target": "SHOW_PRODUCT",
+      "pred": "SHOW_PRODUCT",
+      "raw": {
+        "action": "عرض المنتجات",
+        "سبب": "العميل يبحث عن هاتف هواوي ذهبي بذاكرة 3GB وهناك 12 منتجًا متاحًا مطابقًا للمتطلبات.",
+        "strategy": "عرض المنتجات المتاحة للعميل في الدورة الأولى.",
+        "action_type_enum": "ActionType.SHOW_PRODUCTS",
+        "action_type": "ActionType.SHOW_PRODUCTS",
+        "action_type_name": "SHOW_PRODUCTS"
+      },
+      "products_count": 12,
+      "correct": true
+    },
+    {
+      "id": "dp_077",
+      "target": "COUNTER_OFFER",
+      "pred": "COUNTER_OFFER",
+      "raw": {
+        "action": "عرض مضاد",
+        "سبب": "العميل اعترض على السعر بعد تقديم عرض أولي",
+        "strategy": "تقديم عرض أفضل لجذب العميل",
+        "action_type_enum": "ActionType.COUNTER_OFFER",
+        "action_type": "ActionType.COUNTER_OFFER",
+        "action_type_name": "COUNTER_OFFER"
+      },
+      "products_count": 12,
+      "correct": true
+    },
+    {
+      "id": "dp_078",
+      "target": "SHOW_PRODUCT",
+      "pred": "ASK_CLARIFY",
+      "raw": {
+        "action": "طلب التوضيح",
+        "سبب": "تصحيح: الإجراء الأصلي لم يستوفِ الشروط المسبقة - العميل طلب هاتف سامسونج بسعر حوالي 270 دولار ولدينا 111 منتج مطابق.",
+        "strategy": "عرض المنتجات المتاحة للعميل بناءً على متطلباته.",
+        "action_type_enum": "ActionType.ASK_CLARIFY",
+        "action_type": "ActionType.ASK_CLARIFY",
+        "action_type_name": "ASK_CLARIFY"
+      },
+      "products_count": 111,
+      "correct": false
+    },
+    {
+      "id": "dp_079",
+      "target": "SHOW_PRODUCT",
+      "pred": "SHOW_PRODUCT",
+      "raw": {
+        "action": "عرض المنتجات",
+        "سبب": "العميل طلب هاتف سامسونج بذاكرة 4GB وبسعر 600 دولار، وهناك منتجات متاحة تلبي هذه المتطلبات.",
+        "strategy": "عرض المنتجات المتاحة للعميل في الدورة الأولى.",
+        "action_type_enum": "ActionType.SHOW_PRODUCTS",
+        "action_type": "ActionType.SHOW_PRODUCTS",
+        "action_type_name": "SHOW_PRODUCTS"
+      },
+      "products_count": 15,
+      "correct": true
+    },
+    {
+      "id": "dp_080",
+      "target": "SHOW_PRODUCT",
+      "pred": "ASK_CLARIFY",
+      "raw": {
+        "action": "طلب التوضيح",
+        "سبب": "تصحيح: الإجراء الأصلي لم يستوفِ الشروط المسبقة - العميل يبحث عن جهاز سامسونج بذاكرة 2GB بحدود 450 دولار وهناك 80 منتجاً متاحاً.",
+        "strategy": "عرض المنتجات المتاحة للعميل بناءً على متطلباته المحددة.",
+        "action_type_enum": "ActionType.ASK_CLARIFY",
+        "action_type": "ActionType.ASK_CLARIFY",
+        "action_type_name": "ASK_CLARIFY"
+      },
+      "products_count": 80,
+      "correct": false
+    },
+    {
+      "id": "dp_081",
+      "target": "CLOSE_DEAL",
+      "pred": "CLOSE_DEAL",
+      "raw": {
+        "action": "إتمام الصفقة",
+        "سبب": "العميل أعطى موافقة صريحة بقوله 'تمام، أنا موافق.'",
+        "strategy": "إتمام الصفقة بعد الموافقة الواضحة من العميل.",
+        "action_type_enum": "ActionType.CLOSE_DEAL",
+        "action_type": "ActionType.CLOSE_DEAL",
+        "action_type_name": "CLOSE_DEAL"
+      },
+      "products_count": 19,
+      "correct": true
+    },
+    {
+      "id": "dp_082",
+      "target": "COUNTER_OFFER",
+      "pred": "COUNTER_OFFER",
+      "raw": {
+        "action": "عرض مضاد",
+        "سبب": "العميل يعترض على السعر بعد تقديم العرض الأول ويطلب مرونة في السعر.",
+        "strategy": "تقديم عرض أفضل أو خصم لجذب العميل.",
+        "action_type_enum": "ActionType.COUNTER_OFFER",
+        "action_type": "ActionType.COUNTER_OFFER",
+        "action_type_name": "COUNTER_OFFER"
+      },
+      "products_count": 15,
+      "correct": true
+    },
+    {
+      "id": "dp_083",
+      "target": "CLOSE_DEAL",
+      "pred": "CLOSE_DEAL",
+      "raw": {
+        "action": "إتمام الصفقة",
+        "سبب": "العميل أعطى موافقة صريحة على الشراء",
+        "strategy": "إتمام الصفقة بعد موافقة العميل",
+        "action_type_enum": "ActionType.CLOSE_DEAL",
+        "action_type": "ActionType.CLOSE_DEAL",
+        "action_type_name": "CLOSE_DEAL"
+      },
+      "products_count": 32,
+      "correct": true
+    },
+    {
+      "id": "dp_084",
+      "target": "ASK_CLARIFY",
+      "pred": "ASK_CLARIFY",
+      "raw": {
+        "action": "طلب التوضيح",
+        "سبب": "تصحيح: الإجراء الأصلي لم يستوفِ الشروط المسبقة - العميل طلب كاميرا جيدة بحد أدنى 16 ميجابكسل وهناك منتجات متاحة تلبي هذا الشرط.",
+        "strategy": "عرض المنتجات للعميل للمساعدة في اتخاذ قرار الشراء.",
+        "action_type_enum": "ActionType.ASK_CLARIFY",
+        "action_type": "ActionType.ASK_CLARIFY",
+        "action_type_name": "ASK_CLARIFY"
+      },
+      "products_count": 2517,
+      "correct": true
+    },
+    {
+      "id": "dp_085",
+      "target": "CLOSE_DEAL",
+      "pred": "CLOSE_DEAL",
+      "raw": {
+        "action": "إتمام الصفقة",
+        "سبب": "العميل أعرب عن موافقته الصريحة على الشراء بعبارة 'جيد جداً، سأشتريه الآن.'",
+        "strategy": "الانتقال إلى إتمام الصفقة بعد الموافقة الصريحة لتأكيد الشراء وإنهاء العملية بنجاح.",
+        "action_type_enum": "ActionType.CLOSE_DEAL",
+        "action_type": "ActionType.CLOSE_DEAL",
+        "action_type_name": "CLOSE_DEAL"
+      },
+      "products_count": 51,
+      "correct": true
+    },
+    {
+      "id": "dp_086",
+      "target": "COUNTER_OFFER",
+      "pred": "COUNTER_OFFER",
+      "raw": {
+        "action": "عرض مضاد",
+        "سبب": "العميل اعترض على السعر بعد تقديم العرض الأول ويريد تخفيض السعر.",
+        "strategy": "تقديم عرض أفضل للعميل لتحفيزه على الشراء.",
+        "action_type_enum": "ActionType.COUNTER_OFFER",
+        "action_type": "ActionType.COUNTER_OFFER",
+        "action_type_name": "COUNTER_OFFER"
+      },
+      "products_count": 116,
+      "correct": true
+    },
+    {
+      "id": "dp_087",
+      "target": "SHOW_PRODUCT",
+      "pred": "ASK_CLARIFY",
+      "raw": {
+        "action": "طلب التوضيح",
+        "سبب": "تصحيح: الإجراء الأصلي لم يستوفِ الشروط المسبقة - العميل طلب هاتف HTC أسود في حدود 220 دولار ولم يتم عرض المنتجات بعد.",
+        "strategy": "عرض المنتجات المتاحة للعميل بناءً على متطلباته.",
+        "action_type_enum": "ActionType.ASK_CLARIFY",
+        "action_type": "ActionType.ASK_CLARIFY",
+        "action_type_name": "ASK_CLARIFY"
+      },
+      "products_count": 85,
+      "correct": false
+    },
+    {
+      "id": "dp_088",
+      "target": "CLOSE_DEAL",
+      "pred": "CLOSE_DEAL",
+      "raw": {
+        "action": "إتمام الصفقة",
+        "سبب": "العميل أعطى موافقة صريحة بإرسال المنتج",
+        "strategy": "إتمام الصفقة بعد موافقة العميل",
+        "action_type_enum": "ActionType.CLOSE_DEAL",
+        "action_type": "ActionType.CLOSE_DEAL",
+        "action_type_name": "CLOSE_DEAL"
+      },
+      "products_count": 31,
+      "correct": true
+    },
+    {
+      "id": "dp_089",
+      "target": "CLOSE_DEAL",
+      "pred": "CLOSE_DEAL",
+      "raw": {
+        "action": "إتمام الصفقة",
+        "سبب": "العميل أعطى موافقة صريحة على السعر ويريد إكمال الطلب",
+        "strategy": "التأكد من إتمام الصفقة بعد موافقة العميل الواضحة",
+        "action_type_enum": "ActionType.CLOSE_DEAL",
+        "action_type": "ActionType.CLOSE_DEAL",
+        "action_type_name": "CLOSE_DEAL"
+      },
+      "products_count": 12,
+      "correct": true
+    },
+    {
+      "id": "dp_090",
+      "target": "COUNTER_OFFER",
+      "pred": "COUNTER_OFFER",
+      "raw": {
+        "action": "عرض مضاد",
+        "سبب": "العميل اعترض على السعر بعد تقديم العرض الأول ويريد سعراً أقل.",
+        "strategy": "تقديم عرض أفضل لجذب العميل.",
+        "action_type_enum": "ActionType.COUNTER_OFFER",
+        "action_type": "ActionType.COUNTER_OFFER",
+        "action_type_name": "COUNTER_OFFER"
+      },
+      "products_count": 12,
+      "correct": true
+    },
+    {
+      "id": "dp_091",
+      "target": "ASK_CLARIFY",
+      "pred": "ASK_CLARIFY",
+      "raw": {
+        "action": "طلب التوضيح",
+        "سبب": "عدد المنتجات المطابقة هو 0 ومتطلبات العميل غير واضحة",
+        "strategy": "طلب المزيد من التفاصيل حول متطلبات العميل لتحديد المنتجات المناسبة",
+        "action_type_enum": "ActionType.ASK_CLARIFY",
+        "action_type": "ActionType.ASK_CLARIFY",
+        "action_type_name": "ASK_CLARIFY"
+      },
+      "products_count": 0,
+      "correct": true
+    },
+    {
+      "id": "dp_092",
+      "target": "ASK_CLARIFY",
+      "pred": "SHOW_PRODUCT",
+      "raw": {
+        "action": "عرض المنتجات",
+        "سبب": "العميل طلب شيئاً أحمر وهناك 9 منتجات مطابقة ولم يتم عرض المنتجات بعد.",
+        "strategy": "عرض المنتجات المتاحة للعميل بناءً على متطلباته.",
+        "action_type_enum": "ActionType.SHOW_PRODUCTS",
+        "action_type": "ActionType.SHOW_PRODUCTS",
+        "action_type_name": "SHOW_PRODUCTS"
+      },
+      "products_count": 9,
+      "correct": false
+    },
+    {
+      "id": "dp_093",
+      "target": "ASK_CLARIFY",
+      "pred": "ASK_CLARIFY",
+      "raw": {
+        "action": "طلب التوضيح",
+        "سبب": "تصحيح: الإجراء الأصلي لم يستوفِ الشروط المسبقة - العميل مهتم بمنتجات شاومي ولم يتم عرض المنتجات بعد.",
+        "strategy": "عرض المنتجات المتاحة للعميل بناءً على اهتمامه.",
+        "action_type_enum": "ActionType.ASK_CLARIFY",
+        "action_type": "ActionType.ASK_CLARIFY",
+        "action_type_name": "ASK_CLARIFY"
+      },
+      "products_count": 44,
+      "correct": true
+    },
+    {
+      "id": "dp_094",
+      "target": "CLOSE_DEAL",
+      "pred": "CLOSE_DEAL",
+      "raw": {
+        "action": "إتمام الصفقة",
+        "سبب": "العميل أعطى موافقة صريحة على الشراء",
+        "strategy": "العميل قال 'تمام، اتفقنا، سآخذه' مما يعني الموافقة الواضحة",
+        "action_type_enum": "ActionType.CLOSE_DEAL",
+        "action_type": "ActionType.CLOSE_DEAL",
+        "action_type_name": "CLOSE_DEAL"
+      },
+      "products_count": 77,
+      "correct": true
+    },
+    {
+      "id": "dp_095",
+      "target": "SHOW_PRODUCT",
+      "pred": "SHOW_PRODUCT",
+      "raw": {
+        "action": "عرض المنتجات",
+        "سبب": "العميل يبحث عن هاتف بأسوس بذاكرة 4GB وكاميرا 13 ميجابكسل، وهناك 17 منتجًا مطابقًا ولم يتم عرض المنتجات بعد.",
+        "strategy": "عرض المنتجات المطابقة لمتطلبات العميل في الدورة الأولى.",
+        "action_type_enum": "ActionType.SHOW_PRODUCTS",
+        "action_type": "ActionType.SHOW_PRODUCTS",
+        "action_type_name": "SHOW_PRODUCTS"
+      },
+      "products_count": 17,
+      "correct": true
+    },
+    {
+      "id": "dp_096",
+      "target": "ASK_CLARIFY",
+      "pred": "ASK_CLARIFY",
+      "raw": {
+        "action": "طلب التوضيح",
+        "سبب": "تصحيح: الإجراء الأصلي لم يستوفِ الشروط المسبقة - العميل لديه ميزانية محددة ولم يتم عرض المنتجات بعد.",
+        "strategy": "عرض المنتجات المتاحة ضمن الميزانية المحددة.",
+        "action_type_enum": "ActionType.ASK_CLARIFY",
+        "action_type": "ActionType.ASK_CLARIFY",
+        "action_type_name": "ASK_CLARIFY"
+      },
+      "products_count": 2312,
+      "correct": true
+    },
+    {
+      "id": "dp_097",
+      "target": "SHOW_PRODUCT",
+      "pred": "SHOW_PRODUCT",
+      "raw": {
+        "action": "عرض المنتجات",
+        "سبب": "العميل طلب هاتف باناسونيك ذهبي بذاكرة 3GB وهناك منتجات مطابقة متاحة ولم يتم عرضها بعد.",
+        "strategy": "عرض المنتجات المطابقة للعميل لتلبية طلبه.",
+        "action_type_enum": "ActionType.SHOW_PRODUCTS",
+        "action_type": "ActionType.SHOW_PRODUCTS",
+        "action_type_name": "SHOW_PRODUCTS"
+      },
+      "products_count": 10,
+      "correct": true
+    },
+    {
+      "id": "dp_098",
+      "target": "SHOW_PRODUCT",
+      "pred": "ASK_CLARIFY",
+      "raw": {
+        "action": "طلب التوضيح",
+        "سبب": "تصحيح: الإجراء الأصلي لم يستوفِ الشروط المسبقة - العميل طلب هاتف باناسونيك بكاميرا 16 ميجابكسل وبسعر 170 دولار، وهناك 26 منتجًا مطابقًا ولم يتم عرض المنتجات بعد.",
+        "strategy": "عرض المنتجات المتاحة للعميل بناءً على متطلباته.",
+        "action_type_enum": "ActionType.ASK_CLARIFY",
+        "action_type": "ActionType.ASK_CLARIFY",
+        "action_type_name": "ASK_CLARIFY"
+      },
+      "products_count": 26,
+      "correct": false
+    },
+    {
+      "id": "dp_099",
+      "target": "COUNTER_OFFER",
+      "pred": "COUNTER_OFFER",
+      "raw": {
+        "action": "عرض مضاد",
+        "سبب": "العميل يعترض على السعر ويرغب في سعر أقرب إلى 130",
+        "strategy": "تقديم عرض أفضل يتناسب مع ميزانية العميل",
+        "action_type_enum": "ActionType.COUNTER_OFFER",
+        "action_type": "ActionType.COUNTER_OFFER",
+        "action_type_name": "COUNTER_OFFER"
+      },
+      "products_count": 38,
+      "correct": true
+    },
+    {
+      "id": "dp_100",
+      "target": "SHOW_PRODUCT",
+      "pred": "SHOW_PRODUCT",
+      "raw": {
+        "action": "عرض المنتجات",
+        "سبب": "العميل طلب مواصفات محددة وهناك منتجات متاحة مطابقة، ولم يتم عرض المنتجات بعد.",
+        "strategy": "عرض المنتجات المتاحة التي تتوافق مع متطلبات العميل لتسهيل اتخاذ القرار.",
+        "action_type_enum": "ActionType.SHOW_PRODUCTS",
+        "action_type": "ActionType.SHOW_PRODUCTS",
+        "action_type_name": "SHOW_PRODUCTS"
+      },
+      "products_count": 8,
+      "correct": true
+    }
+  ]
+}

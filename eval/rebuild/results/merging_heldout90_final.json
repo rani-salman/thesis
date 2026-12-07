@@ -1,0 +1,3263 @@
+{
+  "subset": "heldout90",
+  "run_at": "2026-12-07T19:07:01.302428+00:00",
+  "code_commit": "42ca97b7c4acc4fb4280915fa058d6672488ddd8",
+  "model": "gpt-4o",
+  "summary": {
+    "slot_change": "44/45",
+    "slot_addition": "45/45",
+    "text_image_conflict": "43/45",
+    "mixed": "44/45",
+    "rule_based_fallbacks": 67,
+    "overall_exact": "176/180",
+    "per_slot": {
+      "Brand": "178/180",
+      "Colour": "178/180",
+      "Price": "179/180",
+      "RAM": "178/180"
+    }
+  },
+  "rows": [
+    {
+      "id": "mg_001",
+      "type": "slot_change",
+      "final": {
+        "Brand": "أوبو",
+        "Colour": "أبيض",
+        "Price": "370 دولار",
+        "RAM": "2GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_002",
+      "type": "slot_change",
+      "final": {
+        "Brand": "إتش تي سي",
+        "Colour": "اللون الأسود",
+        "Price": "خفضت ميزانيتي إلى 110 دولار",
+        "RAM": "1.5GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_003",
+      "type": "mixed",
+      "final": {
+        "Brand": "أسوس",
+        "Colour": "gray",
+        "RAM": "3GB",
+        "device_type": "phone",
+        "Price": "150 دولار"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_004",
+      "type": "slot_change",
+      "final": {
+        "Brand": "هواوي",
+        "Colour": "ذهبي",
+        "Price": "150 دولار فقط",
+        "RAM": "1GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_005",
+      "type": "text_image_conflict",
+      "final": {
+        "Brand": "هواوي",
+        "Colour": "أبيض",
+        "Price": "ميزانية 440 دولار",
+        "RAM": "4GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_006",
+      "type": "slot_change",
+      "final": {
+        "Brand": "إل جي",
+        "Colour": "أبيض",
+        "Price": "220 دولار",
+        "RAM": "2GB بدل 1GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_007",
+      "type": "slot_change",
+      "final": {
+        "Brand": "sony",
+        "Colour": "الأسود",
+        "Price": "الميزانية 190 دولار",
+        "RAM": "1GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_009",
+      "type": "mixed",
+      "final": {
+        "Brand": "أيسر",
+        "Colour": "black",
+        "RAM": "34GB",
+        "device_type": "phone",
+        "Price": "ميزانيتي 190 دولار."
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_010",
+      "type": "slot_change",
+      "final": {
+        "Brand": "سامسونج",
+        "Colour": "الأسود",
+        "Price": "الميزانية الآن 130 دولار.",
+        "RAM": "1.5GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_011",
+      "type": "slot_change",
+      "final": {
+        "Brand": "أسوس",
+        "Colour": "أبيض",
+        "Price": "340 دولار",
+        "RAM": "3GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_012",
+      "type": "text_image_conflict",
+      "final": {
+        "Brand": "إل جي",
+        "Colour": "أبيض",
+        "Price": "330 دولار",
+        "RAM": "3GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_013",
+      "type": "slot_change",
+      "final": {
+        "Brand": "لينوفو",
+        "Colour": "الأسود",
+        "Price": "ميزانيتي 110 دولار فقط",
+        "RAM": "1GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_015",
+      "type": "slot_addition",
+      "final": {
+        "Colour": "فضي",
+        "Price": "بميزانية 180 دولار",
+        "device_type": "phone",
+        "Brand": "سوني",
+        "RAM": "1GB"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_016",
+      "type": "mixed",
+      "final": {
+        "Brand": "فيفو",
+        "Colour": "gold",
+        "RAM": "1GB",
+        "device_type": "phone",
+        "Price": "ميزانيتي 100 دولار."
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_017",
+      "type": "mixed",
+      "final": {
+        "Brand": "سامسونج",
+        "Colour": "black",
+        "RAM": "1GB",
+        "device_type": "phone",
+        "Price": "220 دولار"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_018",
+      "type": "slot_change",
+      "final": {
+        "Brand": "سامسونج",
+        "Colour": "أبيض",
+        "Price": "ميزانيتي 300 دولار",
+        "RAM": "2GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_019",
+      "type": "slot_change",
+      "final": {
+        "Brand": "أيسر",
+        "Colour": "أسود",
+        "Price": "140 دولار",
+        "RAM": "1GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_020",
+      "type": "text_image_conflict",
+      "final": {
+        "Brand": "إتش تي سي",
+        "Colour": "أبيض",
+        "Price": "370 دولار",
+        "RAM": "2GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_021",
+      "type": "slot_addition",
+      "final": {
+        "Price": "130 دولار",
+        "device_type": "phone",
+        "Colour": "رمادي",
+        "RAM": "2GB",
+        "Brand": "ميزو"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_022",
+      "type": "text_image_conflict",
+      "final": {
+        "Brand": "xiaomi",
+        "Colour": "silver",
+        "Price": "سعر 230 دولار",
+        "RAM": "1GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_023",
+      "type": "slot_addition",
+      "final": {
+        "Price": "بسعر 100 دولار",
+        "device_type": "phone",
+        "RAM": "1GB",
+        "Colour": "أسود",
+        "Brand": "acer"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_024",
+      "type": "mixed",
+      "final": {
+        "Colour": "gray",
+        "Price": "420 دولار",
+        "RAM": "1GB",
+        "device_type": "phone",
+        "Brand": "نوكيا"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_025",
+      "type": "mixed",
+      "final": {
+        "Brand": "سوني",
+        "Colour": "white",
+        "Price": "بسعر 260 دولار",
+        "device_type": "phone",
+        "RAM": "1GB"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_026",
+      "type": "text_image_conflict",
+      "final": {
+        "Brand": "شاومي",
+        "Colour": "أبيض",
+        "Price": "سعر 210 دولار",
+        "RAM": "2GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_027",
+      "type": "slot_addition",
+      "final": {
+        "Brand": "سامسونج",
+        "device_type": "phone",
+        "RAM": "1.5GB",
+        "Colour": "باللون الأبيض",
+        "Price": "280 دولار"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_028",
+      "type": "text_image_conflict",
+      "final": {
+        "Brand": "سامسونج",
+        "Colour": "رمادي",
+        "Price": "سعر 190 دولار",
+        "RAM": "1GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_029",
+      "type": "text_image_conflict",
+      "final": {
+        "Brand": "سامسونج",
+        "Colour": "أزرق",
+        "Price": "ميزانية 500 دولار",
+        "RAM": "2GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_030",
+      "type": "slot_addition",
+      "final": {
+        "Price": "ميزانيتي 200 دولار.",
+        "device_type": "phone",
+        "RAM": "1GB",
+        "Brand": "إتش تي سي",
+        "Colour": "أسود"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_031",
+      "type": "slot_change",
+      "final": {
+        "Brand": "إتش تي سي",
+        "Colour": "أسود",
+        "Price": "سعر 250 دولار",
+        "RAM": "2GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_032",
+      "type": "slot_addition",
+      "final": {
+        "Price": "330 دولار",
+        "device_type": "phone",
+        "Brand": "زد تي إي",
+        "RAM": "2GB",
+        "Colour": "أسود"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_033",
+      "type": "mixed",
+      "final": {
+        "Brand": "سامسونج",
+        "Colour": "black",
+        "RAM": "1GB",
+        "device_type": "phone",
+        "Price": "170 دولار"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_034",
+      "type": "slot_change",
+      "final": {
+        "Brand": "أسوس",
+        "Colour": "فضياً",
+        "Price": "حتى 400 دولار",
+        "RAM": "2GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_035",
+      "type": "slot_change",
+      "final": {
+        "Brand": "باناسونيك",
+        "Colour": "فضي",
+        "Price": "سأرفع الميزانية إلى 180 دولار.",
+        "RAM": "2GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_036",
+      "type": "slot_addition",
+      "final": {
+        "Brand": "سامسونج",
+        "RAM": "1GB",
+        "device_type": "phone",
+        "Price": "210 دولار",
+        "Colour": "أبيض"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_037",
+      "type": "slot_addition",
+      "final": {
+        "Colour": "أبيض",
+        "device_type": "laptop",
+        "RAM": "12GB",
+        "Price": "260 دولار",
+        "Brand": "لينوفو"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_038",
+      "type": "slot_addition",
+      "final": {
+        "Brand": "أوبو",
+        "RAM": "1GB",
+        "device_type": "phone",
+        "Colour": "أبيض",
+        "Price": "سعره 240 دولار."
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_040",
+      "type": "slot_addition",
+      "final": {
+        "Price": "50 دولار فقط",
+        "device_type": "phone",
+        "RAM": "1GB",
+        "Colour": "أسود",
+        "Brand": "زد تي إي"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_041",
+      "type": "slot_addition",
+      "final": {
+        "Brand": "فيفو",
+        "Price": "بسعر 520 دولار",
+        "device_type": "phone",
+        "RAM": "4GB",
+        "Colour": "فضي"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_042",
+      "type": "slot_change",
+      "final": {
+        "Brand": "سامسونج",
+        "Colour": "الأسود",
+        "Price": "سعر 100 دولار",
+        "RAM": "3GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_043",
+      "type": "mixed",
+      "final": {
+        "Brand": "إتش تي سي",
+        "Colour": "black",
+        "Price": "خفضت ميزانيتي إلى 170 دولار",
+        "device_type": "phone",
+        "RAM": "3GB"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_044",
+      "type": "text_image_conflict",
+      "final": {
+        "Brand": "asus",
+        "Colour": "gold",
+        "Price": "سعر 250 دولار",
+        "RAM": "1.5GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_045",
+      "type": "text_image_conflict",
+      "final": {
+        "Brand": "sony",
+        "Colour": "black",
+        "Price": "سعر 620 دولار",
+        "RAM": "6GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_046",
+      "type": "text_image_conflict",
+      "final": {
+        "Brand": "سوني",
+        "Colour": "أسود",
+        "Price": "سعر 250 دولار",
+        "RAM": "3GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_047",
+      "type": "slot_addition",
+      "final": {
+        "RAM": "4GB",
+        "device_type": "phone",
+        "Price": "750 دولار",
+        "Colour": "باللون الأسود",
+        "Brand": "إتش تي سي"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_048",
+      "type": "mixed",
+      "final": {
+        "Brand": "باناسونيك",
+        "Colour": "white",
+        "RAM": "2GB",
+        "device_type": "phone",
+        "Price": "440 دولار"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_049",
+      "type": "mixed",
+      "final": {
+        "Brand": "زد تي إي",
+        "Colour": "white",
+        "Price": "بسعر 450 دولار",
+        "device_type": "phone",
+        "RAM": "4GB"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_050",
+      "type": "slot_change",
+      "final": {
+        "Brand": "سامسونج",
+        "Colour": "اللون الأسود",
+        "Price": "220 دولار فقط",
+        "RAM": "1.5GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_051",
+      "type": "slot_change",
+      "final": {
+        "Brand": "إتش تي سي",
+        "Colour": "رمادي",
+        "Price": "ميزانيتي الآن 220 دولار.",
+        "RAM": "2GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_052",
+      "type": "text_image_conflict",
+      "final": {
+        "Brand": "لينوفو",
+        "Colour": "فضي",
+        "Price": "سعر 120 دولار",
+        "RAM": "2GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_053",
+      "type": "slot_addition",
+      "final": {
+        "Brand": "لينوفو",
+        "device_type": "phone",
+        "RAM": "1GB",
+        "Colour": "أسود",
+        "Price": "110 دولار"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_054",
+      "type": "slot_change",
+      "final": {
+        "Brand": "لينوفو",
+        "Colour": "فضي",
+        "Price": "ميزانيتي 190 دولار",
+        "RAM": "2GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": false
+      },
+      "exact": false
+    },
+    {
+      "id": "mg_055",
+      "type": "slot_addition",
+      "final": {
+        "Price": "160 دولار",
+        "device_type": "phone",
+        "Brand": "شاومي",
+        "Colour": "فضي",
+        "RAM": "2GB"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_056",
+      "type": "mixed",
+      "final": {
+        "Brand": "إتش تي سي",
+        "Colour": "white",
+        "RAM": "3GB",
+        "device_type": "phone",
+        "Price": "ميزانيتي 200 دولار."
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_057",
+      "type": "mixed",
+      "final": {
+        "Brand": "موتورولا",
+        "Colour": "black",
+        "RAM": "1GB",
+        "device_type": "phone",
+        "Price": "400 دولار"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_058",
+      "type": "mixed",
+      "final": {
+        "Brand": "هواوي",
+        "Colour": "gray",
+        "RAM": "1.5GB",
+        "device_type": "phone",
+        "Price": "260 دولار"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_059",
+      "type": "mixed",
+      "final": {
+        "Colour": "white",
+        "Price": "550 دولار",
+        "RAM": "2GB",
+        "device_type": "phone",
+        "Brand": "سامسونج"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_060",
+      "type": "slot_change",
+      "final": {
+        "Brand": "آبل",
+        "Colour": "رمادي",
+        "Price": "سعر 230 دولار",
+        "RAM": "2GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_061",
+      "type": "mixed",
+      "final": {
+        "Brand": "سامسونج",
+        "Colour": "white",
+        "RAM": "3GB",
+        "device_type": "phone",
+        "Price": "ميزانيتي 600 دولار."
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_062",
+      "type": "mixed",
+      "final": {
+        "Brand": "شاومي",
+        "Colour": "silver",
+        "Price": "بسعر 460 دولار",
+        "device_type": "phone",
+        "RAM": "4GB"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_063",
+      "type": "text_image_conflict",
+      "final": {
+        "Brand": "samsung",
+        "Colour": "gray",
+        "Price": "سعر 120 دولار",
+        "RAM": "1GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_064",
+      "type": "slot_addition",
+      "final": {
+        "Brand": "سوني",
+        "Colour": "أسود",
+        "device_type": "phone",
+        "RAM": "1GB",
+        "Price": "280 دولار"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_065",
+      "type": "text_image_conflict",
+      "final": {
+        "Brand": "zte",
+        "Colour": "black",
+        "Price": "سعر 350 دولار",
+        "RAM": "2GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_066",
+      "type": "mixed",
+      "final": {
+        "Brand": "أوبو",
+        "Colour": "white",
+        "RAM": "2GB",
+        "device_type": "phone",
+        "Price": "ميزانيتي 180 دولار."
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_067",
+      "type": "slot_addition",
+      "final": {
+        "Colour": "ذهبي",
+        "device_type": "phone",
+        "Price": "460 دولار",
+        "Brand": "فيفو",
+        "RAM": "4GB"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_068",
+      "type": "slot_addition",
+      "final": {
+        "Brand": "إل جي",
+        "Colour": "أسود",
+        "device_type": "phone",
+        "RAM": "1GB",
+        "Price": "ميزانيتي 190 دولار"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_069",
+      "type": "mixed",
+      "final": {
+        "Brand": "هواوي",
+        "Colour": "silver",
+        "Price": "يمكنني رفع الميزانية إلى 480 دولار",
+        "device_type": "phone",
+        "RAM": "1GB"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_070",
+      "type": "slot_change",
+      "final": {
+        "Brand": "إل جي",
+        "Colour": "الأبيض",
+        "Price": "سعر 300 دولار",
+        "RAM": "3GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_071",
+      "type": "text_image_conflict",
+      "final": {
+        "Brand": "htc",
+        "Colour": "black",
+        "Price": "سعر 130 دولار",
+        "RAM": "1GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_072",
+      "type": "text_image_conflict",
+      "final": {
+        "Brand": "ألكاتيل",
+        "Colour": "أبيض",
+        "Price": "سعر 220 دولار",
+        "RAM": "1GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_073",
+      "type": "slot_change",
+      "final": {
+        "Brand": "سوني",
+        "Colour": "أبيض",
+        "Price": "140 دولار",
+        "RAM": "1GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_074",
+      "type": "slot_change",
+      "final": {
+        "Brand": "أسوس",
+        "Colour": "رمادي",
+        "Price": "حتى 1000 دولار",
+        "RAM": "2GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_075",
+      "type": "mixed",
+      "final": {
+        "Brand": "زد تي إي",
+        "Colour": "white",
+        "RAM": "3GB",
+        "device_type": "phone",
+        "Price": "310 دولار"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_076",
+      "type": "slot_addition",
+      "final": {
+        "Brand": "إل جي",
+        "RAM": "2GB",
+        "device_type": "phone",
+        "Colour": "فضي",
+        "Price": "360 دولار"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_077",
+      "type": "mixed",
+      "final": {
+        "Brand": "سامسونج",
+        "Colour": "اللون الذي في الصورة",
+        "Price": "رفعت ميزانيتي إلى 170 دولار",
+        "device_type": "phone",
+        "RAM": "1GB"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": false,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": false
+    },
+    {
+      "id": "mg_078",
+      "type": "slot_addition",
+      "final": {
+        "Colour": "أسود",
+        "device_type": "phone",
+        "Price": "170 دولار",
+        "Brand": "أسوس",
+        "RAM": "2GB"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_081",
+      "type": "text_image_conflict",
+      "final": {
+        "Brand": "ميزو",
+        "Colour": "ذهبي",
+        "Price": "سعر 550 دولار",
+        "RAM": "4GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_082",
+      "type": "text_image_conflict",
+      "final": {
+        "Brand": "سامسونج",
+        "Colour": "أزرق",
+        "Price": "لا يزيد عن 3000 ريال",
+        "RAM": "8 جيجابايت",
+        "device_type": "phone",
+        "Camera": "كاميرا بدقة 108 ميجابكسل"
+      },
+      "correct": {
+        "Brand": false,
+        "Colour": true,
+        "Price": false,
+        "RAM": false
+      },
+      "exact": false
+    },
+    {
+      "id": "mg_083",
+      "type": "mixed",
+      "final": {
+        "Colour": "gray",
+        "Price": "حتى 420 دولار",
+        "RAM": "1GB",
+        "device_type": "phone",
+        "Brand": "ألكاتيل"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_084",
+      "type": "slot_change",
+      "final": {
+        "Brand": "موتورولا",
+        "Colour": "الأسود",
+        "Price": "260 دولار",
+        "RAM": "1GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_085",
+      "type": "mixed",
+      "final": {
+        "Colour": "white",
+        "Price": "ورفعت الميزانية إلى 390 دولار.",
+        "RAM": "1GB",
+        "device_type": "phone",
+        "Brand": "زد تي إي"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_087",
+      "type": "slot_addition",
+      "final": {
+        "Price": "130 دولار",
+        "device_type": "phone",
+        "Brand": "إتش تي سي",
+        "Colour": "أبيض",
+        "RAM": "1GB"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_088",
+      "type": "mixed",
+      "final": {
+        "Brand": "موتورولا",
+        "Colour": "black",
+        "Price": "بسعر 200 دولار",
+        "device_type": "phone",
+        "RAM": "1GB"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_089",
+      "type": "mixed",
+      "final": {
+        "Colour": "green",
+        "Price": "سعر 290 دولار",
+        "RAM": "1.5GB",
+        "device_type": "phone",
+        "Brand": "بلاك بيري"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_090",
+      "type": "slot_addition",
+      "final": {
+        "Colour": "أسود",
+        "device_type": "phone",
+        "Price": "110 دولار",
+        "RAM": "1GB",
+        "Brand": "زد تي إي"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_092",
+      "type": "text_image_conflict",
+      "final": {
+        "Brand": "سامسونج",
+        "Colour": "أبيض",
+        "Price": "سعر 140 دولار",
+        "RAM": "1.5GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_093",
+      "type": "slot_change",
+      "final": {
+        "Brand": "هواوي",
+        "Colour": "ذهبي",
+        "Price": "90 دولار فقط",
+        "RAM": "1GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_094",
+      "type": "text_image_conflict",
+      "final": {
+        "Brand": "ميزو",
+        "Colour": "رمادي",
+        "Price": "410 دولار",
+        "RAM": "4GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_095",
+      "type": "mixed",
+      "final": {
+        "Colour": "silver",
+        "Price": "سعر 420 دولار",
+        "RAM": "3GB بدلاً من 4GB",
+        "device_type": "phone",
+        "Brand": "سامسونج"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_096",
+      "type": "slot_change",
+      "final": {
+        "Brand": "ألكاتيل",
+        "Colour": "أزرق",
+        "Price": "280 دولار",
+        "RAM": "1GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_097",
+      "type": "mixed",
+      "final": {
+        "Brand": "موتورولا",
+        "Colour": "white",
+        "Price": "خفضت ميزانيتي إلى 200 دولار.",
+        "device_type": "phone",
+        "RAM": "3GB"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_098",
+      "type": "slot_change",
+      "final": {
+        "Brand": "شاومي",
+        "Colour": "أبيض",
+        "Price": "120 دولار",
+        "RAM": "4GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_099",
+      "type": "slot_change",
+      "final": {
+        "Brand": "سوني",
+        "Colour": "الأبيض",
+        "Price": "380 دولار",
+        "RAM": "2GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_100",
+      "type": "text_image_conflict",
+      "final": {
+        "Brand": "samsung",
+        "Colour": "white",
+        "Price": "230 دولار",
+        "RAM": "1GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_101",
+      "type": "slot_addition",
+      "final": {
+        "Colour": "أسود",
+        "Price": "بسعر 210 دولار",
+        "device_type": "phone",
+        "RAM": "1GB",
+        "Brand": "نوكيا"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_102",
+      "type": "mixed",
+      "final": {
+        "Colour": "black",
+        "Price": "خفضت ميزانيتي إلى 130 دولار",
+        "RAM": "3GB",
+        "device_type": "phone",
+        "Brand": "سامسونج"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_103",
+      "type": "mixed",
+      "final": {
+        "Colour": "white",
+        "Price": "حتى 250 دولار",
+        "RAM": "2GB",
+        "device_type": "phone",
+        "Brand": "شاومي"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_104",
+      "type": "slot_addition",
+      "final": {
+        "RAM": "1GB",
+        "device_type": "phone",
+        "Brand": "سامسونج",
+        "Colour": "اللون الأسود",
+        "Price": "ميزانيتي 200 دولار"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_105",
+      "type": "slot_addition",
+      "final": {
+        "Price": "140 دولار",
+        "device_type": "phone",
+        "Brand": "ألكاتيل",
+        "RAM": "2GB",
+        "Colour": "ذهبي"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_106",
+      "type": "slot_addition",
+      "final": {
+        "Price": "سعر 500 دولار",
+        "RAM": "4GB",
+        "device_type": "phone",
+        "Brand": "أسوس",
+        "Colour": "أبيض"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_107",
+      "type": "slot_addition",
+      "final": {
+        "Brand": "ميزو",
+        "Colour": "أسود",
+        "device_type": "phone",
+        "RAM": "1GB",
+        "Price": "ميزانيتي 310 دولار"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_108",
+      "type": "slot_addition",
+      "final": {
+        "Brand": "لينوفو",
+        "device_type": "phone",
+        "Colour": "أسود",
+        "Price": "140 دولار",
+        "RAM": "2GB"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_109",
+      "type": "text_image_conflict",
+      "final": {
+        "Brand": "سامسونج",
+        "Colour": "أبيض",
+        "Price": "سعر 300 دولار",
+        "RAM": "1.5GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_110",
+      "type": "mixed",
+      "final": {
+        "Colour": "white",
+        "Price": "خفضت الميزانية إلى 190 دولار",
+        "RAM": "2GB",
+        "device_type": "phone",
+        "Brand": "زد تي إي"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_111",
+      "type": "slot_change",
+      "final": {
+        "Brand": "إتش تي سي",
+        "Colour": "أسود",
+        "Price": "حتى 460 دولار",
+        "RAM": "4GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_112",
+      "type": "text_image_conflict",
+      "final": {
+        "Brand": "samsung",
+        "Colour": "blue",
+        "Price": "سعر 280 دولار",
+        "RAM": "2GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_113",
+      "type": "slot_addition",
+      "final": {
+        "Brand": "زد تي إي",
+        "RAM": "2GB",
+        "device_type": "phone",
+        "Colour": "فضي",
+        "Price": "270 دولار"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_114",
+      "type": "slot_addition",
+      "final": {
+        "Colour": "أزرق",
+        "device_type": "phone",
+        "Price": "400 دولار",
+        "RAM": "2GB",
+        "Brand": "أسوس"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_116",
+      "type": "slot_addition",
+      "final": {
+        "RAM": "3GB",
+        "device_type": "phone",
+        "Colour": "أبيض",
+        "Brand": "لينوفو",
+        "Price": "ميزانيتي 300 دولار."
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_118",
+      "type": "slot_change",
+      "final": {
+        "Brand": "موتورولا",
+        "Colour": "رمادي",
+        "Price": "سعر 220 دولار",
+        "RAM": "1GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_119",
+      "type": "mixed",
+      "final": {
+        "Brand": "ميزو",
+        "Colour": "black",
+        "Price": "رفع الميزانية إلى 150 دولار",
+        "device_type": "phone",
+        "RAM": "2GB"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_120",
+      "type": "text_image_conflict",
+      "final": {
+        "Brand": "xiaomi",
+        "Colour": "gold",
+        "Price": "سعر 250 دولار",
+        "RAM": "1GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_121",
+      "type": "slot_change",
+      "final": {
+        "Brand": "زد تي إي",
+        "Colour": "أزرق",
+        "Price": "ميزانيتي 270 دولار",
+        "RAM": "3GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_123",
+      "type": "slot_change",
+      "final": {
+        "Brand": "أسوس",
+        "Colour": "أسود بدلاً من الذهبي",
+        "Price": "يمكن أن أدفع 300 دولار.",
+        "RAM": "1GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_124",
+      "type": "slot_addition",
+      "final": {
+        "Brand": "سامسونج",
+        "Price": "بسعر 340 دولار",
+        "device_type": "phone",
+        "RAM": "1.5GB",
+        "Colour": "أبيض"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_125",
+      "type": "text_image_conflict",
+      "final": {
+        "Brand": "meizu",
+        "Colour": "black",
+        "Price": "سعر 300 دولار",
+        "RAM": "3GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_126",
+      "type": "text_image_conflict",
+      "final": {
+        "Brand": "سوني",
+        "Colour": "فضي",
+        "Price": "سعر 210 دولار",
+        "RAM": "1GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_127",
+      "type": "mixed",
+      "final": {
+        "Brand": "هواوي",
+        "Colour": "silver",
+        "RAM": "3GB",
+        "device_type": "phone",
+        "Price": "420 دولار"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_128",
+      "type": "text_image_conflict",
+      "final": {
+        "Brand": "سامسونج",
+        "Colour": "أسود",
+        "Price": "سعر 280 دولار",
+        "RAM": "3GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_130",
+      "type": "text_image_conflict",
+      "final": {
+        "Brand": "ميزو",
+        "Colour": "رمادي",
+        "Price": "410 دولار",
+        "RAM": "4GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_131",
+      "type": "text_image_conflict",
+      "final": {
+        "Brand": "samsung",
+        "Colour": "white",
+        "Price": "سعر 200 دولار",
+        "RAM": "1GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_132",
+      "type": "text_image_conflict",
+      "final": {
+        "Brand": "samsung",
+        "Colour": "white",
+        "Price": "سعر 240 دولار",
+        "RAM": "2GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_133",
+      "type": "text_image_conflict",
+      "final": {
+        "Brand": "sony",
+        "Colour": "black",
+        "Price": "سعر 90 دولار",
+        "RAM": "1GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_134",
+      "type": "mixed",
+      "final": {
+        "Brand": "سامسونج",
+        "Colour": "gray",
+        "Price": "خفضت الميزانية إلى 270 دولار",
+        "device_type": "phone",
+        "RAM": "3GB"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_135",
+      "type": "mixed",
+      "final": {
+        "Brand": "سامسونج",
+        "Colour": "white",
+        "RAM": "1GB",
+        "device_type": "phone",
+        "Price": "500 دولار"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_136",
+      "type": "text_image_conflict",
+      "final": {
+        "Brand": "apple",
+        "Colour": "gray",
+        "Price": "350 دولار",
+        "RAM": "2GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_137",
+      "type": "slot_addition",
+      "final": {
+        "Colour": "ذهبي",
+        "device_type": "phone",
+        "RAM": "3GB",
+        "Price": "350 دولار",
+        "Brand": "هواوي"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_138",
+      "type": "slot_change",
+      "final": {
+        "Brand": "سوني",
+        "Colour": "أسود",
+        "Price": "دفع 420 دولار",
+        "RAM": "1GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_139",
+      "type": "mixed",
+      "final": {
+        "Brand": "أسوس",
+        "Colour": "white",
+        "RAM": "1.5GB",
+        "device_type": "phone",
+        "Price": "150 دولار"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_140",
+      "type": "slot_change",
+      "final": {
+        "Brand": "إتش تي سي",
+        "Colour": "الأبيض",
+        "Price": "440 دولار",
+        "RAM": "2GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_141",
+      "type": "text_image_conflict",
+      "final": {
+        "Brand": "أسوس",
+        "Colour": "أسود",
+        "Price": "سعر 170 دولار",
+        "RAM": "2GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_142",
+      "type": "slot_addition",
+      "final": {
+        "Price": "ميزانيتي 70 دولار.",
+        "device_type": "phone",
+        "Brand": "إتش تي سي",
+        "RAM": "1.5GB",
+        "Colour": "رمادي"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_143",
+      "type": "slot_addition",
+      "final": {
+        "Brand": "أيسر",
+        "RAM": "1GB",
+        "device_type": "phone",
+        "Colour": "أسود",
+        "Price": "ميزانيتي 150 دولار"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_145",
+      "type": "slot_addition",
+      "final": {
+        "RAM": "2GB",
+        "device_type": "phone",
+        "Price": "340 دولار",
+        "Brand": "acer",
+        "Colour": "أسود"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_146",
+      "type": "slot_change",
+      "final": {
+        "Brand": "أسوس",
+        "Colour": "فضي",
+        "Price": "400 دولار",
+        "RAM": "4GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_147",
+      "type": "mixed",
+      "final": {
+        "Brand": "إل جي",
+        "Colour": "black",
+        "Price": "حتى 390 دولار",
+        "device_type": "phone",
+        "RAM": "1GB"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_148",
+      "type": "slot_change",
+      "final": {
+        "Brand": "سامسونج",
+        "Colour": "أسود",
+        "Price": "540 دولار",
+        "RAM": "4GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_149",
+      "type": "text_image_conflict",
+      "final": {
+        "Brand": "htc",
+        "Colour": "black",
+        "Price": "سعر 440 دولار",
+        "RAM": "4GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_150",
+      "type": "slot_change",
+      "final": {
+        "Brand": "أوبو",
+        "Colour": "فضي",
+        "Price": "250 دولار",
+        "RAM": "1GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_151",
+      "type": "text_image_conflict",
+      "final": {
+        "Brand": "أسوس",
+        "Colour": "رمادي",
+        "Price": "سعر 360 دولار",
+        "RAM": "3GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_153",
+      "type": "slot_addition",
+      "final": {
+        "Brand": "باناسونيك",
+        "device_type": "phone",
+        "Price": "240 دولار",
+        "Colour": "أسود",
+        "RAM": "2GB"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_155",
+      "type": "slot_change",
+      "final": {
+        "Brand": "موتورولا",
+        "Colour": "أسود",
+        "Price": "250 دولار",
+        "RAM": "2GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_156",
+      "type": "text_image_conflict",
+      "final": {
+        "Brand": "إل جي",
+        "Colour": "أبيض",
+        "Price": "سعر 100 دولار",
+        "RAM": "1GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_157",
+      "type": "slot_addition",
+      "final": {
+        "Colour": "أبيض",
+        "device_type": "phone",
+        "RAM": "1GB",
+        "Price": "250 دولار",
+        "Brand": "لينوفو"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_158",
+      "type": "slot_change",
+      "final": {
+        "Brand": "أسوس",
+        "Colour": "فضي",
+        "Price": "690 دولار",
+        "RAM": "46GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_159",
+      "type": "text_image_conflict",
+      "final": {
+        "Brand": "هواوي",
+        "Colour": "ذهبي",
+        "Price": "سعر 300 دولار",
+        "RAM": "3GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_160",
+      "type": "mixed",
+      "final": {
+        "Brand": "ألكاتيل",
+        "Colour": "black",
+        "Price": "يمكنني دفع 130 دولار",
+        "device_type": "phone",
+        "RAM": "1GB"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_161",
+      "type": "mixed",
+      "final": {
+        "Brand": "أوبو",
+        "Colour": "white",
+        "RAM": "1GB",
+        "device_type": "phone",
+        "Price": "170 دولار"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_162",
+      "type": "text_image_conflict",
+      "final": {
+        "Brand": "إتش تي سي",
+        "Colour": "أبيض",
+        "Price": "سعر 240 دولار",
+        "RAM": "2GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_163",
+      "type": "text_image_conflict",
+      "final": {
+        "Brand": "huawei",
+        "Colour": "black",
+        "Price": "460 دولار",
+        "RAM": "3GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": false,
+        "Colour": false,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": false
+    },
+    {
+      "id": "mg_164",
+      "type": "text_image_conflict",
+      "final": {
+        "Brand": "samsung",
+        "Colour": "black",
+        "Price": "460 دولار",
+        "RAM": "2GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_165",
+      "type": "slot_change",
+      "final": {
+        "Brand": "سوني",
+        "Colour": "أبيض",
+        "Price": "سعر 120 دولار",
+        "RAM": "1GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_166",
+      "type": "slot_change",
+      "final": {
+        "Brand": "لينوفو",
+        "Colour": "الأبيض",
+        "Price": "سعر 130 دولار",
+        "RAM": "2GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_167",
+      "type": "slot_addition",
+      "final": {
+        "Brand": "أيسر",
+        "RAM": "2GB",
+        "device_type": "phone",
+        "Price": "260 دولار",
+        "Colour": "أسود"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_168",
+      "type": "slot_addition",
+      "final": {
+        "Colour": "أسود",
+        "RAM": "3GB",
+        "device_type": "phone",
+        "Brand": "سامسونج",
+        "Price": "540 دولار"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_169",
+      "type": "slot_change",
+      "final": {
+        "Brand": "سامسونج",
+        "Colour": "أسود",
+        "Price": "دفع 670 دولار",
+        "RAM": "3GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_170",
+      "type": "mixed",
+      "final": {
+        "Brand": "أسوس",
+        "Colour": "gold",
+        "RAM": "1GB",
+        "device_type": "phone",
+        "Price": "140 دولار"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_171",
+      "type": "slot_addition",
+      "final": {
+        "Brand": "أيسر",
+        "device_type": "phone",
+        "RAM": "1GB",
+        "Price": "260 دولار",
+        "Colour": "رمادي"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_172",
+      "type": "slot_change",
+      "final": {
+        "Brand": "أوبو",
+        "Colour": "الأسود",
+        "Price": "سعر 100 دولار",
+        "RAM": "2GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_173",
+      "type": "slot_addition",
+      "final": {
+        "Brand": "أوبو",
+        "device_type": "phone",
+        "RAM": "2GB",
+        "Price": "220 دولار",
+        "Colour": "ذهبي"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_174",
+      "type": "mixed",
+      "final": {
+        "Brand": "ألكاتيل",
+        "Colour": "white",
+        "Price": "حتى 440 دولار",
+        "device_type": "phone",
+        "RAM": "2GB"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_175",
+      "type": "mixed",
+      "final": {
+        "Brand": "سوني",
+        "Colour": "black",
+        "Price": "بسعر 270 دولار",
+        "device_type": "phone",
+        "RAM": "1.5GB"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_176",
+      "type": "slot_change",
+      "final": {
+        "Brand": "سامسونج",
+        "Colour": "رمادي",
+        "Price": "260 دولار",
+        "RAM": "1.5GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_178",
+      "type": "text_image_conflict",
+      "final": {
+        "Brand": "samsung",
+        "Colour": "gold",
+        "Price": "سعر 180 دولار",
+        "RAM": "1GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_179",
+      "type": "mixed",
+      "final": {
+        "Brand": "سامسونج",
+        "Colour": "blue",
+        "Price": "إلى 290 دولار",
+        "device_type": "phone",
+        "RAM": "3GB"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_181",
+      "type": "mixed",
+      "final": {
+        "Colour": "silver",
+        "Price": "سعر 180 دولار",
+        "RAM": "2GB",
+        "device_type": "phone",
+        "Brand": "هواوي"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_182",
+      "type": "text_image_conflict",
+      "final": {
+        "Brand": "vivo",
+        "Colour": "gold",
+        "Price": "سعر 250 دولار",
+        "RAM": "1GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_183",
+      "type": "mixed",
+      "final": {
+        "Brand": "موتورولا",
+        "Colour": "black",
+        "RAM": "1GB",
+        "device_type": "phone",
+        "Price": "310 دولار"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_184",
+      "type": "slot_addition",
+      "final": {
+        "Brand": "لينوفو",
+        "RAM": "1GB",
+        "device_type": "phone",
+        "Price": "300 دولار",
+        "Colour": "أسود"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_185",
+      "type": "slot_addition",
+      "final": {
+        "Colour": "ذهبي",
+        "device_type": "phone",
+        "RAM": "2GB",
+        "Price": "160 دولار",
+        "Brand": "باناسونيك"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_186",
+      "type": "text_image_conflict",
+      "final": {
+        "Brand": "أيسر",
+        "Colour": "رمادي",
+        "Price": "سعر 230 دولار",
+        "RAM": "1GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_188",
+      "type": "slot_change",
+      "final": {
+        "Brand": "هواوي",
+        "Colour": "ذهبي",
+        "Price": "دفع 300 دولار",
+        "RAM": "3GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_190",
+      "type": "text_image_conflict",
+      "final": {
+        "Brand": "لينوفو",
+        "Colour": "أسود",
+        "Price": "190 دولار",
+        "RAM": "3GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_193",
+      "type": "slot_addition",
+      "final": {
+        "Brand": "أسوس",
+        "device_type": "phone",
+        "RAM": "24GB",
+        "Colour": "أسود",
+        "Price": "ميزانيتي 400 دولار."
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_194",
+      "type": "text_image_conflict",
+      "final": {
+        "Brand": "lg",
+        "Colour": "white",
+        "Price": "360 دولار",
+        "RAM": "2GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_195",
+      "type": "mixed",
+      "final": {
+        "Brand": "أسوس",
+        "Colour": "white",
+        "Price": "خفضت ميزانيتي إلى 100 دولار.",
+        "device_type": "phone",
+        "RAM": "2GB"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_196",
+      "type": "mixed",
+      "final": {
+        "Colour": "black",
+        "Price": "سعر 90 دولار",
+        "RAM": "2GB",
+        "device_type": "phone",
+        "Brand": "زد تي إي"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_197",
+      "type": "slot_change",
+      "final": {
+        "Brand": "سامسونج",
+        "Colour": "رمادي",
+        "Price": "260 دولار",
+        "RAM": "1.5GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_198",
+      "type": "text_image_conflict",
+      "final": {
+        "Brand": "asus",
+        "Colour": "gray",
+        "Price": "سعر 670 دولار",
+        "RAM": "3GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_199",
+      "type": "slot_change",
+      "final": {
+        "Brand": "لينوفو",
+        "Colour": "ذهبي",
+        "Price": "280 دولار",
+        "RAM": "4GB",
+        "device_type": "phone"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    },
+    {
+      "id": "mg_200",
+      "type": "slot_addition",
+      "final": {
+        "Brand": "آبل",
+        "device_type": "phone",
+        "Colour": "فضي",
+        "RAM": "2GB",
+        "Price": "390 دولار"
+      },
+      "correct": {
+        "Brand": true,
+        "Colour": true,
+        "Price": true,
+        "RAM": true
+      },
+      "exact": true
+    }
+  ]
+}
