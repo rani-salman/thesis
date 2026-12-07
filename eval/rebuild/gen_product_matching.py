@@ -84,5 +84,8 @@ if __name__ == "__main__":
     if sys.argv[1:] == ["heldout"]:
         # Held-out set B, frozen before any change to the matcher; used only for final reporting.
         main(SEED + 100, "product_matching_heldout_200.json")
+    elif sys.argv[1:] == ["heldout2"]:
+        # Held-out set C, frozen before the second round of matcher changes.
+        main(SEED + 200, "product_matching_heldout2_200.json")
     else:
         main()
