@@ -22,6 +22,8 @@
 
 % Numbers that come from runs not done yet (E1--E5b). Must all be gone before submission.
 \newcommand{\tbd}[1]{\textcolor{red}{[#1]}}
+% Space held for a result still to come, at roughly its final size, so the page count stays honest.
+\newcommand{\reserve}[2]{\par\smallskip\noindent\fcolorbox{red}{white}{\parbox[c][#1][c]{0.94\linewidth}{\centering\color{red}\footnotesize #2}}\par\smallskip}
 
 \input{_macros}
 
@@ -44,7 +46,7 @@ GPT-4o sellers, the multi-agent system recommends a correct product in 99 of 100
 given the same retrieved candidates; $p<0.001$), reaches agreement in 75 (33), and makes no
 catalogue error in 487 claim-bearing replies (9 of 427 for that seller); a blind LLM judge finds no significant
 preference between its conversations and human ones (22 vs.\ 28 of 50). Given the catalogue in its context
-instead, a single prompt recommends correctly in 72 of 100 and misstates the catalogue in 31 of 210 conversations. \tbd{E4: most common first failing component}.
+instead, a single prompt recommends correctly in 72 of 100 and misstates the catalogue in 31 of 210 conversations. \tbd{E4: one sentence on the most common first failing agent.}
 \end{abstract}
 
 % ============================================================================================
@@ -287,14 +289,14 @@ means bootstrap intervals, and differences an exact McNemar test against the MAS
 \toprule
  & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{MAS} \\
 \midrule
-Correct recommendation & -- & 60 & 72 & \textbf{99} \\
+Correct product & -- & 60 & 72 & \textbf{99} \\
 Agreement reached & -- & 33 & 64 & \textbf{75} \\
-Halluc.\ / response (\%) & -- & 2.1 & 8.8 & \textbf{0.0} \\
+Halluc.\ / reply (\%) & -- & 2.1 & 8.8 & \textbf{0.0} \\
 Halluc.\ / conv.\ (\%) & 66.7 & 3.8 & 14.8 & \textbf{0.0} \\
 Redundant msgs (\%) & -- & 4.2 & 10.5 & 3.3 \\
 Turns to agreement & -- & 3.8 & 3.8 & 4.4 \\
 Latency (s) & 1.3 & 2.1 & 7.3 & 3.2 \\
-Tokens in/out per turn & 248/66 & 923/138 & 68.6k/82 & 1673/172 \\
+Tokens in/out (k) & .25/.07 & .92/.14 & 68.6/.08 & 1.7/.17 \\
 \bottomrule
 \end{tabular}
 \caption{E1: MAS vs.\ single-prompt sellers (A: no catalogue, B: same retrieved candidates, C: catalogue in
@@ -323,19 +325,26 @@ mentioned the phone's camera (``no preference about the camera'') switched the c
 catalogue (14 of 200 conversations, all failed), and the reply could state a spec of a neighbouring product.
 We fixed both, added a code check of every reply against its candidates (one rewrite, then a reply built
 from the data alone), and tuned the response prompt on 15 development conversations disjoint from every
-test set; the MAS results above come from the second tag (\texttt{e1-frozen-2}). A and B code did not
+test set; the MAS and C results above come from the second tag (\texttt{e1-frozen-2}). A and B code did not
 change between the tags. The first run gave 92 correct recommendations and 64 agreements.
-\tbd{E3: blind human labels of task success for B, C and MAS, Cohen's $\kappa$ per dimension.}
+\reserve{2.2cm}{E3 (8 Jan): a second annotator labels task success blind to the system for B, C and MAS on the
+100 task-success conversations; Cohen's $\kappa$ per dimension against the automatic labels, and the E1 rows
+recomputed on the human labels if they differ.}
 
 \subsection{Failure Tracing (E4)}
 \label{sec:e4}
-\tbd{E4: for each MAS conversation that fails, the per-turn trace (buyer utterance, slot object, photo
-attributes, merged requirements, candidates with match labels, action, reply) is walked to the first turn
-whose state no longer matches the scenario's requirements, and that turn is assigned one cause. Cause
-distribution table and two annotated examples.}
+Every MAS turn records the buyer utterance, slot object, photo attributes, merged requirements, candidates
+with match labels, chosen action and reply, so a failed conversation can be walked to the first turn whose state
+no longer matches the scenario's requirements, and that turn assigned one cause.
+\reserve{6.5cm}{E4 (23 Dec): cause distribution over the 26 failed MAS task-success conversations (1 incorrect
+recommendation, 25 without agreement) by first failing agent; table plus two annotated per-turn examples, one
+where the system failed although every component did its job.}
 
 \subsection{System Level in English (E5b)}
-\tbd{E5b: the full pipeline with literally translated prompts and an English buyer on the same 100 scenarios.}
+The English prompts already used for E5a (\S\ref{sec:uig-eval}) drive the whole pipeline with an English buyer
+on the same 100 scenarios, so the Arabic and English systems differ only in language.
+\reserve{4.2cm}{E5b (15 Jan): English vs.\ Arabic MAS on the 100 task-success scenarios: correct recommendation,
+agreement, turns, per-agent error counts; McNemar per row.}
 
 \subsection{Dialogue Level: LLM Judge}
 \label{sec:llm-judge}
@@ -381,15 +390,11 @@ as the MAS, which may favour it \citep{panickssery2024self}.
 
 \subsection{Human Evaluator Study}
 \label{sec:human-eval}
-\tbd{Being repeated with new raters on 15 conversations from the revised system (form ready); the earlier
-study below will be replaced.} Thirteen native Arabic speakers rated 25 MAS conversations (produced by an earlier version of the
-system) on relevance, fluency, persuasiveness, specificity, and engagement (1--5), giving 1,618 ratings
-(7 blank). Mean ratings were relevance 3.93, specificity 3.55, engagement 3.44, fluency 3.26, and
-persuasiveness 3.20. Raters disagreed most on how generous to be: their own mean scores ranged from 2.0 to
-4.6, and agreement on which dialogues were better was poor (ICC(2,1) 0.01--0.03; ICC(2,$k$) 0.07--0.29)
-\citep{koo2016icc}. Within a dialogue, 84--92\% of ratings fell within one point of the dialogue's median
-(mean $r_{\mathrm{wg}}$ 0.48--0.61; \citealp{james1984rwg}). The 25 dialogues came from one system and
-differed little in quality, which limits what the ICC can show.
+Native Arabic speakers rate 15 MAS conversations from the final system (drawn from the held-out E2 pairs)
+on relevance, fluency, persuasiveness, specificity, and engagement (1--5) through an anonymous form; an
+earlier study on a previous system version is not reported.
+\reserve{3.2cm}{New human study: number of raters, mean rating per criterion with 95\% intervals, inter-rater
+agreement (ICC), and its relation to the judge's scores on the same 15 conversations.}
 
 \textbf{Human references and persuasion.} The human reference conversations are machine translations of
 English dialogues \citep{albast2024thesis}, so comparisons with them mix seller quality with translation
@@ -400,14 +405,29 @@ future work.
 % ============================================================================================
 \section{Discussion}
 \label{sec:analysis}
-\tbd{Half a column after E1--E5b: where the system fails (component vs.\ system level), what the baselines
-show about decomposition, and whether the English/Arabic contrast changes at the system level.}
+\textbf{Where the system fails.} At the component level, errors concentrate in the planner (80/90, mostly an
+extra clarifying question when products could already be shown) and in matching under conflicting constraints
+(41/50). At the system level the MAS almost always recommends a correct product (99/100), so what remains is
+closing the sale: 25 of 100 conversations end without agreement. \tbd{E4: which agents those failures start
+in, and how many start in no single agent.}
+
+\textbf{What decomposition buys.} B receives exactly the candidates the MAS's generator receives, so the gap
+between them (99 vs.\ 60 correct, 75 vs.\ 33 agreements, 0 vs.\ 8 conversations with a catalogue error) comes
+from the persona state, the planner's preconditions, and the code-level price and reply checks, not from
+retrieval. Putting the catalogue into context is no substitute: C recommends better than B but misstates
+products it stocks in 31 of 210 conversations, at 41 times the MAS's input tokens per turn. The price of
+decomposition is latency (3.2 vs.\ 2.1~s per turn) and longer conversations before agreement (4.4 vs.\ 3.8
+turns), which matches the judge's lower efficiency rating for the MAS.
+\tbd{E5b: one sentence on whether the English/Arabic contrast changes at the system level.}
 
 \section{Conclusion}
 \label{sec:conc}
 We presented a six-agent Arabic negotiation seller and an evaluation that tests each agent on frozen held-out
 sets, compares the system with single-prompt sellers on the same scenarios and buyer, and traces failures to
-the agent where they start. \tbd{Main findings.} Future work includes evaluating persona and stage tracking,
+the agent where they start. Against single-prompt GPT-4o sellers on the same scenarios, the system
+recommends a correct product more often (99 vs.\ 60 and 72 of 100) and made no catalogue error in 210
+conversations, including 10 adversarial ones; its weakest component is the dialogue planner.
+\tbd{E4 and E5b findings, one sentence each.} Future work includes evaluating persona and stage tracking,
 persuasion strategy selection, and tests with real buyers, dialects, and more product categories.
 
 % ============================================================================================
@@ -416,8 +436,8 @@ All test sets and the buyer are LLM-generated: buyer requests are cleaner and mo
 ones, so component scores (notably intent extraction at 100\%) are upper bounds, and the system-level results
 describe behaviour against a simulated buyer. The test-set generator (Claude) had read the planner's keyword
 lists before writing the planner contexts. The judge, the buyer, and the system share a model family. The
-human references are machine-translated, and the judge and human studies rated an earlier version of the
-system. Persona and negotiation-stage tracking were not evaluated, and the Response Generation Agent was
+human references are machine-translated. The MAS was revised once after the first E1 and judge runs, so its
+final results were measured on test sets drawn and frozen before that revision. Persona and negotiation-stage tracking were not evaluated, and the Response Generation Agent was
 evaluated only within the system. The catalogue has known quirks (some phone RAM values concatenate several
 variants; a few tablets are listed as phones; laptops lack colour and RAM). The English prompts used in the
 language contrast are translations, so differences in prompt quality cannot be fully ruled out. All results
