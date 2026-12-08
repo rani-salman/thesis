@@ -39,9 +39,11 @@ such a system succeeds and fails: each agent is tested in isolation on frozen he
 is compared with single-prompt sellers that use the same model, and system failures are traced back to the
 agent where they start. Intent extraction is correct on every slot of 450 held-out Arabic requests; an exactly
 paired English set gives the same result (500/500 in both languages), so we find no Arabic-specific difficulty
-at this level. The dialogue planner is the weakest agent (\tbd{planner held-out accuracy}). Against single-prompt
-GPT-4o sellers, the multi-agent system \tbd{E1: task success and hallucination rates vs.\ baselines B and C,
-with significance}. \tbd{E4: most common first failing component}.
+at this level. The dialogue planner is the weakest agent (80/90 held-out contexts). Against single-prompt
+GPT-4o sellers, the multi-agent system recommends a correct product in 99 of 100 scenarios (60 for a seller
+given the same retrieved candidates; $p<0.001$), reaches agreement in 75 (33), and makes no confirmed
+catalogue error in 450 claim-bearing replies (6 of 403 for that seller); a blind LLM judge finds no significant
+preference between its conversations and human ones (22 vs.\ 28 of 50). \tbd{C baseline.} \tbd{E4: most common first failing component}.
 \end{abstract}
 
 % ============================================================================================
@@ -211,7 +213,7 @@ GPT-4 Turbo & 170/200 (85\%) & 190/200 (95\%) \\
 \label{sec:pta-eval}
 We test only requirement merging: each case is a multi-turn buyer conversation that changes, adds, or drops
 requirements and sends photos (given as the image agent's output, so vision errors are excluded), with the
-correct final requirements as reference. The tracker produced the correct final state in \tbd{x/180}
+correct final requirements as reference. The tracker produced the correct final state in 177/180
 held-out cases. Persona and negotiation-stage tracking were not evaluated.
 
 \subsubsection{Product Matching Agent}
@@ -246,7 +248,9 @@ which favours it under budget-closeness ranking.
 \subsubsection{Dialogue Planning Agent}
 Each test item is an incomplete dialogue that ends where one of four actions is the right next move (show,
 counter-offer, clarify, close), with the dialogue state the planner needs. The planner chose the expected
-action in \tbd{x/90} held-out contexts (\tbd{per-action accuracy and main confusions}).
+action in 80/90 held-out contexts: clarify 21/22, close 22/22, counter-offer 21/23, and show 16/23. Its
+main error is asking a further clarifying question when the requirements already allow showing products
+(7 cases).
 
 \subsection{System Level: Single-agent Baselines (E1)}
 \label{sec:e1}
@@ -256,7 +260,7 @@ the conversation so far and an Arabic prompt in the register of the Response Gen
 \textbf{B}, given the Product Matching Agent's top three candidates for the buyer's latest message, formatted
 exactly as the Response Generation Agent receives them; and
 \textbf{C}, given \tbd{the catalogue subset chosen for C, its size and token count} once at the start.
-All four systems ran from one tagged code state, with the same model snapshot, temperature 0.7, and the same
+All systems ran from tagged code states with the same model snapshot, temperature 0.7, and the same
 buyer simulator: a GPT-4o buyer that sees only the seller's messages, has a fixed list of requirements, and
 accepts only a named product that meets all of them; half of the buyers ask for a discount first.
 
@@ -278,22 +282,41 @@ means bootstrap intervals, and differences an exact McNemar test against the MAS
 \toprule
  & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{MAS} \\
 \midrule
-Correct recommendation & -- & \tbd{} & \tbd{} & \tbd{} \\
-Agreement reached & -- & \tbd{} & \tbd{} & \tbd{} \\
-Halluc.\ / response & \tbd{} & \tbd{} & \tbd{} & \tbd{} \\
-Halluc.\ / conversation & \tbd{} & \tbd{} & \tbd{} & \tbd{} \\
-Redundant messages & -- & \tbd{} & \tbd{} & \tbd{} \\
-Turns to agreement & -- & \tbd{} & \tbd{} & \tbd{} \\
-Latency (s) / tokens & \tbd{} & \tbd{} & \tbd{} & \tbd{} \\
+Correct recommendation & -- & 60 & \tbd{} & \textbf{99} \\
+Agreement reached & -- & 33 & \tbd{} & \textbf{75} \\
+Halluc.\ / response (\%) & 92.3 & 3.5 & \tbd{} & \textbf{1.1} \\
+Confirmed by review & -- & 1.5 & \tbd{} & \textbf{0.0} \\
+Halluc.\ / conv.\ (\%) & 78.5 & 6.5 & \tbd{} & \textbf{2.5} \\
+Redundant msgs (\%) & -- & 4.2 & \tbd{} & 3.3 \\
+Turns to agreement & -- & 3.8 & \tbd{} & 4.4 \\
+Latency (s) & 1.3 & 2.1 & \tbd{} & 3.2 \\
+Tokens in/out per turn & 248/66 & 923/138 & \tbd{} & 1673/172 \\
 \bottomrule
 \end{tabular}
 \caption{E1: MAS vs.\ single-prompt sellers (A: no catalogue, B: same retrieved candidates, C: catalogue in
-context). A's task-success cells are empty: without a catalogue it cannot recommend a real product.}
+context). Task-success rows: counts of 100 scenarios. Hallucination rows: 200 conversations (450, 403 and
+364 claim-bearing replies for MAS, B and A). ``Confirmed'': flags left after a manual check of each against
+the catalogue. A's task-success cells are empty: without a catalogue it cannot recommend a real product.}
 \label{tab:e1}
 \end{table}
 
-\tbd{E1 results paragraph. E3: blind human labels of task success for B, C and MAS, Cohen's $\kappa$ per
-dimension, cross-tabulation replacing the automatic labels.}
+\textbf{Results.} With the same three candidates, the MAS recommends a correct product far more often than B
+(99 vs.\ 60; McNemar $p<0.001$) and reaches agreement more than twice as often (75 vs.\ 33). B often
+describes products from general knowledge rather than from its candidates; A, with no catalogue, names
+products the store does not sell in 78.5\% of conversations. The automatic checker flags 5 MAS and 14 B
+replies; reading each against the catalogue leaves none for the MAS and 6 for B (an 8~MP camera listed as 5~MP,
+RAM and storage the catalogue does not record, a product series it does not stock). The checker was
+corrected twice after reading its flags (colour names, units, product variants), each time for all systems.
+The MAS pays for its decomposition in latency (3.2 vs.\ 2.1~s per turn) and tokens.
+
+\textbf{Revision between runs.} A first E1 run (tag \texttt{e1-frozen}) exposed two MAS faults: a buyer who
+mentioned the phone's camera (``no preference about the camera'') switched the conversation to the camera
+catalogue (14 of 200 conversations, all failed), and the reply could state a spec of a neighbouring product.
+We fixed both, added a code check of every reply against its candidates (one rewrite, then a reply built
+from the data alone), and tuned the response prompt on 15 development conversations disjoint from every
+test set; the MAS results above come from the second tag (\texttt{e1-frozen-2}). A and B code did not
+change between the tags. The first run gave 92 correct recommendations and 64 agreements.
+\tbd{E3: blind human labels of task success for B, C and MAS, Cohen's $\kappa$ per dimension.}
 
 \subsection{Failure Tracing (E4)}
 \label{sec:e4}
@@ -307,19 +330,50 @@ distribution table and two annotated examples.}
 
 \subsection{Dialogue Level: LLM Judge}
 \label{sec:llm-judge}
-A GPT-4o judge compared MAS conversations with human reference conversations that start from the same
-buyer request, rating each conversation on six criteria (1--5) and choosing the better one. These
-conversations were produced by an earlier version of the system. Over 25 pairs, the judge rated the MAS higher
-on naturalness (4.32 vs.\ 3.96), persuasiveness (3.76 vs.\ 3.48), efficiency (3.80 vs.\ 3.44), and overall
-quality (4.00 vs.\ 3.72), comparable on relevance (4.20 vs.\ 4.28) and product accuracy (3.68 vs.\ 3.72), and
-preferred the MAS in 17 of 25 pairs. This run is not blind: the prompt labelled the first conversation as a
-human seller's and the second as an automatic system's, the order was never varied, and the judge belongs to
-the model family that generated the MAS side \citep{zheng2023judging,panickssery2024self}.
-\tbd{E2: rerun with anonymised, randomised order, ratings and winner from one call, and a 20-pair flip check.}
+A GPT-4o judge (snapshot 2024-08-06, temperature 0) compares a MAS conversation with a human PPD conversation
+on six criteria (1--5) and names the better one in the same call. Each pair is built from a PPD conversation
+with one device type and no images: a simulated buyer is told to be that conversation's customer (it sees only
+the customer's own messages) and talks to the MAS. The two conversations are labelled only A and B, formatted
+identically, and the MAS side is drawn at random per pair; the judge is told to rate the seller only, so the
+buyer's decision does not count. An earlier, non-blind run of this judge on an older system version (the
+prompt named the human and automatic sides and never varied their order;
+\citealp{zheng2023judging,panickssery2024self}) is not comparable and is not reported.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lccc}
+\toprule
+\textbf{Criterion} & \textbf{Human} & \textbf{MAS} & \textbf{$p$} \\
+\midrule
+Relevance & 4.08 & 3.90 & 0.24 \\
+Product accuracy & 3.94 & 3.56 & 0.05 \\
+Naturalness & 3.86 & \textbf{4.14} & 0.04 \\
+Persuasiveness & 3.50 & 3.18 & 0.06 \\
+Efficiency & \textbf{4.14} & 3.40 & $<$0.001 \\
+Overall & 3.88 & 3.58 & 0.08 \\
+\midrule
+Preferred & 28 & 22 & 0.48 \\
+\bottomrule
+\end{tabular}
+\caption{E2: blind LLM judge on 50 held-out pairs (mean rating; Wilcoxon signed-rank, and a binomial test for
+the preference). Swapping A and B in 20 pairs changed the winner once.}
+\label{tab:e2}
+\end{table}
+
+On 50 held-out pairs (Table~\ref{tab:e2}) the judge prefers neither side significantly. The MAS reads as more
+natural, which may partly reflect that the human side is machine-translated; it is less efficient and is rated
+lower on product accuracy, although the MAS states only catalogue values while human sellers state specs
+the catalogue does not hold. In a first blind run, before the revision described in Section~\ref{sec:e1}, the
+judge preferred the human side in 38 of 50 pairs; most losses came from buyers asking about attributes the
+catalogue does not record (storage, dual SIM, screen size), which the MAS cannot answer and human sellers
+answer freely. Because we read the judge's reasons on those 50 pairs, the revised MAS was tested on a new set
+of 50, drawn and frozen before any revised run. The simulated buyer and the judge are the same model family
+as the MAS, which may favour it \citep{panickssery2024self}.
 
 \subsection{Human Evaluator Study}
 \label{sec:human-eval}
-Thirteen native Arabic speakers rated the same 25 MAS conversations (produced by an earlier version of the
+\tbd{Being repeated with new raters on 15 conversations from the revised system (form ready); the earlier
+study below will be replaced.} Thirteen native Arabic speakers rated 25 MAS conversations (produced by an earlier version of the
 system) on relevance, fluency, persuasiveness, specificity, and engagement (1--5), giving 1,618 ratings
 (7 blank). Mean ratings were relevance 3.93, specificity 3.55, engagement 3.44, fluency 3.26, and
 persuasiveness 3.20. Raters disagreed most on how generous to be: their own mean scores ranged from 2.0 to
