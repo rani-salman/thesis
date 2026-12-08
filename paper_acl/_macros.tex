@@ -1,0 +1,31 @@
+% --- Chat-bubble speaker icons and photo thumbnail for the scenario figure (Fig. 1) ---
+\newcommand{\customericon}[1]{%
+  \begin{scope}
+    \clip (#1) circle (2.3mm);
+    \fill[blue!55!black] (#1) circle (2.3mm);
+    \fill[white] ($(#1)+(0,0.75mm)$) circle (0.8mm);
+    \fill[white] ($(#1)+(0,-1.7mm)$) ellipse (1.7mm and 1.4mm);
+  \end{scope}
+  \draw[blue!55!black, line width=0.3pt] (#1) circle (2.3mm);
+}
+\newcommand{\sellericon}[1]{%
+  \begin{scope}
+    \clip (#1) circle (2.3mm);
+    \fill[green!30!black] (#1) circle (2.3mm);
+    \fill[white, rounded corners=0.3mm] ($(#1)+(-1.4mm,-1.1mm)$) rectangle ($(#1)+(1.4mm,1.3mm)$);
+    \fill[green!30!black] ($(#1)+(0,2.1mm)$) circle (0.3mm);
+    \draw[green!30!black, line width=0.3pt] (#1) -- ($(#1)+(0,1.3mm)$);
+  \end{scope}
+  \fill[green!30!black] ($(#1)+(-0.65mm,0.3mm)$) circle (0.28mm);
+  \fill[green!30!black] ($(#1)+(0.65mm,0.3mm)$) circle (0.28mm);
+  \draw[green!30!black, line width=0.3pt] ($(#1)+(-0.6mm,-0.5mm)$) -- ($(#1)+(0.6mm,-0.5mm)$);
+  \draw[green!30!black, line width=0.3pt] (#1) circle (2.3mm);
+}
+\newcommand{\phonethumb}{%
+  \begin{tikzpicture}[baseline=-0.5mm]
+    \fill[black!80, rounded corners=0.5mm] (0,0) rectangle (5mm,8mm);
+    \fill[gray!20] (0.4mm,0.7mm) rectangle (4.6mm,7.2mm);
+    \fill[black!80] (2.5mm,7.6mm) circle (0.2mm);
+    \draw[white, line width=0.3pt] (1.9mm,1mm) -- (3.1mm,1mm);
+  \end{tikzpicture}%
+}

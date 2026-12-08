@@ -1,0 +1,58 @@
+\begin{figure}[!tbp]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[node distance=2mm and 4mm, every node/.append style={align=left},
+  custbubble/.style={
+    rectangle, rounded corners=6pt, draw=blue!55!black, fill=blue!7,
+    text width=58mm, align=left, inner sep=6pt, drop shadow, font=\small
+  },
+  sellbubble/.style={
+    rectangle, rounded corners=6pt, draw=green!35!black, fill=green!7,
+    text width=58mm, align=left, inner sep=6pt, drop shadow, font=\small
+  },
+  spk/.style={font=\bfseries\scriptsize\sffamily}
+]
+
+\node[custbubble] (c1) {%
+  \ar{أنا أبحث عن هاتف مثل هذا، بميزانية محدودة.}\\[2pt]
+  \footnotesize\itshape I'm looking for a smartphone like this one, on a limited budget.\\[3pt]
+  \begin{tabular}{@{}l@{\hspace{2mm}}l@{}}
+    \raisebox{-8mm}{\phonethumb} & \begin{tabular}[b]{@{}l@{}}\scriptsize\ttfamily attached\_photo.jpg\end{tabular}
+  \end{tabular}
+};
+\coordinate (c1icon) at (c1.north west);
+\customericon{c1icon}
+
+\node[sellbubble, below right=4mm and 0mm of c1.south west, anchor=north west, xshift=8mm] (s1) {\ar{أرى من الصورة أنه هاتف \enL{Samsung} باللون الأسود. ما هو الحد الأقصى لميزانيتك؟}\\[2pt]\footnotesize\itshape I can see from the photo that this is a black Samsung phone. What is your maximum budget?};
+\coordinate (s1icon) at (s1.north east);
+\sellericon{s1icon}
+
+\node[custbubble, below left=4mm and 0mm of s1.south east, anchor=north east, xshift=-8mm] (c2) {\ar{حوالي 300 دولار.}\\[2pt]\footnotesize\itshape About \$300.};
+\coordinate (c2icon) at (c2.north west);
+\customericon{c2icon}
+
+\node[sellbubble, below right=4mm and 0mm of c2.south west, anchor=north west, xshift=8mm] (s2) {\ar{ميزانيتك تناسب هاتف \enL{Samsung Galaxy A12} باللون الأسود تمامًا. يتوفر لدينا بسعر 299 دولارًا.}\\[2pt]\footnotesize\itshape Your budget fits the black Samsung Galaxy A12 well -- it's available for \$299.};
+\coordinate (s2icon) at (s2.north east);
+\sellericon{s2icon}
+
+\node[custbubble, below left=4mm and 0mm of s2.south east, anchor=north east, xshift=-8mm] (c3) {\ar{ما هي مواصفاته؟}\\[2pt]\footnotesize\itshape What are its specs?};
+\coordinate (c3icon) at (c3.north west);
+\customericon{c3icon}
+
+\node[sellbubble, below right=4mm and 0mm of c3.south west, anchor=north west, xshift=8mm] (s3) {\ar{لديه شاشة 6.5 بوصة، وبطارية 5000 مللي أمبير، وكاميرا رئيسية بدقة 48 ميجابكسل.}\\[2pt]\footnotesize\itshape It has a 6.5-inch screen, a 5,000 mAh battery, and a 48 MP main camera.};
+\coordinate (s3icon) at (s3.north east);
+\sellericon{s3icon}
+
+\node[custbubble, below left=4mm and 0mm of s3.south east, anchor=north east, xshift=-8mm] (c4) {\ar{رائع! هل يمكنك تأكيد الطلب؟}\\[2pt]\footnotesize\itshape Great! Can you confirm the order?};
+\coordinate (c4icon) at (c4.north west);
+\customericon{c4icon}
+
+\node[sellbubble, below right=4mm and 0mm of c4.south west, anchor=north west, xshift=8mm] (s4) {\ar{بالتأكيد. السعر النهائي 299 دولارًا، وتم تأكيد طلبك.}\\[2pt]\footnotesize\itshape Certainly -- final price \$299. Your order is confirmed.};
+\coordinate (s4icon) at (s4.north east);
+\sellericon{s4icon}
+
+\end{tikzpicture}%
+}
+\caption{An illustrative conversation written for this figure, not taken from the evaluation runs (customer in blue, seller in green). From the buyer's photo, the Image Understanding Agent identifies the brand and color (Samsung, black); the Product Matching Agent then finds the catalog item (Galaxy A12).}
+\label{fig:scenario}
+\end{figure}

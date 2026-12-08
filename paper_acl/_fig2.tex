@@ -1,0 +1,34 @@
+\begin{figure}[t]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+    font=\sffamily\footnotesize, >=Stealth, thick,
+    box/.style={rectangle, rounded corners=2pt, draw=black!55, fill=green!7, minimum width=40mm,
+                minimum height=9mm, align=center, inner sep=3pt},
+    io/.style={box, fill=blue!5, draw=blue!40!black},
+    lbl/.style={font=\sffamily\scriptsize, fill=white, inner sep=1pt, align=center}
+]
+\node[io] (in) {Buyer message (Arabic text)\\+ optional photo};
+\node[box, below left=10mm and -12mm of in] (iua) {\textbf{Image Understanding}\\\scriptsize Florence-2 + LoRA};
+\node[box, below right=10mm and -12mm of in] (uig) {\textbf{User Intent Generator}\\\scriptsize LLM + keyword backup};
+\node[box, below=24mm of in] (pta) {\textbf{Persona Tracker}\\\scriptsize merge across turns};
+\node[box, below=12mm of pta] (pma) {\textbf{Product Matching}\\\scriptsize rules over the catalogue};
+\node[box, below=12mm of pma] (dpa) {\textbf{Dialogue Planning}\\\scriptsize LLM + action preconditions};
+\node[box, below=12mm of dpa] (rga) {\textbf{Response Generation}\\\scriptsize LLM, one prompt per action};
+\node[io, below=8mm of rga] (out) {Seller reply (Arabic)};
+\draw[->] (in) -- node[lbl]{photo} (iua);
+\draw[->] (in) -- node[lbl]{text} (uig);
+\draw[->] (iua) -- node[lbl]{\{Brand, Colour\}} (pta);
+\draw[->] (uig) -- node[lbl]{slot object} (pta);
+\draw[->] (pta) -- node[lbl]{merged requirements} (pma);
+\draw[->] (pma) -- node[lbl]{candidates with match labels\\(exact / partial / relaxed), count} (dpa);
+\draw[->] (pta.east) -- ++(16mm,0) |- node[lbl, pos=0.25]{persona state,\\negotiation stage} (dpa.east);
+\draw[->] (dpa) -- node[lbl]{selected action} (rga);
+\draw[->] (pma.west) -- ++(-16mm,0) |- node[lbl, pos=0.25]{top-3 candidates,\\offer price} (rga.west);
+\draw[->] (rga) -- (out);
+\end{tikzpicture}%
+}
+\caption{The six agents and what travels between them. Every edge carries a typed JSON object and every
+edge is one-way; the per-turn trace records each of them.}
+\label{fig:architecture}
+\end{figure}

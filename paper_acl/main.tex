@@ -1,0 +1,379 @@
+% ArabicNLP 2027 (ACL Rolling Review) submission. Official ACL style; compile with XeLaTeX
+% (Arabic script):  xelatex main && bibtex main && xelatex main && xelatex main
+\documentclass[11pt]{article}
+\usepackage[review]{acl}
+
+\usepackage{fontspec}
+\IfFontExistsTF{TeX Gyre Termes}{\setmainfont{TeX Gyre Termes}}{\setmainfont{Liberation Serif}}
+\IfFontExistsTF{Inconsolata}{\setmonofont{Inconsolata}}{\setmonofont{Liberation Mono}[Scale=0.9]}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{positioning, shapes.geometric, arrows.meta, fit, backgrounds, calc, shadows}
+
+% --- Arabic (XeLaTeX): Amiri, right-to-left runs inside English text ---
+\newfontfamily\arabicfont[Script=Arabic, Language=Arabic]{Amiri}
+\TeXXeTstate=1
+\DeclareRobustCommand{\ar}[1]{{\arabicfont\beginR #1\endR}}
+\newcommand{\enL}[1]{\beginL #1\endL}
+
+% Numbers that come from runs not done yet (E1--E5b). Must all be gone before submission.
+\newcommand{\tbd}[1]{\textcolor{red}{[#1]}}
+
+\input{_macros}
+
+\title{A Multi-agent System for Arabic E-commerce Negotiation}
+\author{Anonymous ACL submission}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a seller for Arabic e-commerce negotiation built from six agents: image understanding,
+intent extraction, persona tracking, product matching, dialogue planning, and response generation. Every
+product the seller names comes from catalogue retrieval. Our contribution is an evaluation that locates where
+such a system succeeds and fails: each agent is tested in isolation on frozen held-out sets, the full system
+is compared with single-prompt sellers that use the same model, and system failures are traced back to the
+agent where they start. Intent extraction is correct on every slot of 450 held-out Arabic requests; an exactly
+paired English set gives the same result (500/500 in both languages), so we find no Arabic-specific difficulty
+at this level. The dialogue planner is the weakest agent (\tbd{planner held-out accuracy}). Against single-prompt
+GPT-4o sellers, the multi-agent system \tbd{E1: task success and hallucination rates vs.\ baselines B and C,
+with significance}. \tbd{E4: most common first failing component}.
+\end{abstract}
+
+% ============================================================================================
+\section{Introduction}
+
+Conversational interfaces now handle a large share of product search and purchase assistance, but most of
+this progress is in English; Arabic task-oriented dialogue has received far less attention
+\citep{antoun2020aragpt2}. E-commerce negotiation adds requirements beyond retrieval: the seller must track
+what the buyer wants across turns, recommend products that satisfy every stated constraint, respond to price
+objections, and never state product details that the catalogue does not support.
+
+A single large language model (LLM) prompted to act as the seller can produce fluent replies, but it has no
+reliable link to the catalogue, and it is hard to tell which part of its behaviour causes a failure
+\citep{ji2023hallucination,abuadla2024enhancing}. A modular alternative splits the task into agents with
+explicit inputs and outputs \citep{camel2023}. Modularity is often argued for on grounds of interpretability;
+we use it for diagnosis: because every agent hands the next a typed object, a failed conversation can be
+walked turn by turn to the first agent whose output stops matching the buyer's requirements.
+
+We build such a system (Figure~\ref{fig:architecture}) on the Personalized Persuasive Dialogue (PPD) corpus
+and catalogue \citep{raut2023ppd}, using the Arabic translation and product-image set created by
+\citet{albast2024thesis}. Figure~\ref{fig:scenario} shows an illustrative conversation in which the buyer
+sends a photo of the phone they want.
+
+\input{_fig1}
+
+Our contributions are:
+\begin{enumerate}
+\item An evaluation methodology for modular negotiation systems at three levels: component tests on frozen
+held-out sets, a system-level comparison with single-prompt baselines that use the same model and the same
+buyer simulator, and failure tracing from the system level back to the first failing agent.
+\item A component-level diagnosis of an Arabic negotiation pipeline, including an exactly paired
+English--Arabic test of intent extraction (\S\ref{sec:uig-eval}).
+\item A six-agent architecture whose agents exchange typed objects in one direction, with a fine-tuned
+Florence-2 model for brand and colour recognition from product photos.
+\end{enumerate}
+
+% ============================================================================================
+\section{Related Work}
+\label{sec:relwork}
+\input{_related}
+
+% ============================================================================================
+\section{System Architecture}
+\label{sec:app}
+
+\input{_fig2}
+
+The seller runs six agents in a fixed order on every buyer message (Figure~\ref{fig:architecture}). All LLM
+calls use GPT-4o (snapshot \texttt{gpt-4o-2024-08-06}) \citep{openai2023gpt4}.
+
+\textbf{Image Understanding Agent.} When the buyer attaches a photo, Florence-2 \citep{florence2_2024}
+fine-tuned with LoRA (\S\ref{sec:img-agent}) returns the product's brand and colour.
+
+\textbf{User Intent Generator.} An LLM prompt turns the buyer's message into a slot object
+(brand, colour, price, RAM, camera, device type), keeping each value as the buyer wrote it, including price
+operators such as ``under'' or ``around''. A keyword extractor runs alongside it as a backup. For example, the request
+\begin{center}\small\mbox{\ar{أريد هاتفًا من سامسونغ بسعر أقل من 600 دولار وذاكرة 8 جيجابايت}}\end{center}
+(``I want a Samsung phone under \$600 with 8\,GB RAM'') becomes
+\{brand: Samsung, price: less than \$600, RAM: 8GB\}.
+
+\textbf{Persona Tracker Agent.} The tracker merges this turn's slots into the buyer's requirements: an empty
+value never erases an earlier one, and a value that only points at the photo or a price question without an
+amount is ignored. Photo attributes fill unstated slots; when they contradict what the buyer wrote, the
+conflict is kept pending until a later message settles it (an LLM call at temperature 0 decides whether that
+message chooses the photo or the text). The tracker also records the products shown, the offer on the table,
+and the negotiation stage.
+
+\textbf{Product Matching Agent.} Figure~\ref{fig:matcher} gives its full specification. Brand is a hard
+constraint; every other attribute can be relaxed, as long as at least half of the stated attributes hold.
+Each candidate is labelled \emph{exact}, \emph{partial} (unmet only because the catalogue field is empty), or
+\emph{relaxed}. Candidates are ranked by the share of attributes met and then by closeness to the buyer's
+budget.
+
+\begin{figure}[t]
+\small
+\fbox{\begin{minipage}{0.95\linewidth}
+\textbf{Input:} stated attributes $Q$ (brand, colour, price with operator, RAM, camera); catalogue for the
+conversation's device type.\\[2pt]
+\textbf{Predicates} (product $p$): brand: $q \subseteq p.\mathit{brand}$;
+colour: $q \subseteq p.\mathit{colour}$; price: $p.\mathit{price} \le a$ (budget), $\ge a$ (``more than''),
+or within $\pm 10\%$ of $a$ (``around''); RAM: $p.\mathit{ram} \ge q$;
+camera: $p.\mathit{p\_camera} \ge q$ MP (quality words map to thresholds, e.g.\ ``excellent'' $\to 12$).
+A null catalogue field fails its predicate.\\[2pt]
+\textbf{Keep} $p$ if brand holds (when stated) and $s(p) = |\text{met}|/|Q| \ge 0.5$.\\
+\textbf{Label} exact if all hold; partial if every failed predicate is on a null field; else relaxed.\\
+\textbf{Select} the exact matches if any; otherwise all kept products.\\
+\textbf{Rank} by $s(p)$ desc, then $|a - p.\mathit{price}|$ asc when a budget $a$ is stated (price asc
+otherwise), then RAM desc. Return the top 5 and the number of candidates.
+\end{minipage}}
+\caption{Product Matching Agent specification. There is no ordered relaxation: any attribute other than
+brand may fail, jointly limited by $s(p) \ge 0.5$.}
+\label{fig:matcher}
+\end{figure}
+
+\textbf{Dialogue Planning Agent.} The planner chooses one of six actions: show products, make an offer
+(which also answers questions about the products shown), counter-offer, ask a clarifying question, close the
+deal, or end the conversation. An LLM proposes the action, and a formal action space checks it against
+preconditions on the conversation state (e.g.\ a deal can only be closed after a product was shown and the
+buyer accepted; a counter-offer is made at most once, after an objection to the offered price). An action
+that fails its precondition is replaced by the highest-priority action that is allowed.
+
+\textbf{Response Generation Agent.} Each action has its own prompt, which receives the top three candidates
+with their catalogue specifications and match labels and the last three turns. Prices are fixed in code
+before generation: a counter-offer uses the product's own discounted price from the catalogue (laptops have
+one), otherwise the cheapest presented product below the current price, otherwise the seller states that the
+price is final. The prompt forbids naming any other product or price.
+
+\textbf{Design rationale.} Each agent corresponds to one decision whose errors we want to measure
+separately: what the buyer said, what the buyer wants overall, which products qualify, what to do next, and
+how to say it. The order follows data dependence: matching needs the merged requirements, planning needs the
+candidates, and generation needs the action. Communication is one-way so that each agent's output on a turn
+is fixed before the next agent runs; this is what makes the per-turn trace, and therefore failure tracing
+(\S\ref{sec:e4}), possible.
+
+% ============================================================================================
+\section{Evaluation}
+\label{sec:exp}
+
+\textbf{Data.} The PPD corpus contains 1,031 English buyer--seller dialogues about electronic devices
+\citep{raut2023ppd}, which \citet{albast2024thesis} machine-translated into Arabic; we refer to the translated
+conversations as the human reference. Our experiments use the PPD catalogue's phones (2,518) and laptops (205),
+each with up to 18 attributes; only laptop entries carry a discounted price. The image set has 5,000 phone and
+laptop photos with brand and colour labels \citep{albast2024thesis}.
+
+\textbf{Test sets.} No test set was written by looking at system output. All component and system-level
+test sets were generated by an LLM (Claude) from a written specification and frozen before any system ran.
+For intent extraction, persona merging, and planning, a fixed 10\% sample was used to find and fix bugs, and
+we report the other 90\%; for product matching, a separate held-out set was frozen before any change to the
+matcher. Scripts, sets, and per-item outputs are released (\S\ref{sec:availability}).
+
+\subsection{Component Level}
+
+\subsubsection{User Intent Generator}
+\label{sec:uig-eval}
+Each test item is a slot object built from a catalogue phone and an Arabic request that states exactly those
+values, with price phrased in five balanced forms (under, at most, more than, around, exact). On the 450
+held-out requests, all five slots were extracted correctly in every case, as was each price form (90/90).
+To test whether Arabic makes extraction harder, we generated an English request for each of the 500 objects
+and translated the extraction prompt into English without other changes. Both languages scored 500/500 on
+every slot (McNemar $p=1$ on each), so on this set there is no Arabic-specific difficulty. The requests are
+clean single sentences, so these results are a ceiling rather than a claim about free-form buyer text.
+
+\subsubsection{Image Understanding Agent}
+\label{sec:img-agent}
+We fine-tuned Florence-2 with LoRA \citep{hu2022lora} (rank 16, $\alpha=32$, dropout 0.05, attention
+projections) on the 5,000 annotated images, split 4,000/800/200, and compared it with the multi-output VGG16
+CNN of \citet{albast2024thesis} \citep{simonyan2015vgg} and zero-shot GPT-4 Turbo on the 200 test images
+(Table~\ref{tab:img}). Florence-2 is 13 and 11 points above the CNN and comparable to GPT-4 Turbo (176 vs.\
+170 brands; untested) without an external API at inference.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lcc}
+\toprule
+\textbf{Model} & \textbf{Brand} & \textbf{Colour} \\
+\midrule
+Florence-2 + LoRA & 176/200 (88\%) & 190/200 (95\%) \\
+CNN (VGG16) & 150/200 (75\%) & 168/200 (84\%) \\
+GPT-4 Turbo & 170/200 (85\%) & 190/200 (95\%) \\
+\bottomrule
+\end{tabular}
+\caption{Image Understanding Agent, 200 test images.}
+\label{tab:img}
+\end{table}
+
+\subsubsection{Persona Tracker Agent}
+\label{sec:pta-eval}
+We test only requirement merging: each case is a multi-turn buyer conversation that changes, adds, or drops
+requirements and sends photos (given as the image agent's output, so vision errors are excluded), with the
+correct final requirements as reference. The tracker produced the correct final state in \tbd{x/180}
+held-out cases. Persona and negotiation-stage tracking were not evaluated.
+
+\subsubsection{Product Matching Agent}
+Each query is built from a sampled phone under one of four settings (50 each): all attributes stated;
+two dropped (partial); a RAM above the brand's 90th percentile with a budget at its 10th percentile, so no
+phone satisfies both (conflicting); and a budget ceiling up to 15\% above the item's price. Recall@10 is the
+share of queries whose sampled phone is in the top 10; Best and Mean are the share of stated constraints met by
+the top candidate and by the top 10 on average (Table~\ref{tab:pma}).
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lccc}
+\toprule
+\textbf{Setting} & \textbf{Recall@10} & \textbf{Best} & \textbf{Mean} \\
+\midrule
+Exact & 50/50 & 1.00 & 0.86 \\
+Partial & 40/50 & 1.00 & 0.96 \\
+Conflicting & 41/50 & 0.81 & 0.73 \\
+Budget & 38/50 & 1.00 & 0.95 \\
+\midrule
+Overall & 169/200 (84.5\%) & 0.95 & 0.88 \\
+\bottomrule
+\end{tabular}
+\caption{Product Matching Agent, held-out set (200 queries).}
+\label{tab:pma}
+\end{table}
+
+When the sampled phone is missed, the top candidates still meet the stated constraints (Best 1.00 outside the
+conflicting setting): several phones fit the query equally well. Queries use the sampled phone's own price,
+which favours it under budget-closeness ranking.
+
+\subsubsection{Dialogue Planning Agent}
+Each test item is an incomplete dialogue that ends where one of four actions is the right next move (show,
+counter-offer, clarify, close), with the dialogue state the planner needs. The planner chose the expected
+action in \tbd{x/90} held-out contexts (\tbd{per-action accuracy and main confusions}).
+
+\subsection{System Level: Single-agent Baselines (E1)}
+\label{sec:e1}
+We compare the multi-agent system (MAS) with three single-prompt sellers, each one GPT-4o call per turn with
+the conversation so far and an Arabic prompt in the register of the Response Generation Agent:
+\textbf{A}, with no catalogue (a control for hallucination only);
+\textbf{B}, given the Product Matching Agent's top three candidates for the buyer's latest message, formatted
+exactly as the Response Generation Agent receives them; and
+\textbf{C}, given \tbd{the catalogue subset chosen for C, its size and token count} once at the start.
+All four systems ran from one tagged code state, with the same model snapshot, temperature 0.7, and the same
+buyer simulator: a GPT-4o buyer that sees only the seller's messages, has a fixed list of requirements, and
+accepts only a named product that meets all of them; half of the buyers ask for a discount first.
+
+\textbf{Scenarios.} 100 task-success scenarios (70 phone, 15 laptop, 8 that the catalogue cannot satisfy,
+7 for unsupported device types), each with its seed, requirements, and the set of catalogue products that
+satisfy them, computed independently of the matcher. The hallucination test uses these 100 conversations and
+100 more built the same way.
+
+\textbf{Metrics.} Task success uses two dimensions: recommendation correctness (correct / incorrect /
+correctly identified as unsatisfiable) and agreement reached. A hallucination is a product claim (price,
+specification, availability) that an LLM claim extractor finds in a seller message and that contradicts the
+catalogue; we report it per claim-bearing response and per conversation. A seller message is redundant when
+it repeats the previous action while the buyer's criteria are unchanged. Rates carry Wilson 95\% intervals,
+means bootstrap intervals, and differences an exact McNemar test against the MAS.
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccc}
+\toprule
+ & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{MAS} \\
+\midrule
+Correct recommendation & -- & \tbd{} & \tbd{} & \tbd{} \\
+Agreement reached & -- & \tbd{} & \tbd{} & \tbd{} \\
+Halluc.\ / response & \tbd{} & \tbd{} & \tbd{} & \tbd{} \\
+Halluc.\ / conversation & \tbd{} & \tbd{} & \tbd{} & \tbd{} \\
+Redundant messages & -- & \tbd{} & \tbd{} & \tbd{} \\
+Turns to agreement & -- & \tbd{} & \tbd{} & \tbd{} \\
+Latency (s) / tokens & \tbd{} & \tbd{} & \tbd{} & \tbd{} \\
+\bottomrule
+\end{tabular}
+\caption{E1: MAS vs.\ single-prompt sellers (A: no catalogue, B: same retrieved candidates, C: catalogue in
+context). A's task-success cells are empty: without a catalogue it cannot recommend a real product.}
+\label{tab:e1}
+\end{table}
+
+\tbd{E1 results paragraph. E3: blind human labels of task success for B, C and MAS, Cohen's $\kappa$ per
+dimension, cross-tabulation replacing the automatic labels.}
+
+\subsection{Failure Tracing (E4)}
+\label{sec:e4}
+\tbd{E4: for each MAS conversation that fails, the per-turn trace (buyer utterance, slot object, photo
+attributes, merged requirements, candidates with match labels, action, reply) is walked to the first turn
+whose state no longer matches the scenario's requirements, and that turn is assigned one cause. Cause
+distribution table and two annotated examples.}
+
+\subsection{System Level in English (E5b)}
+\tbd{E5b: the full pipeline with literally translated prompts and an English buyer on the same 100 scenarios.}
+
+\subsection{Dialogue Level: LLM Judge}
+\label{sec:llm-judge}
+A GPT-4o judge compared MAS conversations with human reference conversations that start from the same
+buyer request, rating each conversation on six criteria (1--5) and choosing the better one. These
+conversations were produced by an earlier version of the system. Over 25 pairs, the judge rated the MAS higher
+on naturalness (4.32 vs.\ 3.96), persuasiveness (3.76 vs.\ 3.48), efficiency (3.80 vs.\ 3.44), and overall
+quality (4.00 vs.\ 3.72), comparable on relevance (4.20 vs.\ 4.28) and product accuracy (3.68 vs.\ 3.72), and
+preferred the MAS in 17 of 25 pairs. This run is not blind: the prompt labelled the first conversation as a
+human seller's and the second as an automatic system's, the order was never varied, and the judge belongs to
+the model family that generated the MAS side \citep{zheng2023judging,panickssery2024self}.
+\tbd{E2: rerun with anonymised, randomised order, ratings and winner from one call, and a 20-pair flip check.}
+
+\subsection{Human Evaluator Study}
+\label{sec:human-eval}
+Thirteen native Arabic speakers rated the same 25 MAS conversations (produced by an earlier version of the
+system) on relevance, fluency, persuasiveness, specificity, and engagement (1--5), giving 1,618 ratings
+(7 blank). Mean ratings were relevance 3.93, specificity 3.55, engagement 3.44, fluency 3.26, and
+persuasiveness 3.20. Raters disagreed most on how generous to be: their own mean scores ranged from 2.0 to
+4.6, and agreement on which dialogues were better was poor (ICC(2,1) 0.01--0.03; ICC(2,$k$) 0.07--0.29)
+\citep{koo2016icc}. Within a dialogue, 84--92\% of ratings fell within one point of the dialogue's median
+(mean $r_{\mathrm{wg}}$ 0.48--0.61; \citealp{james1984rwg}). The 25 dialogues came from one system and
+differed little in quality, which limits what the ICC can show.
+
+\textbf{Human references and persuasion.} The human reference conversations are machine translations of
+English dialogues \citep{albast2024thesis}, so comparisons with them mix seller quality with translation
+quality. No agent selects a persuasion strategy: COUNTER\_OFFER is a negotiation action, not a persuasion
+strategy, and persuasion appears only as the wording the response prompts allow. Strategy selection is
+future work.
+
+% ============================================================================================
+\section{Discussion}
+\label{sec:analysis}
+\tbd{Half a column after E1--E5b: where the system fails (component vs.\ system level), what the baselines
+show about decomposition, and whether the English/Arabic contrast changes at the system level.}
+
+\section{Conclusion}
+\label{sec:conc}
+We presented a six-agent Arabic negotiation seller and an evaluation that tests each agent on frozen held-out
+sets, compares the system with single-prompt sellers on the same scenarios and buyer, and traces failures to
+the agent where they start. \tbd{Main findings.} Future work includes evaluating persona and stage tracking,
+persuasion strategy selection, and tests with real buyers, dialects, and more product categories.
+
+% ============================================================================================
+\section*{Limitations}
+All test sets and the buyer are LLM-generated: buyer requests are cleaner and more cooperative than real
+ones, so component scores (notably intent extraction at 100\%) are upper bounds, and the system-level results
+describe behaviour against a simulated buyer. The test-set generator (Claude) had read the planner's keyword
+lists before writing the planner contexts. The judge, the buyer, and the system share a model family. The
+human references are machine-translated, and the judge and human studies rated an earlier version of the
+system. Persona and negotiation-stage tracking were not evaluated, and the Response Generation Agent was
+evaluated only within the system. The catalogue has known quirks (some phone RAM values concatenate several
+variants; a few tablets are listed as phones; laptops lack colour and RAM). The English prompts used in the
+language contrast are translations, so differences in prompt quality cannot be fully ruled out. All results
+are for Modern Standard Arabic text; dialects were not tested.
+
+\section*{Ethics Statement}
+The human evaluators were adult volunteers who rated system conversations through an online form after
+reading bilingual instructions; no personal data about them is reported or released, and the form export is
+not part of the release. The conversations contain no real customer data. A deployed negotiation agent could
+pressure buyers; this system's prices are bounded by the catalogue, and it states when nothing meets the
+buyer's requirements.
+
+\section*{Data and Code Availability}
+\label{sec:availability}
+Code (tagged code state for all system-level runs), prompts in Arabic and English, all test sets with their
+generators, per-item outputs, per-turn traces, and metric scripts will be released under an open licence; an
+anonymised copy is provided for review. PPD and its catalogue are available from their authors
+\citep{raut2023ppd}.
+
+\bibliography{references}
+
+\end{document}
