@@ -124,7 +124,8 @@ budget.
 \small
 \fbox{\begin{minipage}{0.95\linewidth}
 \textbf{Input:} stated attributes $Q$ (brand, colour, price with operator, RAM, camera); catalogue for the
-conversation's device type.\\[2pt]
+conversation's device type. The brand is first mapped to its catalogue name (Arabic spellings; product lines such
+as Galaxy $\to$ Samsung).\\[2pt]
 \textbf{Predicates} (product $p$): brand: $q \subseteq p.\mathit{brand}$;
 colour: $q \subseteq p.\mathit{colour}$; price: $p.\mathit{price} \le a$ (budget), $\ge a$ (``more than''),
 or within $\pm 10\%$ of $a$ (``around''); RAM: $p.\mathit{ram} \ge q$;
