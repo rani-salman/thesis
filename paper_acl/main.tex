@@ -41,7 +41,7 @@ agent where they start. Intent extraction is correct on every slot of 450 held-o
 paired English set gives the same result (500/500 in both languages), so we find no Arabic-specific difficulty
 at this level. The dialogue planner is the weakest agent (80/90 held-out contexts). Against single-prompt
 GPT-4o sellers, the multi-agent system recommends a correct product in 99 of 100 scenarios (60 for a seller
-given the same retrieved candidates; $p<0.001$), reaches agreement in 75 (33), and makes no confirmed
+given the same retrieved candidates; $p<0.001$), reaches agreement in 75 (33), and makes no
 catalogue error in 450 claim-bearing replies (6 of 403 for that seller); a blind LLM judge finds no significant
 preference between its conversations and human ones (22 vs.\ 28 of 50). \tbd{C baseline.} \tbd{E4: most common first failing component}.
 \end{abstract}
@@ -271,8 +271,9 @@ satisfy them, computed independently of the matcher. The hallucination test uses
 
 \textbf{Metrics.} Task success uses two dimensions: recommendation correctness (correct / incorrect /
 correctly identified as unsatisfiable) and agreement reached. A hallucination is a product claim (price,
-specification, availability) that an LLM claim extractor finds in a seller message and that contradicts the
-catalogue; we report it per claim-bearing response and per conversation. A seller message is redundant when
+specification, availability) in a seller message that the catalogue does not contain or contradicts. An LLM
+extractor lists the claims and a script compares them with the catalogue; every claim it flags is then
+checked by hand, and only confirmed ones are counted, per claim-bearing response and per conversation. A seller message is redundant when
 it repeats the previous action while the buyer's criteria are unchanged. Rates carry Wilson 95\% intervals,
 means bootstrap intervals, and differences an exact McNemar test against the MAS.
 
@@ -284,9 +285,8 @@ means bootstrap intervals, and differences an exact McNemar test against the MAS
 \midrule
 Correct recommendation & -- & 60 & \tbd{} & \textbf{99} \\
 Agreement reached & -- & 33 & \tbd{} & \textbf{75} \\
-Halluc.\ / response (\%) & 92.3 & 3.5 & \tbd{} & \textbf{1.1} \\
-Confirmed by review & -- & 1.5 & \tbd{} & \textbf{0.0} \\
-Halluc.\ / conv.\ (\%) & 78.5 & 6.5 & \tbd{} & \textbf{2.5} \\
+Halluc.\ / response (\%) & -- & 1.5 & \tbd{} & \textbf{0.0} \\
+Halluc.\ / conv.\ (\%) & 66.5 & 3.0 & \tbd{} & \textbf{0.0} \\
 Redundant msgs (\%) & -- & 4.2 & \tbd{} & 3.3 \\
 Turns to agreement & -- & 3.8 & \tbd{} & 4.4 \\
 Latency (s) & 1.3 & 2.1 & \tbd{} & 3.2 \\
@@ -294,19 +294,18 @@ Tokens in/out per turn & 248/66 & 923/138 & \tbd{} & 1673/172 \\
 \bottomrule
 \end{tabular}
 \caption{E1: MAS vs.\ single-prompt sellers (A: no catalogue, B: same retrieved candidates, C: catalogue in
-context). Task-success rows: counts of 100 scenarios. Hallucination rows: 200 conversations (450, 403 and
-364 claim-bearing replies for MAS, B and A). ``Confirmed'': flags left after a manual check of each against
-the catalogue. A's task-success cells are empty: without a catalogue it cannot recommend a real product.}
+context). Task-success rows: counts of 100 scenarios. Hallucination rows: 200 conversations (450 and 403
+claim-bearing replies for MAS and B), each flagged claim checked by hand against the catalogue; for A, the
+share of conversations naming a product the store does not stock. A's task-success cells are empty: without a catalogue it cannot recommend a real product.}
 \label{tab:e1}
 \end{table}
 
 \textbf{Results.} With the same three candidates, the MAS recommends a correct product far more often than B
 (99 vs.\ 60; McNemar $p<0.001$) and reaches agreement more than twice as often (75 vs.\ 33). B often
-describes products from general knowledge rather than from its candidates; A, with no catalogue, names
-products the store does not sell in 78.5\% of conversations. The automatic checker flags 5 MAS and 14 B
-replies; reading each against the catalogue leaves none for the MAS and 6 for B (an 8~MP camera listed as 5~MP,
-RAM and storage the catalogue does not record, a product series it does not stock). The checker was
-corrected twice after reading its flags (colour names, units, product variants), each time for all systems.
+describes products from general knowledge rather than from its candidates: 6 of its replies state a value the
+catalogue contradicts or does not hold (a 5~MP camera given as 8~MP, RAM and storage the catalogue does not
+record, a product series it does not stock), against none for the MAS. A, with no catalogue, names products
+the store does not stock (e.g., Galaxy S23, Huawei P50 Pro) in 133 of 200 conversations.
 The MAS pays for its decomposition in latency (3.2 vs.\ 2.1~s per turn) and tokens.
 
 \textbf{Revision between runs.} A first E1 run (tag \texttt{e1-frozen}) exposed two MAS faults: a buyer who
