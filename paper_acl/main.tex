@@ -34,54 +34,75 @@
 \maketitle
 
 \begin{abstract}
-We present a seller for Arabic e-commerce negotiation built from six agents: image understanding,
-intent extraction, persona tracking, product matching, dialogue planning, and response generation. Every
-product the seller names comes from catalogue retrieval. Our contribution is an evaluation that locates where
-such a system succeeds and fails: each agent is tested in isolation on frozen held-out sets, the full system
-is compared with single-prompt sellers that use the same model, and system failures are traced back to the
-agent where they start. Intent extraction is correct on every slot of 450 held-out Arabic requests; an exactly
-paired English set gives the same result (500/500 in both languages), so we find no Arabic-specific difficulty
-at this level. The dialogue planner is the weakest agent (80/90 held-out contexts). Against single-prompt
-GPT-4o sellers, the multi-agent system recommends a correct product in 99 of 100 scenarios (60 for a seller
-given the same retrieved candidates; $p<0.001$), reaches agreement in 75 (33), and makes no
-catalogue error in 487 claim-bearing replies (9 of 427 for that seller); a blind LLM judge finds no significant
-preference between its conversations and human ones (22 vs.\ 28 of 50). Given the catalogue in its context
-instead, a single prompt recommends correctly in 72 of 100 and misstates the catalogue in 31 of 210 conversations. Tracing failures to their first failing step finds no agent at fault in 16 of 28, and the intent extractor in 4.
+This paper presents a multimodal, agentic Arabic negotiation chatbot for e-commerce sales dialogue. Unlike
+prior work that trains a single language model on negotiation corpora, our system decomposes the seller into
+six specialized agents (image understanding, intent extraction, persona tracking, product matching, dialogue
+planning, and response generation), and every product it names comes from catalogue retrieval. We evaluate it
+at three levels. At the component level, each agent is tested on frozen held-out sets: intent extraction is
+correct on all 450 Arabic requests and on an exactly paired English set, and the dialogue planner is the
+weakest agent (80/90). At the system level, against single-prompt GPT-4o sellers that use the same model and
+buyer simulator, the system recommends a correct product in 99 of 100 scenarios (60 for a seller given the same
+retrieved candidates, 72 for one given the catalogue in context) and makes no catalogue error in 210
+conversations (8 and 31 for those sellers). At the dialogue level, a blind LLM judge finds no significant
+preference between its conversations and human ones (22 vs.\ 28 of 50). Tracing the 28 failed conversations
+to their first failing step finds no agent at fault in 16: they end because the buyer wants a discount the
+catalogue does not offer.
 \end{abstract}
 
 % ============================================================================================
 \section{Introduction}
 
-Conversational interfaces now handle a large share of product search and purchase assistance, but most of
-this progress is in English; Arabic task-oriented dialogue has received far less attention
-\citep{antoun2020aragpt2}. E-commerce negotiation adds requirements beyond retrieval: the seller must track
-what the buyer wants across turns, recommend products that satisfy every stated constraint, respond to price
-objections, and never state product details that the catalogue does not support.
+E-commerce platforms have transformed retail, and conversational interfaces now handle customer inquiries,
+product recommendations, and purchase assistance across many languages. While English conversational systems
+have advanced quickly with large language models (LLMs), Arabic systems remain comparatively underdeveloped
+\citep{antoun2020aragpt2}. Arabic, spoken by over 400 million people, poses particular challenges for language
+processing: rich morphology, right-to-left script, dialectal variation, and few annotated datasets. These
+challenges grow in task-oriented dialogue, where intent understanding, slot filling, and context tracking must
+be precise, and e-commerce negotiation adds more: the seller must recommend products that meet every stated
+constraint, manage offers and price objections, and never state product details the catalogue does not hold.
 
-A single large language model (LLM) prompted to act as the seller can produce fluent replies, but it has no
-reliable link to the catalogue, and it is hard to tell which part of its behaviour causes a failure
-\citep{ji2023hallucination,abuadla2024enhancing}. A modular alternative splits the task into agents with
-explicit inputs and outputs \citep{camel2023}. Modularity is often argued for on grounds of interpretability;
-we use it for diagnosis: because every agent hands the next a typed object, a failed conversation can be
-walked turn by turn to the first agent whose output stops matching the buyer's requirements.
+Conversational commerce has typically used either rule-based systems with rigid dialogue flows or end-to-end
+neural models. Rule-based systems are interpretable but cannot handle the variability of natural language;
+end-to-end models produce fluent replies but hallucinate, behave inconsistently, and lose coherence over long
+conversations \citep{bender2021parrots}. A single LLM has no reliable link to the catalogue, and when it
+fails it is hard to tell which part of the task went wrong \citep{hajj2024design}.
 
-We build such a system (Figure~\ref{fig:architecture}) on the Personalized Persuasive Dialogue (PPD) corpus
-and catalogue \citep{raut2023ppd}, using the Arabic translation and product-image set created by
-\citet{albast2024thesis}. Figure~\ref{fig:scenario} shows an illustrative conversation in which the buyer
-sends a photo of the phone they want.
+Multi-agent systems suggest an alternative: decompose the dialogue task into specialized agents, each
+responsible for one aspect of the conversation \citep{camel2023}. Explicit responsibilities make the system
+interpretable and maintainable, and, because each agent hands the next a typed object, a failed conversation
+can be traced to the agent where it started.
+
+This paper proposes such a system for Arabic e-commerce negotiation (Figure~\ref{fig:architecture}). Six
+agents handle image understanding, intent extraction, persona tracking, product matching, dialogue planning,
+and response generation; Figure~\ref{fig:scenario} shows a conversation in which the buyer sends a photo of
+the phone they want. We build on the Personalized Persuasive Dialogue (PPD) corpus and catalogue
+\citep{raut2023ppd}, in the Arabic translation and with the product-image set created by
+\citet{albast2024thesis}. We evaluate the system at three levels. Each agent is tested on frozen held-out sets:
+intent extraction is correct on all 450 Arabic requests and on an exactly paired English set, Florence-2
+fine-tuned for product photos recognises 88\% of brands and 95\% of colours, the matcher places the target
+phone in its top ten for 169 of 200 queries, requirement merging is correct in 177 of 180 cases, and the
+dialogue planner chooses the expected action in 80 of 90 contexts. Against single-prompt GPT-4o sellers on the
+same 100 scenarios and simulated buyer, the system recommends a correct product in 99 (60 and 72 for the
+baselines) and reaches agreement in 75 (33 and 64), and it makes no catalogue error in 210 conversations,
+including 10 adversarial ones, where the baselines err in 8 and 31. A blind LLM judge finds no significant
+preference between its conversations and human ones, and failure tracing shows that most failed conversations
+start in no agent but in prices the store cannot lower. \tbd{E3, E5b and the human study, one clause each.}
 
 \input{_fig1}
 
-Our contributions are:
+In summary, this paper makes the following contributions:
 \begin{enumerate}
-\item An evaluation methodology for modular negotiation systems at three levels: component tests on frozen
-held-out sets, a system-level comparison with single-prompt baselines that use the same model and the same
-buyer simulator, and failure tracing from the system level back to the first failing agent.
-\item A component-level diagnosis of an Arabic negotiation pipeline, including an exactly paired
-English--Arabic test of intent extraction (\S\ref{sec:uig-eval}).
-\item A six-agent architecture whose agents exchange typed objects in one direction, with a fine-tuned
-Florence-2 model for brand and colour recognition from product photos.
+\item We propose a novel multi-agent system for Arabic e-commerce negotiation that decomposes the task into
+interpretable, maintainable modules.
+\item The first comprehensive framework for Arabic-language negotiation combining intent understanding, product
+matching, dialogue planning, and persuasion strategies.
+\item A comprehensive evaluation methodology encompassing component-level testing, dialogue-level analysis, and
+system-level assessment through human evaluation.
 \end{enumerate}
+
+The rest of the paper is organized as follows. Section~\ref{sec:relwork} reviews related work,
+Section~\ref{sec:app} describes the architecture, Section~\ref{sec:exp} presents the experiments and their
+results, and Section~\ref{sec:conc} concludes.
 
 % ============================================================================================
 \section{Related Work}
