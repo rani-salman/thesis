@@ -44,9 +44,7 @@ weakest agent (80/90). At the system level, against single-prompt GPT-4o sellers
 buyer simulator, the system recommends a correct product in 99 of 100 scenarios (60 for a seller given the same
 retrieved candidates, 72 for one given the catalogue in context) and makes no catalogue error in 210
 conversations (8 and 31 for those sellers). At the dialogue level, a blind LLM judge finds no significant
-preference between its conversations and human ones (22 vs.\ 28 of 50). Tracing the 28 failed conversations
-to their first failing step finds no agent at fault in 16: they end because the buyer wants a discount the
-catalogue does not offer.
+preference between its conversations and human ones (22 vs.\ 28 of 50).
 \end{abstract}
 
 % ============================================================================================
@@ -69,8 +67,7 @@ fails it is hard to tell which part of the task went wrong \citep{hajj2024design
 
 Multi-agent systems suggest an alternative: decompose the dialogue task into specialized agents, each
 responsible for one aspect of the conversation \citep{camel2023}. Explicit responsibilities make the system
-interpretable and maintainable, and, because each agent hands the next a typed object, a failed conversation
-can be traced to the agent where it started.
+interpretable and maintainable.
 
 This paper proposes such a system for Arabic e-commerce negotiation (Figure~\ref{fig:architecture}). Six
 agents handle image understanding, intent extraction, persona tracking, product matching, dialogue planning,
@@ -85,8 +82,7 @@ dialogue planner chooses the expected action in 80 of 90 contexts. Against singl
 same 100 scenarios and simulated buyer, the system recommends a correct product in 99 (60 and 72 for the
 baselines) and reaches agreement in 75 (33 and 64), and it makes no catalogue error in 210 conversations,
 including 10 adversarial ones, where the baselines err in 8 and 31. A blind LLM judge finds no significant
-preference between its conversations and human ones, and failure tracing shows that most failed conversations
-start in no agent but in prices the store cannot lower. \tbd{E3, E5b and the human study, one clause each.}
+preference between its conversations and human ones. \tbd{E3, E5b and the human study, one clause each.}
 
 \input{_fig1}
 
@@ -180,8 +176,7 @@ price is final. The prompt forbids naming any other product or price.
 separately: what the buyer said, what the buyer wants overall, which products qualify, what to do next, and
 how to say it. The order follows data dependence: matching needs the merged requirements, planning needs the
 candidates, and generation needs the action. Communication is one-way so that each agent's output on a turn
-is fixed before the next agent runs; this is what makes the per-turn trace, and therefore failure tracing
-(\S\ref{sec:e4}), possible.
+is fixed before the next agent runs.
 
 % ============================================================================================
 \section{Evaluation}
@@ -353,43 +348,6 @@ change between the tags. The first run gave 92 correct recommendations and 64 ag
 100 task-success conversations; Cohen's $\kappa$ per dimension against the automatic labels, and the E1 rows
 recomputed on the human labels if they differ.}
 
-\subsection{Failure Tracing (E4)}
-\label{sec:e4}
-Every MAS turn records the buyer utterance, slot object, photo attributes, merged requirements, candidates
-with match labels, chosen action and reply, so a failed conversation can be walked to the first turn whose state
-no longer matches the scenario's requirements, and that turn assigned one cause.
-We traced all 28 MAS failures in the 200 E1 conversations (a satisfiable scenario without agreement, or an
-incorrect recommendation; one further case, an accepted product the scoring script could not look up, was
-excluded). Table~\ref{tab:e4} gives the first failing step.
-
-\begin{table}[t]
-\centering\small\setlength{\tabcolsep}{4pt}
-\begin{tabular}{lc}
-\toprule
-\textbf{First failure} & \textbf{Conv.} \\
-\midrule
-None: buyer wants a discount the catalogue lacks & 16 \\
-Catalogue or scenario data & 6 \\
-User Intent Generator & 4 \\
-Dialogue Planning Agent & 1 \\
-Response Generation Agent & 1 \\
-Product Matching, Persona Tracker, Image & 0 \\
-\bottomrule
-\end{tabular}
-\caption{E4: first failing step in the 28 failed MAS conversations (10 from the task-success set, 18 from the
-second hallucination set).}
-\label{tab:e4}
-\end{table}
-
-More than half of the failures start in no agent. In ts\_096, every turn's state matches the requirements
-(a black Huawei under \$200 with at least 1\,GB RAM; the P8 Lite 2017 is shown and offered), the buyer asks for
-a discount, phones carry no discounted price in the catalogue, the seller says the price is final, and the
-buyer leaves; the single-prompt sellers close such conversations by inventing discounts. Six failures come
-from the data: tablets listed as phones, RAM values that concatenate variants, and gold shades the scenario
-counts as gold but the buyer rejects. Of the agent failures, the most consequential is in intent extraction:
-in ts\_035 the buyer spells ZTE as \ar{زتيه}, the slot keeps that spelling, the brand map has no entry, the
-matcher returns no candidates, and the planner ends the conversation after one clarifying question.
-
 \subsection{System Level in English (E5b)}
 The English prompts already used for E5a (\S\ref{sec:uig-eval}) drive the whole pipeline with an English buyer
 on the same 100 scenarios, so the Arabic and English systems differ only in language.
@@ -458,9 +416,7 @@ future work.
 \textbf{Where the system fails.} At the component level, errors concentrate in the planner (80/90, mostly an
 extra clarifying question when products could already be shown) and in matching under conflicting constraints
 (41/50). At the system level the MAS almost always recommends a correct product (99/100), so what remains is
-closing the sale: 10 of the 85 satisfiable scenarios end without agreement. Failure tracing shows that more
-than half of all failures start in no agent but in the store's fixed phone prices, and that every agent-level
-failure but two lies in intent extraction.
+closing the sale: 10 of the 85 satisfiable scenarios end without agreement.
 
 \textbf{What decomposition buys.} B receives exactly the candidates the MAS's generator receives, so the gap
 between them (99 vs.\ 60 correct, 75 vs.\ 33 agreements, 0 vs.\ 8 conversations with a catalogue error) comes
@@ -474,11 +430,10 @@ turns), which matches the judge's lower efficiency rating for the MAS.
 \section{Conclusion}
 \label{sec:conc}
 We presented a six-agent Arabic negotiation seller and an evaluation that tests each agent on frozen held-out
-sets, compares the system with single-prompt sellers on the same scenarios and buyer, and traces failures to
-the agent where they start. Against single-prompt GPT-4o sellers on the same scenarios, the system
+sets and compares the system with single-prompt sellers on the same scenarios and buyer. Against single-prompt GPT-4o sellers on the same scenarios, the system
 recommends a correct product more often (99 vs.\ 60 and 72 of 100) and made no catalogue error in 210
 conversations, including 10 adversarial ones; its weakest component is the dialogue planner.
-Most failures start in no agent but in prices the store cannot lower. \tbd{E5b finding, one sentence.} Future work includes evaluating persona and stage tracking,
+\tbd{E5b finding, one sentence.} Future work includes evaluating persona and stage tracking,
 persuasion strategy selection, and tests with real buyers, dialects, and more product categories.
 
 % ============================================================================================
